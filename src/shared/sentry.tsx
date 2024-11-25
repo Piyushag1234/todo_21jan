@@ -2,7 +2,7 @@ import React from 'react';
 import { FullPageError } from '@cleartax/mtsg-ui';
 import { Scope } from '@sentry/react';
 
-export const REMOTE = 'clear-data-viewer-remote';
+export const REMOTE = 'gl-stream-fe-remote';
 
 export const beforeCapture = (scope: Scope): Scope => {
   scope.setTag('remote', REMOTE);

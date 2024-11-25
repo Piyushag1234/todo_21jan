@@ -1,4 +1,4 @@
-import ClearDataBrowser from '@/containers/ClearDataBrowser';
+// import ClearDataBrowser from '@/containers/ClearDataBrowser';
 import { FullPageLoader } from '@cleartax/mint';
 import React, { useEffect, useMemo, useState } from 'react';
 
@@ -7,11 +7,10 @@ import { ClearDataBrowserConfig, GL_STREAM_DOWNLOAD_CONFIG } from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
-import { FilterInterface } from '../Filter/types';
-
+const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
-  baseFilter?: FilterInterface[];
+  baseFilter?: any[];
 }
 
 const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, baseFilter }) => {

@@ -3,9 +3,8 @@ import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 const BASE_URL = `${process.env.INGESTION_GL_ICEBERG_API}`;
 export const PublicRlsControllerApiService = new PublicRlsControllerApi(undefined, BASE_URL, AxiosInstance);
 
-import { Tenant } from '@/containers/ClearDataBrowser/components/tables/TableContainer/types';
 import { useQuery } from '@tanstack/react-query';
-import { TableType } from './types';
+import { TableType, Tenant } from './types';
 
 export const useGetPublicRlsToken = (
   xOrganisationId: string,

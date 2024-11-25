@@ -1,5 +1,5 @@
 {
-  "name": "clear-data-viewer",
+  "name": "gl-stream-fe",
   "version": "0.0.0",
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",

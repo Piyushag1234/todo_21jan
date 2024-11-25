@@ -15,8 +15,10 @@ declare global {
 }
 declare module 'remote/*';
 declare module 'enterprise-shell-remote/*';
+declare module 'enterprise-shell-remote/*';
 declare module 'ingestion-ui-remote/*';
 declare module 'clear-recon-ui-remote/*';
+declare module 'clear-data-viewer-remote/*';
 declare module 'react-dom';
 
 declare module 'react-beautiful-dnd';

@@ -1,5 +1,4 @@
-import { NotificationType } from 'containers/ClearDataBrowser/types/NotificationType';
-import { Message, EventTypes } from './types';
+import { Message, EventTypes, NotificationType } from './types';
 
 export const title: Message = {
   [EventTypes.PULL_DOWNLOAD]: {

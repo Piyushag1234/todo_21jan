@@ -4,15 +4,15 @@ import React from 'react';
 import { ChecksIcon, DownloadFillIcon, UploadNewIcon } from '@cleartax/icons';
 
 // types
-import { EventTypes, NotificationConfig, NotificationPayload } from './types';
+import { EventTypes, NotificationConfig, NotificationPayload, NotificationType } from './types';
 
 // constants
-import { getNotificationTypeByActivityStatus } from 'containers/ClearDataBrowser/utils/notificationUtils';
+
 import moment from 'moment';
 import { Action } from './Action';
 import { hasAction, title } from './constants';
 import * as NotificationStyles from './Notification.module.scss';
-import { NotificationType } from 'containers/ClearDataBrowser/types/NotificationType';
+import { getNotificationTypeByActivityStatus } from './utils';
 
 // import { Tenant } from 'types/appTypes';
 const getAction = (message: MessageParams<NotificationPayload>) => {

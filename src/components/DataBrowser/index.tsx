@@ -14,7 +14,8 @@ import { GL_STREAM_BUSINESS_SELECTION, useIsFeatureFlagEnabled } from 'utils/fea
 import { ClearDataBrowserConfig } from './constant';
 import DataBrowserContainer from './DataBrowserContainer';
 import { DataViewerViews } from './types';
-import { createBaseFilter } from './utils';
+
+import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 const DataBrowser = () => {
   const { query } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
@@ -29,7 +30,14 @@ const DataBrowser = () => {
     dataPullActivityId,
   );
 
-  const baseFilter = useMemo(() => createBaseFilter(pullStatusData?.data), [pullStatusData?.data]);
+  const baseFilter = useMemo(() => {
+    if (pullStatusData?.data) {
+      console.log('here-1');
+
+      ClearDataBrowserUtils?.createFilterConfig(pullStatusData?.data);
+    }
+    return [];
+  }, [pullStatusData?.data]);
 
   const [refreshData, setRefreshData] = useState(false);
   useEffect(() => {

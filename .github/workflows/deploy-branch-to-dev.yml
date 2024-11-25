@@ -36,7 +36,7 @@ jobs:
       branch: ${{ github.event.inputs.branch }}
       app-env: ${{ github.event.inputs.app-env }}
       destination-s3-development: enterprise-app-dev
-      path-in-dest-bucket: 'clear-data-viewer/'
+      path-in-dest-bucket: 'gl-stream-fe/'
       node-version: '18.17.0'
 
   build-deploy-branch-my:
@@ -52,7 +52,7 @@ jobs:
       app-env: ${{ github.event.inputs.app-env }}
       destination-s3-development: enterprise-app-dev-my
       country: my
-      path-in-dest-bucket: 'clear-data-viewer/'
+      path-in-dest-bucket: 'gl-stream-fe/'
       node-version: '18.17.0'
 
   build-deploy-branch-ksa:
@@ -68,6 +68,6 @@ jobs:
       branch: ${{ github.event.inputs.branch }}
       app-env: ${{ github.event.inputs.app-env }}
       destination-s3-development: enterprise-app-dev
-      path-in-dest-bucket: 'clear-data-viewer/'
+      path-in-dest-bucket: 'gl-stream-fe/'
       country: ${{ github.event.inputs.region }}
       node-version: '18.17.0'

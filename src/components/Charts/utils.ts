@@ -1,1 +1,0 @@
-export const getColor = (index: number, COLORS: string[]) => COLORS[index % COLORS.length];

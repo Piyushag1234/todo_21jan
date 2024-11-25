@@ -1,29 +1,25 @@
-import { PullStatusResponse } from 'clients/clear-pull-orchestrator-api';
-import { FieldDataTypeEnum } from 'clients/data-browser-api';
-import { FilterInterface } from 'components/Filter/types';
-import { LogicalOp } from 'containers/ClearDataBrowser/types/LogicalOp';
-import { createFilterConfig } from 'containers/ClearDataBrowser/utils/filterUtils';
-
+import { PullStatusResponse } from '@/clients/clear-pull-orchestrator-api';
+import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 const BaseFilterIds = {
   gstinNodeId: 'gstin_node_id',
   returnPeriod: 'returnPeriod',
 };
-export const createBaseFilter = (pullStatusData?: PullStatusResponse): FilterInterface[] | undefined => {
+export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | undefined => {
   if (pullStatusData?.pullRequestInfo) {
-    const gstinNodeIdFilter = createFilterConfig(
+    const gstinNodeIdFilter = ClearDataBrowserUtils?.createFilterConfig(
       BaseFilterIds.gstinNodeId,
-      FieldDataTypeEnum.String,
+      'STRING',
       'IN',
       (pullStatusData.pullRequestInfo.gstinNodeIds ?? []).join(','),
-      LogicalOp.AND,
+      'AND',
     );
 
-    const returnPeriodFilter = createFilterConfig(
+    const returnPeriodFilter = ClearDataBrowserUtils?.createFilterConfig(
       BaseFilterIds.returnPeriod,
-      FieldDataTypeEnum.String,
+      'STRING',
       'IN',
       (pullStatusData.pullRequestInfo.returnPeriod ?? []).join(','),
-      LogicalOp.AND,
+      'AND',
     );
 
     return [gstinNodeIdFilter, returnPeriodFilter];

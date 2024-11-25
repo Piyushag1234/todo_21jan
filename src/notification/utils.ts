@@ -1,6 +1,5 @@
-import { NotificationType } from 'containers/ClearDataBrowser/types/NotificationType';
+import { NotificationType } from './types';
 
-//util fn to convert to notification types accepted by enterprise app shell
 export const getNotificationTypeByActivityStatus = (type: NotificationType): NotificationType => {
   switch (type) {
     case NotificationType.SUCCESS:

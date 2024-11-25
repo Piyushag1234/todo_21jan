@@ -2,18 +2,20 @@ import React from 'react';
 
 import { Button, MessageParams, NotificationType } from '@cleartax/mtsg-ui';
 
+import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 // types
-import { Tenant } from 'containers/ClearDataBrowser/components/tables/TableContainer/types';
-import { useDownload } from 'containers/ClearDataBrowser/hooks/useDownload';
+
+// import { useDownload } from 'containers/ClearDataBrowser/hooks/useDownload';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import { EventTypes, NotificationPayload } from './types';
+import { Tenant } from '@/queries/types';
 
 export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isLiveNotification?: boolean }> = ({
   message,
 }) => {
   const type = message?.payload?.activityType || '';
   const status = message?.payload?.activityStatus || '';
-  const { handleReportDownload } = useDownload();
+  const { handleReportDownload } = ClearDataBrowserUtils?.useDownload?.();
 
   switch (type) {
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:

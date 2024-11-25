@@ -89,18 +89,12 @@ module.exports = merge(
           })
         : null,
       new rspack.container.ModuleFederationPluginV1({
-        name: `ClearDataViewer`,
+        name: `GlStreamFe`,
         filename: `gl-stream-fe-remote.js`,
         exposes: {
           './App': './src/components/Shell',
-          './ClearDataBrowser': './src/containers/ClearDataBrowser',
-          './ClearDataBrowserUtils': './src/containers/ClearDataBrowser/utils',
-          './DataBrowserNotificationConfig': './src/notification',
-          './HarvesterUI': './src/containers/HarvesterSummaryTable',
-          './HarvesterUITypes': './src/containers/HarvesterSummaryTable/types.ts',
-          './HarvesterTableNotificationConfig': './src/containers/HarvesterSummaryTable/notification',
-          './DataBrowserSideBar': './src/components/DataBrowserSidebar',
-          './DataBrowserCharts': './src/components/Charts',
+          './GlStreamNotificationConfig': './src/notification',
+          './GlStreamSidebar': './src/components/DataBrowserSidebar',
         },
         remotes: {
           ...remotes,

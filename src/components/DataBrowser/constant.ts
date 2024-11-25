@@ -1,6 +1,7 @@
 import { UITableConfigDataTypeEnum } from 'clients/data-browser-api';
-import { Tenant } from 'containers/ClearDataBrowser/components/tables/TableContainer/types';
+
 import { DataViewerViews } from './types';
+import { Tenant } from '@/queries/types';
 
 const CommonDataBrowserTableConfig: Record<string, any> = {
   columnResizeMode: 'onChange',

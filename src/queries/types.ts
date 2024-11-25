@@ -38,3 +38,7 @@ export type TableType =
   | 'RECON_2B_VS_PR_VENDOR_VIEW'
   | 'IMS_DOCUMENT'
   | 'G1_HSN_SUMMARY';
+
+export enum Tenant {
+  GL_STREAM = 'GL_STREAM',
+}

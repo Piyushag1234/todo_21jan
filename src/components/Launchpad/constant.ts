@@ -1,5 +1,5 @@
+import { Tenant } from '@/queries/types';
 import { UITableConfigDataTypeEnum } from 'clients/data-browser-api';
-import { Tenant } from 'containers/ClearDataBrowser/components/tables/TableContainer/types';
 
 export enum DataViewerViews {
   'TRIAL_BALANCE' = 'trialBalance',
