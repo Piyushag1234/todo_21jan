@@ -1,0 +1,19 @@
+.data-browser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  .data-browser-header {
+    display: flex;
+    justify-content: space-between;
+    padding-right: var(--mint-sys-spacing-s-6);
+    padding-left: var(--mint-sys-spacing-s-6);
+    padding-top: var(--mint-sys-spacing-s-6);
+  }
+  .header-text {
+    display: flex;
+    align-items: center;
+  }
+  .data-browser-container {
+    height: 100%;
+  }
+}

@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  pull_request:
+    branches:
+      - main
+      - hotfix/*.*.*
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v1
+        with:
+          token: ${{ secrets.CLEARCI_TOKEN }}
+
+      - name: Setup node with registry scope
+        uses: actions/setup-node@v2
+        with:
+          node-version: "18.12.0"
+          cache: "yarn"
+          registry-url: https://npm.pkg.github.com
+          token: ${{ secrets.CLEARCI_TOKEN }}
+          scope: "@cleartax"
+
+      - name: Cache node modules
+        # https://github.com/actions/cache/blob/master/examples.md#node---npm
+        # https://help.github.com/en/actions/automating-your-workflow-with-github-actions/caching-dependencies-to-speed-up-workflows
+        uses: actions/cache@v1
+        with:
+          path: ~/.yarn
+          key: ${{ runner.os }}-node-${{ hashFiles('**/yarn-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node-
+      - name: Install
+        run: |
+          yarn
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.CLEARCI_TOKEN }}
+      - name: Build
+        continue-on-error: false # should be false
+        run: |
+          yarn build

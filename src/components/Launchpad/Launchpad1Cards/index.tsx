@@ -1,0 +1,38 @@
+import { LaunchPadCardsCategory, useGetLaunchPad1Cards } from '@/queries/launchPadController';
+import { LaunchpadCardsLayout } from '@cleartax/mint';
+import React, { useMemo } from 'react';
+import { getCardConfigFromCardResponse } from './utils';
+
+const Launchpad1Cards: React.FC<{
+  layoutHeading: string;
+  layoutSubHeading: string;
+  cardCategory: LaunchPadCardsCategory;
+  onCardClick: (cardId: string) => void;
+}> = ({ layoutHeading, layoutSubHeading, cardCategory, onCardClick }) => {
+  const { data: launchpadCards } = useGetLaunchPad1Cards(cardCategory);
+  const launchPadCardsData = useMemo(() => {
+    if (launchpadCards?.data) {
+      return launchpadCards?.data?.cards?.map((cardDetail) =>
+        getCardConfigFromCardResponse(cardDetail, onCardClick(cardDetail.cardId ?? '')),
+      );
+    }
+    return [];
+  }, [launchpadCards, onCardClick]);
+
+  return (
+    <div>
+      <LaunchpadCardsLayout
+        heading={''}
+        layout={[
+          {
+            heading: layoutHeading,
+            subHeading: layoutSubHeading,
+            cards: launchPadCardsData ?? [],
+          },
+        ]}
+      />
+    </div>
+  );
+};
+
+export default Launchpad1Cards;

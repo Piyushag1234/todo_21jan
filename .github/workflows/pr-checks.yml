@@ -1,0 +1,31 @@
+name: Pull Request Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up Node 
+      uses: actions/setup-node@v1
+      with:
+        node-version: '18.12.0'
+
+    - name: Install dependencies
+      run: yarn install
+      
+    - name: Run test
+      run: yarn test --ci --coverage --watchAll=false 
+    
+    - name: Upload Coverage to GitHub
+      uses: romeovs/lcov-reporter-action@v0.2.21
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        lcov-file: ./coverage/lcov.info

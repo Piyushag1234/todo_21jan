@@ -1,0 +1,31 @@
+name: PR Merged to main
+
+on:
+  push:
+    branches:
+      - main
+      - hotfix/*.*.*
+
+env:
+  repo: ${{ github.event.repository.name }}
+  owner: ${{ github.repository_owner }}
+
+jobs:
+  execute-flow:
+    uses: ClearTax/reusable-workflows/.github/workflows/build-and-release.yml@main
+    secrets:
+      aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID}}
+      aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY}}
+      repo-admin-token: ${{ secrets.CLEARCI_TOKEN}}
+      sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
+
+    with:
+      git_committer_email: 'clearci@cleartax.in'
+      git_committer_name: 'clearci'
+      node_version: '18.12.0'
+      version_type: ${{ startsWith(github.ref, 'refs/heads/hotfix/') && 'patch' || 'minor' }}
+      artifactory-path: 'clear-data-viewer'
+      path-in-dest-bucket: 'clear-data-viewer/'
+      countries: '["in", "sa"]'
+      git-ssh-url: 'git@github.com:ClearTax/gl-stream-fe.git'
+      country-dest-bucket-mapper: "[{\"country\":\"in\",\"product-user\":\"enterprise\",\"region\":\"ap-south-1\",\"destination_buckets\":[\"enterprise-app-dev\",\"enterprise-app-qa\",\"enterprise-app-sandbox\",\"enterprise-app-prod\"]},{\"country\":\"sa\",\"product-user\":\"enterprise\",\"region\":\"ap-south-1\",\"destination_buckets\":[\"enterprise-app-dev\",\"enterprise-app-qa\",\"enterprise-app-sandbox\",\"enterprise-app-prod\"]},{\"country\":\"my\",\"product-user\":\"enterprise\",\"region\":\"ap-south-1\",\"destination_buckets\":[\"enterprise-app-dev-my\",\"enterprise-app-qa-sg\",\"enterprise-app-sandbox-sg\",\"enterprise-app-prod-sg\"]},{\"country\":\"in\",\"product-user\":\"ca\",\"region\":\"ap-south-1\",\"destination_buckets\":[\"ca-app-dev\", \"ca-app-qa\", \"ca-app-sandbox\", \"ca-app-prod\"]}]"

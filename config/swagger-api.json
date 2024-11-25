@@ -1,0 +1,11 @@
+{
+  "snapshot": false,
+
+  "modelPropertyNaming": "original",
+  "withInterfaces": true,
+  "withSeparateModelsAndApi": true,
+  "apiPackage": "api",
+  "modelPackage": "models",
+  "typescriptThreePlus": true,
+  "supportsES6": true
+}

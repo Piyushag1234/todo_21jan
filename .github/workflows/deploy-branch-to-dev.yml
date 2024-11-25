@@ -1,0 +1,73 @@
+name: 'Deploy branch to development'
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Which branch to deploy ?
+        default: main
+        required: true
+
+      app-env:
+        type: choice
+        description: What is the value for `APP_ENV` ?
+        required: true
+        options:
+          - development
+
+      region:
+        type: choice
+        description: Where would you like to deploy ?
+        required: true
+        options:
+          - in
+          - sa
+          - my
+
+jobs:
+  build-deploy-branch-india:
+    uses: ClearTax/reusable-workflows/.github/workflows/development-deploy.yml@main
+    if: ${{ github.event.inputs.region == 'in'}}
+    secrets:
+      aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID}}
+      aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY}}
+      repo-admin-token: ${{ secrets.CLEARCI_TOKEN}}
+
+    with:
+      branch: ${{ github.event.inputs.branch }}
+      app-env: ${{ github.event.inputs.app-env }}
+      destination-s3-development: enterprise-app-dev
+      path-in-dest-bucket: 'clear-data-viewer/'
+      node-version: '18.17.0'
+
+  build-deploy-branch-my:
+    uses: ClearTax/reusable-workflows/.github/workflows/development-deploy.yml@main
+    if: ${{ github.event.inputs.region == 'my'}}
+    secrets:
+      aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID}}
+      aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY}}
+      repo-admin-token: ${{ secrets.CLEARCI_TOKEN}}
+
+    with:
+      branch: ${{ github.event.inputs.branch }}
+      app-env: ${{ github.event.inputs.app-env }}
+      destination-s3-development: enterprise-app-dev-my
+      country: my
+      path-in-dest-bucket: 'clear-data-viewer/'
+      node-version: '18.17.0'
+
+  build-deploy-branch-ksa:
+    uses: ClearTax/reusable-workflows/.github/workflows/development-deploy-oci.yml@main
+    if: ${{ github.event.inputs.region == 'sa' }}
+    secrets:
+      oci-access-key-id: ${{ secrets.OCI_ACCESS_KEY_ID}}
+      oci-secret-access-key: ${{ secrets.OCI_SECRET_ACCESS_KEY}}
+      repo-admin-token: ${{ secrets.CLEARCI_TOKEN}}
+    with:
+      oci-region: me-jeddah-1
+      oci-namespace: axjsfbunb1l7
+      branch: ${{ github.event.inputs.branch }}
+      app-env: ${{ github.event.inputs.app-env }}
+      destination-s3-development: enterprise-app-dev
+      path-in-dest-bucket: 'clear-data-viewer/'
+      country: ${{ github.event.inputs.region }}
+      node-version: '18.17.0'

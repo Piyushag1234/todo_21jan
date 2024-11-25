@@ -1,0 +1,19 @@
+.onboarding-card-container {
+  padding: var(--mint-sys-spacing-s-8);
+  // border-radius: var(--mint-sys-corner-radius-s);
+  border-radius: 16px;
+  border: var(--mint-sys-border-weight-level-1) solid var(--mint-ref-color-neutral-base-200);
+  display: flex;
+  justify-content: space-between;
+  .onboarding-card-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .header {
+    color: var(--mint-ref-color-neutral-800);
+  }
+  .sub-header {
+    color: var(--mint-ref-color-neutral-500);
+  }
+}

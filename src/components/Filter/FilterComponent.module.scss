@@ -1,0 +1,63 @@
+// FilterComponent.scss
+
+.filter-component {
+  border: 1px solid #ccc;
+  min-width: 300px; // should grow it
+  max-width: 300px;
+  margin: 20px;
+  background: #fff;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: calc(100vh - 80px);
+
+  .filter-header {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .filter-body {
+    padding: 10px;
+    overflow-y: scroll;
+  }
+
+  .filter-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+  }
+
+  .ops-selector {
+    div {
+      min-width: 110px;
+    }
+  }
+  .filter-row-delete-icon {
+    height: var(--mint-sys-spacing-s-5);
+    width: var(--mint-sys-spacing-s-5);
+    z-index: 1;
+    cursor: pointer;
+  }
+  .filter-value-date {
+    width: 100%;
+  }
+  .filter-value-container {
+    display: flex;
+    align-items: center;
+  }
+  .match-case-container {
+    margin: var(--mint-sys-spacing-s-1);
+  }
+  .filter-value-text {
+    padding: var(--mint-sys-spacing-s-1);
+    input {
+      font-size: 14px;
+      padding: var(--mint-sys-spacing-s-2);
+    }
+  }
+}

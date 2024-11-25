@@ -1,0 +1,10 @@
+export enum NotificationType {
+  SUCCESS = 'SUCCESS',
+  FAILURE = 'FAILURE',
+  IN_PROGRESS = 'IN_PROGRESS',
+  INFO = 'INFO',
+  WARNING = 'WARNING',
+  PROCESSING = 'PROCESSING',
+  FAILED = 'FAILED',
+  CREATED = 'CREATED',
+}

@@ -1,0 +1,11 @@
+.import-history-container {
+  padding: var(--mint-sys-spacing-s-4);
+  .import-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .import-history-layout-header {
+      flex-grow: 1;
+    }
+  }
+}

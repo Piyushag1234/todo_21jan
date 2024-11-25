@@ -1,0 +1,17 @@
+.gitignore
+.npmignore
+api.ts
+api/public-document-read-controller-api.ts
+api/public-reports-controller-api.ts
+base.ts
+common.ts
+configuration.ts
+git_push.sh
+index.ts
+models/document-count-summary-response.ts
+models/document-filter-dto.ts
+models/document-summary-response-dto.ts
+models/filter-meta-data.ts
+models/index.ts
+models/public-report-request-dto.ts
+models/view-filter-info.ts

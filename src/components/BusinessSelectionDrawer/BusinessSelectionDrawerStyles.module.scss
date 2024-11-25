@@ -1,0 +1,10 @@
+.business-drawer-container {
+  display: flex;
+  .business-drawer-header {
+    border-bottom: 1px solid var(--mint-ref-color-neutral-100);
+    padding: var(--mint-sys-spacing-s-4);
+  }
+  .business-drawer-content {
+    padding: var(--mint-sys-spacing-s-4);
+  }
+}

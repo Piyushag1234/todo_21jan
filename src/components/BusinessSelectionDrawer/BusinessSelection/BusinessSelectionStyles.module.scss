@@ -1,0 +1,24 @@
+.business-selection-section {
+  display: flex;
+  flex-grow: 1;
+  padding: var(--mint-sys-spacing-s-4);
+  margin-top: var(--mint-sys-spacing-s-4);
+  flex-direction: column;
+  // > div {
+  //   margin-bottom: var(--mint-sys-spacing-s-4);
+  // }
+  .business-selection-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--mint-sys-spacing-s-6);
+  }
+  .item-label {
+    margin-bottom: var(--mint-sys-spacing-s-3);
+  }
+
+  .business-selection-action {
+    // padding: var(--mint-sys-spacing-s-4);
+    border-top: 1px solid var(--mint-ref-color-neutral-100);
+    margin-top: auto;
+  }
+}

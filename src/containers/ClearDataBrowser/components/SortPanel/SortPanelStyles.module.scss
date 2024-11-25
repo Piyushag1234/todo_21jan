@@ -1,0 +1,171 @@
+.sort-panel-drawer {
+  width: 468px;
+}
+
+.sort-panel-drawer-header {
+  height: var(--mint-sys-spacing-s-12);
+  border-bottom: 1px solid var(--mint-ref-color-neutral-base-200);
+  padding-left: var(--mint-sys-spacing-s-5);
+  padding-right: var(--mint-sys-spacing-s-5);
+}
+
+.drawer-header-text {
+  font-weight: var(--mint-sys-display-m-weight);
+  font-size: var(--mint-sys-title-xl-size);
+  line-height: var(--mint-sys-title-xl-line-height);
+  color: var(--mint-ref-color-neutral-800);
+  display: flex;
+  align-items: center;
+}
+
+.drawer-text-container {
+  height: var(--mint-sys-spacing-s-11);
+  border-bottom: 1px solid var(--mint-ref-color-neutral-base-200);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: var(--mint-sys-spacing-s-5);
+}
+
+.drawer-text {
+  font-weight: var(--mint-sys-title-s-weight);
+  font-size: var(--mint-sys-title-sm-size);
+  line-height: var(--mint-sys-title-sm-line-height);
+  color: var(--mint-ref-color-neutral-base-500);
+  margin: auto;
+}
+
+.sort-panel-content {
+  height: 636px;
+  overflow: scroll;
+  padding-left: var(--mint-sys-spacing-s-5);
+  padding-right: var(--mint-sys-spacing-s-5);
+}
+
+.sort-panel-footer {
+  position: absolute;
+  bottom: 0;
+  height: var(--mint-sys-spacing-s-12);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid var(--mint-ref-color-neutral-base-200);
+}
+
+.sort-panel-apply-btn {
+  height: 42px;
+  width: 436px;
+  display: flex;
+  justify-content: center;
+}
+
+.sort-panel-apply-btn-text {
+  font-size: var(--mint-sys-body-m-size);
+  line-height: var(--mint-sys-title-m-line-height);
+  font-weight: var(--mint-sys-label-m-weight);
+}
+
+.sort-editor-row {
+  padding: 5px;
+  flex: 0 0 auto;
+  padding-left: 6px;
+  height: fit-content;
+}
+
+.add-new-sort-btn {
+  outline: none;
+  padding: 3px;
+}
+
+.add-new-sort-row {
+  display: flex;
+}
+
+.add-row-svg {
+  color: var(--mint-ref-color-neutral-base-700);
+  font-size: 1rem;
+  // cursor: pointer;
+}
+
+.add-row-text {
+  font-weight: var(--mint-sys-title-m-weight);
+  font-size: var(--mint-sys-title-sm-size);
+  line-height: var(--mint-sys-title-sm-line-height);
+  color: var(--mint-ref-color-neutral-base-700);
+}
+
+.no-available-option-text {
+  font-weight: var(--mint-sys-title-m-weight);
+  font-size: var(--mint-sys-title-sm-size);
+  line-height: var(--mint-sys-title-sm-line-height);
+  color: var(--mint-ref-color-gray-neutral-600);
+}
+
+.drop-down-sort-panel-options-values:hover {
+  background-color: var(--mint-ref-color-neutral-base-100);
+}
+
+.drop-down-sort-panel-options-text {
+  padding: 4px;
+}
+
+.sort-component-wrapper {
+  margin-bottom: var(--mint-sys-spacing-s-8);
+}
+
+.sort-row-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  height: var(--mint-sys-spacing-s-12);
+  .sort-button-wrapper {
+    margin-left: var(--mint-sys-spacing-s-2);
+    margin-right: var(--mint-sys-spacing-s-4);
+  }
+}
+
+.sort-six-dot-icon {
+  display: inline;
+  height: var(--mint-sys-spacing-s-7);
+  width: var(--mint-sys-spacing-s-7);
+}
+
+.sort-drop-down-val-options {
+  flex-grow: 1;
+}
+
+.sort-dir-drop-down-option div {
+  width: 8.5rem;
+  overflow-x: clip;
+}
+
+.sort-dir-drop-down-option button {
+  width: var(--mint-sys-spacing-s-15);
+  height: var(--mint-sys-spacing-s-9);
+}
+
+.row-delete-icon {
+  display: inline;
+  height: var(--mint-sys-spacing-s-5);
+  width: var(--mint-sys-spacing-s-5);
+  z-index: 1;
+  cursor: pointer;
+}
+
+.sort-options-drop-down-panel {
+  height: var(--mint-sys-spacing-s-16);
+  overflow: scroll;
+}
+
+.sort-dir-drop-down-panel {
+  height: 3.5rem;
+  width: 8rem;
+  overflow: hidden;
+}
+
+.sort-dir-drop-down {
+  width: 8rem;
+  overflow-x: hidden;
+}

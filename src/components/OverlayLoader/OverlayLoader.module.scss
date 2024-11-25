@@ -1,0 +1,9 @@
+.overlay {
+  background-color: rgba(0, 0, 0, 0.1);
+  z-index: 7;
+  margin-top: var(--mint-sys-spacing-s-10);
+
+  .content {
+    height: 100%;
+  }
+}

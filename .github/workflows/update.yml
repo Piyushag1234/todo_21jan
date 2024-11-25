@@ -1,0 +1,18 @@
+name: Update Dependencies
+
+on:
+  schedule:
+    - cron: '0 17 * * 4'
+
+jobs:
+  update-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Create Pull Request
+        uses: repo-sync/pull-request@v2
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          source_branch: 'upgrade_dependencies'
+          pr_title: Automated Dependency Updates
+          pr_body: This is an auto-generated PR with dependency updates.

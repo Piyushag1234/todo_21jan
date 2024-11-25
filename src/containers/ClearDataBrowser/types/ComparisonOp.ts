@@ -1,0 +1,20 @@
+export enum ComparisonOp {
+  EQ = 'EQ',
+  GT = 'GT',
+  GTE = 'GTE',
+  LT = 'LT',
+  LTE = 'LTE',
+  NE = 'NE',
+  LIKE = 'LIKE',
+  I_LIKE = 'I_LIKE',
+  NOT_I_LIKE = 'NOT_I_LIKE',
+  NOT_LIKE = 'NOT_LIKE',
+  IS_NULL = 'IS_NULL',
+  NOT_NULL = 'NOT_NULL',
+  IN = 'IN',
+  NOT_IN = 'NOT_IN',
+  BETWEEN = 'BETWEEN',
+  CONTAINS = 'CONTAINS',
+  I_IN='I_IN',
+  NOT_I_IN='NOT_I_IN'
+}

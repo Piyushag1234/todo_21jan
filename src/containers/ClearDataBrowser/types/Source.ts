@@ -1,0 +1,7 @@
+export enum Source {
+  SUB_SELECT = '$SUB_SELECT',
+  TABLE = '$TABLE',
+  CUSTOM = '$CUSTOM',
+  TEMPLATE = '$TEMPLATE',
+  TABLE_FUNCTION = '$TABLE_FUNCTION',
+}
