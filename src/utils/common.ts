@@ -30,32 +30,32 @@ export const getUrlObject = (url: string): { viewPageId: string; pathname: strin
   return { viewPageId: viewPageId || '', pathname: pathname || '' };
 };
 
-export const getDocumentTitleFromRoute = ({ pathname, search }: { pathname: string; search: string }): string => {
-  const getIdentifierFromPathName = () => {
-    if (new URLSearchParams(search).has('viewPageId')) {
-      const regex = new RegExp('[?&]' + 'viewPageId' + '=([^&#]*)');
-      const matched = search.match(regex)?.[1] || '';
-      const transformedMatched = matched?.split('_')?.join(' ').toLowerCase();
-      return startCase(transformedMatched);
-    }
+// export const getDocumentTitleFromRoute = ({ pathname, search }: { pathname: string; search: string }): string => {
+//   const getIdentifierFromPathName = () => {
+//     if (new URLSearchParams(search).has('viewPageId')) {
+//       const regex = new RegExp('[?&]' + 'viewPageId' + '=([^&#]*)');
+//       const matched = search.match(regex)?.[1] || '';
+//       const transformedMatched = matched?.split('_')?.join(' ').toLowerCase();
+//       return startCase(transformedMatched);
+//     }
 
-    const identifier = pathname.split('/')?.[3] || '';
-    const transformedIdentifier = identifier?.split('-')?.join(' ');
-    return startCase(transformedIdentifier);
-  };
+//     const identifier = pathname.split('/')?.[3] || '';
+//     const transformedIdentifier = identifier?.split('-')?.join(' ');
+//     return startCase(transformedIdentifier);
+//   };
 
-  const currentInsightsRisk = pathname.split('/')?.[2] || '';
-  const transformedCurrentInsightsRisk = currentInsightsRisk?.split('-')?.join(' ');
+//   const currentInsightsRisk = pathname.split('/')?.[2] || '';
+//   const transformedCurrentInsightsRisk = currentInsightsRisk?.split('-')?.join(' ');
 
-  if (pathname.endsWith('/clear-insights') || pathname.endsWith('/clear-insights/')) {
-    return 'Risk Insights';
-  } else {
-    return `Risk Insights - ${startCase(transformedCurrentInsightsRisk)} ${
-      getIdentifierFromPathName() ? `- ${getIdentifierFromPathName()} Page` : ''
-    }
-`;
-  }
-};
+//   if (pathname.endsWith('/clear-insights') || pathname.endsWith('/clear-insights/')) {
+//     return 'Risk Insights';
+//   } else {
+//     return `Risk Insights - ${startCase(transformedCurrentInsightsRisk)} ${
+//       getIdentifierFromPathName() ? `- ${getIdentifierFromPathName()} Page` : ''
+//     }
+// `;
+//   }
+// };
 
 export interface HeaderTimePayloadType {
   value: string;
