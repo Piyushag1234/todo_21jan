@@ -1132,10 +1132,10 @@
     react-tooltip "^5.13.1"
     style-inject "^0.3.0"
 
-"@cleartax/enterprise-shell-configs@^2.23.5":
-  version "2.23.5"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/enterprise-shell-configs/2.23.5/96f3ec402e1c44e6ad48723ce86608f3750c3e97#96f3ec402e1c44e6ad48723ce86608f3750c3e97"
-  integrity sha512-joSNV+18C2X2JMsgglMCxScSu3p610rii95BnkVR9jcTI6/TKEU0sNimjI/QwD+7/1naqGKSD9pitYe6CMkXZA==
+"@cleartax/enterprise-shell-configs@^2.23.7":
+  version "2.23.7"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/enterprise-shell-configs/2.23.7/d48aa9ae8d2ab50c5423b89b13fcac938db36e22#d48aa9ae8d2ab50c5423b89b13fcac938db36e22"
+  integrity sha512-SjCYqC8ukXjBRFTzl9y0tYVMCW4BZmyN/aiWO++ID0qdz1aRjTcx1dU+z97Mo1t6+Ws17QbKNkf+SqMoQ4P5vA==
   dependencies:
     axios "0.26.1"
     moment "^2.29.1"
