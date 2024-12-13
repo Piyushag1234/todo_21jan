@@ -1,0 +1,150 @@
+import {
+  CurrentMatchingInfo,
+  FilterMetaData,
+  ReconRequestDtoMatchTypeEnum,
+  ResponseCurrentMatchingInfo,
+} from '@cleartax/clear-recon-ui-core';
+import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
+import moment from 'moment';
+
+const DATE_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
+const FilterKeys = {
+  NODE_ID: 'gstin_node_id',
+  SOURCE_SYSTEM: 'sourcesystem',
+};
+
+const CompositeKeys = {
+  KEY_GL: 'composite_key_GL',
+  KEY_SR: 'composite_key_SR',
+  KEY_PR: 'composite_key_PR',
+};
+
+const getCompositeKeyByReconType = (reconType: ReconRequestDtoMatchTypeEnum): string => {
+  switch (reconType) {
+    case ReconRequestDtoMatchTypeEnum.IndGlVsPr:
+    case ReconRequestDtoMatchTypeEnum.IndExpGlVsPr:
+      return CompositeKeys.KEY_PR;
+    case ReconRequestDtoMatchTypeEnum.IndGlVsSr:
+    case ReconRequestDtoMatchTypeEnum.IndRevGlVsSr:
+      return CompositeKeys.KEY_SR;
+    default:
+      console.error(`Composite key not configured for recon Type: ${reconType}`);
+      return '';
+  }
+};
+
+const getMonthAndYearFromReturnPeriod = (period: string): { month: number; year: number } => {
+  const month = parseInt(period.slice(0, 2));
+  const year = parseInt(period.slice(2));
+  return { month, year };
+};
+
+const generateMonthRange = (start: string, end: string): string[] => {
+  if (!start || !end) return [];
+
+  const { month: startMonth, year: startYear } = getMonthAndYearFromReturnPeriod(start);
+  const { month: endMonth, year: endYear } = getMonthAndYearFromReturnPeriod(end);
+  const months = [];
+
+  let [currentMonth, currentYear] = [startMonth, startYear];
+  while (currentYear < endYear || (currentYear === endYear && currentMonth <= endMonth)) {
+    months.push(`${String(currentMonth).padStart(2, '0')}${currentYear}`);
+    currentMonth = currentMonth === 12 ? 1 : currentMonth + 1;
+    if (currentMonth === 1) currentYear++;
+  }
+
+  return months;
+};
+
+const createFilter = (key: string, type: string, operator: string, value: string | string[], logicOp = 'AND') =>
+  ClearDataBrowserUtils.createFilterConfig(
+    key,
+    type,
+    operator,
+    Array.isArray(value) ? value.join(',') : value,
+    logicOp,
+  );
+
+const mapToDataBrowserFilters = (filters: FilterMetaData[]): any[] => {
+  return filters.flatMap((filter) => {
+    const filterKey = filter.filterKey || '';
+    const filterValues = Array.isArray(filter.filterValues) ? filter.filterValues.join(',') : filter.filterValues;
+
+    if (filter.filterType === 'EXACT_MATCH' || filter.filterType === 'TEXT' || filter.filterType === 'MULTISELECT') {
+      return [createFilter(filterKey, 'STRING', Array.isArray(filter.filterValues) ? 'IN' : 'EQ', filterValues ?? [])];
+    } else if (filter.filterType === 'DATE_RANGE') {
+      return [
+        filter.filterValueStart &&
+          createFilter(filterKey, 'STRING', 'GTE', moment(filter.filterValueStart).format(DATE_FORMAT)),
+        filter.filterValueEnd &&
+          createFilter(filterKey, 'STRING', 'LTE', moment(filter.filterValueEnd).format(DATE_FORMAT)),
+      ].filter(Boolean);
+    } else if (filter.filterType === 'RETURN_PERIOD_RANGE') {
+      return [
+        createFilter(
+          filterKey,
+          'STRING',
+          'IN',
+          generateMonthRange(filter.filterValueStart ?? '', filter.filterValueEnd ?? ''),
+        ),
+      ];
+    }
+    return [];
+  });
+};
+
+export const extractFiltersForInput = (filters: FilterMetaData[]): any[] => {
+  return mapToDataBrowserFilters(filters);
+};
+
+export const extractFiltersForSummaryView = (response?: ResponseCurrentMatchingInfo): any[] => {
+  const filters = response?.payload?.rhsDocumentFilter?.filters?.map((filter) => ({
+    ...filter,
+    filterKey: filter.filterKey === 'gstinNodeId' ? FilterKeys.NODE_ID : filter.filterKey,
+  }));
+  return mapToDataBrowserFilters(filters ?? []);
+};
+
+export const generateDocumentFilters = (
+  rowData: any,
+  reconType: ReconRequestDtoMatchTypeEnum,
+  matchingInfo?: CurrentMatchingInfo,
+): any[] => {
+  const compositeKey = getCompositeKeyByReconType(reconType);
+  return [
+    ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
+    ...generateSummaryFilters(rowData, matchingInfo),
+  ];
+};
+
+const generateSummaryFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
+  const rhsFilters = matchingInfo?.rhsDocumentFilter?.filters ?? [];
+  const nodeIdFilterValues = rhsFilters.find((filter) => filter.filterKey === 'gstinNodeId')?.filterValues ?? [];
+  return nodeIdFilterValues.length ? [createFilter(FilterKeys.NODE_ID, 'STRING', 'IN', nodeIdFilterValues)] : [];
+};
+
+const generateVoucherKeyFilter = (compositeKeyValue: string): any[] => {
+  return [createFilter('erpVoucherKey', 'STRING', 'IN', compositeKeyValue)];
+};
+
+const getCompositeKeyValue = (rowData: any, compositeKey: string): string => {
+  return rowData?.[compositeKey] ?? '';
+};
+
+export const generateGLVoucherFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
+  const { documentNumber, fiscalYear, companyCodes } = extractVoucherAttributes(rowData, matchingInfo);
+
+  return [
+    createFilter('accountingdocumentnumber', 'STRING', 'IN', documentNumber),
+    createFilter('companyCode', 'STRING', 'IN', companyCodes),
+    createFilter('fiscalYear', 'STRING', 'EQ', fiscalYear),
+  ];
+};
+
+const extractVoucherAttributes = (rowData: any, matchingInfo?: CurrentMatchingInfo) => {
+  const documentNumber = rowData?.document_number_GL || rowData?.document_number_PR || rowData?.document_number_SR;
+  const fiscalYear = rowData?.fiscal_year_GL || rowData?.fiscal_year_PR || rowData?.fiscal_year_SR;
+  const companyCodes =
+    matchingInfo?.lhsDocumentFilter?.filters?.find((filter) => filter.filterKey === 'companycode')?.filterValues ?? [];
+  return { documentNumber, fiscalYear, companyCodes };
+};

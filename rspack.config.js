@@ -95,6 +95,7 @@ module.exports = merge(
           './App': './src/components/Shell',
           './GlStreamNotificationConfig': './src/notification',
           './GlStreamSidebar': './src/components/DataBrowserSidebar',
+          './GLvsPR': './src/recons/GLvsPR',
         },
         remotes: {
           ...remotes,

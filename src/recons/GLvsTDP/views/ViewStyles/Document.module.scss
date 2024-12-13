@@ -1,0 +1,35 @@
+.document-view-container {
+  height: 100%;
+  overflow-y: auto;
+}
+
+// custom renderers
+.document-cell {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+  height: 34px;
+}
+
+.pr-col {
+  background: var(--mint-ref-color-purple-50);
+}
+
+.gl-col {
+  background: var(--mint-ref-color-base-white);
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.numeric {
+  justify-content: flex-end;
+  align-items: center;
+}

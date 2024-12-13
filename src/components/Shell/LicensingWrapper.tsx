@@ -30,7 +30,7 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
   }, [location.pathname, query]);
 
   const { data: cardsData, isFetching } = useGetLaunchPad1Cards(cardCategory);
-
+  console.log('GLvsPRIntegration-9');
   const isAccessibleThroughLicense = React.useMemo(() => {
     let isAccessible = false;
     if (!isFetching && cardsData && cardId) {

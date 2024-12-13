@@ -20,6 +20,7 @@ declare module 'ingestion-ui-remote/*';
 declare module 'clear-recon-ui-remote/*';
 declare module 'clear-data-viewer-remote/*';
 declare module 'react-dom';
+declare module 'max-itc-remote/*';
 
 declare module 'react-beautiful-dnd';
 declare module '*.svg' {
