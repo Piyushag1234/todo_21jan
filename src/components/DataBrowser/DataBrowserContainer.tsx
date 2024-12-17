@@ -3,10 +3,17 @@ import { FullPageLoader } from '@cleartax/mint';
 import React, { useEffect, useMemo, useState } from 'react';
 
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
-import { ClearDataBrowserConfig, GL_STREAM_DOWNLOAD_CONFIG } from './constant';
+import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE, GL_STREAM_DOWNLOAD_CONFIG } from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
+import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import {
+  GL_PURCHASE_TRINO_ENABLED,
+  GL_SALES_TRINO_ENABLED,
+  GL_STREAM_LICENSING_ENABLED,
+  useIsFeatureFlagEnabled,
+} from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -15,21 +22,41 @@ interface DataBrowserContainerProps {
 
 const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, baseFilter }) => {
   const [refreshData, setRefreshData] = useState(false);
+  const {
+    actions: { getFeatureFlagsResponse },
+    models: models,
+  } = useFeatureFlags({
+    featureIds: [GL_STREAM_LICENSING_ENABLED, GL_SALES_TRINO_ENABLED, GL_PURCHASE_TRINO_ENABLED],
+  });
+
+  useEffect(() => {
+    getFeatureFlagsResponse?.();
+  }, []);
+  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+  const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
+  const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
   useEffect(() => {
     if (refreshData) {
       setRefreshData(false);
     }
   }, [refreshData]);
   const dataBrowserConfig = useMemo(() => {
-    return ClearDataBrowserConfig[viewName];
-  }, [viewName]);
+    const config = ClearDataBrowserConfig[viewName];
+    // different feature flags for different tables as Both tables are not migrated currently but will be
+    if (isGlPurchaseTrinoEnabled && viewName === DataViewerViews.PURCHASE_REGISTER) {
+      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+    } else if (isGlSalesTrinoEnabled && viewName === DataViewerViews.SALES_REGISTER) {
+      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
+    }
+    return config;
+  }, [viewName, isGlSalesTrinoEnabled, isGlPurchaseTrinoEnabled]);
 
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
-    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType), // invoke this API call if rlsToken is not already present.
+    Boolean(isGlStreamLicensingEnabled && dataBrowserConfig.tenant && dataBrowserConfig.dataType), // invoke this API call if rlsToken is not already present.
   );
 
   if (isFetchingRlsToken) {
@@ -50,7 +77,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
               }}
             />
           }
-          product={Product.GL_STREAM}
+          product={isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST'}
           baseFilters={baseFilter}
           reloadData={refreshData}
           rls={rlsTokenData?.data}

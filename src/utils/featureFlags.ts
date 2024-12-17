@@ -3,6 +3,9 @@ import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
 import { useMemo } from 'react';
 export const GL_STREAM_BUSINESS_SELECTION = 'GL_STREAM_BUSINESS_SELECTION';
 export const DATA_BROWSER_MATCH_CASE_BY_DEFAULT = 'DATA_BROWSER_MATCH_CASE_BY_DEFAULT';
+export const GL_SALES_TRINO_ENABLED = 'GL_SALES_TRINO_ENABLED';
+export const GL_PURCHASE_TRINO_ENABLED = 'GL_PURCHASE_TRINO_ENABLED';
+export const GL_STREAM_LICENSING_ENABLED = 'GL_STREAM_LICENSING_ENABLED';
 
 export const useIsFeatureFlagEnabled = (featureFlag: string): boolean => {
   const {
