@@ -69,3 +69,8 @@ export const GL_STREAM_DOWNLOAD_CONFIG = {
     },
   },
 };
+
+export const GL_DATA_BROWSER_TRINO_DATATYPE = {
+  [DataViewerViews.PURCHASE_REGISTER]: 'PURCHASE_LINE_TRINO',
+  [DataViewerViews.SALES_REGISTER]: 'SALES_LINE_TRINO',
+};

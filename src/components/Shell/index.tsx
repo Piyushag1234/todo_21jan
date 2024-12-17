@@ -11,6 +11,8 @@ import Header from 'components/Header/Header';
 import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
+import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 const GLRecon = React.lazy(() => import('clear-recon-ui-remote/GLReconV2'));
 
 const Shell: React.FC = () => {
@@ -23,9 +25,20 @@ const Shell: React.FC = () => {
       headerComponents: <Header />,
     });
   }, []);
+  const {
+    actions: { getFeatureFlagsResponse },
+    models: { isGetFeatureFlagsLoading },
+  } = useFeatureFlags({
+    featureIds: [GL_STREAM_LICENSING_ENABLED],
+  });
+
   useEffect(() => {
-    setHeader('x-cleartax-product', Product.GL_STREAM);
+    getFeatureFlagsResponse?.();
   }, []);
+  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+  useEffect(() => {
+    setHeader('x-cleartax-product', isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST');
+  }, [isGlStreamLicensingEnabled]);
 
   return (
     <QueryClientProvider client={queryClient}>
