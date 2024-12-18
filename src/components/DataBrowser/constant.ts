@@ -23,6 +23,9 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     dataType: UITableConfigDataTypeEnum.Gl,
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Trial Balance View',
+    filterConfig: {
+      enableSavedFilter: true,
+    },
   },
   [DataViewerViews.GENERAL_LEDGER]: {
     tableConfig: {
@@ -32,6 +35,9 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     dataType: UITableConfigDataTypeEnum.Gl,
     tenant: Tenant.GL_STREAM,
     headerLabel: 'General Ledger View',
+    filterConfig: {
+      enableSavedFilter: true,
+    },
   },
   [DataViewerViews.SALES_REGISTER]: {
     tableConfig: {
@@ -41,6 +47,9 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     dataType: UITableConfigDataTypeEnum.SalesLine,
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Sales Register View',
+    filterConfig: {
+      enableSavedFilter: true,
+    },
   },
   [DataViewerViews.PURCHASE_REGISTER]: {
     tableConfig: {
@@ -50,6 +59,9 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     dataType: UITableConfigDataTypeEnum.PurchaseLine,
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Purchase Register View',
+    filterConfig: {
+      enableSavedFilter: true,
+    },
   },
 };
 
