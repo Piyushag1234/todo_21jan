@@ -1100,10 +1100,10 @@
   resolved "https://registry.yarnpkg.com/@bufbuild/protobuf/-/protobuf-2.2.2.tgz#1a6d89603fb215dc4d4178052d05b30b83c75402"
   integrity sha512-UNtPCbrwrenpmrXuRwn9jYpPoweNXj8X5sMvYgsqYyaH8jQ6LfUJSk3dJLnBK+6sfYPrF4iAIo5sd5HQ+tg75A==
 
-"@cleartax/analytics-fe@^0.5.2":
-  version "0.5.2"
-  resolved "https://npm.pkg.github.com/download/@cleartax/analytics-fe/0.5.2/baaa73130860f0c4319930058bbd01e49418e5cf#baaa73130860f0c4319930058bbd01e49418e5cf"
-  integrity sha512-Kze24wa/SxPLqoKt3zV4Cgu88pM7tdw0/xiS+1M+zIF0aqlwX73FGCDb6NMmDTFo/5Swv5na72vIYyXI9q4+yg==
+"@cleartax/analytics-fe@^0.4.3":
+  version "0.4.3"
+  resolved "https://npm.pkg.github.com/download/@cleartax/analytics-fe/0.4.3/7669f082bf38589b78b33981f1e232280c9635af#7669f082bf38589b78b33981f1e232280c9635af"
+  integrity sha512-qzMTPlspNYaOgslSWsrrmLaNa0C7+iuNRL/e4Ktf9zrGm8Y7G/8wpBaqGKYMsbNTE65DHeG8puO10sMA0s+DMg==
   dependencies:
     bowser "^2.11.0"
     uuid "^9.0.0"
