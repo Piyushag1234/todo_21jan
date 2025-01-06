@@ -95,12 +95,14 @@ const HomePage = () => {
           </div>
           <OnboardingModal isGlStreamLicensingEnabled={isGlStreamLicensingEnabled} />
           <Launchpad1Cards
+            isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='Data Browser'
             layoutSubHeading='Explore and analyze your data'
             cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
             onCardClick={onGlDataBrowserCardClick}
           />
           <Launchpad1Cards
+            isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='GL reconciliations'
             layoutSubHeading='Reconcile your GL and your Registers'
             cardCategory={LaunchPadCardsCategory.GL_RECON}

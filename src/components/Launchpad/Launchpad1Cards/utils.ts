@@ -1,8 +1,13 @@
 import { LaunchPadCardResponse } from '@/clients/ct-orchestrator-api';
 import { DataViewerViews } from '../constant';
 import { getLicensingMessage, GL_RECON_TYPES, LaunchPad1CardsIconMap, LAUNCHPAD_CARD_IDS } from './constant';
+import { UserEventPayload } from '@cleartax/analytics-fe';
 
-export const getCardConfigFromCardResponse = (cardResponse: LaunchPadCardResponse, onCardClick: any) => {
+export const getCardConfigFromCardResponse = (
+  cardResponse: LaunchPadCardResponse,
+  onCardClick: any,
+  trackEvent?: (eventName: string, payload: UserEventPayload) => void,
+) => {
   const { name, cardId, description, isAccessibleThroughLicense, isAccessibleThroughRole } = cardResponse;
 
   return {

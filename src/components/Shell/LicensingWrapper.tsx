@@ -1,6 +1,6 @@
 import { LaunchPadCardsCategory, useGetLaunchPad1Cards } from '@/queries/launchPadController';
 import { useQuery } from '@/shared/hooks/useQuery';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useLocation, useHistory } from 'react-router-dom';
 import { DataViewerViews } from '../DataBrowser/types';
 import {
@@ -8,11 +8,24 @@ import {
   getLaunchPadCardIdFromReconType,
 } from '../Launchpad/Launchpad1Cards/utils';
 import { GL_RECON_TYPES } from '../Launchpad/Launchpad1Cards/constant';
+import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 
 export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ children }) => {
   const location = useLocation();
   const history = useHistory();
   const { query } = useQuery();
+  const {
+    actions: { getFeatureFlagsResponse },
+    models: { isGetFeatureFlagsLoading },
+  } = useFeatureFlags({
+    featureIds: [GL_STREAM_LICENSING_ENABLED],
+  });
+
+  useEffect(() => {
+    getFeatureFlagsResponse?.();
+  }, []);
+  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
 
   const { cardCategory, cardId } = useMemo(() => {
     if (location.pathname.includes('/gl-stream/data-browser')) {
@@ -29,10 +42,10 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
     return {};
   }, [location.pathname, query]);
 
-  const { data: cardsData, isFetching } = useGetLaunchPad1Cards(cardCategory);
+  const { data: cardsData, isFetching } = useGetLaunchPad1Cards(isGlStreamLicensingEnabled ? cardCategory : undefined);
 
   const isAccessibleThroughLicense = React.useMemo(() => {
-    let isAccessible = false;
+    let isAccessible = isGlStreamLicensingEnabled ? false : true;
     if (!isFetching && cardsData && cardId) {
       const card = cardsData?.data?.cards?.find((card) => card.cardId === cardId);
       isAccessible = card?.isAccessibleThroughLicense ?? false;
@@ -43,7 +56,7 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
       }
     }
     return isAccessible;
-  }, [cardId, isFetching, cardsData, history]);
+  }, [cardId, isFetching, cardsData, history, isGlStreamLicensingEnabled]);
   if (!isAccessibleThroughLicense) {
     return null;
   } else {
