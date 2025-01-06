@@ -1,4 +1,5 @@
 import { FullPageLoader } from '@cleartax/mint';
+import { useLocationQuery } from '@cleartax/ui-repo';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import DataBrowser from 'components/DataBrowser';
 import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar/constant';
@@ -13,7 +14,44 @@ import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
-const GLRecon = React.lazy(() => import('clear-recon-ui-remote/GLReconV2'));
+
+const GLvsPR = React.lazy(() => import('clear-recon-ui-remote/GLvsPR'));
+const GLvsSR = React.lazy(() => import('clear-recon-ui-remote/GLvsSR'));
+const ExpGLvsPR = React.lazy(() => import('clear-recon-ui-remote/ExpGLvsPR'));
+const RevGLvsSR = React.lazy(() => import('clear-recon-ui-remote/RevGLvsSR'));
+const GLvsTDP = React.lazy(() => import('clear-recon-ui-remote/GLvsTDP'));
+
+//context
+import { useAuth } from 'enterprise-shell-remote/AuthService';
+import { businessHierarchyTransformer } from 'components/Shell/utils';
+
+const GLReconRoutes: React.FC = () => {
+  const { query } = useLocationQuery();
+  const state = useAuth();
+  const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
+  const commonReconProps = {
+    reconMode: 'GL_STREAM',
+    product: 'GST',
+    allBusinesses: businessDetails,
+    workspaceId: sessionStorage.getItem('workspaceId'),
+    orgId: sessionStorage.getItem('orgId'),
+    homeRoute: '/gl-stream',
+  };
+  switch (query.reconType) {
+    case 'IND_GL_VS_PR':
+      return <GLvsPR {...commonReconProps} />;
+    case 'IND_GL_VS_SR':
+      return <GLvsSR {...commonReconProps} />;
+    case 'IND_EXP_GL_VS_PR':
+      return <ExpGLvsPR {...commonReconProps} />;
+    case 'IND_REV_GL_VS_SR':
+      return <RevGLvsSR {...commonReconProps} />;
+    case 'IND_GL_VS_TDP':
+      return <GLvsTDP {...commonReconProps} />;
+    default:
+      return null;
+  }
+};
 
 const Shell: React.FC = () => {
   const queryClient = new QueryClient();
@@ -58,11 +96,13 @@ const Shell: React.FC = () => {
           <Route path={SideBarRoutes[SideBarOptionsEnum.ImportHistory]} exact={true}>
             <ImportHistoryTable />
           </Route>
-          <Route path='/gl-stream/reconciliation' exact={true}>
-            <LicensedRoutes>
-              <GLRecon />
-            </LicensedRoutes>
-          </Route>
+          {process.env.ENABLE_GL_RECON_V2 === 'true' && (
+            <Route path='/gl-stream/reconciliation' exact={true}>
+              <LicensedRoutes>
+                <GLReconRoutes />
+              </LicensedRoutes>
+            </Route>
+          )}
         </Switch>
       </React.Suspense>
     </QueryClientProvider>
