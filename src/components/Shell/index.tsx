@@ -29,7 +29,7 @@ const GLReconRoutes: React.FC = () => {
   const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
   const commonReconProps = {
     reconMode: 'GL_STREAM',
-    product: 'GST',
+    product: 'GL_STREAM',
     allBusinesses: businessDetails,
     workspaceId: sessionStorage.getItem('workspaceId'),
     orgId: sessionStorage.getItem('orgId'),
