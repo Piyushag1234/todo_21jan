@@ -61,3 +61,21 @@ export type PanMap = {
     taxPayerType: string;
   };
 };
+export enum TaxPayerType {
+  CasualTaxablePerson = 'CASUAL_TAXABLE_PERSON',
+  Composition = 'COMPOSITION',
+  Consulate = 'CONSULATE',
+  Isd = 'ISD',
+  NonResidentOsp = 'NON_RESIDENT_OSP',
+  NonResidentTp = 'NON_RESIDENT_TP',
+  Onp = 'ONP',
+  Onps = 'ONPS',
+  Other = 'OTHER',
+  Regular = 'REGULAR',
+  SezDeveloper = 'SEZ_DEVELOPER',
+  SezUnit = 'SEZ_UNIT',
+  TaxCollector = 'TAX_COLLECTOR',
+  TaxDeductor = 'TAX_DEDUCTOR',
+  UnitedNationBody = 'UNITED_NATION_BODY',
+  Cancelled = 'CANCELLED',
+}
