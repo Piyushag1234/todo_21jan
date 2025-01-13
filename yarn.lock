@@ -1107,13 +1107,13 @@
   dependencies:
     luxon "^3.4.3"
 
-"@cleartax/clear-recon-ui-core@^0.0.16":
-  version "0.0.16"
-  resolved "https://npm.pkg.github.com/download/@cleartax/clear-recon-ui-core/0.0.16/bfc1a0586a5e8554af3ce8c82638efa4d94601a5#bfc1a0586a5e8554af3ce8c82638efa4d94601a5"
-  integrity sha512-/NZjdl/xOp7uQeG6s0Qq8N+y5xVjuj9TvhRJo8Fcv+xwrPzgr9stS6P9uNBDPQ+zB9lxv7DOZvoPmacj1mvrDQ==
+"@cleartax/clear-recon-ui-core@^0.0.18":
+  version "0.0.18"
+  resolved "https://npm.pkg.github.com/download/@cleartax/clear-recon-ui-core/0.0.18/a353ae463c746ae8e4b04b89e4bbee9e7d4b60af#a353ae463c746ae8e4b04b89e4bbee9e7d4b60af"
+  integrity sha512-zBCMFSVb7hddPhSwSBVY9W6KUft0pIF8bGDP/OpaXLZEcRrBY8oKN67usidWvnSvLsUMLJUdR5Xu+edcEbwGBQ==
   dependencies:
     "@cleartax/icons" "^1.23.39"
-    "@cleartax/mint" "^2.43.3"
+    "@cleartax/mint" "^2.43.7"
     "@cleartax/mtsg-ui" "^1.332.0"
     "@cleartax/ui-repo" latest
     zustand "4.5.5"
@@ -1220,10 +1220,10 @@
     style-inject "^0.3.0"
     tailwindcss "^2.2.7"
 
-"@cleartax/mint@^2.43.3":
-  version "2.43.7"
-  resolved "https://npm.pkg.github.com/download/@cleartax/mint/2.43.7/f2905e0f3a858556b270c3b15498be538323312e#f2905e0f3a858556b270c3b15498be538323312e"
-  integrity sha512-yswTmUtOICfJpPkF4FcM4ADlunrgc9zsblz50YlSl62zGurppqy26n4rYdutL6kaibXQnAZOaWHnHuYvNjap/A==
+"@cleartax/mint@^2.43.7":
+  version "2.43.10"
+  resolved "https://npm.pkg.github.com/download/@cleartax/mint/2.43.10/6a13312c2f192eef1e921743ddd26b788396a594#6a13312c2f192eef1e921743ddd26b788396a594"
+  integrity sha512-/G/zR2ubDWnEWlLTMmt+KsisCusirEDK39ZLyZFGWoaotDvM4G/ZHtdYgggLnNlE/gVQ37kRTm0qZdMLFbxcNg==
   dependencies:
     "@cleartax/ct-icons" "^1.5.5"
     "@cleartax/icons" "^1.23.18"

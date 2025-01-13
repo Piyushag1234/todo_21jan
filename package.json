@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@cleartax/clear-fe-util": "^0.5.6",
-    "@cleartax/clear-recon-ui-core": "^0.0.16",
+    "@cleartax/clear-recon-ui-core": "^0.0.18",
     "@cleartax/ct-icons": "^1.5.7",
     "@cleartax/enterprise-shell-configs": "^2.23.7",
     "@cleartax/icons": "^1.23.24",

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 // styles
-import ReconStyles from 'framework/modules/run-recon-drawer/Style.module.scss';
+import * as ReconStyles from 'recons/styles/ReconStyles/Style.module.scss';
 
 // components
 import { Stack, StackDirection, Text, Grid } from '@cleartax/mtsg-ui';

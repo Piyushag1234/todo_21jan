@@ -11,9 +11,9 @@ import React, { useCallback, useMemo, useState } from 'react';
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 
 // styles
-import Styles from 'framework/container/Recon.module.scss';
-import DocumentStyles from 'framework/integrations/GLvsSR/views/ViewStyles/Document.module.scss';
-import SummaryStyles from 'framework/integrations/GLvsSR/views/ViewStyles/Summary.module.scss';
+import * as Styles from './Recon.module.scss';
+import * as DocumentStyles from 'recons/styles/TableViewStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from 'recons/styles/TableViewStyles/ViewStyles/Summary.module.scss';
 
 // components
 // import PreSelectedFilter from 'framework/components/PreSelectedFilter';

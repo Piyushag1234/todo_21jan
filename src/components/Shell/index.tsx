@@ -11,12 +11,49 @@ import Header from 'components/Header/Header';
 import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
-import GLvsPR from '@/recons/GLvsPR';
+import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import { useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
-import { businessHierarchyTransformer } from './util/utils';
-import { ReconProps } from '@cleartax/clear-recon-ui-core';
+import { businessHierarchyTransformer } from './utils';
+import GLvsSR from '@/recons/GLvsSR';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+//context
+const GLvsPR = React.lazy(() => import('clear-recon-ui-remote/GLvsPR'));
+// const GLvsSR = React.lazy(() => import('clear-recon-ui-remote/GLvsSR'));
+const ExpGLvsPR = React.lazy(() => import('clear-recon-ui-remote/ExpGLvsPR'));
+const RevGLvsSR = React.lazy(() => import('clear-recon-ui-remote/RevGLvsSR'));
+const GLvsTDP = React.lazy(() => import('clear-recon-ui-remote/GLvsTDP'));
+
+const GLReconRoutes: React.FC = () => {
+  const { query } = useLocationQuery();
+  const state = useAuth();
+  const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
+  const commonReconProps = {
+    reconMode: 'GL_STREAM' as any,
+    product: 'GST',
+    allBusinesses: businessDetails as any,
+    workspaceId: sessionStorage.getItem('workspaceId') ?? '',
+    orgId: sessionStorage.getItem('orgId') ?? '',
+    homeRoute: '/gl-stream',
+    matchType: 'IND_GL_VS_SR' as any,
+    axiosInstance: AxiosInstance,
+  };
+  switch (query.reconType) {
+    case 'IND_GL_VS_PR':
+      return <GLvsPR {...commonReconProps} />;
+    case 'IND_GL_VS_SR':
+      return <GLvsSR {...commonReconProps} />;
+    case 'IND_EXP_GL_VS_PR':
+      return <ExpGLvsPR {...commonReconProps} />;
+    case 'IND_REV_GL_VS_SR':
+      return <RevGLvsSR {...commonReconProps} />;
+    case 'IND_GL_VS_TDP':
+      return <GLvsTDP {...commonReconProps} />;
+    default:
+      return null;
+  }
+};
 
 // const GLRecon = React.lazy(() => import('clear-recon-ui-remote/GLReconV2'));
 
@@ -31,22 +68,6 @@ const Shell: React.FC = () => {
     });
   }, []);
 
-  const state = useAuth();
-  const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
-  const commonReconProps = {
-    reconMode: 'GL_STREAM' as any,
-    product: 'GST',
-    allBusinesses: businessDetails as any,
-    workspaceId: sessionStorage.getItem('workspaceId') ?? '',
-    orgId: sessionStorage.getItem('orgId') ?? '',
-    homeRoute: '/gl-stream',
-    matchType: 'IND_GL_VS_PR' as any,
-    axiosInstance: AxiosInstance,
-  };
-  useEffect(() => {
-    setHeader('x-cleartax-product', Product.GL_STREAM);
-  }, []);
-  console.log('navvay-code');
   return (
     <QueryClientProvider client={queryClient}>
       <React.Suspense fallback={<FullPageLoader />}>
@@ -66,9 +87,9 @@ const Shell: React.FC = () => {
             <ImportHistoryTable />
           </Route>
           <Route path='/gl-stream/reconciliation' exact={true}>
-            {/* <LicensedRoutes>/ */}
-            <GLvsPR {...commonReconProps} />
-            {/* </LicensedRoutes> */}
+            <LicensedRoutes>
+              <GLReconRoutes />
+            </LicensedRoutes>
           </Route>
         </Switch>
       </React.Suspense>

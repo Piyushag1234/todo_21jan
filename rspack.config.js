@@ -99,6 +99,7 @@ module.exports = merge(
         },
         remotes: {
           ...remotes,
+          'clear-recon-ui-remote': `ClearReconUi@http://localhost:3010/clear-recon-ui-remote.js`,
         },
 
         shared: {
