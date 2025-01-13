@@ -34,6 +34,7 @@ const GLReconRoutes: React.FC = () => {
     workspaceId: sessionStorage.getItem('workspaceId'),
     orgId: sessionStorage.getItem('orgId'),
     homeRoute: '/gl-stream',
+    matchType: query.reconType,
   };
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
