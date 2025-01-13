@@ -4,8 +4,8 @@ import React from 'react';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 
 // styles
-import * as DocumentStyles from 'recons/styles/TableViewStyles/ViewStyles/Document.module.scss';
-import * as SummaryStyles from 'recons/styles/TableViewStyles/ViewStyles/Summary.module.scss';
+import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // components
 import { Button, If, moneyConversion } from '@cleartax/mint';

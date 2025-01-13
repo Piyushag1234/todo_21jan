@@ -1,36 +1,14 @@
 import React, { useMemo } from 'react';
 
 // types
-// import { ReconProps, CurrentMatchingInfo } from 'framework/container/types';
-// import { ReconSection } from 'framework/hooks/headless-controller/useReconViews/types';
 import { DrawerStates, useNotification } from '@cleartax/mint';
-// import { ReconFilterResponseType } from 'framework/hooks/apis/recon-ultimatum/useReconFilters';
-// import { ReconRequestDtoMatchTypeEnum } from 'clients/recon-ultimatum';
 import { EventTypes } from 'notification/types';
-
-// UI Orchestrator hook
-// import { useReconViews } from '../../hooks/headless-controller';
-// import useRunRecon from 'framework/hooks/headless-controller/useRunReconDrawer';
 
 // components
 import { Views } from './views';
 
 // client
 import { QueryClientProvider } from '@tanstack/react-query';
-
-// container
-// import withReconciliation from 'framework/container';
-
-// components
-// import RunReconDrawer from 'framework/modules/run-recon-drawer';
-
-// utils
-// import {
-//   getRevGlVsSrSections,
-//   getRevGlVsSrRunReconConfig,
-//   FilterGstinNodeKey,
-//   ReconHeading,
-// } from 'framework/integrations/config/RevGLvsSR';
 
 // config
 import { RevGLvsSRSteps } from './ReconSteps';
@@ -54,9 +32,6 @@ import {
   ReconHeading,
 } from '../config/RevGLvsSR';
 
-// notification
-// import { useReconNotifications } from 'framework/hooks/utility/useReconNotifications';
-
 const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
   const {
     currentMatchingInfo = {} as CurrentMatchingInfoResponse,
@@ -74,7 +49,7 @@ const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
         includeInProgress: true,
       },
     ],
-    useNotification,
+    useNotification as any,
   );
 
   const sections: ReconSection[] = useMemo(() => getRevGlVsSrSections(), []);

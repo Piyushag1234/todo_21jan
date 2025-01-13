@@ -1,55 +1,36 @@
 import React, { useMemo } from 'react';
 
 // types
-// import { ReconProps, CurrentMatchingInfo } from 'framework/container/types';
-// import { ReconSection } from 'framework/hooks/headless-controller/useReconViews/types';
 import { DrawerStates, useNotification } from '@cleartax/mint';
-// import { ReconFilterResponseType } from 'framework/hooks/apis/recon-ultimatum/useReconFilters';
-// import { ReconRequestDtoMatchTypeEnum } from 'clients/recon-ultimatum';
 import { EventTypes } from 'notification/types';
-
-// UI Orchestrator hook
-// import { useReconViews } from '../../hooks/headless-controller';
-// import useRunRecon from 'framework/hooks/headless-controller/useRunReconDrawer';
 
 // components
 import { Views } from './views';
 
 // client
 import { QueryClientProvider } from '@tanstack/react-query';
-import { CurrentMatchingInfoResponse, queryClient } from '@cleartax/clear-recon-ui-core';
-
-// container
-// import withReconciliation from 'framework/container';
-
-// components
-// import RunReconDrawer from 'framework/modules/run-recon-drawer';
-
-// utils
-// import {
-//   getExpGlVsPrSections,
-//   getExpGlVsPrRunReconConfig,
-//   FilterGstinNodeKey,
-//   ReconHeading,
-// } from 'framework/integrations/config/ExpGLvsPR';
+import {
+  CurrentMatchingInfoResponse,
+  queryClient,
+  ReconProps,
+  useReconViews,
+  useRunRecon,
+  ReconRequestDtoMatchTypeEnum,
+  ReconFilterResponseType,
+  ReconSection,
+  RunReconDrawer,
+  withReconciliation,
+  useReconNotifications,
+} from '@cleartax/clear-recon-ui-core';
 
 // config
 import { ExpGLvsPRSteps } from './ReconSteps';
-import { ReconProps, useReconViews, useRunRecon } from '@cleartax/clear-recon-ui-core';
-import { CurrentMatchingInfo, ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
-import { ReconFilterResponseType } from '@cleartax/clear-recon-ui-core';
-import { ReconSection } from '@cleartax/clear-recon-ui-core';
 import {
   FilterGstinNodeKey,
   getExpGlVsPrRunReconConfig,
   getExpGlVsPrSections,
   ReconHeading,
 } from '../config/ExpGLvsPR';
-import { RunReconDrawer } from '@cleartax/clear-recon-ui-core';
-import { withReconciliation } from '@cleartax/clear-recon-ui-core';
-
-// notification
-import { useReconNotifications } from '@cleartax/clear-recon-ui-core';
 
 const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -68,7 +49,7 @@ const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
         includeInProgress: true,
       },
     ],
-    useNotification,
+    useNotification as any,
   );
 
   const sections: ReconSection[] = useMemo(() => getExpGlVsPrSections(), []);

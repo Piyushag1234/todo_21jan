@@ -4,8 +4,8 @@ import React from 'react';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 
 // styles
-import DocumentStyles from '../ViewStyles/Document.module.scss';
-import SummaryStyles from '../ViewStyles/Summary.module.scss';
+import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // components
 import { Button, If, moneyConversion } from '@cleartax/mint';
@@ -101,18 +101,18 @@ export const RevGLvsSRCustomRenderer: {
     const isActionColumn = columnId === 'action';
 
     const CELL_CLASSES = cx({
-      'summary-cell': true,
-      'matched-cell': isMatched,
-      'mismatched-cell': isMismatched,
-      'missing-cell': isMissing,
-      'missing-in-gl-cell': isMissing,
-      'missing-in-sr-cell': isMissing,
-      total: isTotal,
-      numeric: isValueNumeric,
-      pointer: isTotal && totalCellSRorGL,
-      'action-cell-disable': isActionColumn && noDocsPresent,
-      'cell-child': columnId === 'matching_status' && !!parent,
-      'action-cell': isActionColumn,
+      [SummaryStyles['summary-cell']]: true,
+      [SummaryStyles['matched-cell']]: isMatched,
+      [SummaryStyles['mismatched-cell']]: isMismatched,
+      [SummaryStyles['missing-cell']]: isMissing,
+      [SummaryStyles['missing-in-gl-cell']]: isMissing,
+      [SummaryStyles['missing-in-sr-cell']]: isMissing,
+      [SummaryStyles['total']]: isTotal,
+      [SummaryStyles['numeric']]: isValueNumeric,
+      [SummaryStyles['pointer']]: isTotal && totalCellSRorGL,
+      [SummaryStyles['action-cell-disable']]: isActionColumn && noDocsPresent,
+      [SummaryStyles['cell-child']]: columnId === 'matching_status' && !!parent,
+      [SummaryStyles['action-cell']]: isActionColumn,
     });
 
     const handleActionClick = () => {

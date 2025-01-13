@@ -1,53 +1,18 @@
 import get from 'lodash/get';
 import React, { useCallback, useMemo, useState } from 'react';
 
-// types
-// import { ReconRequestDtoMatchTypeEnum } from 'clients/recon-ultimatum';
-// import { ReconProps } from 'framework/container/types';
-// import { useReconViewsProps } from 'framework/hooks/headless-controller/useReconViews/types';
-// import { DataViewerCustomAction, DataViewerProps } from 'framework/modules/recon-views/data-viewer/types';
-
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 
 // styles
-import Styles from 'framework/container/Recon.module.scss';
-import DocumentStyles from 'framework/integrations/RevGLvsSR/views/ViewStyles/Document.module.scss';
-import SummaryStyles from 'framework/integrations/RevGLvsSR/views/ViewStyles/Summary.module.scss';
-
-// components
-// import PreSelectedFilter from 'framework/components/PreSelectedFilter';
-// import { ReconLoader } from 'framework/components/ReconLoader';
-// import { ReconStatusDefinition } from 'framework/components/ReconStatusDefinition';
-// import {
-//   getDocumentViewModalProps,
-//   REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG,
-//   RevGlVsSrReconStatusList,
-//   RevGLvsSRRenderFilter,
-// } from 'framework/integrations/config/RevGLvsSR';
-
-// constants
-// import { RevGLvsSRFilterText } from 'framework/integrations/config/RevGLvsSR';
+import * as Styles from '../../GlStreamStyles/Recon.module.scss';
+import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // icons
 import { ArrowLeftSLabelIcon, RefreshCcw05LBodytextIcon } from '@cleartax/ct-icons';
 
 // utils
-// import { getDataViewPreFilters } from 'framework/modules/recon-views/data-viewer/utils';
-// import { getCustomRenderer } from 'framework/utils';
-
-// hooks
-// import { useGenerateRlsTokenWrapper } from 'framework/hooks/apis/recon-ultimatum/useGenerateRlsToken';
-
-// custom renderers
-// import LastRunReconTime from 'framework/components/LastRunReconTime';
-// import { useQueryManager } from 'framework/hooks/utility/useQueryManager';
-// import {
-//   RevGLvsSRCustomRenderer,
-//   RevGLvsSRReconViewsColumns,
-// } from 'framework/integrations/RevGLvsSR/views/custom-renderer';
-// import { DataViewer } from 'framework/modules/recon-views';
-// import DocumentViewModal from 'framework/components/DocumentLevel/DocumentViewModal';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import {
   DocumentViewModal,

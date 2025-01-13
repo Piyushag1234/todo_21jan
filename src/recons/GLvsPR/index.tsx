@@ -3,8 +3,6 @@ import React, { useMemo } from 'react';
 // types
 import { EventTypes } from 'notification/types';
 
-// UI Orchestrator hook
-
 // components
 import { Views } from './views';
 
@@ -21,6 +19,7 @@ import {
   useReconViews,
   useRunRecon,
   withReconciliation,
+  useReconNotifications,
 } from '@cleartax/clear-recon-ui-core';
 
 // config
@@ -28,18 +27,13 @@ import { GLvsPRSteps } from './ReconSteps';
 import { FilterGstinNodeKey, getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
 import { DrawerStates, useNotification } from '@cleartax/mint';
 
-// notification
-import { useReconNotifications } from '@cleartax/clear-recon-ui-core';
-
 const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
-  console.log('GLvsPRIntegration-1');
   const {
     currentMatchingInfo = {} as CurrentMatchingInfoResponse,
     allBusinesses = {},
     reconFilters = {} as ReconFilterResponseType,
     reconType = ReconRequestDtoMatchTypeEnum.IndExpGlVsPr as ReconRequestDtoMatchTypeEnum,
   } = props;
-  console.log(props);
 
   // For handing recon notifications
   useReconNotifications(
@@ -50,7 +44,7 @@ const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
         includeInProgress: true,
       },
     ],
-    useNotification,
+    useNotification as any,
   );
 
   const sections: ReconSection[] = useMemo(() => getGlVsPrSections(), []);

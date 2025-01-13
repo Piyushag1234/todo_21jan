@@ -1,16 +1,8 @@
 import React, { useMemo } from 'react';
 
 // types
-// import { ReconProps, CurrentMatchingInfo } from 'framework/container/types';
-// import { ReconSection } from 'framework/hooks/headless-controller/useReconViews/types';
 import { DrawerStates, useNotification } from '@cleartax/mint';
-// import { ReconFilterResponseType } from 'framework/hooks/apis/recon-ultimatum/useReconFilters';
-// import { ReconRequestDtoMatchTypeEnum } from 'clients/recon-ultimatum';
 import { EventTypes } from 'notification/types';
-
-// UI Orchestrator hook
-// import { useReconViews } from '../../hooks/headless-controller';
-// import useRunRecon from 'framework/hooks/headless-controller/useRunReconDrawer';
 
 // components
 import { Views } from './views';
@@ -18,21 +10,6 @@ import { Views } from './views';
 // client
 import { QueryClientProvider } from '@tanstack/react-query';
 
-// container
-// import withReconciliation from 'framework/container';
-
-// components
-// import RunReconDrawer from 'framework/modules/run-recon-drawer';
-
-// utils
-// import {
-//   getGlVsPTdpSections,
-//   getGlVsTdpRunReconConfig,
-//   FilterGstinNodeKey,
-//   ReconHeading,
-// } from 'framework/integrations/config/GLvsTDP';
-
-// config
 import { GLvsTDPSteps } from './ReconSteps';
 import {
   CurrentMatchingInfoResponse,
@@ -48,9 +25,6 @@ import {
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
 import { FilterGstinNodeKey, getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
-
-// notification
-// import { useReconNotifications } from 'framework/hooks/utility/useReconNotifications';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -69,7 +43,7 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
         includeInProgress: true,
       },
     ],
-    useNotification,
+    useNotification as any,
   );
 
   const sections: ReconSection[] = useMemo(() => getGlVsPTdpSections(), []);

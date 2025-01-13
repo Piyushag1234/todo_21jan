@@ -1,50 +1,18 @@
 import get from 'lodash/get';
 import React, { useCallback, useMemo, useState } from 'react';
 
-// types
-// import { ReconRequestDtoMatchTypeEnum } from 'clients/recon-ultimatum';
-// import { ReconProps } from 'framework/container/types';
-// import { useReconViewsProps } from 'framework/hooks/headless-controller/useReconViews/types';
-// import { DataViewerCustomAction, DataViewerProps } from 'framework/modules/recon-views/data-viewer/types';
-
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 
 // styles
-import * as Styles from './Recon.module.scss';
-import * as DocumentStyles from 'recons/styles/TableViewStyles/ViewStyles/Document.module.scss';
-import * as SummaryStyles from 'recons/styles/TableViewStyles/ViewStyles/Summary.module.scss';
-
-// components
-// import PreSelectedFilter from 'framework/components/PreSelectedFilter';
-// import { ReconLoader } from 'framework/components/ReconLoader';
-// import { ReconStatusDefinition } from 'framework/components/ReconStatusDefinition';
-// import {
-//   getDocumentViewModalProps,
-//   GL_VS_SR_RECON_DOWNLOAD_CONFIG,
-//   GlVsSrReconStatusList,
-//   GLvsSRRenderFilter,
-// } from 'framework/integrations/config/GLvsSR';
-
-// constants
-// import { GLvsSRFilterText } from 'framework/integrations/config/GLvsSR';
+import * as Styles from '../../GlStreamStyles/Recon.module.scss';
+import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // icons
 import { ArrowLeftSLabelIcon, RefreshCcw05LBodytextIcon } from '@cleartax/ct-icons';
 
 // utils
-// import { getDataViewPreFilters } from 'framework/modules/recon-views/data-viewer/utils';
-// import { getCustomRenderer } from 'framework/utils';
-
-// hooks
-// import { useGenerateRlsTokenWrapper } from 'framework/hooks/apis/recon-ultimatum/useGenerateRlsToken';
-
-// custom renderers
-// import LastRunReconTime from 'framework/components/LastRunReconTime';
-// import { useQueryManager } from 'framework/hooks/utility/useQueryManager';
-// import { GLvsSRCustomRenderer, GLvsSRReconViewsColumns } from 'framework/integrations/GLvsSR/views/custom-renderer';
-// import { DataViewer } from 'framework/modules/recon-views';
-// import DocumentViewModal from 'framework/components/DocumentLevel/DocumentViewModal';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import {
   DocumentViewModal,
@@ -56,9 +24,9 @@ import {
   ReconStatusDefinition,
   useQueryManager,
   useReconViewsProps,
+  useGenerateRlsTokenWrapper,
+  ReconRequestDtoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
-import { useGenerateRlsTokenWrapper } from '@cleartax/clear-recon-ui-core';
-import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 import {
   getDocumentViewModalProps,
   GL_VS_SR_RECON_DOWNLOAD_CONFIG,

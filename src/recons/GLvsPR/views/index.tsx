@@ -1,21 +1,18 @@
 import get from 'lodash/get';
 import React, { useCallback, useMemo, useState } from 'react';
 
-// types
-
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 
 // styles
-import * as Styles from './Recon.module.scss';
-import * as DocumentStyles from 'recons/styles/TableViewStyles/ViewStyles/Document.module.scss';
-import * as SummaryStyles from 'recons/styles/TableViewStyles/ViewStyles/Summary.module.scss';
+import * as Styles from '../../GlStreamStyles/Recon.module.scss';
+import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // icons
 import { ArrowLeftSLabelIcon, RefreshCcw05LBodytextIcon } from '@cleartax/ct-icons';
 
-import { useGenerateRlsTokenWrapper } from '@cleartax/clear-recon-ui-core';
-
+// utils
 import { useLocationQuery } from '@cleartax/ui-repo';
 import {
   DocumentViewModal,
@@ -28,6 +25,7 @@ import {
   useQueryManager,
   useReconViewsProps,
   ReconRequestDtoMatchTypeEnum,
+  useGenerateRlsTokenWrapper,
 } from '@cleartax/clear-recon-ui-core';
 import {
   getDocumentViewModalProps,

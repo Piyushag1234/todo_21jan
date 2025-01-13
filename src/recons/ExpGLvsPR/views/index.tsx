@@ -2,7 +2,6 @@ import get from 'lodash/get';
 import React, { useCallback, useMemo, useState } from 'react';
 
 // types
-import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 import {
   DocumentViewModal,
   getCustomRenderer,
@@ -13,6 +12,8 @@ import {
   ReconStatusDefinition,
   useQueryManager,
   useReconViewsProps,
+  ReconRequestDtoMatchTypeEnum,
+  useGenerateRlsTokenWrapper,
 } from '@cleartax/clear-recon-ui-core';
 import { DataViewerCustomAction, DataViewerProps } from '@/recons/data-viewer/types';
 
@@ -20,9 +21,9 @@ import { DataViewerCustomAction, DataViewerProps } from '@/recons/data-viewer/ty
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 
 // styles
-import Styles from 'framework/container/Recon.module.scss';
-import DocumentStyles from 'framework/integrations/ExpGLvsPR/views/ViewStyles/Document.module.scss';
-import SummaryStyles from 'framework/integrations/ExpGLvsPR/views/ViewStyles/Summary.module.scss';
+import * as Styles from '../../GlStreamStyles/Recon.module.scss';
+import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
+import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // components
 import {
@@ -37,23 +38,7 @@ import {
 import { ArrowLeftSLabelIcon, RefreshCcw05LBodytextIcon } from '@cleartax/ct-icons';
 
 // utils
-// import { getDataViewPreFilters } from 'framework/modules/recon-views/data-viewer/utils';
-// import { getCustomRenderer } from 'framework/utils';
-
-// hooks
-// import { useGenerateRlsTokenWrapper } from 'framework/hooks/apis/recon-ultimatum/useGenerateRlsToken';
-
-// custom renderers
-// import LastRunReconTime from 'framework/components/LastRunReconTime';
-// import { useQueryManager } from 'framework/hooks/utility/useQueryManager';
-// import {
-//   ExpGLvsPRCustomRenderer,
-//   ExpGLvsPRReconViewsColumns,
-// } from 'framework/integrations/ExpGLvsPR/views/custom-renderer';
-// import { DataViewer } from 'framework/modules/recon-views';
-// import DocumentViewModal from 'framework/components/DocumentLevel/DocumentViewModal';
 import { useLocationQuery } from '@cleartax/ui-repo';
-import { useGenerateRlsTokenWrapper } from '@cleartax/clear-recon-ui-core';
 import { ExpGLvsPRCustomRenderer, ExpGLvsPRReconViewsColumns } from './custom-renderer';
 import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
