@@ -1100,6 +1100,14 @@
   resolved "https://registry.yarnpkg.com/@bufbuild/protobuf/-/protobuf-2.2.2.tgz#1a6d89603fb215dc4d4178052d05b30b83c75402"
   integrity sha512-UNtPCbrwrenpmrXuRwn9jYpPoweNXj8X5sMvYgsqYyaH8jQ6LfUJSk3dJLnBK+6sfYPrF4iAIo5sd5HQ+tg75A==
 
+"@cleartax/analytics-fe@^0.4.3":
+  version "0.4.3"
+  resolved "https://npm.pkg.github.com/download/@cleartax/analytics-fe/0.4.3/7669f082bf38589b78b33981f1e232280c9635af#7669f082bf38589b78b33981f1e232280c9635af"
+  integrity sha512-qzMTPlspNYaOgslSWsrrmLaNa0C7+iuNRL/e4Ktf9zrGm8Y7G/8wpBaqGKYMsbNTE65DHeG8puO10sMA0s+DMg==
+  dependencies:
+    bowser "^2.11.0"
+    uuid "^9.0.0"
+
 "@cleartax/clear-fe-util@^0.5.6":
   version "0.5.6"
   resolved "https://npm.pkg.github.com/download/@cleartax/clear-fe-util/0.5.6/2830777ebe9c3b7077936e0c194019f84b9f2318#2830777ebe9c3b7077936e0c194019f84b9f2318"
@@ -4294,6 +4302,11 @@ bonjour-service@^1.2.1:
   dependencies:
     fast-deep-equal "^3.1.3"
     multicast-dns "^7.2.5"
+
+bowser@^2.11.0:
+  version "2.11.0"
+  resolved "https://registry.yarnpkg.com/bowser/-/bowser-2.11.0.tgz#5ca3c35757a7aa5771500c70a73a9f91ef420a8f"
+  integrity sha512-AlcaJBi/pqqJBIQ8U9Mcpc9i8Aqxn88Skv5d+xBX006BY5u8N3mGLHa5Lgppa7L/HfwgwLgZ6NYs+Ag6uUmJRA==
 
 brace-expansion@^1.1.7:
   version "1.1.11"

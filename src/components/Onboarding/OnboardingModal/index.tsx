@@ -14,17 +14,22 @@ import {
 import * as OnboardingModalStyles from './OnboardingModal.module.scss';
 import { getModalContent } from './utils';
 import { Product } from '@/components/DataBrowser/types';
-const OnboardingModal = () => {
+const OnboardingModal: React.FC<{ isGlStreamLicensingEnabled: boolean }> = ({ isGlStreamLicensingEnabled }) => {
   const { Toast } = useToast();
-  const { data: launchpadCards } = useGetLaunchPad1Cards(LaunchPadCardsCategory.GL_DATA_BROWSER);
+  const { data: launchpadCards } = useGetLaunchPad1Cards(
+    isGlStreamLicensingEnabled ? LaunchPadCardsCategory.GL_DATA_BROWSER : undefined,
+  );
   const isAccessibleThroughLicense = useMemo(() => {
+    if (!isGlStreamLicensingEnabled) {
+      return true;
+    }
     let isLicenseAvailable = false;
     if (launchpadCards?.data) {
       isLicenseAvailable =
         launchpadCards?.data?.cards?.some((cardDetail) => cardDetail?.isAccessibleThroughLicense) ?? false;
     }
     return isLicenseAvailable;
-  }, [launchpadCards]);
+  }, [launchpadCards, isGlStreamLicensingEnabled]);
   const {
     data: checkSchemaCreatedResponse,
     isLoading: fetchingUserOnboardingStatus,
@@ -32,7 +37,7 @@ const OnboardingModal = () => {
   } = useGetCheckSchemaCreated(
     getWorkspaceIdFromStorage(),
     getOrgIdFromStorage(),
-    Product.GL_STREAM,
+    isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST',
     'GENERAL_LEDGER',
     true,
   );

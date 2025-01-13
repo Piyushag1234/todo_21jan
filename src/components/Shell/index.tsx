@@ -12,15 +12,13 @@ import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { useIsFeatureFlagEnabled } from '@/utils/featureFlags';
+import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
-import GLvsSR from '@/recons/GLvsSR';
-import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 //context
 const GLvsPR = React.lazy(() => import('clear-recon-ui-remote/GLvsPR'));
-// const GLvsSR = React.lazy(() => import('clear-recon-ui-remote/GLvsSR'));
+const GLvsSR = React.lazy(() => import('clear-recon-ui-remote/GLvsSR'));
 const ExpGLvsPR = React.lazy(() => import('clear-recon-ui-remote/ExpGLvsPR'));
 const RevGLvsSR = React.lazy(() => import('clear-recon-ui-remote/RevGLvsSR'));
 const GLvsTDP = React.lazy(() => import('clear-recon-ui-remote/GLvsTDP'));
@@ -30,14 +28,13 @@ const GLReconRoutes: React.FC = () => {
   const state = useAuth();
   const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
   const commonReconProps = {
-    reconMode: 'GL_STREAM' as any,
-    product: 'GST',
-    allBusinesses: businessDetails as any,
-    workspaceId: sessionStorage.getItem('workspaceId') ?? '',
-    orgId: sessionStorage.getItem('orgId') ?? '',
+    reconMode: 'GL_STREAM',
+    product: 'GL_STREAM',
+    allBusinesses: businessDetails,
+    workspaceId: sessionStorage.getItem('workspaceId'),
+    orgId: sessionStorage.getItem('orgId'),
     homeRoute: '/gl-stream',
-    matchType: 'IND_GL_VS_SR' as any,
-    axiosInstance: AxiosInstance,
+    matchType: query.reconType,
   };
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
@@ -67,6 +64,20 @@ const Shell: React.FC = () => {
       headerComponents: <Header />,
     });
   }, []);
+  const {
+    actions: { getFeatureFlagsResponse },
+    models: { isGetFeatureFlagsLoading },
+  } = useFeatureFlags({
+    featureIds: [GL_STREAM_LICENSING_ENABLED],
+  });
+
+  useEffect(() => {
+    getFeatureFlagsResponse?.();
+  }, []);
+  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+  useEffect(() => {
+    setHeader('x-cleartax-product', isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST');
+  }, [isGlStreamLicensingEnabled]);
 
   return (
     <QueryClientProvider client={queryClient}>

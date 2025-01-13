@@ -1,7 +1,7 @@
-// import { getTaxPayerType } from 'max-itc-remote/MaxITC/utils';
 import get from 'lodash/get';
 
-import { BusinessHierarchy, Gstin, GstinMap, Pan, PanMap } from './types';
+import { BusinessHierarchy, Gstin, GstinMap, Pan, PanMap, TaxPayerType } from './types';
+import { UserGstinDtoTaxPayerTypeEnum } from '@/clients/ct-orchestrator-api';
 
 // Helper function to transform a single GSTIN object
 const transformGstin = (gstinObj: Gstin): GstinMap[string] => {
@@ -68,9 +68,62 @@ export const businessHierarchyTransformer = (businessHierarchy: BusinessHierarch
       pan,
       isPanAccessible: isAccessible,
       panNodeId: id || '',
-      taxPayerType: '',
+      taxPayerType: getTaxPayerType(taxPayerType as any),
     };
 
     return acc;
   }, {});
+};
+
+export const getTaxPayerType = (taxPayerEnum?: UserGstinDtoTaxPayerTypeEnum): TaxPayerType => {
+  switch (taxPayerEnum) {
+    case UserGstinDtoTaxPayerTypeEnum.CasualTaxablePerson: {
+      return TaxPayerType.CasualTaxablePerson;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Composition: {
+      return TaxPayerType.Composition;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Consulate: {
+      return TaxPayerType.Consulate;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Isd: {
+      return TaxPayerType.Isd;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.NonResidentOsp: {
+      return TaxPayerType.NonResidentOsp;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.NonResidentTp: {
+      return TaxPayerType.NonResidentTp;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Onp: {
+      return TaxPayerType.Onp;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Onps: {
+      return TaxPayerType.Onps;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Other: {
+      return TaxPayerType.Other;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.Regular: {
+      return TaxPayerType.Regular;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.SezDeveloper: {
+      return TaxPayerType.SezDeveloper;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.SezUnit: {
+      return TaxPayerType.SezUnit;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.TaxCollector: {
+      return TaxPayerType.TaxCollector;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.TaxDeductor: {
+      return TaxPayerType.TaxDeductor;
+    }
+    case UserGstinDtoTaxPayerTypeEnum.UnitedNationBody: {
+      return TaxPayerType.UnitedNationBody;
+    }
+    default: {
+      return TaxPayerType.Regular;
+    }
+  }
 };
