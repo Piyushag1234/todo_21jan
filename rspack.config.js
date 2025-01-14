@@ -95,11 +95,9 @@ module.exports = merge(
           './App': './src/components/Shell',
           './GlStreamNotificationConfig': './src/notification',
           './GlStreamSidebar': './src/components/DataBrowserSidebar',
-          './GLvsPR': './src/recons/GLvsPR',
         },
         remotes: {
           ...remotes,
-          'clear-recon-ui-remote': `ClearReconUi@http://localhost:3010/clear-recon-ui-remote.js`,
         },
 
         shared: {
