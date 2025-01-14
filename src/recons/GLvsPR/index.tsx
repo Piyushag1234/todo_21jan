@@ -114,11 +114,8 @@ const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
 const EnhancedGLvsPRIntegration = withReconciliation(GLvsPRIntegration);
 
 const GLvsPR: React.FC<ReconProps> = (props) => {
-  console.log('GLvsPRIntegration-2');
   return (
-    // <div>hi</div>
     <QueryClientProvider client={queryClient}>
-      {/* <div>hi</div> */}
       <EnhancedGLvsPRIntegration {...props} />
     </QueryClientProvider>
   );

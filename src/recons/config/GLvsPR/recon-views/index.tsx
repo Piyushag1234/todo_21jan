@@ -319,9 +319,6 @@ export const getDocumentViewModalProps = ({
             ),
     }),
   ];
-  console.log({ typedSection, openTotalDoc, documentData });
-  console.log(!!openTotalDoc);
-  console.log(!!documentData);
   return {
     title: typedSection === SectionType.summary ? 'Documents' : 'Voucher Number',
     subTitle:

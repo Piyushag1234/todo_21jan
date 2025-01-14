@@ -213,7 +213,6 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
     } = useLocationQuery();
     const typedSection = section as string | string[] | undefined;
     const typedReconType = props.reconType;
-    console.log(section, 'section');
 
     const documentViewModalProps = useMemo(
       () =>
@@ -236,8 +235,6 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         reconViewsConfigs,
       ],
     );
-    console.log(typedSection);
-    console.log(documentViewModalProps);
 
     return (
       <>
