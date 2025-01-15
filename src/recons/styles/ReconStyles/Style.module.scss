@@ -10,6 +10,18 @@
   border-bottom: var(--mint-sys-border-weight-level-1) solid var(--mint-ref-color-gray-neutral-300);
 }
 
+.content-heading {
+  font-size: var(--mint-sys-title-xl-size);
+  line-height: var(--mint-sys-text-l-line-height);
+  font-weight: 500;
+  color: var(--mint-gray-800);
+}
+
+.content-header {
+  padding: var(--mint-sys-spacing-s-6);
+  font-weight: 500;
+  box-shadow: inset var(--mint-sys-spacing-s-0) -1px var(--mint-sys-spacing-s-0) var(--mint-gray-300);
+
 .wrapper {
   height: 100%;
 
@@ -18,18 +30,6 @@
     height: auto;
     max-height: auto;
     overflow-y: auto;
-
-    .content-header {
-      padding: var(--mint-sys-spacing-s-6);
-      font-weight: 500;
-      box-shadow: inset var(--mint-sys-spacing-s-0) -1px var(--mint-sys-spacing-s-0) var(--mint-gray-300);
-
-      .content-heading {
-        font-size: var(--mint-sys-title-xl-size);
-        line-height: var(--mint-sys-text-l-line-height);
-        font-weight: 500;
-        color: var(--mint-gray-800);
-      }
     }
 
     .field-wrapper {
