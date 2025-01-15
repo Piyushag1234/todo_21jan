@@ -10,7 +10,6 @@ import { Views } from './views';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 // config
-import { GLvsSRSteps } from './ReconSteps';
 import {
   CurrentMatchingInfoResponse,
   queryClient,
@@ -26,6 +25,7 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 import { FilterGstinNodeKey, getGlVsSrRunReconConfig, getGlVsSrSections, ReconHeading } from '../config/GLvsSR';
 import { DrawerStates, useNotification } from '@cleartax/mint';
+import { useReconSteps } from '../ReconSteps/ReconSteps';
 
 const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -59,14 +59,14 @@ const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
       reconFilters?.data?.data?.payload?.rhsDocumentFilter?.filters,
     ],
   );
-
+  const { steps } = useReconSteps();
   /**
    * Run Recon hook
    */
   const runReconParams = useMemo(
     () => ({
       reconType,
-      reconSteps: GLvsSRSteps,
+      reconSteps: steps,
       reconProps: props,
       reconNodeKey: FilterGstinNodeKey,
       reconConfig: getGlVsSrRunReconConfig(allBusinesses, rhsFilters),
@@ -74,7 +74,7 @@ const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
         businessOptions: allBusinesses,
       },
     }),
-    [allBusinesses, props, reconType, rhsFilters],
+    [allBusinesses, props, reconType, rhsFilters, steps],
   );
 
   // Run Recon Headless Hook

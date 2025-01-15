@@ -21,9 +21,13 @@ import {
   CurrentMatchingInfoNodeTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
 
-const ImportGL: React.FC<UseRunReconReturnType> = ({ configState, reconProps: { orgId = '', reconType } }) => {
-  const [openIngestionDrawer, setOpenIngestionDrawer] = useState(false);
-
+const ImportGL: React.FC<UseRunReconReturnType> = ({
+  configState,
+  reconProps: { orgId = '', reconType },
+  stepCallback,
+  stepState,
+}) => {
+  const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { updatedLhsFilters } = configState;
 
   let headerText;
@@ -50,8 +54,12 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({ configState, reconProps: { 
   }
 
   const onImportClick = useCallback(() => {
-    setOpenIngestionDrawer(true);
-  }, []);
+    if (stepCallback) {
+      stepCallback();
+    } else {
+      setOpenIngestionDrawer(!openIngestionDrawer);
+    }
+  }, [openIngestionDrawer, stepCallback]);
 
   const postingDateRange = (updatedLhsFilters || []).find((v: any) => get(v, 'filterKey') === 'postingdate');
 
@@ -90,9 +98,9 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({ configState, reconProps: { 
           onImportClick={onImportClick}
         />
       </>
-      <If condition={openIngestionDrawer}>
+      <If condition={(stepState as boolean) || openIngestionDrawer}>
         <IngestionDrawer
-          setIsIngestionDrawerOpen={setOpenIngestionDrawer}
+          setIsIngestionDrawerOpen={onImportClick}
           ingestionTenant={Tenant.GENERALLEDGER}
           orgId={orgId}
           externalNodeId={orgId}

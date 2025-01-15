@@ -11,7 +11,6 @@ import { Views } from './views';
 import { QueryClientProvider } from '@tanstack/react-query';
 
 // config
-import { RevGLvsSRSteps } from './ReconSteps';
 import {
   CurrentMatchingInfoResponse,
   queryClient,
@@ -31,6 +30,7 @@ import {
   getRevGlVsSrSections,
   ReconHeading,
 } from '../config/RevGLvsSR';
+import { useReconSteps } from '../ReconSteps/ReconSteps';
 
 const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -65,13 +65,15 @@ const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
     ],
   );
 
+  const { steps } = useReconSteps();
+
   /**
    * Run Recon hook
    */
   const runReconParams = useMemo(
     () => ({
       reconType,
-      reconSteps: RevGLvsSRSteps,
+      reconSteps: steps,
       reconProps: props,
       reconNodeKey: FilterGstinNodeKey,
       reconConfig: getRevGlVsSrRunReconConfig(allBusinesses, rhsFilters),
@@ -79,7 +81,7 @@ const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
         businessOptions: allBusinesses,
       },
     }),
-    [allBusinesses, props, reconType, rhsFilters],
+    [allBusinesses, props, reconType, rhsFilters, steps],
   );
 
   // Run Recon Headless Hook

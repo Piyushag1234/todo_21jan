@@ -23,9 +23,9 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 
 // config
-import { GLvsPRSteps } from './ReconSteps';
 import { FilterGstinNodeKey, getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
 import { DrawerStates, useNotification } from '@cleartax/mint';
+import { useReconSteps } from '../ReconSteps/ReconSteps';
 
 const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -60,13 +60,14 @@ const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
     ],
   );
 
+  const { steps } = useReconSteps();
   /**
    * Run Recon hook
    */
   const runReconParams = useMemo(
     () => ({
       reconType,
-      reconSteps: GLvsPRSteps,
+      reconSteps: steps,
       reconProps: props,
       reconNodeKey: FilterGstinNodeKey,
       reconConfig: getGlVsPrRunReconConfig(allBusinesses, rhsFilters),
@@ -74,7 +75,7 @@ const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
         businessOptions: allBusinesses,
       },
     }),
-    [allBusinesses, props, reconType, rhsFilters],
+    [allBusinesses, props, reconType, rhsFilters, steps],
   );
 
   // Run Recon Headless Hook

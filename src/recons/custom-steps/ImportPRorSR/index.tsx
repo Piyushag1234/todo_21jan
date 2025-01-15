@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 
 // styles
 import * as ReconStyles from 'recons/styles/ReconStyles/Style.module.scss';
@@ -20,12 +20,23 @@ import {
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
 
-const ImportPRorSR: React.FC<UseRunReconReturnType> = ({ configState: { updatedRhsFilters }, reconProps }) => {
+const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
+  configState: { updatedRhsFilters },
+  reconProps,
+  stepCallback,
+  stepState,
+}) => {
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { orgId, externalNodeId, externalNodeType, product, matchType } = reconProps;
-  const onImportClick = () => {
-    setOpenIngestionDrawer(true);
-  };
+
+  const onImportClick = useCallback(() => {
+    if (stepCallback) {
+      stepCallback();
+    } else {
+      setOpenIngestionDrawer(!openIngestionDrawer);
+    }
+  }, [openIngestionDrawer, stepCallback]);
+
   const isPurchaseType =
     matchType === CurrentMatchingInfoMatchTypeEnum.IndExpGlVsPr ||
     matchType === CurrentMatchingInfoMatchTypeEnum.IndGlVsPr;
@@ -67,9 +78,9 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({ configState: { updatedR
         heading={isPurchaseType ? 'Import PR via excel' : 'Import SR via excel'}
         onImportClick={onImportClick}
       />
-      <If condition={openIngestionDrawer}>
+      <If condition={(stepState as boolean) || openIngestionDrawer}>
         <IngestionDrawer
-          setIsIngestionDrawerOpen={setOpenIngestionDrawer}
+          setIsIngestionDrawerOpen={onImportClick}
           ingestionTenant={isPurchaseType ? Tenant.MaxItc : Tenant.GSTSALES}
           orgId={orgId}
           externalNodeId={externalNodeId}

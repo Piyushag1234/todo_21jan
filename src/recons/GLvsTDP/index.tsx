@@ -10,7 +10,7 @@ import { Views } from './views';
 // client
 import { QueryClientProvider } from '@tanstack/react-query';
 
-import { GLvsTDPSteps } from './ReconSteps';
+import { useGLvsTDPSteps } from './ReconSteps';
 import {
   CurrentMatchingInfoResponse,
   queryClient,
@@ -59,13 +59,14 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
     ],
   );
 
+  const { steps } = useGLvsTDPSteps();
   /**
    * Run Recon hook
    */
   const runReconParams = useMemo(
     () => ({
       reconType,
-      reconSteps: GLvsTDPSteps,
+      reconSteps: steps,
       reconProps: props,
       reconNodeKey: FilterGstinNodeKey,
       reconConfig: getGlVsTdpRunReconConfig(allBusinesses, rhsFilters),
@@ -73,7 +74,7 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
         businessOptions: allBusinesses,
       },
     }),
-    [allBusinesses, props, reconType, rhsFilters],
+    [allBusinesses, props, reconType, rhsFilters, steps],
   );
 
   // Run Recon Headless Hook
