@@ -1,7 +1,7 @@
 // components
 import { ReconConfigStep, ReconStepConfigType, TriggerReconStep } from '@cleartax/clear-recon-ui-core';
 import ImportGL from '../custom-steps/ImportGL';
-import ImportPR from '../custom-steps/ImportPR';
+import ImportPRorSR from '../custom-steps/ImportPRorSR';
 
 export const GLvsPRSteps: ReconStepConfigType[] = [
   {
@@ -14,7 +14,7 @@ export const GLvsPRSteps: ReconStepConfigType[] = [
     isSkipButtonIncluded: true,
   },
   {
-    Component: ImportPR,
+    Component: ImportPRorSR,
     footerButtonText: 'Next: Run Recon',
     isSkipButtonIncluded: true,
   },

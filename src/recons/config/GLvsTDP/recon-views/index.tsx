@@ -1,8 +1,5 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { get } from 'lodash';
-
-// styles
-import * as Styles from '../../Styles.module.scss';
 
 // types
 import { DocumentViewModalPropsParams, DocumentLevelKeys, SectionType } from '../../types';
@@ -20,84 +17,12 @@ const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/Clear
 
 // custom renderers
 import { DATA_BROWSER_PRODUCT, DATA_BROWSER_TENANT } from '../../constants';
-import {
-  ReconSection,
-  FilterMetaData,
-  ResponseCurrentMatchingInfo,
-  formatFilterKey,
-  ReconRequestDtoMatchTypeEnum,
-  ReconStatus,
-  ModalProps,
-} from '@cleartax/clear-recon-ui-core';
+import { ReconSection, ReconRequestDtoMatchTypeEnum, ReconStatus, ModalProps } from '@cleartax/clear-recon-ui-core';
+import { createReconSections } from '../../utils/reconSectionsUtil';
 
 export const ReconHeading = 'TDS Payable GL vs TDS deductions';
 
-export const getGlVsPTdpSections = (): ReconSection[] => [
-  {
-    name: 'summary',
-    key: 1,
-    showFilters: false,
-    sortable: false,
-    label: 'Summary',
-    dataBrowserProduct: 'GL_STREAM',
-    dataBrowserTenant: 'GL_STREAM',
-    dataBrowserIdempotentKey: 'SUMMARY',
-    matchingType: 'GL_VS_TDP_MATCHING',
-  },
-  {
-    name: 'document',
-    key: 2,
-    showFilters: true,
-    sortable: true,
-    label: 'Document',
-    dataBrowserProduct: 'GL_STREAM',
-    dataBrowserTenant: 'GL_STREAM',
-    dataBrowserIdempotentKey: 'DOCUMENT',
-    matchingType: 'GL_VS_TDP_MATCHING',
-  },
-];
-
-export const GLvsTDPRenderFilter = (
-  filter: FilterMetaData,
-  currentMatchingResponse: ResponseCurrentMatchingInfo,
-): ReactNode => {
-  const { filterKey = '', filterValues = [], filterType, filterValueStart = '', filterValueEnd = '' } = filter;
-  switch (filterType) {
-    case 'EXACT_MATCH':
-    case 'MULTISELECT':
-    case 'TEXT':
-      if (filterKey === 'gstinNodeId') {
-        return (
-          <>
-            <div>PAN</div>
-            <p className={'filter-value'}>{currentMatchingResponse?.payload?.name}</p>
-          </>
-        );
-      }
-      return (
-        <>
-          <div>{formatFilterKey(filterKey)}</div>
-          <p className={'filter-value'}>
-            {filterValues.slice(0, 5).join(', ')}
-            {filterValues.length > 5 ? <span className={Styles['highlight']}>+{filterValues.length - 5}</span> : ''}
-          </p>
-        </>
-      );
-    case 'DATE_RANGE':
-    case 'RETURN_PERIOD_RANGE':
-      return (
-        <>
-          <div>{formatFilterKey(filterKey)}</div>
-          <p className={'filter-value'}>
-            Start: {new Date(filterValueStart).toLocaleDateString('en-GB')} - End:{' '}
-            {new Date(filterValueEnd).toLocaleDateString('en-GB')}
-          </p>
-        </>
-      );
-    default:
-      return null;
-  }
-};
+export const getGlVsPTdpSections = (): ReconSection[] => createReconSections('GL_VS_TDP_MATCHING');
 
 export const GLvsTDPFilterText = new Map([
   [

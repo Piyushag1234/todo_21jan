@@ -32,12 +32,12 @@ import {
   REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG,
   RevGLvsSRFilterText,
   RevGlVsSrReconStatusList,
-  RevGLvsSRRenderFilter,
 } from '@/recons/config/RevGLvsSR';
 import { RevGLvsSRCustomRenderer, RevGLvsSRReconViewsColumns } from './custom-renderer';
 import { DataViewerCustomAction, DataViewerProps } from '@/recons/data-viewer/types';
 import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
+import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -295,7 +295,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                         <PreSelectedFilter
                           currentMatchingResponse={reconViewsConfigs?.getCurrentMatchingResponse() || {}}
                           filterText={RevGLvsSRFilterText}
-                          renderValue={RevGLvsSRRenderFilter}
+                          renderValue={renderFilters}
                         />
                         <ReconStatusDefinition reconStatusList={RevGlVsSrReconStatusList} />
                       </If>

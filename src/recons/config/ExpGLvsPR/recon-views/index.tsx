@@ -1,8 +1,5 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { get } from 'lodash';
-
-// styles
-import * as Styles from '../../Styles.module.scss';
 
 // types
 import { DocumentViewModalPropsParams, DocumentLevelKeys, SectionType } from '../../types';
@@ -18,98 +15,12 @@ import {
   generateDocumentFilters,
   generateGLVoucherFilters,
 } from '../../utils/reconFilterUtils';
-import {
-  ReconSection,
-  FilterMetaData,
-  ResponseCurrentMatchingInfo,
-  formatFilterKey,
-  ReconRequestDtoMatchTypeEnum,
-  ReconStatus,
-  ModalProps,
-} from '@cleartax/clear-recon-ui-core';
+import { ReconSection, ReconRequestDtoMatchTypeEnum, ReconStatus, ModalProps } from '@cleartax/clear-recon-ui-core';
+import { createReconSections } from '../../utils/reconSectionsUtil';
 
 export const ReconHeading = 'Expense GL vs Purchase Register';
 
-export const getExpGlVsPrSections = (): ReconSection[] => [
-  {
-    name: 'summary',
-    key: 1,
-    showFilters: false,
-    sortable: false,
-    label: 'Summary',
-    dataBrowserProduct: 'GL_STREAM',
-    dataBrowserTenant: 'GL_STREAM',
-    dataBrowserIdempotentKey: 'SUMMARY',
-    matchingType: 'EXP_GL_VS_PR_MATCHING',
-  },
-  {
-    name: 'document',
-    key: 2,
-    showFilters: true,
-    sortable: true,
-    label: 'Document',
-    dataBrowserProduct: 'GL_STREAM',
-    dataBrowserTenant: 'GL_STREAM',
-    dataBrowserIdempotentKey: 'DOCUMENT',
-    matchingType: 'EXP_GL_VS_PR_MATCHING',
-  },
-];
-
-const getDateFromReturnPeriod = (returnPeriod: string) => {
-  const month = returnPeriod.slice(0, 2);
-  const year = returnPeriod.slice(2);
-  return `01/${month}/${year}`;
-};
-
-export const ExpGLvsPRRenderFilter = (
-  filter: FilterMetaData,
-  currentMatchingResponse: ResponseCurrentMatchingInfo,
-): ReactNode => {
-  const { filterKey = '', filterValues = [], filterType, filterValueStart = '', filterValueEnd = '' } = filter;
-  switch (filterType) {
-    case 'EXACT_MATCH':
-    case 'MULTISELECT':
-    case 'TEXT':
-      if (filterKey === 'gstinNodeId') {
-        return (
-          <>
-            <div>PAN</div>
-            <p className={'filter-value'}>{currentMatchingResponse?.payload?.name}</p>
-          </>
-        );
-      }
-      return (
-        <>
-          <div>{formatFilterKey(filterKey)}</div>
-          <p className={'filter-value'}>
-            {filterValues.slice(0, 5).join(', ')}
-            {filterValues.length > 5 ? <span className={Styles['highlight']}>+{filterValues.length - 5}</span> : ''}
-          </p>
-        </>
-      );
-    case 'DATE_RANGE':
-      return (
-        <>
-          <div>{formatFilterKey(filterKey)}</div>
-          <p className={'filter-value'}>
-            Start: {new Date(filterValueStart).toLocaleDateString('en-GB')} - End:{' '}
-            {new Date(filterValueEnd).toLocaleDateString('en-GB')}
-          </p>
-        </>
-      );
-    case 'RETURN_PERIOD_RANGE':
-      return (
-        <>
-          <div>{formatFilterKey(filterKey)}</div>
-          <p className={'filter-value'}>
-            Start: {getDateFromReturnPeriod(filterValueStart)} - End: {getDateFromReturnPeriod(filterValueEnd)}
-          </p>
-        </>
-      );
-    default:
-      return null;
-  }
-};
+export const getExpGlVsPrSections = (): ReconSection[] => createReconSections('EXP_GL_VS_PR_MATCHING');
 
 export const ExpGLvsPRFilterText = new Map([
   [

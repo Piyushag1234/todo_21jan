@@ -30,7 +30,6 @@ import {
   EXP_GL_VS_PR_RECON_DOWNLOAD_CONFIG,
   ExpGLvsPRFilterText,
   ExpGlVsPrReconStatusList,
-  ExpGLvsPRRenderFilter,
   getDocumentViewModalProps,
 } from '@/recons/config/ExpGLvsPR';
 
@@ -42,6 +41,7 @@ import { useLocationQuery } from '@cleartax/ui-repo';
 import { ExpGLvsPRCustomRenderer, ExpGLvsPRReconViewsColumns } from './custom-renderer';
 import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
+import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -299,7 +299,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                         <PreSelectedFilter
                           currentMatchingResponse={reconViewsConfigs?.getCurrentMatchingResponse() || {}}
                           filterText={ExpGLvsPRFilterText}
-                          renderValue={ExpGLvsPRRenderFilter}
+                          renderValue={renderFilters}
                         />
                         <ReconStatusDefinition reconStatusList={ExpGlVsPrReconStatusList} />
                       </If>

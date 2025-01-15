@@ -4,8 +4,10 @@ import {
   ReconRequestDtoMatchTypeEnum,
   ResponseCurrentMatchingInfo,
 } from '@cleartax/clear-recon-ui-core';
+import { dropdownOptionType } from '@cleartax/mint';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 import moment from 'moment';
+import { getPanDetailsForGstinNodeIds } from './business';
 
 const DATE_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
 const FilterKeys = {
@@ -147,4 +149,16 @@ const extractVoucherAttributes = (rowData: any, matchingInfo?: CurrentMatchingIn
   const companyCodes =
     matchingInfo?.lhsDocumentFilter?.filters?.find((filter) => filter.filterKey === 'companycode')?.filterValues ?? [];
   return { documentNumber, fiscalYear, companyCodes };
+};
+
+export const getSelectedPan = (
+  filterGstinNodeKey: string,
+  indBusinessList: Record<string, dropdownOptionType> | undefined,
+  rhsDocumentFilterFromCurrentMatching?: FilterMetaData[],
+): dropdownOptionType | undefined => {
+  const preselectedGstins =
+    rhsDocumentFilterFromCurrentMatching?.find((filter) => filter?.filterKey === filterGstinNodeKey)?.filterValues ||
+    [];
+
+  return getPanDetailsForGstinNodeIds(preselectedGstins, indBusinessList);
 };

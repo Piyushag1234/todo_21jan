@@ -6,7 +6,6 @@ import { dropdownOptionType, Text } from '@cleartax/mint';
 // styles
 import * as Styles from '../../Styles.module.scss';
 import { FilterLabelType } from '../../types';
-import { getPanDetailsForGstinNodeIds } from '../../utils/business';
 import {
   FilterMetaData,
   RunReconConfigType,
@@ -14,6 +13,7 @@ import {
   FilterMetaDataFilterTypeEnum,
   ReconConfigProps,
 } from '@cleartax/clear-recon-ui-core';
+import { getSelectedPan } from '../../utils/reconFilterUtils';
 
 export const FilterCompanyCodeKey = 'companycode';
 export const FilterPostingDateKey = 'postingdate';
@@ -30,18 +30,6 @@ export const FilterLabels: FilterLabelType = {
   [FilterGstinNodeKey]: { label: 'PAN number', priority: 1 },
   [FilterVoucherDateKey]: { label: 'Voucher Date Range', priority: 2 },
   [FilterReturnQuarterKey]: { label: 'Return Filing Qtr & FY', priority: 3 },
-};
-
-const getSelectedPan = (
-  filterGstinNodeKey: string,
-  indBusinessList: Record<string, dropdownOptionType> | undefined,
-  rhsDocumentFilterFromCurrentMatching?: FilterMetaData[],
-) => {
-  const preselectedGstins =
-    rhsDocumentFilterFromCurrentMatching?.find((filter) => filter?.filterKey === filterGstinNodeKey)?.filterValues ||
-    [];
-
-  return getPanDetailsForGstinNodeIds(preselectedGstins, indBusinessList);
 };
 
 export const getGlVsTdpRunReconConfig = (

@@ -17,7 +17,7 @@ import * as Styles from '../../Styles.module.scss';
 import { FilterLabelType } from '../../types';
 
 // utils
-import { getPanDetailsForGstinNodeIds } from '../../utils/business';
+import { getSelectedPan } from '../../utils/reconFilterUtils';
 
 export const FilterCompanyCodeKey = 'companycode';
 export const FilterPostingDateKey = 'postingdate';
@@ -34,18 +34,6 @@ export const FilterLabels: FilterLabelType = {
   [FilterGstinNodeKey]: { label: 'PAN number', priority: 1 },
   [FilterReturnPeriodKey]: { label: 'Return period', priority: 2 },
   [FilterVoucherDateKey]: { label: 'Voucher Date Range', priority: 3 },
-};
-
-const getSelectedPan = (
-  filterGstinNodeKey: string,
-  indBusinessList: Record<string, dropdownOptionType> | undefined,
-  rhsDocumentFilterFromCurrentMatching?: FilterMetaData[],
-) => {
-  const preselectedGstins =
-    rhsDocumentFilterFromCurrentMatching?.find((filter) => filter?.filterKey === filterGstinNodeKey)?.filterValues ||
-    [];
-
-  return getPanDetailsForGstinNodeIds(preselectedGstins, indBusinessList);
 };
 
 export const getExpGlVsPrRunReconConfig = (

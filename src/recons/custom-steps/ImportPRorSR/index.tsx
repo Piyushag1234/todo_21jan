@@ -12,23 +12,32 @@ import { CalendarBlankIcon } from '@cleartax/icons';
 //components
 import { If } from '@cleartax/mint';
 import { Tenant } from 'ingestion-ui-remote/IngestionUITypes';
-import { convertDateString, ImportViaExcel, UseRunReconReturnType } from '@cleartax/clear-recon-ui-core';
-
-//Types
 import IngestionDrawer from '@/recons/components/IngestionDrawer';
+import {
+  UseRunReconReturnType,
+  convertDateString,
+  ImportViaExcel,
+  CurrentMatchingInfoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core';
 
-const ImportSR: React.FC<UseRunReconReturnType> = ({ configState: { updatedRhsFilters }, reconProps }) => {
-  const [openInjectionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
-  const { orgId, externalNodeId, externalNodeType, product } = reconProps;
+const ImportPRorSR: React.FC<UseRunReconReturnType> = ({ configState: { updatedRhsFilters }, reconProps }) => {
+  const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
+  const { orgId, externalNodeId, externalNodeType, product, matchType } = reconProps;
   const onImportClick = () => {
     setOpenIngestionDrawer(true);
   };
+  const isPurchaseType =
+    matchType === CurrentMatchingInfoMatchTypeEnum.IndExpGlVsPr ||
+    matchType === CurrentMatchingInfoMatchTypeEnum.IndGlVsPr;
+
   return (
     <>
       <Stack direction={StackDirection.TopDown} className={`${ReconStyles['content-header']}`}>
         <Grid container>
           <Grid xs={7}>
-            <Text className={`${ReconStyles['content-heading']}`}>{'Update Sales register'}</Text>
+            <Text className={`${ReconStyles['content-heading']}`}>
+              {isPurchaseType ? 'Update Purchase register' : 'Update Sales register'}
+            </Text>
           </Grid>
         </Grid>
       </Stack>
@@ -53,11 +62,15 @@ const ImportSR: React.FC<UseRunReconReturnType> = ({ configState: { updatedRhsFi
           </Stack>
         </Grid>
       </Grid>
-      <ImportViaExcel buttonText='Import' heading='Import SR via excel' onImportClick={onImportClick} />
-      <If condition={openInjectionDrawer}>
+      <ImportViaExcel
+        buttonText='Import'
+        heading={isPurchaseType ? 'Import PR via excel' : 'Import SR via excel'}
+        onImportClick={onImportClick}
+      />
+      <If condition={openIngestionDrawer}>
         <IngestionDrawer
           setIsIngestionDrawerOpen={setOpenIngestionDrawer}
-          ingestionTenant={Tenant.MaxItc}
+          ingestionTenant={isPurchaseType ? Tenant.MaxItc : Tenant.GSTSALES}
           orgId={orgId}
           externalNodeId={externalNodeId}
           externalNodeType={externalNodeType}
@@ -68,4 +81,4 @@ const ImportSR: React.FC<UseRunReconReturnType> = ({ configState: { updatedRhsFi
   );
 };
 
-export default ImportSR;
+export default ImportPRorSR;

@@ -32,12 +32,12 @@ import {
   GL_VS_TDP_RECON_DOWNLOAD_CONFIG,
   GLvsTDPFilterText,
   GlVsTdpReconStatusList,
-  GLvsTDPRenderFilter,
 } from '@/recons/config/GLvsTDP';
 import { GLvsTDPCustomRenderer, GLvsTDPReconViewsColumns } from './custom-renderer';
 import { DataViewerCustomAction, DataViewerProps } from '@/recons/data-viewer/types';
 import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
+import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -295,7 +295,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                         <PreSelectedFilter
                           currentMatchingResponse={reconViewsConfigs?.getCurrentMatchingResponse() || {}}
                           filterText={GLvsTDPFilterText}
-                          renderValue={GLvsTDPRenderFilter}
+                          renderValue={renderFilters}
                         />
                         <ReconStatusDefinition reconStatusList={GlVsTdpReconStatusList} />
                       </If>
