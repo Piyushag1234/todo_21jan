@@ -1,0 +1,114 @@
+import React, { useCallback, useState } from 'react';
+import moment from 'moment';
+import get from 'lodash/get';
+
+// styles
+import * as ReconStyles from 'recons/styles/ReconStyles/Style.module.scss';
+
+//components
+import { Grid, If, Stack, StackDirection, Text } from '@cleartax/mtsg-ui';
+
+// icons
+import { CalendarBlankIcon } from '@cleartax/icons';
+
+// types
+import { Tenant } from 'ingestion-ui-remote/IngestionUITypes';
+import IngestionDrawer from '@/recons/components/IngestionDrawer';
+import {
+  UseRunReconReturnType,
+  ReconRequestDtoMatchTypeEnum,
+  ImportViaExcel,
+  CurrentMatchingInfoNodeTypeEnum,
+} from '@cleartax/clear-recon-ui-core';
+
+const ImportGL: React.FC<UseRunReconReturnType> = ({
+  configState,
+  reconProps: { orgId = '', reconType },
+  stepCallback,
+  stepState,
+}) => {
+  const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
+  const { updatedLhsFilters } = configState;
+
+  let headerText;
+
+  switch (reconType) {
+    case ReconRequestDtoMatchTypeEnum.IndGlVsPr:
+      headerText = 'Update Input/receivable GL';
+      break;
+    case ReconRequestDtoMatchTypeEnum.IndGlVsSr:
+      headerText = 'Update Output tax/Payable GL';
+      break;
+    case ReconRequestDtoMatchTypeEnum.IndRevGlVsSr:
+      headerText = 'Update Revenue GL';
+      break;
+    case ReconRequestDtoMatchTypeEnum.IndExpGlVsPr:
+      headerText = 'Update Expense GL';
+      break;
+    case ReconRequestDtoMatchTypeEnum.IndGlVsTdp:
+      headerText = 'Update TDS Payable GL';
+      break;
+    default:
+      headerText = 'Update GL';
+      break;
+  }
+
+  const onImportClick = useCallback(() => {
+    if (stepCallback) {
+      stepCallback();
+    } else {
+      setOpenIngestionDrawer(!openIngestionDrawer);
+    }
+  }, [openIngestionDrawer, stepCallback]);
+
+  const postingDateRange = (updatedLhsFilters || []).find((v: any) => get(v, 'filterKey') === 'postingdate');
+
+  return (
+    <>
+      <>
+        <Stack direction={StackDirection.TopDown} className={`${ReconStyles['content-header']}`}>
+          <Grid container>
+            <Grid xs={12}>
+              <Text className={`${ReconStyles['content-heading']}`}>{headerText}</Text>
+            </Grid>
+          </Grid>
+        </Stack>
+        <Grid container className={`${ReconStyles['box-shadow']}`}>
+          <Grid xs={7}>
+            <Stack
+              direction={StackDirection.LeftToRight}
+              className={`${ReconStyles['p-9']} ${ReconStyles['p-left-16']} ${ReconStyles['space-between']}`}
+            >
+              <CalendarBlankIcon className={ReconStyles['icon-styles']} />
+              <Text size='xsmall' colorClass={`text-gray-700`}>
+                Posting date range{' '}
+              </Text>
+              <Text size='xsmall'>
+                {' '}
+                {moment(get(postingDateRange, 'filterValueStart')).format(`MMM'YY`)} &rarr;{' '}
+                {moment(get(postingDateRange, 'filterValueEnd')).format(`MMM'YY`)}
+              </Text>
+            </Stack>
+          </Grid>
+        </Grid>
+        <ImportViaExcel
+          buttonText='Import'
+          heading='Import via excel'
+          subHeading='recommended for non integrated users'
+          onImportClick={onImportClick}
+        />
+      </>
+      <If condition={(stepState as boolean) || openIngestionDrawer}>
+        <IngestionDrawer
+          setIsIngestionDrawerOpen={onImportClick}
+          ingestionTenant={Tenant.GENERALLEDGER}
+          orgId={orgId}
+          externalNodeId={orgId}
+          externalNodeType={CurrentMatchingInfoNodeTypeEnum.Organisation}
+        />
+      </If>
+    </>
+  );
+};
+
+export default ImportGL;

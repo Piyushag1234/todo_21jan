@@ -1,0 +1,95 @@
+import React, { useCallback, useState } from 'react';
+
+// styles
+import * as ReconStyles from 'recons/styles/ReconStyles/Style.module.scss';
+
+// components
+import { Stack, StackDirection, Text, Grid } from '@cleartax/mtsg-ui';
+
+// icons
+import { CalendarBlankIcon } from '@cleartax/icons';
+
+//components
+import { If } from '@cleartax/mint';
+import { Tenant } from 'ingestion-ui-remote/IngestionUITypes';
+import IngestionDrawer from '@/recons/components/IngestionDrawer';
+import {
+  UseRunReconReturnType,
+  convertDateString,
+  ImportViaExcel,
+  CurrentMatchingInfoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core';
+
+const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
+  configState: { updatedRhsFilters },
+  reconProps,
+  stepCallback,
+  stepState,
+}) => {
+  const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
+  const { orgId, externalNodeId, externalNodeType, product, matchType } = reconProps;
+
+  const onImportClick = useCallback(() => {
+    if (stepCallback) {
+      stepCallback();
+    } else {
+      setOpenIngestionDrawer(!openIngestionDrawer);
+    }
+  }, [openIngestionDrawer, stepCallback]);
+
+  const isPurchaseType =
+    matchType === CurrentMatchingInfoMatchTypeEnum.IndExpGlVsPr ||
+    matchType === CurrentMatchingInfoMatchTypeEnum.IndGlVsPr;
+
+  return (
+    <>
+      <Stack direction={StackDirection.TopDown} className={`${ReconStyles['content-header']}`}>
+        <Grid container>
+          <Grid xs={7}>
+            <Text className={`${ReconStyles['content-heading']}`}>
+              {isPurchaseType ? 'Update Purchase register' : 'Update Sales register'}
+            </Text>
+          </Grid>
+        </Grid>
+      </Stack>
+      <Grid container className={`${ReconStyles['box-shadow']}`}>
+        <Grid xs={7} className={`${ReconStyles['border-right']}`}>
+          <Stack direction={StackDirection.LeftToRight} className={`${ReconStyles['p-9']} ${ReconStyles['p-left-16']}`}>
+            <CalendarBlankIcon className={ReconStyles['icon-styles']} />
+            <Text size='xsmall' colorClass={`text-gray-700 ${ReconStyles['info-text']}`}>
+              Return Period
+            </Text>
+            <Text size='xsmall'>
+              {convertDateString(
+                updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueStart || '',
+                'MMYYYY',
+              )}{' '}
+              &rarr;{' '}
+              {convertDateString(
+                updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueEnd || '',
+                'MMYYYY',
+              )}
+            </Text>
+          </Stack>
+        </Grid>
+      </Grid>
+      <ImportViaExcel
+        buttonText='Import'
+        heading={isPurchaseType ? 'Import PR via excel' : 'Import SR via excel'}
+        onImportClick={onImportClick}
+      />
+      <If condition={(stepState as boolean) || openIngestionDrawer}>
+        <IngestionDrawer
+          setIsIngestionDrawerOpen={onImportClick}
+          ingestionTenant={isPurchaseType ? Tenant.MaxItc : Tenant.GSTSALES}
+          orgId={orgId}
+          externalNodeId={externalNodeId}
+          externalNodeType={externalNodeType}
+          product={product}
+        />
+      </If>
+    </>
+  );
+};
+
+export default ImportPRorSR;

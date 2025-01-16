@@ -16,25 +16,29 @@ import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/fe
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
-//context
-const GLvsPR = React.lazy(() => import('clear-recon-ui-remote/GLvsPR'));
-const GLvsSR = React.lazy(() => import('clear-recon-ui-remote/GLvsSR'));
-const ExpGLvsPR = React.lazy(() => import('clear-recon-ui-remote/ExpGLvsPR'));
-const RevGLvsSR = React.lazy(() => import('clear-recon-ui-remote/RevGLvsSR'));
-const GLvsTDP = React.lazy(() => import('clear-recon-ui-remote/GLvsTDP'));
+import { AxiosInstance } from 'enterprise-shell-remote/AxiosInstance';
+import { CurrentMatchingInfoMatchTypeEnum, ReconModeEnum } from '@cleartax/clear-recon-ui-core';
+
+// GL Recons
+import GLvsSR from '@/recons/GLvsSR';
+import ExpGLvsPR from '@/recons/ExpGLvsPR';
+import GLvsPR from '@/recons/GLvsPR';
+import GLvsTDP from '@/recons/GLvsTDP';
+import RevGLvsSR from '@/recons/RevGLvsSR';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
   const state = useAuth();
   const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
   const commonReconProps = {
-    reconMode: 'GL_STREAM',
+    reconMode: 'GL_STREAM' as ReconModeEnum,
     product: 'GL_STREAM',
-    allBusinesses: businessDetails,
-    workspaceId: sessionStorage.getItem('workspaceId'),
-    orgId: sessionStorage.getItem('orgId'),
+    allBusinesses: businessDetails as any,
+    workspaceId: sessionStorage.getItem('workspaceId') ?? '',
+    orgId: sessionStorage.getItem('orgId') ?? '',
     homeRoute: '/gl-stream',
-    matchType: query.reconType,
+    matchType: query.reconType as CurrentMatchingInfoMatchTypeEnum,
+    axiosInstance: AxiosInstance,
   };
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
@@ -51,8 +55,6 @@ const GLReconRoutes: React.FC = () => {
       return null;
   }
 };
-
-// const GLRecon = React.lazy(() => import('clear-recon-ui-remote/GLReconV2'));
 
 const Shell: React.FC = () => {
   const queryClient = new QueryClient();

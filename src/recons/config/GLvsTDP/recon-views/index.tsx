@@ -1,0 +1,157 @@
+import React from 'react';
+import { get } from 'lodash';
+
+// types
+import { DocumentViewModalPropsParams, DocumentLevelKeys, SectionType } from '../../types';
+
+// utils
+import {
+  extractFiltersForInput,
+  extractFiltersForSummaryView,
+  generateDocumentFilters,
+  generateGLVoucherFilters,
+} from '../../utils/reconFilterUtils';
+
+// components
+const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
+
+// custom renderers
+import {
+  DATA_BROWSER_PRODUCT,
+  DATA_BROWSER_TENANT,
+  DocumentLevelTabs,
+  GL_RECON_DOWNLOAD_CONFIG,
+} from '../../constants';
+import { ReconSection, ReconRequestDtoMatchTypeEnum, ReconStatus, ModalProps } from '@cleartax/clear-recon-ui-core';
+import { createReconSections } from '../../utils/reconSectionsUtil';
+
+export const ReconHeading = 'TDS Payable GL vs TDS deductions';
+
+export const getGlVsPTdpSections = (): ReconSection[] => createReconSections('GL_VS_TDP_MATCHING');
+
+export const GLvsTDPFilterText = new Map([
+  [
+    ReconRequestDtoMatchTypeEnum.IndGlVsTdp,
+    [
+      {
+        displayName: 'TDS GL',
+        filter: 'lhsDocumentFilter',
+      },
+      {
+        displayName: 'TDS Payable Deductions',
+        filter: 'rhsDocumentFilter',
+      },
+    ],
+  ],
+]);
+
+export const GlVsTdpReconStatusList: ReconStatus[] = [
+  {
+    status: 'Exact Match',
+    variant: 'success',
+    description:
+      'Same voucher is present in both TDS Payable GL and TDS Payable deductions and have the same TDS amount',
+    subStatus: [],
+  },
+  {
+    status: 'Mismatch',
+    variant: 'warning',
+    description: 'Same voucher is present in both TDS Payable GL and TDS Payable deductions but the TDS amount differs',
+    subStatus: [],
+  },
+  {
+    status: 'Missing in TDS Payable GL',
+    variant: 'critical',
+    description: 'Vouchers present in TDS Payable deductions but missing in TDS Payable GL',
+    subStatus: [],
+  },
+  {
+    status: 'Missing in TDS Payable deductions',
+    variant: 'critical',
+    description: 'Vouchers present in TDS Payable GL but missing in TDS payable deductions',
+    subStatus: [],
+  },
+];
+
+export const GL_VS_TDP_RECON_DOWNLOAD_CONFIG = GL_RECON_DOWNLOAD_CONFIG;
+
+export const getDocumentViewModalProps = ({
+  typedSection,
+  openTotalDoc,
+  documentData,
+  handleCloseTotalDoc,
+  handleCloseDocData,
+  typedReconType,
+  reconViewsConfigs,
+  isPurchaseTrinoEnabled,
+}: DocumentViewModalPropsParams): ModalProps => {
+  const generateTabConfig = ({
+    title,
+    dataType,
+    idempotentKey,
+    preFilter,
+  }: {
+    title: string;
+    dataType: string;
+    idempotentKey: string;
+    preFilter: any;
+  }) => ({
+    TabTitle: title,
+    disabled: false,
+    component: (
+      <ClearDataBrowser
+        dataType={dataType}
+        downloadConfig={GL_RECON_DOWNLOAD_CONFIG}
+        tenant={DATA_BROWSER_TENANT.GL_STREAM}
+        product={DATA_BROWSER_PRODUCT.GL_STREAM}
+        idempotentKey={idempotentKey}
+        preFilter={preFilter}
+        tableConfig={{
+          customRenderers: {},
+          actionConfig: {},
+        }}
+      />
+    ),
+    key: dataType,
+  });
+
+  const tabConfig = [
+    generateTabConfig({
+      title: DocumentLevelTabs.PURCHASE,
+      dataType: isPurchaseTrinoEnabled ? DocumentLevelKeys.PURCHASE_LINE_TRINO : DocumentLevelKeys.PURCHASE_LINE,
+      idempotentKey: DocumentLevelKeys.PURCHASE_LINE,
+      preFilter:
+        typedSection === SectionType.document
+          ? generateDocumentFilters(
+              documentData,
+              typedReconType || ReconRequestDtoMatchTypeEnum.IndGlVsTdp,
+              reconViewsConfigs?.getCurrentMatchingResponse()?.payload,
+            )
+          : extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
+    }),
+    generateTabConfig({
+      title: DocumentLevelTabs.GENERALLEDGER,
+      dataType: DocumentLevelKeys.GL,
+      idempotentKey: DocumentLevelKeys.GL,
+      preFilter:
+        typedSection === SectionType.document
+          ? generateGLVoucherFilters(documentData, reconViewsConfigs?.getCurrentMatchingResponse()?.payload)
+          : extractFiltersForInput(
+              reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],
+            ),
+    }),
+  ];
+
+  return {
+    title: typedSection === SectionType.summary ? 'Documents' : 'Voucher Number',
+    subTitle:
+      typedSection === SectionType.summary
+        ? ''
+        : get(documentData, 'document_number_GL') ||
+          get(documentData, 'document_number_PR') ||
+          get(documentData, 'document_number_SR'),
+    isOpen: typedSection === SectionType.summary ? !!openTotalDoc : !!documentData,
+    onClose: typedSection === SectionType.summary ? handleCloseTotalDoc : handleCloseDocData,
+    tabConfig,
+  };
+};

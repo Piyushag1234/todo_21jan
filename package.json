@@ -37,6 +37,7 @@
   "dependencies": {
     "@cleartax/analytics-fe": "^0.4.3",
     "@cleartax/clear-fe-util": "^0.5.6",
+    "@cleartax/clear-recon-ui-core": "^0.0.21",
     "@cleartax/ct-icons": "^1.5.7",
     "@cleartax/enterprise-shell-configs": "^2.23.7",
     "@cleartax/icons": "^1.23.24",
@@ -79,7 +80,7 @@
     "@types/pretty-hrtime": "^1.0.3",
     "@types/qs": "^6.9.6",
     "@types/react-router": "^5.1.14",
-    "@types/react-router-dom": "^5.1.7",
+    "@types/react-router-dom": "^5.3.3",
     "@typescript-eslint/eslint-plugin": "^4.23.0",
     "@typescript-eslint/parser": "^4.23.0",
     "commitizen": "^4.2.4",
