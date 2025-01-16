@@ -24,9 +24,10 @@ import {
 
 // config
 import { getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
-import { DrawerStates, useNotification } from '@cleartax/mint';
+import { DrawerStates } from '@cleartax/mint';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { useNotification } from '@cleartax/mtsg-ui';
 
 const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -38,7 +39,7 @@ const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
 
   // For handing recon notifications
   useReconNotifications(
-    (currentMatchingInfo as CurrentMatchingInfoResponse) || {},
+    currentMatchingInfo as CurrentMatchingInfoResponse,
     [
       {
         eventType: EventTypes.MATCHING,
