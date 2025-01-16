@@ -23,9 +23,10 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 
 // config
-import { FilterGstinNodeKey, getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
+import { getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
 import { DrawerStates, useNotification } from '@cleartax/mint';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 
 const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {

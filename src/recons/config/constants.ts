@@ -23,3 +23,20 @@ export const GL_RECON_DOWNLOAD_CONFIG = {
     },
   },
 };
+
+export enum DocumentLevelTabs {
+  PURCHASE = 'Purchase',
+  GENERALLEDGER = 'General Ledger',
+  SALES = 'Sales',
+  REVENUE = 'Revenue',
+  EXPENSE = 'Expense',
+  TDSGL = 'TDS Gl',
+  TDSPAYABLEDEDUCTIONS = 'TDS Payable Deductions',
+}
+
+export enum DocumentLevelDataKeys {
+  PURCHASE = 'PR',
+  GENERALLEDGER = 'GL',
+  SALES = 'SR',
+  TDSPAYABLEDEDUCTIONS = 'TDSPAYABLEDEDUCTIONS',
+}

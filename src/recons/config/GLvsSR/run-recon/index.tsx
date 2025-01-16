@@ -18,23 +18,7 @@ import {
   ReconConfigProps,
 } from '@cleartax/clear-recon-ui-core';
 import { getSelectedPan } from '../../utils/reconFilterUtils';
-
-export const FilterCompanyCodeKey = 'companycode';
-export const FilterPostingDateKey = 'postingdate';
-export const FilterReturnPeriodKey = 'returnPeriod';
-export const FilterReturnFinancialYear = 'financialYear';
-export const FilterReturnQuarterKey = 'quarter';
-export const FilterGstinNodeKey = 'gstinNodeId';
-export const FilterVoucherDateKey = 'voucherDate';
-export const FilterGlCodeKey = 'glcode';
-
-export const FilterLabels: FilterLabelType = {
-  [FilterCompanyCodeKey]: { label: 'Company code', priority: 1 },
-  [FilterPostingDateKey]: { label: 'Voucher Date Range', priority: 2 },
-  [FilterGstinNodeKey]: { label: 'PAN number', priority: 1 },
-  [FilterReturnPeriodKey]: { label: 'Return period', priority: 2 },
-  [FilterVoucherDateKey]: { label: 'Voucher Date Range', priority: 3 },
-};
+import { FilterGlCodeKey, FilterGstinNodeKey, FilterLabels } from '../../commonConfig/constants';
 
 export const getGlVsSrRunReconConfig = (
   listOfBusinessOptions?: Record<string, dropdownOptionType>,

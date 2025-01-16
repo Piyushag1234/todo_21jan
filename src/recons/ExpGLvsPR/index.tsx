@@ -24,13 +24,9 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 
 // config
-import {
-  FilterGstinNodeKey,
-  getExpGlVsPrRunReconConfig,
-  getExpGlVsPrSections,
-  ReconHeading,
-} from '../config/ExpGLvsPR';
+import { getExpGlVsPrRunReconConfig, getExpGlVsPrSections, ReconHeading } from '../config/ExpGLvsPR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 
 const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {

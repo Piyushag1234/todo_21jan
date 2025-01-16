@@ -16,7 +16,12 @@ import {
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 
 // custom renderers
-import { DATA_BROWSER_PRODUCT, DATA_BROWSER_TENANT } from '../../constants';
+import {
+  DATA_BROWSER_PRODUCT,
+  DATA_BROWSER_TENANT,
+  DocumentLevelTabs,
+  GL_RECON_DOWNLOAD_CONFIG,
+} from '../../constants';
 
 import { ModalProps, ReconRequestDtoMatchTypeEnum, ReconSection, ReconStatus } from '@cleartax/clear-recon-ui-core';
 import { createReconSections } from '../../utils/reconSectionsUtil';
@@ -95,56 +100,7 @@ export const RevGlVsSrReconStatusList: ReconStatus[] = [
   },
 ];
 
-export const REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
-      product: 'DATA_BROWSER',
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
-      product: 'DATA_BROWSER',
-    },
-  },
-};
-
-export enum DocumentLevelTabs {
-  PURCHASE = 'Purchase',
-  GENERALLEDGER = 'General Ledger',
-  SALES = 'Sales',
-  REVENUE = 'Revenue',
-  EXPENSE = 'Expense',
-  TDSGL = 'TDS Gl',
-  TDSPAYABLEDEDUCTIONS = 'TDS Payable Deductions',
-}
-
-export enum DocumentLevelDataKeys {
-  PURCHASE = 'PR',
-  GENERALLEDGER = 'GL',
-  SALES = 'SR',
-  TDSPAYABLEDEDUCTIONS = 'TDSPAYABLEDEDUCTIONS',
-}
-
-export const GL_RECON_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
-      product: 'DATA_BROWSER',
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
-      product: 'DATA_BROWSER',
-    },
-  },
-};
+export const REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG = GL_RECON_DOWNLOAD_CONFIG;
 
 export const getDocumentViewModalProps = ({
   typedSection,

@@ -24,7 +24,8 @@ import {
   useRunRecon,
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
-import { FilterGstinNodeKey, getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
+import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {

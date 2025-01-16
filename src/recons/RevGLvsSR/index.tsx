@@ -24,13 +24,9 @@ import {
   withReconciliation,
   ReconSection,
 } from '@cleartax/clear-recon-ui-core';
-import {
-  FilterGstinNodeKey,
-  getRevGlVsSrRunReconConfig,
-  getRevGlVsSrSections,
-  ReconHeading,
-} from '../config/RevGLvsSR';
+import { getRevGlVsSrRunReconConfig, getRevGlVsSrSections, ReconHeading } from '../config/RevGLvsSR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 
 const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
   const {

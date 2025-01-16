@@ -14,15 +14,14 @@ import {
   ReconConfigProps,
 } from '@cleartax/clear-recon-ui-core';
 import { getSelectedPan } from '../../utils/reconFilterUtils';
-
-export const FilterCompanyCodeKey = 'companycode';
-export const FilterPostingDateKey = 'postingdate';
-export const FilterReturnPeriodKey = 'returnPeriod';
-export const FilterReturnFinancialYear = 'financialYear';
-export const FilterReturnQuarterKey = 'quarterFyKey';
-export const FilterGstinNodeKey = 'gstinNodeId';
-export const FilterVoucherDateKey = 'voucherDate';
-export const FilterGlCodeKey = 'glcode';
+import {
+  FilterCompanyCodeKey,
+  FilterPostingDateKey,
+  FilterGstinNodeKey,
+  FilterVoucherDateKey,
+  FilterReturnQuarterKey,
+  FilterGlCodeKey,
+} from '../../commonConfig/constants';
 
 export const FilterLabels: FilterLabelType = {
   [FilterCompanyCodeKey]: { label: 'Company code', priority: 1 },
