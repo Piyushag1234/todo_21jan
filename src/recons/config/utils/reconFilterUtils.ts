@@ -77,9 +77,9 @@ const mapToDataBrowserFilters = (filters: FilterMetaData[]): any[] => {
     } else if (filter.filterType === 'DATE_RANGE') {
       return [
         filter.filterValueStart &&
-          createFilter(filterKey, 'TIMESTAMP', 'GTE', moment(filter.filterValueStart).format(DATE_FORMAT)),
+          createFilter(filterKey, 'DATE', 'GTE', moment(filter.filterValueStart).format(DATE_FORMAT)),
         filter.filterValueEnd &&
-          createFilter(filterKey, 'TIMESTAMP', 'LTE', moment(filter.filterValueEnd).format(DATE_FORMAT)),
+          createFilter(filterKey, 'DATE', 'LTE', moment(filter.filterValueEnd).format(DATE_FORMAT)),
       ].filter(Boolean);
     } else if (filter.filterType === 'RETURN_PERIOD_RANGE') {
       return [

@@ -43,12 +43,22 @@ import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 
+// feature flags
+import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
+import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
+import { FEATURE_FLAGS } from 'shared/constants/featureFlags';
+
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
     const [openTotalDoc, setOpenTotalDoc] = useState<unknown>();
     const [documentData, setDocumentData] = useState<unknown>();
     const [tabIndex, setTabIndex] = useState<number>(0);
     const { route, query } = useQueryManager();
+
+    const {
+      featureFlagsState: { featureFlags },
+    } = useFeatureFlagsState();
+    const isPurchaseTrinoEnabled = !!isFeatureAllowed(featureFlags, FEATURE_FLAGS.GL_PURCHASE_TRINO_ENABLED);
 
     const { taskId: currentMatchingTaskId = '' } = useMemo(
       () => reconViewsConfigs?.getCurrentMatchingResponse()?.payload || {},
@@ -228,6 +238,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
           handleCloseDocData,
           typedReconType,
           reconViewsConfigs,
+          isPurchaseTrinoEnabled,
         }),
       [
         typedSection,
@@ -237,6 +248,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         handleCloseDocData,
         typedReconType,
         reconViewsConfigs,
+        isPurchaseTrinoEnabled,
       ],
     );
 

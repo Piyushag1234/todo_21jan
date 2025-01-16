@@ -129,6 +129,7 @@ export const getDocumentViewModalProps = ({
   handleCloseDocData,
   typedReconType,
   reconViewsConfigs,
+  isPurchaseTrinoEnabled,
 }: DocumentViewModalPropsParams): ModalProps => {
   const generateTabConfig = ({
     title,
@@ -163,7 +164,7 @@ export const getDocumentViewModalProps = ({
   const tabConfig = [
     generateTabConfig({
       title: DocumentLevelTabs.PURCHASE,
-      dataType: DocumentLevelKeys.PURCHASE_LINE,
+      dataType: isPurchaseTrinoEnabled ? DocumentLevelKeys.PURCHASE_LINE_TRINO : DocumentLevelKeys.PURCHASE_LINE,
       idempotentKey: DocumentLevelKeys.PURCHASE_LINE,
       preFilter:
         typedSection === SectionType.document

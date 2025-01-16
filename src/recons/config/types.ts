@@ -19,6 +19,8 @@ export enum DocumentLevelKeys {
   GL = 'GL',
   SALES_LINE = 'SALES_LINE',
   REV_GL_VS_SR_RECON_GL = 'REV_GL_VS_SR_RECON_GL',
+  PURCHASE_LINE_TRINO = 'PURCHASE_LINE_TRINO',
+  SALES_LINE_TRINO = 'SALES_LINE_TRINO',
 }
 
 export enum SectionType {
@@ -34,4 +36,6 @@ export interface DocumentViewModalPropsParams {
   handleCloseDocData: () => void;
   typedReconType: ReconRequestDtoMatchTypeEnum | undefined;
   reconViewsConfigs: useReconViewsProps;
+  isSalesTrinoEnabled?: boolean;
+  isPurchaseTrinoEnabled?: boolean;
 }
