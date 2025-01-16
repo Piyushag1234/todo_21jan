@@ -202,7 +202,7 @@ export const getDocumentViewModalProps = ({
     generateTabConfig({
       title: DocumentLevelTabs.GENERALLEDGER,
       dataType: DocumentLevelKeys.GL,
-      idempotentKey: DocumentLevelKeys.GL,
+      idempotentKey: DocumentLevelKeys.REV_GL_VS_SR_RECON_GL,
       preFilter:
         typedSection === SectionType.document
           ? generateGLVoucherFilters(documentData, reconViewsConfigs?.getCurrentMatchingResponse()?.payload)

@@ -18,6 +18,7 @@ export enum DocumentLevelKeys {
   PURCHASE_LINE = 'PURCHASE_LINE',
   GL = 'GL',
   SALES_LINE = 'SALES_LINE',
+  REV_GL_VS_SR_RECON_GL = 'REV_GL_VS_SR_RECON_GL',
 }
 
 export enum SectionType {
