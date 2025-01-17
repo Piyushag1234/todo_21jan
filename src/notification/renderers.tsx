@@ -13,6 +13,7 @@ import { Action } from './Action';
 import { hasAction, title } from './constants';
 import * as NotificationStyles from './Notification.module.scss';
 import { getNotificationTypeByActivityStatus } from './utils';
+import { getMatchingNotificationConfig } from './MatchingNotification';
 
 // import { Tenant } from 'types/appTypes';
 const getAction = (message: MessageParams<NotificationPayload>) => {
@@ -135,6 +136,8 @@ export const getNotificationConfigs = (
     case EventTypes.DATA_OVERVIEW_REPORT_DOWNLOAD:
     case EventTypes.REPORT_DOWNLOAD:
     case EventTypes.DISCARD_RECORDS_COMPLETED:
+    case EventTypes.MATCHING:
+      return getMatchingNotificationConfig(message);
     case EventTypes.RECOVER_DOCS_COMPLETED:
       return {
         headingIcon: getHeadingIcon(message),
