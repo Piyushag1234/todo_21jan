@@ -25,6 +25,7 @@ import ExpGLvsPR from '@/recons/ExpGLvsPR';
 import GLvsPR from '@/recons/GLvsPR';
 import GLvsTDP from '@/recons/GLvsTDP';
 import RevGLvsSR from '@/recons/RevGLvsSR';
+import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -39,6 +40,9 @@ const GLReconRoutes: React.FC = () => {
     homeRoute: '/gl-stream',
     matchType: query.reconType as CurrentMatchingInfoMatchTypeEnum,
     axiosInstance: AxiosInstance,
+    apiCallbacks: {
+      matchingTriggerFailure: useTriggerMatchingFailure(),
+    },
   };
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
