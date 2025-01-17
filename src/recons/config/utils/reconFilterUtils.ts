@@ -138,8 +138,8 @@ export const generateGLVoucherFilters = (rowData: any, matchingInfo?: CurrentMat
 
   return [
     createFilter('accountingdocumentnumber', 'STRING', 'IN', documentNumber),
-    createFilter('companyCode', 'STRING', 'IN', companyCodes),
-    createFilter('fiscalYear', 'STRING', 'EQ', fiscalYear),
+    createFilter('companycode', 'STRING', 'IN', companyCodes),
+    createFilter('fiscalyear', 'STRING', 'EQ', fiscalYear),
   ];
 };
 

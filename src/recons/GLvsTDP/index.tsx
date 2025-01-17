@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 
 // types
-import { DrawerStates, useNotification } from '@cleartax/mint';
+import { DrawerStates } from '@cleartax/mint';
 import { EventTypes } from 'notification/types';
 
 // components
@@ -26,6 +26,7 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { useNotification } from '@cleartax/mtsg-ui';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -37,7 +38,7 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
 
   // For handing recon notifications
   useReconNotifications(
-    (currentMatchingInfo as CurrentMatchingInfoResponse) || {},
+    currentMatchingInfo as CurrentMatchingInfoResponse,
     [
       {
         eventType: EventTypes.MATCHING,
