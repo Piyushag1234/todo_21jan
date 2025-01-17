@@ -20,15 +20,24 @@ import {
   ImportViaExcel,
   CurrentMatchingInfoNodeTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
+import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
+import { GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
 
 const ImportGL: React.FC<UseRunReconReturnType> = ({
   configState,
-  reconProps: { orgId = '', reconType },
+  reconProps: { orgId = '', reconType, currentMatchingInfo },
   stepCallback,
   stepState,
 }) => {
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { updatedLhsFilters } = configState;
+
+  console.log(currentMatchingInfo?.data?.data?.payload?.taskId, 'data');
+
+  const trackGLReconEvent = useTrackGLReconEvent({
+    reconType: reconType as string,
+    reconId: currentMatchingInfo?.data?.data?.payload?.taskId,
+  });
 
   let headerText;
 
@@ -59,7 +68,8 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
     } else {
       setOpenIngestionDrawer(!openIngestionDrawer);
     }
-  }, [openIngestionDrawer, stepCallback]);
+    trackGLReconEvent(GLReconEventNames.gl_recon_run_recon_import_gl_click, {});
+  }, [openIngestionDrawer, stepCallback, trackGLReconEvent]);
 
   const postingDateRange = (updatedLhsFilters || []).find((v: any) => get(v, 'filterKey') === 'postingdate');
 

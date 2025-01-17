@@ -1,5 +1,5 @@
 import get from 'lodash/get';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState, useEffect } from 'react';
 
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
@@ -43,6 +43,8 @@ import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
 import { FEATURE_FLAGS } from 'shared/constants/featureFlags';
+import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
+import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -60,6 +62,17 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       () => reconViewsConfigs?.getCurrentMatchingResponse()?.payload || {},
       [reconViewsConfigs],
     );
+
+    const reconType = get(query, 'reconType', ReconRequestDtoMatchTypeEnum.IndGlVsTdp);
+
+    const {
+      query: { section },
+    } = useLocationQuery();
+
+    const trackGLReconEvent = useTrackGLReconEvent({
+      reconType: reconType as string,
+      reconId: currentMatchingTaskId,
+    });
 
     const rlsData = useGenerateRlsTokenWrapper(
       {
@@ -84,13 +97,14 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
               id: 'testId',
               onActionClick: (id: string, toggleDropdown: () => void) => {
                 reconViewsConfigs?.toggleDrawer && reconViewsConfigs?.toggleDrawer();
+                trackGLReconEvent(GLReconEventNames.gl_recon_summary_action_run_recon, {});
                 toggleDropdown && toggleDropdown();
               },
             },
           ],
         },
       ] as DataViewerCustomAction[];
-    }, [reconViewsConfigs]);
+    }, [reconViewsConfigs, trackGLReconEvent]);
 
     const handleSummaryCellClick = useCallback(
       (info: unknown, isAction?: boolean, isCell?: boolean) => {
@@ -106,6 +120,12 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
             newpathname: `${props.homeRoute}/reconciliation`,
             query: `reconType=${reconType}&section=${'document'}${actionFilter}`,
           });
+
+          trackGLReconEvent(GLReconEventNames.gl_recon_summary_table_cell_click, {
+            primaryDetailsFieldName: EventPrimaryDetailsFieldName.view_action_matching_status,
+            primaryDetailsFieldValue: matchingStatusCellValue,
+            eventDetails: JSON.stringify(get(info, 'row.original') ?? {}),
+          });
         }
 
         // if (isCell) {
@@ -119,18 +139,26 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         //   }
         // }
       },
-      [props.homeRoute, query, route],
+      [props.homeRoute, query, route, trackGLReconEvent],
     );
 
-    const handleDocCellClick = useCallback((info: any) => {
-      if (get(info, 'getValue')() === null) return;
-      const columnId = get(info, 'column.id');
-      if (columnId === 'document_number_GL') {
-        setDocumentData(get(info, 'row.original')); // TODO: enable once the modal is ready
-      }
-      if (columnId === 'document_number_GL') setTabIndex(1);
-      if (columnId === 'document_number_PR') setTabIndex(0);
-    }, []);
+    const handleDocCellClick = useCallback(
+      (info: any) => {
+        if (get(info, 'getValue')() === null) return;
+        const columnId = get(info, 'column.id');
+        if (columnId === 'document_number_GL') {
+          setDocumentData(get(info, 'row.original')); // TODO: enable once the modal is ready
+        }
+        if (columnId === 'document_number_GL') setTabIndex(1);
+        if (columnId === 'document_number_PR') setTabIndex(0);
+        trackGLReconEvent(GLReconEventNames.gl_recon_document_table_cell_click, {
+          primaryDetailsFieldName: EventPrimaryDetailsFieldName.column_id,
+          primaryDetailsFieldValue: columnId,
+          eventDetails: JSON.stringify(get(info, 'row.original') ?? {}),
+        });
+      },
+      [trackGLReconEvent],
+    );
 
     const handleCloseTotalDoc = useCallback(() => {
       setOpenTotalDoc(undefined);
@@ -142,6 +170,15 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
 
     // Get default section and props for each section from the view configurations
     const { sectionProps, onSectionChange, defaultSection } = reconViewsConfigs.getReconViewConfig();
+
+    useEffect(() => {
+      trackGLReconEvent(
+        section === 'summary'
+          ? GLReconEventNames.gl_recon_summary_view_selected
+          : GLReconEventNames.gl_recon_document_view_selected,
+        {},
+      );
+    }, [onSectionChange, section, trackGLReconEvent]);
 
     // Combine the recon view configurations with other passed props
     const combinedProps = useMemo(() => ({ ...reconViewsConfigs, ...props }), [props, reconViewsConfigs]);
@@ -218,25 +255,11 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       }
     };
 
-    const {
-      query: { section },
-    } = useLocationQuery();
     const typedSection = section as string | string[] | undefined;
     const typedReconType = props.reconType;
 
-    const documentViewModalProps = useMemo(
-      () =>
-        getDocumentViewModalProps({
-          typedSection,
-          openTotalDoc,
-          documentData,
-          handleCloseTotalDoc,
-          handleCloseDocData,
-          typedReconType,
-          reconViewsConfigs,
-          isPurchaseTrinoEnabled,
-        }),
-      [
+    const documentViewModalProps = useMemo(() => {
+      const props = getDocumentViewModalProps({
         typedSection,
         openTotalDoc,
         documentData,
@@ -245,8 +268,31 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         typedReconType,
         reconViewsConfigs,
         isPurchaseTrinoEnabled,
-      ],
-    );
+      });
+
+      // Add the funnel metric tracking logic
+      const eventName =
+        typedSection === 'summary'
+          ? GLReconEventNames.gl_recon_summary_deeplink_modal_selected_tab
+          : GLReconEventNames.gl_recon_document_deeplink_modal_selected_tab;
+
+      trackGLReconEvent(eventName, {
+        primaryDetailsFieldName: EventPrimaryDetailsFieldName.selected_tab,
+        primaryDetailsFieldValue: props?.tabConfig?.[0]?.TabTitle,
+      });
+
+      return props;
+    }, [
+      typedSection,
+      openTotalDoc,
+      documentData,
+      handleCloseTotalDoc,
+      handleCloseDocData,
+      typedReconType,
+      reconViewsConfigs,
+      isPurchaseTrinoEnabled,
+      trackGLReconEvent,
+    ]);
 
     return (
       <>
