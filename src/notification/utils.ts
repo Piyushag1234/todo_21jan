@@ -15,3 +15,16 @@ export const getNotificationTypeByActivityStatus = (type: NotificationType): Not
       return NotificationType.SUCCESS;
   }
 };
+export const tryParseJSON = (jsonString: string): Record<string, any> => {
+  if (jsonString) {
+    try {
+      const o = JSON.parse(jsonString);
+      if (o && typeof o === 'object') {
+        return o;
+      }
+    } catch (e) {
+      console.log({ e });
+    }
+  }
+  return {};
+};
