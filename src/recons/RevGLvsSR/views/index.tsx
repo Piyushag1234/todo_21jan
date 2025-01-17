@@ -159,6 +159,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         customTimeComponent: customReconTimeComponent,
         tableClassName: SummaryStyles['summary-table'],
         downloadConfig: REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG,
+        tableVariant: 'BASE',
         tableConfig: {
           actionConfig: {
             customTableActions: RerunReconDataBrowserAction,
