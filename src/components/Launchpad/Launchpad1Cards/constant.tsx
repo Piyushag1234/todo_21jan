@@ -44,6 +44,13 @@ export enum GL_RECON_TYPES {
   'IND_GL_VS_TDP' = 'IND_GL_VS_TDP',
 }
 
+export const GL_RECON_LABEL_MAP = {
+  [GL_RECON_TYPES.IND_GL_VS_PR]: 'Input Tax GL vs PR',
+  [GL_RECON_TYPES.IND_GL_VS_SR]: 'Output Tax GL vs SR',
+  [GL_RECON_TYPES.IND_REV_GL_VS_SR]: 'Revenue GL vs SR',
+  [GL_RECON_TYPES.IND_EXP_GL_VS_PR]: 'Expense GL vs PR',
+  [GL_RECON_TYPES.IND_GL_VS_TDP]: 'TDS Payable GL vs TDS Deductions',
+};
 export const getLicensingMessage = (cardId: LAUNCHPAD_CARD_IDS): any => {
   let text = null;
   switch (cardId) {
