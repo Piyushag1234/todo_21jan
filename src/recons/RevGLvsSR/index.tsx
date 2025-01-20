@@ -17,17 +17,17 @@ import {
   ReconFilterResponseType,
   ReconProps,
   ReconRequestDtoMatchTypeEnum,
+  ReconSection,
   RunReconDrawer,
   useReconNotifications,
   useReconViews,
   useRunRecon,
   withReconciliation,
-  ReconSection,
 } from '@cleartax/clear-recon-ui-core';
+import { useNotification } from '@cleartax/mtsg-ui';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { getRevGlVsSrRunReconConfig, getRevGlVsSrSections, ReconHeading } from '../config/RevGLvsSR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
-import { FilterGstinNodeKey, getReconHomeRoute } from '../config/commonConfig/constants';
-import { useNotification } from '@cleartax/mtsg-ui';
 
 const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -99,7 +99,7 @@ const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
       toggleDrawer,
       reconType,
       reconHeading: ReconHeading,
-      homeRoute: getReconHomeRoute(reconType),
+      homeRoute: `${props?.homeRoute}/reconciliation`,
     }),
     [currentMatchingInfo, props, reconType, sections, toggleDrawer],
   );

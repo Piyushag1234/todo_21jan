@@ -17,11 +17,7 @@ import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
 import { AxiosInstance } from 'enterprise-shell-remote/AxiosInstance';
-import {
-  CurrentMatchingInfoMatchTypeEnum,
-  ReconModeEnum,
-  ReconRequestDtoMatchTypeEnum,
-} from '@cleartax/clear-recon-ui-core';
+import { CurrentMatchingInfoMatchTypeEnum, ReconModeEnum } from '@cleartax/clear-recon-ui-core';
 
 // GL Recons
 import GLvsSR from '@/recons/GLvsSR';
@@ -29,7 +25,6 @@ import ExpGLvsPR from '@/recons/ExpGLvsPR';
 import GLvsPR from '@/recons/GLvsPR';
 import GLvsTDP from '@/recons/GLvsTDP';
 import RevGLvsSR from '@/recons/RevGLvsSR';
-import { getReconHomeRoute } from '@/recons/config/commonConfig/constants';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -41,7 +36,7 @@ const GLReconRoutes: React.FC = () => {
     allBusinesses: businessDetails as any,
     workspaceId: sessionStorage.getItem('workspaceId') ?? '',
     orgId: sessionStorage.getItem('orgId') ?? '',
-    homeRoute: getReconHomeRoute(query.reconType as ReconRequestDtoMatchTypeEnum),
+    homeRoute: '/gl-stream',
     matchType: query.reconType as CurrentMatchingInfoMatchTypeEnum,
     axiosInstance: AxiosInstance,
   };
