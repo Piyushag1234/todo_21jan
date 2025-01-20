@@ -26,7 +26,7 @@ import {
 // config
 import { getExpGlVsPrRunReconConfig, getExpGlVsPrSections, ReconHeading } from '../config/ExpGLvsPR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { FilterGstinNodeKey, getReconHomeRoute } from '../config/commonConfig/constants';
 import { useNotification } from '@cleartax/mtsg-ui';
 
 const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
@@ -98,7 +98,7 @@ const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
       toggleDrawer,
       reconType,
       reconHeading: ReconHeading,
-      homeRoute: `${props?.homeRoute}/reconciliation`,
+      homeRoute: getReconHomeRoute(reconType),
     }),
     [currentMatchingInfo, props, reconType, sections, toggleDrawer],
   );

@@ -44,7 +44,7 @@ const getMatchingNotificationTitle = (message: MessageParams<NotificationPayload
   const actionStatus = getNotificationTypeByActivityStatus(message?.payload?.activityStatus || '');
   const taskContext = tryParseJSON(message?.payload?.meta?.taskContext);
   const reconType = taskContext.xCleartaxMatchingType as GL_RECON_TYPES;
-  const reconTypeLabel = GL_RECON_LABEL_MAP[reconType];
+  const reconTypeLabel = GL_RECON_LABEL_MAP[reconType] ?? '';
 
   switch (actionStatus) {
     case NotificationType.IN_PROGRESS:

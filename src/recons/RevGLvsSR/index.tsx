@@ -26,7 +26,7 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 import { getRevGlVsSrRunReconConfig, getRevGlVsSrSections, ReconHeading } from '../config/RevGLvsSR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { FilterGstinNodeKey, getReconHomeRoute } from '../config/commonConfig/constants';
 import { useNotification } from '@cleartax/mtsg-ui';
 
 const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
@@ -99,7 +99,7 @@ const RevGLvsSRIntegration: React.FC<ReconProps> = (props) => {
       toggleDrawer,
       reconType,
       reconHeading: ReconHeading,
-      homeRoute: `${props?.homeRoute}/reconciliation`,
+      homeRoute: getReconHomeRoute(reconType),
     }),
     [currentMatchingInfo, props, reconType, sections, toggleDrawer],
   );

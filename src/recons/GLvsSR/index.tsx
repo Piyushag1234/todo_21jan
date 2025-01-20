@@ -27,7 +27,7 @@ import {
 import { getGlVsSrRunReconConfig, getGlVsSrSections, ReconHeading } from '../config/GLvsSR';
 import { DrawerStates } from '@cleartax/mint';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { FilterGstinNodeKey, getReconHomeRoute } from '../config/commonConfig/constants';
 import { useNotification } from '@cleartax/mtsg-ui';
 
 const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
@@ -98,7 +98,7 @@ const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
       toggleDrawer,
       reconType,
       reconHeading: ReconHeading,
-      homeRoute: `${props?.homeRoute}/reconciliation`,
+      homeRoute: getReconHomeRoute(reconType),
     }),
     [currentMatchingInfo, props, reconType, sections, toggleDrawer],
   );

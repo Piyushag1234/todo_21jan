@@ -25,7 +25,7 @@ import {
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
 import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { FilterGstinNodeKey, getReconHomeRoute } from '../config/commonConfig/constants';
 import { useNotification } from '@cleartax/mtsg-ui';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
@@ -97,7 +97,7 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
       toggleDrawer,
       reconType,
       reconHeading: ReconHeading,
-      homeRoute: `${props?.homeRoute}/reconciliation`,
+      homeRoute: getReconHomeRoute(reconType),
     }),
     [currentMatchingInfo, props, reconType, sections, toggleDrawer],
   );
