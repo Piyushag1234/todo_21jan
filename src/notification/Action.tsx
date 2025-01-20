@@ -16,7 +16,7 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
   const type = message?.payload?.activityType || '';
   const status = message?.payload?.activityStatus || '';
   const { handleReportDownload, loading } = ClearDataBrowserUtils?.useDownload?.();
-
+  console.log(loading, 'loading');
   switch (type) {
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
       if (status === NotificationType.SUCCESS) {
