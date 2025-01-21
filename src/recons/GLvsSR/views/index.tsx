@@ -82,6 +82,12 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         xOrganisationId: props.orgId,
       },
       props.axiosInstance,
+      {
+        headers: {
+          'x-recon-mode': 'GL_STREAM',
+          'x-cleartax-product': 'GL_STREAM',
+        },
+      },
     );
 
     // Rerun recon action in the data browser
