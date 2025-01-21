@@ -28,6 +28,7 @@ import { useNotification } from '@cleartax/mtsg-ui';
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { getExpGlVsPrRunReconConfig, getExpGlVsPrSections, ReconHeading } from '../config/ExpGLvsPR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
+import { usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
 
 const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -82,7 +83,7 @@ const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
 
   // Run Recon Headless Hook
   const runRecon = useRunRecon(runReconParams);
-
+  usePostingDateChangeEffect(runRecon);
   const {
     drawer: { toggleDrawer, drawerState },
   } = runRecon;

@@ -4,10 +4,13 @@ import {
   ReconStepConfigType,
   TriggerReconStep,
   useQueryManager,
+  UseRunReconReturnType,
 } from '@cleartax/clear-recon-ui-core';
-import { useState, useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
+
 import ImportGL from '../custom-steps/ImportGL';
 import ImportPRorSR from '../custom-steps/ImportPRorSR';
+import { getReconConfigUpdatedProps } from '../reconUtils/reconConfigUtils';
 
 export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
   const [isGLImported, setGLImported] = useState<boolean>(false);
@@ -30,7 +33,10 @@ export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
 
   const ReconSteps: ReconStepConfigType[] = [
     {
-      Component: ReconConfigStep,
+      Component: (props: UseRunReconReturnType) => {
+        const updatedProps = getReconConfigUpdatedProps(props, isPurchaseType);
+        return <ReconConfigStep {...updatedProps} />;
+      },
       footerButtonText: 'Next: Import General Ledger',
     },
     {
