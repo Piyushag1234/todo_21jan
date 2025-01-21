@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 
 // types
 import { DrawerStates } from '@cleartax/mint';
@@ -25,8 +25,9 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 import { useNotification } from '@cleartax/mtsg-ui';
 import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { FilterGstinNodeKey, FilterPostingDateKey } from '../config/commonConfig/constants';
 import { useGLvsTDPSteps } from './ReconSteps';
+import { getValueFromRunReconConfigState, onPostingDateChange } from '../reconUtils/reconConfigUtils';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -81,6 +82,13 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
 
   // Run Recon Headless Hook
   const runRecon = useRunRecon(runReconParams);
+
+  const postingDate = getValueFromRunReconConfigState(FilterPostingDateKey, 'lhsConfigState', runRecon);
+  useEffect(() => {
+    if (postingDate) {
+      onPostingDateChange(postingDate, runRecon.configState.setRhsConfigState);
+    }
+  }, [postingDate]);
 
   const {
     drawer: { toggleDrawer, drawerState },

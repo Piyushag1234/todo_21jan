@@ -1,0 +1,11 @@
+.error-header {
+  display: flex;
+  align-items: center;
+  .error-icon {
+    margin-right: var(--mint-sys-spacing-s-4);
+   
+  }
+  .sub-heading {
+    color: var(--mint-ref-color-neutral-base-500);
+  }
+}
