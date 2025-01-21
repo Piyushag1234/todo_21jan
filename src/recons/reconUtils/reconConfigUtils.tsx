@@ -1,6 +1,6 @@
 import { UseRunReconReturnType } from '@cleartax/clear-recon-ui-core';
 import { ConfigState } from '@cleartax/clear-recon-ui-core/dist/framework/components/ReconConfig/config/types';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { VoucherDateMismatchHeader } from '@/components/VoucherDateMismatchHeader/VoucherDateMismatchHeader';
 import isEqual from 'lodash/isEqual';
@@ -15,6 +15,16 @@ export const onPostingDateChange = (
 ): void => {
   updatePostingDate({ voucherDate: postingDate } as ConfigState);
 };
+
+export const usePostingDateChangeEffect = (runRecon: UseRunReconReturnType): void => {
+  const postingDate = getValueFromRunReconConfigState(FilterPostingDateKey, 'lhsConfigState', runRecon);
+  useEffect(() => {
+    if (postingDate) {
+      onPostingDateChange(postingDate, runRecon.configState.setRhsConfigState);
+    }
+  }, [postingDate]);
+};
+
 type ConfigStateKey = 'commonConfigState' | 'lhsConfigState' | 'rhsConfigState';
 export const getValueFromRunReconConfigState = (
   key: string,
