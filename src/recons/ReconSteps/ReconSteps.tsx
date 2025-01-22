@@ -34,7 +34,7 @@ export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
   const ReconSteps: ReconStepConfigType[] = [
     {
       Component: (props: UseRunReconReturnType) => {
-        const updatedProps = getReconConfigUpdatedProps(props, isPurchaseType);
+        const updatedProps = getReconConfigUpdatedProps(props);
         return <ReconConfigStep {...updatedProps} />;
       },
       footerButtonText: 'Next: Import General Ledger',

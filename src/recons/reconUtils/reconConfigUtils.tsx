@@ -1,8 +1,8 @@
-import { UseRunReconReturnType } from '@cleartax/clear-recon-ui-core';
+import { ReconRequestDtoMatchTypeEnum, UseRunReconReturnType } from '@cleartax/clear-recon-ui-core';
 import { ConfigState } from '@cleartax/clear-recon-ui-core/dist/framework/components/ReconConfig/config/types';
 import React, { useEffect } from 'react';
 
-import { VoucherDateMismatchHeader } from '@/components/VoucherDateMismatchHeader/VoucherDateMismatchHeader';
+import { Alert } from '@/components/Alert/Alert';
 import isEqual from 'lodash/isEqual';
 import { FilterPostingDateKey, FilterVoucherDateKey } from '../config/commonConfig/constants';
 
@@ -35,26 +35,36 @@ export const getValueFromRunReconConfigState = (
   return value;
 };
 
-export const getReconConfigUpdatedProps = (
-  props: UseRunReconReturnType,
-  isPurchaseType = false,
-): UseRunReconReturnType => {
+export const getReconConfigUpdatedProps = (props: UseRunReconReturnType): UseRunReconReturnType => {
   const updatedProps = { ...props };
   const postingDate = getValueFromRunReconConfigState(FilterPostingDateKey, 'lhsConfigState', props);
   const voucherDate = getValueFromRunReconConfigState(FilterVoucherDateKey, 'rhsConfigState', props);
 
   if (!isEqual(postingDate, voucherDate)) {
+    const reconType = props.reconProps.reconType;
     updatedProps.reconConfig.header = (
       <>
         {updatedProps.reconConfig.header}
-        {
-          <VoucherDateMismatchHeader
-            firstSectionName='GL'
-            secondSectionName={isPurchaseType ? 'Sales/Purchase data' : 'Sales/Purchase data'}
-          />
-        }
+        {<Alert text={getDateMismatchAlertForRecon(reconType)} />}
       </>
     );
   }
   return updatedProps;
+};
+
+const getDateMismatchAlertForRecon = (reconType?: ReconRequestDtoMatchTypeEnum) => {
+  switch (reconType) {
+    case ReconRequestDtoMatchTypeEnum.IndGlVsPr:
+      return 'Different date ranges for GL and Purchase register';
+    case ReconRequestDtoMatchTypeEnum.IndGlVsSr:
+      return 'Different date ranges for GL and Sales register';
+    case ReconRequestDtoMatchTypeEnum.IndRevGlVsSr:
+      return 'Different date ranges for GL and Sales register';
+    case ReconRequestDtoMatchTypeEnum.IndGlVsTdp:
+      return 'Different date ranges for GL and TDS deductions';
+    case ReconRequestDtoMatchTypeEnum.IndExpGlVsPr:
+      return 'Different date ranges for Gl and Purchase register';
+    default:
+      return 'Different date ranges';
+  }
 };
