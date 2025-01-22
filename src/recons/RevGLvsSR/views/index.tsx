@@ -23,7 +23,6 @@ import {
   ReconProps,
   ReconRequestDtoMatchTypeEnum,
   ReconStatusDefinition,
-  useGenerateRlsTokenWrapper,
   useQueryManager,
   useReconViewsProps,
 } from '@cleartax/clear-recon-ui-core';
@@ -38,6 +37,7 @@ import { DataViewerCustomAction, DataViewerProps } from '@/recons/data-viewer/ty
 import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
+import { GenerateRlsData } from '@/recons/constants';
 
 // feature flags
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
@@ -74,21 +74,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       reconId: currentMatchingTaskId,
     });
 
-    const rlsData = useGenerateRlsTokenWrapper(
-      {
-        tableType: new Set(['REV_GL_VS_SR_MATCHING']),
-        xCleartaxTenant: 'GL_STREAM',
-        xMatchingTaskId: currentMatchingTaskId,
-        xOrganisationId: props.orgId,
-      },
-      props.axiosInstance,
-      {
-        headers: {
-          'x-recon-mode': 'GL_STREAM',
-          'x-cleartax-product': 'GL_STREAM',
-        },
-      },
-    );
+    const rlsData = GenerateRlsData('REV_GL_VS_SR_MATCHING', currentMatchingTaskId, props.orgId, props.axiosInstance);
 
     // Rerun recon action in the data browser
     const RerunReconDataBrowserAction = useMemo(() => {
