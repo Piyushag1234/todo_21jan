@@ -45,6 +45,7 @@ import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
 import { FEATURE_FLAGS } from 'shared/constants/featureFlags';
 import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
 import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
+import { FilterConfigDataTypeEnum } from '@/clients/data-browser-api';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -74,7 +75,12 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       reconId: currentMatchingTaskId,
     });
 
-    const rlsData = GenerateRlsData('GL_VS_TDP_MATCHING', currentMatchingTaskId, props.orgId, props.axiosInstance);
+    const rlsData = GenerateRlsData(
+      FilterConfigDataTypeEnum.GlVsTdpMatching,
+      currentMatchingTaskId,
+      props.orgId,
+      props.axiosInstance,
+    );
 
     // Rerun recon action in the data browser
     const RerunReconDataBrowserAction = useMemo(() => {
