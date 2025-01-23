@@ -25,6 +25,7 @@ import {
   useQueryManager,
   useReconViewsProps,
   ReconRequestDtoMatchTypeEnum,
+  useGenerateRlsTokenWrapper,
 } from '@cleartax/clear-recon-ui-core';
 import {
   getDocumentViewModalProps,
@@ -37,7 +38,6 @@ import { DataViewerCustomAction, DataViewerProps } from '@/recons/data-viewer/ty
 import { getDataViewPreFilters } from '@/recons/data-viewer/utils';
 import { DataViewer } from '@/recons/data-viewer';
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
-import { GenerateRlsData } from '@/recons/constants';
 
 // feature flags
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
@@ -46,6 +46,7 @@ import { FEATURE_FLAGS } from 'shared/constants/featureFlags';
 import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
 import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
 import { FilterConfigDataTypeEnum } from '@/clients/data-browser-api';
+import { createGenerateRlsTokenWrapperInput } from '@/recons/constants';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -75,12 +76,14 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       reconId: currentMatchingTaskId,
     });
 
-    const rlsData = GenerateRlsData(
+    const { params, axiosInstance, options } = createGenerateRlsTokenWrapperInput(
       FilterConfigDataTypeEnum.GlVsSrMatching,
       currentMatchingTaskId,
       props.orgId,
       props.axiosInstance,
     );
+
+    const rlsData = useGenerateRlsTokenWrapper(params, axiosInstance, options);
 
     // Rerun recon action in the data browser
     const RerunReconDataBrowserAction = useMemo(() => {

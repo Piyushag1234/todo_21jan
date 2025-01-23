@@ -1,8 +1,12 @@
-import { GenerateRlsTokenResponse, useGenerateRlsTokenWrapper } from '@cleartax/clear-recon-ui-core';
-import { UseQueryResult } from '@tanstack/react-query';
-import { AxiosInstance, AxiosResponse } from 'axios';
+import { FilterConfigTenantEnum } from '@/clients/data-browser-api';
+import { AxiosInstance } from 'axios';
 
-export const GenerateRlsData = (
+export enum RlsTokenHeaderKeys {
+  xReconMode = 'x-recon-mode',
+  xCleartaxProduct = 'x-cleartax-product',
+}
+
+export const createGenerateRlsTokenWrapperInput = (
   tableType:
     | 'GL'
     | 'SALES_LINE'
@@ -29,20 +33,20 @@ export const GenerateRlsData = (
   currentMatchingTaskId: string,
   orgId: string,
   axiosInstance: AxiosInstance,
-): UseQueryResult<AxiosResponse<GenerateRlsTokenResponse>, Error> => {
-  return useGenerateRlsTokenWrapper(
-    {
+) => {
+  return {
+    params: {
       tableType: new Set([tableType]),
-      xCleartaxTenant: 'GL_STREAM',
+      xCleartaxTenant: FilterConfigTenantEnum.GlStream,
       xMatchingTaskId: currentMatchingTaskId,
       xOrganisationId: orgId,
     },
-    axiosInstance,
-    {
+    axiosInstance: axiosInstance,
+    options: {
       headers: {
-        'x-recon-mode': 'GL_STREAM',
-        'x-cleartax-product': 'GL_STREAM',
+        'x-recon-mode': FilterConfigTenantEnum.GlStream,
+        'x-cleartax-product': FilterConfigTenantEnum.GlStream,
       },
     },
-  );
+  };
 };
