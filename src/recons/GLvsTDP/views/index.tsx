@@ -45,6 +45,8 @@ import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
 import { FEATURE_FLAGS } from 'shared/constants/featureFlags';
 import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
 import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
+import { FilterConfigDataTypeEnum } from '@/clients/data-browser-api';
+import { createGenerateRlsTokenWrapperInput } from '@/recons/constants';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -74,15 +76,14 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       reconId: currentMatchingTaskId,
     });
 
-    const rlsData = useGenerateRlsTokenWrapper(
-      {
-        tableType: new Set(['GL_VS_TDP_MATCHING']),
-        xCleartaxTenant: 'GL_STREAM',
-        xMatchingTaskId: currentMatchingTaskId,
-        xOrganisationId: props.orgId,
-      },
+    const { params, axiosInstance, options } = createGenerateRlsTokenWrapperInput(
+      FilterConfigDataTypeEnum.GlVsTdpMatching,
+      currentMatchingTaskId,
+      props.orgId,
       props.axiosInstance,
     );
+
+    const rlsData = useGenerateRlsTokenWrapper(params, axiosInstance, options);
 
     // Rerun recon action in the data browser
     const RerunReconDataBrowserAction = useMemo(() => {
