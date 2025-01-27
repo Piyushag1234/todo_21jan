@@ -1,4 +1,6 @@
-import { FilterLabelType } from '../types';
+import { GL_RECON_TYPES } from '@/components/Launchpad/Launchpad1Cards/constant';
+import { FilterLabelType, SectionType } from '../types';
+import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 
 export const FilterCompanyCodeKey = 'companycode';
 export const FilterPostingDateKey = 'postingdate';
@@ -15,4 +17,9 @@ export const FilterLabels: FilterLabelType = {
   [FilterGstinNodeKey]: { label: 'PAN number', priority: 1 },
   [FilterReturnPeriodKey]: { label: 'Return period', priority: 2 },
   [FilterVoucherDateKey]: { label: 'Voucher Date Range', priority: 3 },
+};
+const RECON_PATH = '/gl-stream/reconciliation';
+
+export const getReconHomeRoute = (reconType: ReconRequestDtoMatchTypeEnum): string => {
+  return `${RECON_PATH}?section=${SectionType.summary}&reconType=${reconType}`;
 };

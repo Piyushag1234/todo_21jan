@@ -8,26 +8,27 @@ import { EventTypes } from 'notification/types';
 import { Views } from './views';
 
 // client
-import { QueryClientProvider } from '@tanstack/react-query';
 import {
   CurrentMatchingInfoResponse,
   queryClient,
-  ReconProps,
-  useReconViews,
-  useRunRecon,
-  ReconRequestDtoMatchTypeEnum,
   ReconFilterResponseType,
+  ReconProps,
+  ReconRequestDtoMatchTypeEnum,
   ReconSection,
   RunReconDrawer,
-  withReconciliation,
   useReconNotifications,
+  useReconViews,
+  useRunRecon,
+  withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
+import { QueryClientProvider } from '@tanstack/react-query';
 
 // config
+import { useNotification } from '@cleartax/mtsg-ui';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { getExpGlVsPrRunReconConfig, getExpGlVsPrSections, ReconHeading } from '../config/ExpGLvsPR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
-import { useNotification } from '@cleartax/mtsg-ui';
+import { usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
 
 const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -82,7 +83,7 @@ const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
 
   // Run Recon Headless Hook
   const runRecon = useRunRecon(runReconParams);
-
+  usePostingDateChangeEffect(runRecon);
   const {
     drawer: { toggleDrawer, drawerState },
   } = runRecon;

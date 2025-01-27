@@ -6,6 +6,7 @@ import { getNotificationTypeByActivityStatus, tryParseJSON } from './utils';
 import { NotificationConfig, NotificationPayload } from './types';
 import { GL_RECON_LABEL_MAP, GL_RECON_TYPES } from '@/components/Launchpad/Launchpad1Cards/constant';
 import { useHistory } from 'react-router-dom';
+import { getReconHomeRoute } from '@/recons/config/commonConfig/constants';
 
 export const getMatchingNotificationConfig = (message: MessageParams<NotificationPayload>): NotificationConfig => {
   const actionStatus = message?.payload?.activityStatus || '';
@@ -35,7 +36,9 @@ const ViewReconNoticiationAction: React.FC<{ message: MessageParams<Notification
   const actionStatus = message?.payload?.activityStatus || '';
   if (actionStatus !== NotificationType.SUCCESS) return null;
   const { path, appliedDocumentViewMatchingFilters, ...rest } = tryParseJSON(message?.payload?.meta?.taskContext);
-  const reconPath = `${path}&reconContext=${stringToBase64(JSON.stringify(rest))}`;
+  const reconType = rest.xCleartaxMatchingType as GL_RECON_TYPES;
+  const reconHomeRoute = getReconHomeRoute(reconType as any);
+  const reconPath = `${reconHomeRoute}&reconContext=${stringToBase64(JSON.stringify(rest))}`;
 
   return <Button variant='text' text='View Result' onClick={() => history.push(reconPath)} color='primary' />;
 };
@@ -44,7 +47,7 @@ const getMatchingNotificationTitle = (message: MessageParams<NotificationPayload
   const actionStatus = getNotificationTypeByActivityStatus(message?.payload?.activityStatus || '');
   const taskContext = tryParseJSON(message?.payload?.meta?.taskContext);
   const reconType = taskContext.xCleartaxMatchingType as GL_RECON_TYPES;
-  const reconTypeLabel = GL_RECON_LABEL_MAP[reconType];
+  const reconTypeLabel = GL_RECON_LABEL_MAP[reconType] ?? '';
 
   switch (actionStatus) {
     case NotificationType.IN_PROGRESS:

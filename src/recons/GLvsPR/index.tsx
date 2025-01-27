@@ -7,7 +7,6 @@ import { EventTypes } from 'notification/types';
 import { Views } from './views';
 
 // client
-import { QueryClientProvider } from '@tanstack/react-query';
 import {
   CurrentMatchingInfoResponse,
   queryClient,
@@ -16,18 +15,20 @@ import {
   ReconRequestDtoMatchTypeEnum,
   ReconSection,
   RunReconDrawer,
+  useReconNotifications,
   useReconViews,
   useRunRecon,
   withReconciliation,
-  useReconNotifications,
 } from '@cleartax/clear-recon-ui-core';
+import { QueryClientProvider } from '@tanstack/react-query';
 
 // config
-import { getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
 import { DrawerStates } from '@cleartax/mint';
-import { useReconSteps } from '../ReconSteps/ReconSteps';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { useNotification } from '@cleartax/mtsg-ui';
+import { useReconSteps } from '../ReconSteps/ReconSteps';
+import { getGlVsPrRunReconConfig, getGlVsPrSections, ReconHeading } from '../config/GLvsPR';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
 
 const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -82,6 +83,7 @@ const GLvsPRIntegration: React.FC<ReconProps> = (props) => {
 
   // Run Recon Headless Hook
   const runRecon = useRunRecon(runReconParams);
+  usePostingDateChangeEffect(runRecon);
 
   const {
     drawer: { toggleDrawer, drawerState },

@@ -32,8 +32,6 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { updatedLhsFilters } = configState;
 
-  console.log(currentMatchingInfo?.data?.data?.payload?.taskId, 'data');
-
   const trackGLReconEvent = useTrackGLReconEvent({
     reconType: reconType as string,
     reconId: currentMatchingInfo?.data?.data?.payload?.taskId,

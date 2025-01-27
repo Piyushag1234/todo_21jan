@@ -1,6 +1,6 @@
 {
   "name": "gl-stream-fe",
-  "version": "0.14.0",
+  "version": "0.20.0",
   "main": "build/cjs/index.js",
   "module": "build/esm/index.js",
   "typings": "build/types/index.d.ts",
@@ -37,7 +37,7 @@
   "dependencies": {
     "@cleartax/analytics-fe": "^0.4.3",
     "@cleartax/clear-fe-util": "^0.5.6",
-    "@cleartax/clear-recon-ui-core": "^0.0.23",
+    "@cleartax/clear-recon-ui-core": "^0.0.26",
     "@cleartax/ct-icons": "^1.5.7",
     "@cleartax/enterprise-shell-configs": "^2.23.7",
     "@cleartax/icons": "^1.23.24",

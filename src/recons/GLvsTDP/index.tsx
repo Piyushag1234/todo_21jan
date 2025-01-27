@@ -10,7 +10,6 @@ import { Views } from './views';
 // client
 import { QueryClientProvider } from '@tanstack/react-query';
 
-import { useGLvsTDPSteps } from './ReconSteps';
 import {
   CurrentMatchingInfoResponse,
   queryClient,
@@ -24,9 +23,11 @@ import {
   useRunRecon,
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
-import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
-import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { useNotification } from '@cleartax/mtsg-ui';
+import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
+import { FilterGstinNodeKey, FilterPostingDateKey } from '../config/commonConfig/constants';
+import { getValueFromRunReconConfigState, usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
+import { useGLvsTDPSteps } from './ReconSteps';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -81,6 +82,8 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
 
   // Run Recon Headless Hook
   const runRecon = useRunRecon(runReconParams);
+
+  usePostingDateChangeEffect(runRecon);
 
   const {
     drawer: { toggleDrawer, drawerState },

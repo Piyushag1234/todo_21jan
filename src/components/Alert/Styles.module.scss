@@ -1,0 +1,19 @@
+.error-header {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  border-radius: var(--mint-sys-spacing-s-3);
+  padding:var(--mint-sys-spacing-s-2) var(--mint-sys-spacing-s-3);
+  background-color: var(--mint-ref-color-yellow-50);
+  .error-icon-container{
+  .error-icon {
+    margin-right: var(--mint-sys-spacing-s-4);
+    color:var(--mint-ref-color-yellow-600);
+  }
+}
+  .sub-heading {
+    color:var(--mint-ref-color-yellow-600);
+    font-weight: 550;
+    display: flex;
+  }
+}

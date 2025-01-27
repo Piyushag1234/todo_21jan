@@ -32,8 +32,6 @@ const DataBrowser = () => {
 
   const baseFilter = useMemo(() => {
     if (pullStatusData?.data) {
-      console.log('here-1');
-
       ClearDataBrowserUtils?.createFilterConfig(pullStatusData?.data);
     }
     return [];
