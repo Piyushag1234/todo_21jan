@@ -1115,10 +1115,10 @@
   dependencies:
     luxon "^3.4.3"
 
-"@cleartax/clear-recon-ui-core@^0.0.28":
-  version "0.0.28"
-  resolved "https://npm.pkg.github.com/download/@cleartax/clear-recon-ui-core/0.0.28/cd87f299332d81c75c5c70f227bea9301b6f5d7c#cd87f299332d81c75c5c70f227bea9301b6f5d7c"
-  integrity sha512-PUg6A3HblNzYbK0/VfZp8vnNUR+4bRlxQSwbQNoy0eW9q5VA2MfzBaBei/yykTyMkhOJutYyTSAfgyivCdESAA==
+"@cleartax/clear-recon-ui-core@^0.0.30":
+  version "0.0.30"
+  resolved "https://npm.pkg.github.com/download/@cleartax/clear-recon-ui-core/0.0.30/ebf8f79bba9d023f4828bad4bf156f7e100a1fc4#ebf8f79bba9d023f4828bad4bf156f7e100a1fc4"
+  integrity sha512-zfqJNHmCgt4X2ZdDxpmv9udL9EqiM7UpZhC8tY2U7VJk/PeXRA34Ygxo4PElZ4c07HEtHDTuQh8Jd7NwHbm8FQ==
   dependencies:
     "@cleartax/icons" "^1.23.39"
     "@cleartax/mint" "^2.43.7"
