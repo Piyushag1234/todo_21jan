@@ -16,7 +16,7 @@ import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/fe
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
-import { AxiosInstance } from 'enterprise-shell-remote/AxiosInstance';
+import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { CurrentMatchingInfoMatchTypeEnum, ReconModeEnum } from '@cleartax/clear-recon-ui-core';
 
 // GL Recons

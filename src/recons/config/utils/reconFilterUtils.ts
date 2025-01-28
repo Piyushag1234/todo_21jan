@@ -13,6 +13,7 @@ const DATE_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
 const FilterKeys = {
   NODE_ID: 'gstin_node_id',
   SOURCE_SYSTEM: 'sourcesystem',
+  STATUS: 'status',
 };
 
 const CompositeKeys = {
@@ -113,10 +114,18 @@ export const generateDocumentFilters = (
   matchingInfo?: CurrentMatchingInfo,
 ): any[] => {
   const compositeKey = getCompositeKeyByReconType(reconType);
-  return [
+  const documentFilters = [
     ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
     ...generateSummaryFilters(rowData, matchingInfo),
   ];
+  if ([ReconRequestDtoMatchTypeEnum.IndGlVsSr, ReconRequestDtoMatchTypeEnum.IndRevGlVsSr].includes(reconType)) {
+    return [...documentFilters, ...generateStatusCancelledFilters()];
+  }
+  return documentFilters;
+};
+
+const generateStatusCancelledFilters = () => {
+  return [createFilter(FilterKeys.STATUS, 'STRING', 'NE', 'CANCELLED')];
 };
 
 const generateSummaryFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
