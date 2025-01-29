@@ -25,7 +25,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   const [refreshData, setRefreshData] = useState(false);
   const {
     actions: { getFeatureFlagsResponse },
-    models: models,
   } = useFeatureFlags({
     featureIds: [GL_STREAM_LICENSING_ENABLED, GL_SALES_TRINO_ENABLED, GL_PURCHASE_TRINO_ENABLED, HIDE_ONBOARDING_MODAL],
   });
