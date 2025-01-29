@@ -13,12 +13,7 @@ import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import OnboardingModal from 'components/Onboarding/OnboardingModal';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
-import {
-  GL_STREAM_BUSINESS_SELECTION,
-  GL_STREAM_LICENSING_ENABLED,
-  HIDE_ONBOARDING_MODAL,
-  useIsFeatureFlagEnabled,
-} from 'utils/featureFlags';
+import { GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, useIsFeatureFlagEnabled } from 'utils/featureFlags';
 import { DataViewerViews } from './constant';
 import Launchpad1Cards from './Launchpad1Cards';
 import { getGlDataBrowserViewFromLaunchPadCardId, getReconTypeFromLaunchPadCardId } from './Launchpad1Cards/utils';
@@ -47,7 +42,7 @@ const HomePage = () => {
   }, []);
 
   const isGlStreamBusinessSelectionEnabled = useIsFeatureFlagEnabled(GL_STREAM_BUSINESS_SELECTION);
-  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+
   const isHideOnboardingModalEnabled = useIsFeatureFlagEnabled(HIDE_ONBOARDING_MODAL);
   const history = useHistory();
   const onGlReconCardClick = useCallback(
@@ -100,17 +95,15 @@ const HomePage = () => {
             </Text>
           </div>
           <Unless condition={isHideOnboardingModalEnabled}>
-            <OnboardingModal isGlStreamLicensingEnabled={isGlStreamLicensingEnabled} />
+            <OnboardingModal />
           </Unless>
           <Launchpad1Cards
-            isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='Data Browser'
             layoutSubHeading='Explore and analyze your data'
             cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
             onCardClick={onGlDataBrowserCardClick}
           />
           <Launchpad1Cards
-            isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='GL reconciliations'
             layoutSubHeading='Reconcile your GL and your Registers'
             cardCategory={LaunchPadCardsCategory.GL_RECON}
