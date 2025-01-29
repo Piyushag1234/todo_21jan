@@ -10,6 +10,7 @@ import {
   extractFiltersForSummaryView,
   generateDocumentFilters,
   generateGLVoucherFilters,
+  generateStatusCancelledFilters,
 } from '../../utils/reconFilterUtils';
 
 // components
@@ -211,7 +212,10 @@ export const getDocumentViewModalProps = ({
               typedReconType || ReconRequestDtoMatchTypeEnum.IndGlVsSr,
               reconViewsConfigs?.getCurrentMatchingResponse()?.payload,
             )
-          : extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
+          : [
+              ...extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
+              ...generateStatusCancelledFilters(),
+            ],
     }),
     generateTabConfig({
       title: DocumentLevelTabs.GENERALLEDGER,
