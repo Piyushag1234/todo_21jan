@@ -6,11 +6,11 @@ import { DocumentViewModalPropsParams, DocumentLevelKeys, SectionType } from '..
 
 // utils
 import {
-  addStatusCancelledFiltersForSales,
   extractFiltersForInput,
   extractFiltersForSummaryView,
   generateDocumentFilters,
   generateGLVoucherFilters,
+  generateStatusCancelledFilters,
 } from '../../utils/reconFilterUtils';
 
 // components
@@ -155,9 +155,10 @@ export const getDocumentViewModalProps = ({
               typedReconType || ReconRequestDtoMatchTypeEnum.IndRevGlVsSr,
               reconViewsConfigs?.getCurrentMatchingResponse()?.payload,
             )
-          : addStatusCancelledFiltersForSales(
-              extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
-            ),
+          : [
+              ...extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
+              ...generateStatusCancelledFilters(),
+            ],
     }),
     generateTabConfig({
       title: DocumentLevelTabs.GENERALLEDGER,

@@ -108,10 +108,6 @@ export const extractFiltersForSummaryView = (response?: ResponseCurrentMatchingI
   return mapToDataBrowserFilters(filters ?? []);
 };
 
-export const addStatusCancelledFiltersForSales = (summaryFilters: any[]): any[] => {
-  return [...summaryFilters, ...generateStatusCancelledFilters()];
-};
-
 export const generateDocumentFilters = (
   rowData: any,
   reconType: ReconRequestDtoMatchTypeEnum,
@@ -124,7 +120,7 @@ export const generateDocumentFilters = (
   ];
 };
 
-const generateStatusCancelledFilters = () => {
+export const generateStatusCancelledFilters = () => {
   return [createFilter(FilterKeys.STATUS, 'STRING', 'NE', 'CANCELLED')];
 };
 
