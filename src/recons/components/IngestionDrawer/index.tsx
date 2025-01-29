@@ -52,6 +52,7 @@ const IngestionDrawer: React.FC<IngestionDrawerProps> = ({
   return (
     <IngestionUI
       ingestionMode='START'
+      areDetailsEditable={false}
       tenant={ingestionTenant}
       isWorkflowClosable={true}
       unitOrgId={orgId}
