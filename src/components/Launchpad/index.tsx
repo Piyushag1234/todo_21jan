@@ -1,4 +1,4 @@
-import { If, Text } from '@cleartax/mint';
+import { If, Text, Unless } from '@cleartax/mint';
 import React, { useCallback, useEffect, useState } from 'react';
 import * as Styles from './styles.module.scss';
 
@@ -13,7 +13,12 @@ import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import OnboardingModal from 'components/Onboarding/OnboardingModal';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
-import { GL_STREAM_BUSINESS_SELECTION, GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from 'utils/featureFlags';
+import {
+  GL_STREAM_BUSINESS_SELECTION,
+  GL_STREAM_LICENSING_ENABLED,
+  // HIDE_ONBOARDING_MODAL,
+  useIsFeatureFlagEnabled,
+} from 'utils/featureFlags';
 import { DataViewerViews } from './constant';
 import Launchpad1Cards from './Launchpad1Cards';
 import { getGlDataBrowserViewFromLaunchPadCardId, getReconTypeFromLaunchPadCardId } from './Launchpad1Cards/utils';
@@ -43,6 +48,7 @@ const HomePage = () => {
 
   const isGlStreamBusinessSelectionEnabled = useIsFeatureFlagEnabled(GL_STREAM_BUSINESS_SELECTION);
   const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+  // const isHideOnboardingModalEnabled = useIsFeatureFlagEnabled(HIDE_ONBOARDING_MODAL);
   const history = useHistory();
   const onGlReconCardClick = useCallback(
     (cardId: string) => () => {
@@ -93,7 +99,9 @@ const HomePage = () => {
               Home
             </Text>
           </div>
+          {/* <Unless condition={isHideOnboardingModalEnabled}> */}
           <OnboardingModal isGlStreamLicensingEnabled={isGlStreamLicensingEnabled} />
+          {/* </Unless> */}
           <Launchpad1Cards
             isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='Data Browser'

@@ -6,6 +6,7 @@ export const DATA_BROWSER_MATCH_CASE_BY_DEFAULT = 'DATA_BROWSER_MATCH_CASE_BY_DE
 export const GL_SALES_TRINO_ENABLED = 'GL_SALES_TRINO_ENABLED';
 export const GL_PURCHASE_TRINO_ENABLED = 'GL_PURCHASE_TRINO_ENABLED';
 export const GL_STREAM_LICENSING_ENABLED = 'GL_STREAM_LICENSING_ENABLED';
+// export const HIDE_ONBOARDING_MODAL = 'HIDE_ONBOARDING_MODAL';
 
 export const useIsFeatureFlagEnabled = (featureFlag: string): boolean => {
   const {
