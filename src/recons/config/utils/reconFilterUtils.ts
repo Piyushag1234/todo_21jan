@@ -108,20 +108,20 @@ export const extractFiltersForSummaryView = (response?: ResponseCurrentMatchingI
   return mapToDataBrowserFilters(filters ?? []);
 };
 
+export const addStatusCancelledFiltersForSales = (summaryFilters: any[]): any[] => {
+  return [...summaryFilters, ...generateStatusCancelledFilters()];
+};
+
 export const generateDocumentFilters = (
   rowData: any,
   reconType: ReconRequestDtoMatchTypeEnum,
   matchingInfo?: CurrentMatchingInfo,
 ): any[] => {
   const compositeKey = getCompositeKeyByReconType(reconType);
-  const documentFilters = [
+  return [
     ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
     ...generateSummaryFilters(rowData, matchingInfo),
   ];
-  if ([ReconRequestDtoMatchTypeEnum.IndGlVsSr, ReconRequestDtoMatchTypeEnum.IndRevGlVsSr].includes(reconType)) {
-    return [...documentFilters, ...generateStatusCancelledFilters()];
-  }
-  return documentFilters;
 };
 
 const generateStatusCancelledFilters = () => {
