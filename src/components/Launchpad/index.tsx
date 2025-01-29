@@ -13,7 +13,12 @@ import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import OnboardingModal from 'components/Onboarding/OnboardingModal';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
-import { GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, useIsFeatureFlagEnabled } from 'utils/featureFlags';
+import {
+  GL_STREAM_BUSINESS_SELECTION,
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
+  HIDE_ONBOARDING_MODAL,
+  useIsFeatureFlagEnabled,
+} from 'utils/featureFlags';
 import { DataViewerViews } from './constant';
 import Launchpad1Cards from './Launchpad1Cards';
 import { getGlDataBrowserViewFromLaunchPadCardId, getReconTypeFromLaunchPadCardId } from './Launchpad1Cards/utils';
@@ -35,7 +40,7 @@ const HomePage = () => {
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL],
+    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
   });
   useEffect(() => {
     getFeatureFlagsResponse?.();

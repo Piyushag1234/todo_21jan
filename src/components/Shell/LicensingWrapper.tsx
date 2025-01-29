@@ -9,7 +9,11 @@ import {
 } from '../Launchpad/Launchpad1Cards/utils';
 import { GL_RECON_TYPES } from '../Launchpad/Launchpad1Cards/constant';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { HIDE_ONBOARDING_MODAL, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
+import {
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
+  HIDE_ONBOARDING_MODAL,
+  useIsFeatureFlagEnabled,
+} from '@/utils/featureFlags';
 
 export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ children }) => {
   const location = useLocation();
@@ -19,7 +23,7 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
   } = useFeatureFlags({
-    featureIds: [HIDE_ONBOARDING_MODAL],
+    featureIds: [HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
   });
 
   useEffect(() => {

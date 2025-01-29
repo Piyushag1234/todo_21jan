@@ -11,6 +11,7 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
 } from '@/utils/featureFlags';
@@ -25,7 +26,12 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_SALES_TRINO_ENABLED, GL_PURCHASE_TRINO_ENABLED, HIDE_ONBOARDING_MODAL],
+    featureIds: [
+      GL_SALES_TRINO_ENABLED,
+      GL_PURCHASE_TRINO_ENABLED,
+      HIDE_ONBOARDING_MODAL,
+      GL_STREAM_INGESTION_LICENSE_ENABLED,
+    ],
   });
 
   useEffect(() => {

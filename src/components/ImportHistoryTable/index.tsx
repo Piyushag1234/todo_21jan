@@ -7,12 +7,14 @@ import { getOrgIdFromStorage } from 'utils/common';
 import { IMPORT_HISTORY_MODE, IMPORT_HISTORY_TYPE } from './constant';
 
 import * as ImportHistoryTableStyles from './ImportHistoryTable.module.scss';
+import { useIsFeatureFlagEnabled, GL_STREAM_INGESTION_LICENSE_ENABLED } from '@/utils/featureFlags';
+import { DATA_BROWSER_PRODUCT } from '@/recons/config/constants';
 
 const IngestionUIImportHistory = React.lazy(() => import('ingestion-ui-remote/IngestionUIImportHistory'));
 
 const ImportHistoryTable = () => {
   const orgId = useMemo(() => getOrgIdFromStorage(), []);
-
+  const isGlStreamIngestionLicenseEnabled = useIsFeatureFlagEnabled(GL_STREAM_INGESTION_LICENSE_ENABLED);
   return (
     <div className={ImportHistoryTableStyles['import-history-container']}>
       <div className={ImportHistoryTableStyles['import-history-header']}>
@@ -32,7 +34,7 @@ const ImportHistoryTable = () => {
               nodeId={getOrgIdFromStorage()}
               axiosOverrideInstance={AxiosInstance}
               nodeType={NODE_TYPE.ORGANISATION}
-              xAuthzCTProduct={PRODUCT_NAME.GST}
+              xAuthzCTProduct={isGlStreamIngestionLicenseEnabled ? DATA_BROWSER_PRODUCT.GL_STREAM : PRODUCT_NAME.GST}
               tenants={TENANT.GENERALLEDGER}
               productTenant={PRODUCT_NAME.GST}
               mode={IMPORT_HISTORY_MODE}
