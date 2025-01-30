@@ -19,15 +19,24 @@ import {
   ImportViaExcel,
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
+import { INGESTION_EXIT_ACTION } from '@/recons/components/IngestionDrawer/constants';
 
 const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
   configState: { updatedRhsFilters },
   reconProps,
   stepCallback,
   stepState,
+  steps,
 }) => {
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { orgId, externalNodeId, externalNodeType, product, matchType } = reconProps;
+
+  const handleIngestionStatusSuccess = useCallback(
+    (status: INGESTION_EXIT_ACTION) => {
+      if (status === INGESTION_EXIT_ACTION.SUCCESS) steps.gotoNextStep();
+    },
+    [steps],
+  );
 
   const onImportClick = useCallback(() => {
     if (stepCallback) {
@@ -87,6 +96,7 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
           externalNodeType={externalNodeType}
           product={product}
           multiGstin={true}
+          onIngestionStatusSuccess={handleIngestionStatusSuccess}
         />
       </If>
     </>

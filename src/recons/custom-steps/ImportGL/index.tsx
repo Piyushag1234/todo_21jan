@@ -22,12 +22,14 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
 import { GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
+import { INGESTION_EXIT_ACTION } from '@/recons/components/IngestionDrawer/constants';
 
 const ImportGL: React.FC<UseRunReconReturnType> = ({
   configState,
   reconProps: { orgId = '', reconType, currentMatchingInfo },
   stepCallback,
   stepState,
+  steps,
 }) => {
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { updatedLhsFilters } = configState;
@@ -59,6 +61,13 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
       headerText = 'Update GL';
       break;
   }
+
+  const handleIngestionStatusSuccess = useCallback(
+    (status: INGESTION_EXIT_ACTION) => {
+      if (status === INGESTION_EXIT_ACTION.SUCCESS) steps.gotoNextStep();
+    },
+    [steps],
+  );
 
   const onImportClick = useCallback(() => {
     if (stepCallback) {
@@ -113,6 +122,7 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
           orgId={orgId}
           externalNodeId={orgId}
           externalNodeType={CurrentMatchingInfoNodeTypeEnum.Organisation}
+          onIngestionStatusSuccess={handleIngestionStatusSuccess}
         />
       </If>
     </>
