@@ -12,6 +12,7 @@ import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
   GL_STREAM_LICENSING_ENABLED,
+  HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
@@ -24,9 +25,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   const [refreshData, setRefreshData] = useState(false);
   const {
     actions: { getFeatureFlagsResponse },
-    models: models,
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_LICENSING_ENABLED, GL_SALES_TRINO_ENABLED, GL_PURCHASE_TRINO_ENABLED],
+    featureIds: [GL_STREAM_LICENSING_ENABLED, GL_SALES_TRINO_ENABLED, GL_PURCHASE_TRINO_ENABLED, HIDE_ONBOARDING_MODAL],
   });
 
   useEffect(() => {

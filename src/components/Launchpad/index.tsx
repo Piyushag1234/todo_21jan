@@ -40,7 +40,7 @@ const HomePage = () => {
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_BUSINESS_SELECTION],
+    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL],
   });
   useEffect(() => {
     getFeatureFlagsResponse?.();

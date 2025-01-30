@@ -12,7 +12,7 @@ import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { GL_STREAM_LICENSING_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
+import { GL_STREAM_LICENSING_ENABLED, HIDE_ONBOARDING_MODAL, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
@@ -74,7 +74,7 @@ const Shell: React.FC = () => {
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_LICENSING_ENABLED],
+    featureIds: [GL_STREAM_LICENSING_ENABLED, HIDE_ONBOARDING_MODAL],
   });
 
   useEffect(() => {

@@ -114,17 +114,13 @@ export const generateDocumentFilters = (
   matchingInfo?: CurrentMatchingInfo,
 ): any[] => {
   const compositeKey = getCompositeKeyByReconType(reconType);
-  const documentFilters = [
+  return [
     ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
     ...generateSummaryFilters(rowData, matchingInfo),
   ];
-  if ([ReconRequestDtoMatchTypeEnum.IndGlVsSr, ReconRequestDtoMatchTypeEnum.IndRevGlVsSr].includes(reconType)) {
-    return [...documentFilters, ...generateStatusCancelledFilters()];
-  }
-  return documentFilters;
 };
 
-const generateStatusCancelledFilters = () => {
+export const generateStatusCancelledFilters = () => {
   return [createFilter(FilterKeys.STATUS, 'STRING', 'NE', 'CANCELLED')];
 };
 

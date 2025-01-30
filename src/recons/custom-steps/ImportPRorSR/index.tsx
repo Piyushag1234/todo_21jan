@@ -95,6 +95,7 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
           externalNodeId={externalNodeId}
           externalNodeType={externalNodeType}
           product={product}
+          multiGstin={true}
           onIngestionStatusSuccess={handleIngestionStatusSuccess}
         />
       </If>
