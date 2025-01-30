@@ -31,6 +31,9 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { orgId, externalNodeId, externalNodeType, product, matchType } = reconProps;
 
+  const returnPeriodStart = updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueStart || '';
+  const returnPeriodEnd = updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueEnd || '';
+
   const handleIngestionStatusSuccess = useCallback(
     (status: INGESTION_EXIT_ACTION) => {
       if (status === INGESTION_EXIT_ACTION.SUCCESS) steps.gotoNextStep();
@@ -69,15 +72,7 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
               Return Period
             </Text>
             <Text size='xsmall'>
-              {convertDateString(
-                updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueStart || '',
-                'MMYYYY',
-              )}{' '}
-              &rarr;{' '}
-              {convertDateString(
-                updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueEnd || '',
-                'MMYYYY',
-              )}
+              {convertDateString(returnPeriodStart, 'MMYYYY')} &rarr; {convertDateString(returnPeriodEnd, 'MMYYYY')}
             </Text>
           </Stack>
         </Grid>
@@ -97,6 +92,8 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
           product={product}
           multiGstin={true}
           onIngestionStatusSuccess={handleIngestionStatusSuccess}
+          returnPeriodStart={returnPeriodStart}
+          returnPeriodEnd={returnPeriodEnd}
         />
       </If>
     </>
