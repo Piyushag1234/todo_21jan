@@ -22,6 +22,8 @@ const IngestionDrawer: React.FC<
   product,
   multiGstin,
   ingestionAxiosHeader,
+  returnPeriodStart,
+  returnPeriodEnd,
   onIngestionStatusSuccess,
 }) => {
   const handleIngestionClose = useCallback(
@@ -69,6 +71,8 @@ const IngestionDrawer: React.FC<
       nodeId={externalNodeId}
       nodeType={externalNodeType}
       multiGstin={multiGstin}
+      returnPeriodStart={returnPeriodStart}
+      returnPeriodEnd={returnPeriodEnd}
     />
   );
 };

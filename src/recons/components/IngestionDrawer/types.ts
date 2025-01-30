@@ -10,4 +10,6 @@ export interface IngestionDrawerProps {
   product?: string;
   multiGstin?: boolean;
   ingestionAxiosHeader?: { [key: string]: string | undefined };
+  returnPeriodStart?: string;
+  returnPeriodEnd?: string;
 }
