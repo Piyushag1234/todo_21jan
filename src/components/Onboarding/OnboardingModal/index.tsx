@@ -1,8 +1,8 @@
+import { Product } from '@/components/DataBrowser/types';
 import { LaunchPadCardsCategory, useGetLaunchPad1Cards } from '@/queries/launchPadController';
 import { Button, If, Image, Modal, Text } from '@cleartax/mint';
 import { useToast } from '@cleartax/mtsg-ui';
 import { CreateDefaultSchemaForOrgRequestTemplateTypeEnum } from 'clients/ingestion-config-service';
-import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import { getErrorToastConfig } from 'config/notificationConfig';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import React, { useMemo } from 'react';
@@ -13,23 +13,17 @@ import {
 } from '../Queries/public-schema-details-controller-web-mvc-controller';
 import * as OnboardingModalStyles from './OnboardingModal.module.scss';
 import { getModalContent } from './utils';
-import { Product } from '@/components/DataBrowser/types';
-const OnboardingModal: React.FC<{ isGlStreamLicensingEnabled: boolean }> = ({ isGlStreamLicensingEnabled }) => {
+const OnboardingModal = () => {
   const { Toast } = useToast();
-  const { data: launchpadCards } = useGetLaunchPad1Cards(
-    isGlStreamLicensingEnabled ? LaunchPadCardsCategory.GL_DATA_BROWSER : undefined,
-  );
+  const { data: launchpadCards } = useGetLaunchPad1Cards(LaunchPadCardsCategory.GL_DATA_BROWSER);
   const isAccessibleThroughLicense = useMemo(() => {
-    if (!isGlStreamLicensingEnabled) {
-      return true;
-    }
     let isLicenseAvailable = false;
     if (launchpadCards?.data) {
       isLicenseAvailable =
         launchpadCards?.data?.cards?.some((cardDetail) => cardDetail?.isAccessibleThroughLicense) ?? false;
     }
     return isLicenseAvailable;
-  }, [launchpadCards, isGlStreamLicensingEnabled]);
+  }, [launchpadCards]);
   const {
     data: checkSchemaCreatedResponse,
     isLoading: fetchingUserOnboardingStatus,
@@ -37,7 +31,7 @@ const OnboardingModal: React.FC<{ isGlStreamLicensingEnabled: boolean }> = ({ is
   } = useGetCheckSchemaCreated(
     getWorkspaceIdFromStorage(),
     getOrgIdFromStorage(),
-    isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST',
+    Product.GL_STREAM,
     'GENERAL_LEDGER',
     true,
   );

@@ -11,7 +11,7 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
-  GL_STREAM_LICENSING_ENABLED,
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
 } from '@/utils/featureFlags';
@@ -26,13 +26,18 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_LICENSING_ENABLED, GL_SALES_TRINO_ENABLED, GL_PURCHASE_TRINO_ENABLED, HIDE_ONBOARDING_MODAL],
+    featureIds: [
+      GL_SALES_TRINO_ENABLED,
+      GL_PURCHASE_TRINO_ENABLED,
+      HIDE_ONBOARDING_MODAL,
+      GL_STREAM_INGESTION_LICENSE_ENABLED,
+    ],
   });
 
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
-  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+
   const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
   const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
   useEffect(() => {
@@ -56,7 +61,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
     getWorkspaceIdFromStorage(),
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
-    Boolean(isGlStreamLicensingEnabled && dataBrowserConfig.tenant && dataBrowserConfig.dataType), // invoke this API call if rlsToken is not already present.
+    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType), // invoke this API call if rlsToken is not already present.
   );
 
   if (isFetchingRlsToken) {
@@ -77,7 +82,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
               }}
             />
           }
-          product={isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST'}
+          product={Product.GL_STREAM}
           baseFilters={baseFilter}
           reloadData={refreshData}
           rls={rlsTokenData?.data}

@@ -12,7 +12,7 @@ import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { GL_STREAM_LICENSING_ENABLED, HIDE_ONBOARDING_MODAL, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
+import { GL_STREAM_INGESTION_LICENSE_ENABLED, HIDE_ONBOARDING_MODAL } from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
@@ -74,16 +74,16 @@ const Shell: React.FC = () => {
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_LICENSING_ENABLED, HIDE_ONBOARDING_MODAL],
+    featureIds: [HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
   });
 
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
-  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+
   useEffect(() => {
-    setHeader('x-cleartax-product', isGlStreamLicensingEnabled ? Product.GL_STREAM : 'GST');
-  }, [isGlStreamLicensingEnabled]);
+    setHeader('x-cleartax-product', Product.GL_STREAM);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
