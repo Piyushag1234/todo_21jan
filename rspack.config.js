@@ -18,7 +18,7 @@ const isDev = process.env.NODE_ENV === 'development';
 const FV_ORG_IDS = ['45f18d0e-e77d-4357-8f5f-f8f6345f7de3', 'c280af38-0f14-41f2-bc61-0cc317c9928e'];
 
 const { APP_ENV = 'development', COUNTRY = 'in', PRODUCT_USER = 'enterprise' } = process.env;
-const remotes = getDynamicVersionedRemoteMap('gl-stream-fe', mfVersion, APP_ENV, 'in', PRODUCT_USER);
+const remotes = getDynamicVersionedRemoteMap('gl-stream-fe', mfVersion, APP_ENV, COUNTRY, PRODUCT_USER);
 
 const base = baseConfig({ isTailwindCssUsed: false });
 const sentryConfigData = sentryConfig[COUNTRY][PRODUCT_USER];

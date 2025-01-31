@@ -18,6 +18,7 @@
     "start": "webpack serve --mode development",
     "prebuild": "rimraf build && rimraf release_metadata.json && sh prebuild.sh",
     "dev": "cross-env NODE_ENV=development rspack serve",
+    "dev-sa": "cross-env COUNTRY=sa NODE_ENV=development rspack serve",
     "build": "cross-env NODE_ENV=production rspack build",
     "lint": "eslint . --ext .tsx --fix",
     "prepare": "husky install",
