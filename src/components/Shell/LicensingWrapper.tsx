@@ -9,7 +9,11 @@ import {
 } from '../Launchpad/Launchpad1Cards/utils';
 import { GL_RECON_TYPES } from '../Launchpad/Launchpad1Cards/constant';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { GL_STREAM_LICENSING_ENABLED, HIDE_ONBOARDING_MODAL, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
+import {
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
+  HIDE_ONBOARDING_MODAL,
+  useIsFeatureFlagEnabled,
+} from '@/utils/featureFlags';
 
 export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ children }) => {
   const location = useLocation();
@@ -19,13 +23,12 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_LICENSING_ENABLED, HIDE_ONBOARDING_MODAL],
+    featureIds: [HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
   });
 
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
-  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
 
   const { cardCategory, cardId } = useMemo(() => {
     if (location.pathname.includes('/gl-stream/data-browser')) {
@@ -42,10 +45,10 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
     return {};
   }, [location.pathname, query]);
 
-  const { data: cardsData, isFetching } = useGetLaunchPad1Cards(isGlStreamLicensingEnabled ? cardCategory : undefined);
+  const { data: cardsData, isFetching } = useGetLaunchPad1Cards(cardCategory);
 
   const isAccessibleThroughLicense = React.useMemo(() => {
-    let isAccessible = isGlStreamLicensingEnabled ? false : true;
+    let isAccessible = false;
     if (!isFetching && cardsData && cardId) {
       const card = cardsData?.data?.cards?.find((card) => card.cardId === cardId);
       isAccessible = card?.isAccessibleThroughLicense ?? false;
@@ -56,7 +59,7 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
       }
     }
     return isAccessible;
-  }, [cardId, isFetching, cardsData, history, isGlStreamLicensingEnabled]);
+  }, [cardId, isFetching, cardsData, history]);
   if (!isAccessibleThroughLicense) {
     return null;
   } else {

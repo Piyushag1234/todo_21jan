@@ -1,12 +1,14 @@
 import React, { useCallback, useMemo } from 'react';
 
-import * as trackEvent from 'enterprise-shell-remote/Track';
-import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { Overlay } from '@cleartax/mint';
+import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+import * as trackEvent from 'enterprise-shell-remote/Track';
 import { INGESTION_EXIT_ACTION, NODE_TYPE, PRODUCT_NAME } from './contants';
 
-import * as ImportFileStyles from './ImportFile.scss';
+import { DATA_BROWSER_PRODUCT } from '@/recons/config/constants';
+import { GL_STREAM_INGESTION_LICENSE_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 import { getOrgIdFromStorage } from 'utils/common';
+import * as ImportFileStyles from './ImportFile.scss';
 
 const IngestionUI = React.lazy(() => import('ingestion-ui-remote/IngestionUI'));
 
@@ -30,6 +32,7 @@ const ImportFileDrawer: React.FC<ImportFileProps> = ({ setIsIngestionDrawerOpen,
     },
     [refreshView, setIsIngestionDrawerOpen],
   );
+  const isGlStreamIngestionLicenseEnabled = useIsFeatureFlagEnabled(GL_STREAM_INGESTION_LICENSE_ENABLED);
 
   return (
     <>
@@ -44,7 +47,7 @@ const ImportFileDrawer: React.FC<ImportFileProps> = ({ setIsIngestionDrawerOpen,
         axiosOverrideInstance={AxiosInstance}
         trackingService={{ ...trackEvent }}
         handleClose={handleIngestionClose}
-        xAuthzCTProduct={PRODUCT_NAME.GST}
+        xAuthzCTProduct={isGlStreamIngestionLicenseEnabled ? DATA_BROWSER_PRODUCT.GL_STREAM : PRODUCT_NAME.GST}
         // adding these since without them, all/templates api call gives - "User is unauthorized" error
         nodeType={NODE_TYPE.ORGANISATION}
         nodeId={orgId}

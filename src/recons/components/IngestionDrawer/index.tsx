@@ -11,7 +11,9 @@ import { IngestionDrawerProps } from './types';
 //components
 const IngestionUI = React.lazy(() => import('ingestion-ui-remote/IngestionUI'));
 
-const IngestionDrawer: React.FC<IngestionDrawerProps> = ({
+const IngestionDrawer: React.FC<
+  IngestionDrawerProps & { onIngestionStatusSuccess?: (status: INGESTION_EXIT_ACTION) => void }
+> = ({
   setIsIngestionDrawerOpen,
   ingestionTenant,
   orgId,
@@ -20,14 +22,20 @@ const IngestionDrawer: React.FC<IngestionDrawerProps> = ({
   product,
   multiGstin,
   ingestionAxiosHeader,
+  returnPeriodStart,
+  returnPeriodEnd,
+  onIngestionStatusSuccess,
 }) => {
   const handleIngestionClose = useCallback(
     (action: INGESTION_EXIT_ACTION) => {
       if ([INGESTION_EXIT_ACTION.CLOSE, INGESTION_EXIT_ACTION.SUCCESS].includes(action)) {
         setIsIngestionDrawerOpen(false);
+        if (onIngestionStatusSuccess) {
+          onIngestionStatusSuccess(action);
+        }
       }
     },
-    [setIsIngestionDrawerOpen],
+    [setIsIngestionDrawerOpen, onIngestionStatusSuccess],
   );
 
   /**
@@ -52,6 +60,7 @@ const IngestionDrawer: React.FC<IngestionDrawerProps> = ({
   return (
     <IngestionUI
       ingestionMode='START'
+      areDetailsEditable={false}
       tenant={ingestionTenant}
       isWorkflowClosable={true}
       unitOrgId={orgId}
@@ -62,6 +71,8 @@ const IngestionDrawer: React.FC<IngestionDrawerProps> = ({
       nodeId={externalNodeId}
       nodeType={externalNodeType}
       multiGstin={multiGstin}
+      returnPeriodStart={returnPeriodStart}
+      returnPeriodEnd={returnPeriodEnd}
     />
   );
 };

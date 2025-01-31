@@ -19,15 +19,27 @@ import {
   ImportViaExcel,
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
+import { INGESTION_EXIT_ACTION } from '@/recons/components/IngestionDrawer/constants';
 
 const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
   configState: { updatedRhsFilters },
   reconProps,
   stepCallback,
   stepState,
+  steps,
 }) => {
   const [openIngestionDrawer, setOpenIngestionDrawer] = useState<boolean>(false);
   const { orgId, externalNodeId, externalNodeType, product, matchType } = reconProps;
+
+  const returnPeriodStart = updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueStart || '';
+  const returnPeriodEnd = updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueEnd || '';
+
+  const handleIngestionStatusSuccess = useCallback(
+    (status: INGESTION_EXIT_ACTION) => {
+      if (status === INGESTION_EXIT_ACTION.SUCCESS) steps.gotoNextStep();
+    },
+    [steps],
+  );
 
   const onImportClick = useCallback(() => {
     if (stepCallback) {
@@ -60,15 +72,7 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
               Return Period
             </Text>
             <Text size='xsmall'>
-              {convertDateString(
-                updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueStart || '',
-                'MMYYYY',
-              )}{' '}
-              &rarr;{' '}
-              {convertDateString(
-                updatedRhsFilters?.find((f) => f.filterKey === 'returnPeriod')?.filterValueEnd || '',
-                'MMYYYY',
-              )}
+              {convertDateString(returnPeriodStart, 'MMYYYY')} &rarr; {convertDateString(returnPeriodEnd, 'MMYYYY')}
             </Text>
           </Stack>
         </Grid>
@@ -86,6 +90,10 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
           externalNodeId={externalNodeId}
           externalNodeType={externalNodeType}
           product={product}
+          multiGstin={true}
+          onIngestionStatusSuccess={handleIngestionStatusSuccess}
+          returnPeriodStart={returnPeriodStart}
+          returnPeriodEnd={returnPeriodEnd}
         />
       </If>
     </>

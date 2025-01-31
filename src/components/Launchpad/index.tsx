@@ -15,7 +15,7 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
 import {
   GL_STREAM_BUSINESS_SELECTION,
-  GL_STREAM_LICENSING_ENABLED,
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
 } from 'utils/featureFlags';
@@ -40,14 +40,14 @@ const HomePage = () => {
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL],
+    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
   });
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
 
   const isGlStreamBusinessSelectionEnabled = useIsFeatureFlagEnabled(GL_STREAM_BUSINESS_SELECTION);
-  const isGlStreamLicensingEnabled = useIsFeatureFlagEnabled(GL_STREAM_LICENSING_ENABLED);
+
   const isHideOnboardingModalEnabled = useIsFeatureFlagEnabled(HIDE_ONBOARDING_MODAL);
   const history = useHistory();
   const onGlReconCardClick = useCallback(
@@ -100,17 +100,15 @@ const HomePage = () => {
             </Text>
           </div>
           <Unless condition={isHideOnboardingModalEnabled}>
-            <OnboardingModal isGlStreamLicensingEnabled={isGlStreamLicensingEnabled} />
+            <OnboardingModal />
           </Unless>
           <Launchpad1Cards
-            isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='Data Browser'
             layoutSubHeading='Explore and analyze your data'
             cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
             onCardClick={onGlDataBrowserCardClick}
           />
           <Launchpad1Cards
-            isGlStreamLicensingEnabled={isGlStreamLicensingEnabled}
             layoutHeading='GL reconciliations'
             layoutSubHeading='Reconcile your GL and your Registers'
             cardCategory={LaunchPadCardsCategory.GL_RECON}
