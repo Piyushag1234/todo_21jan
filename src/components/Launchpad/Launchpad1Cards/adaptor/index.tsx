@@ -26,7 +26,6 @@ type LaunchPadCardsCategoryResponse = {
 
 export const getLaunchPad1CardsBasedOnCountry = (): LaunchPadCardsCategoryResponse => {
   const country = getCountry();
-  console.log(country, 'country');
   switch (country) {
     case Country.sa:
       return SA_CARD_CATEGORY_CARD_RESPONSE;

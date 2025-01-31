@@ -21,8 +21,7 @@ const Launchpad1Cards: React.FC<{
       );
     }
 
-    const lp1Cards = getLaunchPad1CardsBasedOnCountry();
-    const cards = lp1Cards[cardCategory];
+    const cards = getLaunchPad1CardsBasedOnCountry()[cardCategory];
     return cards?.map((cardDetail) =>
       getCardConfigFromCardResponse(cardDetail, onCardClick(cardDetail.cardId ?? ''), trackEventV2),
     );
