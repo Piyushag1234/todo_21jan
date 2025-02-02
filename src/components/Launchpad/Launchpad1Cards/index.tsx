@@ -1,9 +1,9 @@
 import { LaunchPadCardsCategory, useGetLaunchPad1Cards } from '@/queries/launchPadController';
-import useTrackAnalyticsEvent from 'enterprise-shell-remote/useTrackAnalyticsEvent';
 import { LaunchpadCardsLayout } from '@cleartax/mint';
+import useTrackAnalyticsEvent from 'enterprise-shell-remote/useTrackAnalyticsEvent';
 import React, { useMemo } from 'react';
+import { getLaunchPad1CardsBasedOnCountry } from './adaptor';
 import { getCardConfigFromCardResponse } from './utils';
-import { CARD_CATEGORY_CARD_RESPONSE } from './constant';
 
 const Launchpad1Cards: React.FC<{
   layoutHeading: string;
@@ -21,7 +21,7 @@ const Launchpad1Cards: React.FC<{
       );
     }
 
-    const cards = CARD_CATEGORY_CARD_RESPONSE[cardCategory];
+    const cards = getLaunchPad1CardsBasedOnCountry()[cardCategory];
     return cards?.map((cardDetail) =>
       getCardConfigFromCardResponse(cardDetail, onCardClick(cardDetail.cardId ?? ''), trackEventV2),
     );

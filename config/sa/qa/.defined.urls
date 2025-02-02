@@ -1,0 +1,9 @@
+CLEAR_DATA_BROWSER_API_URL = /api/clear/data-browser
+INGESTION_CONFIG=/api/ingestion/config
+HARVESTER=/api/data-read-server
+ENABLE_GL_RECON_V2=true
+DATA_PULL_ORCHESTRATOR_API = /api/data-pull
+ENTERPRISE_ORCHESTRATOR_API= /api/enterprise-orchestrator
+INGESTION_GL_ICEBERG_API = /api/ingestion
+API_METRICS_TABLE_ID = 3a3d470e-5446-4508-91fa-338dda691138
+API_METRICS_URL = /api/analytics/events
