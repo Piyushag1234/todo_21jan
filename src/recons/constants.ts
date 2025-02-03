@@ -50,3 +50,7 @@ export const createGenerateRlsTokenWrapperInput = (
     },
   };
 };
+
+export enum IngestionProduct {
+  GL_STREAM = 'GL_STREAM',
+}
