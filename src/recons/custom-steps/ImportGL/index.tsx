@@ -23,6 +23,7 @@ import {
 import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
 import { GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
 import { INGESTION_EXIT_ACTION } from '@/recons/components/IngestionDrawer/constants';
+import { IngestionProduct } from '@/recons/constants';
 
 const ImportGL: React.FC<UseRunReconReturnType> = ({
   configState,
@@ -119,6 +120,7 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
         <IngestionDrawer
           setIsIngestionDrawerOpen={onImportClick}
           ingestionTenant={Tenant.GENERALLEDGER}
+          product={IngestionProduct.GL_STREAM}
           orgId={orgId}
           externalNodeId={orgId}
           externalNodeType={CurrentMatchingInfoNodeTypeEnum.Organisation}
