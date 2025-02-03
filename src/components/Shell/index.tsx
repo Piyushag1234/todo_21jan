@@ -12,7 +12,12 @@ import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { GL_STREAM_INGESTION_LICENSE_ENABLED, HIDE_ONBOARDING_MODAL } from '@/utils/featureFlags';
+import {
+  GL_PURCHASE_TRINO_ENABLED,
+  GL_SALES_TRINO_ENABLED,
+  GL_STREAM_INGESTION_LICENSE_ENABLED,
+  HIDE_ONBOARDING_MODAL,
+} from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
 import { businessHierarchyTransformer } from './utils';
@@ -74,7 +79,12 @@ const Shell: React.FC = () => {
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
   } = useFeatureFlags({
-    featureIds: [HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
+    featureIds: [
+      HIDE_ONBOARDING_MODAL,
+      GL_STREAM_INGESTION_LICENSE_ENABLED,
+      GL_SALES_TRINO_ENABLED,
+      GL_PURCHASE_TRINO_ENABLED,
+    ],
   });
 
   useEffect(() => {
