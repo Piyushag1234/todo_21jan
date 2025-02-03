@@ -136,8 +136,6 @@ export const getNotificationConfigs = (
     case EventTypes.DATA_OVERVIEW_REPORT_DOWNLOAD:
     case EventTypes.REPORT_DOWNLOAD:
     case EventTypes.DISCARD_RECORDS_COMPLETED:
-    case EventTypes.MATCHING:
-      return getMatchingNotificationConfig(message);
     case EventTypes.RECOVER_DOCS_COMPLETED:
       return {
         headingIcon: getHeadingIcon(message),
@@ -147,6 +145,8 @@ export const getNotificationConfigs = (
         type: getNotificationTypeByActivityStatus(activityStatus),
         // action: getAction(message) ? <Action message={message} isLiveNotification={isLiveNotification} /> : null,
       };
+    case EventTypes.MATCHING:
+      return getMatchingNotificationConfig(message);
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
       return {
         headingIcon: getHeadingIcon(message),
