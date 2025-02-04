@@ -1,5 +1,5 @@
 import { SideBarOption } from '@cleartax/mint';
-import { GridFourIcon } from '@cleartax/icons';
+import { GearDuotoneIcon, GridFourIcon } from '@cleartax/icons';
 import { RefreshCcw05SLabelIcon, Database01SBodytextIcon, ClockFastForwardSLabelIcon } from '@cleartax/ct-icons';
 export enum SideBarOptionsEnum {
   Home = 'Home',
@@ -7,6 +7,7 @@ export enum SideBarOptionsEnum {
   Reconciliation = 'Reconciliation',
   ImportHistory = 'ImportHistory',
   GeneralLedgers = 'GeneralLedgers',
+  Settings = 'Settings',
 }
 
 export const SideBarRoutes = {
@@ -15,10 +16,18 @@ export const SideBarRoutes = {
   [SideBarOptionsEnum.ImportHistory]: '/gl-stream/import-history',
   [SideBarOptionsEnum.Reconciliation]: '/gl-stream/reconciliation',
   [SideBarOptionsEnum.DataBrowser]: '/gl-stream/data-browser',
+  [SideBarOptionsEnum.Settings]: '/settings',
 };
 
 export const GLSteamDashboardRegex = /^\/gl-stream$/;
 
+const Settings: SideBarOption = {
+  id: SideBarOptionsEnum.Settings,
+  label: 'Settings',
+  path: SideBarRoutes[SideBarOptionsEnum.Settings],
+  selectedIcon: GearDuotoneIcon,
+  unselectedIcon: GearDuotoneIcon,
+};
 const GLStream: SideBarOption = {
   id: SideBarOptionsEnum.GeneralLedgers,
   label: 'GL Stream',
@@ -63,6 +72,22 @@ export const SideNav = {
   // [SideBarOptionsEnum.Reconciliation]: Reconciliation,
   [SideBarOptionsEnum.ImportHistory]: ImportHistory,
 };
+export const SideNavBottom = {
+  [SideBarOptionsEnum.Settings]: Settings,
+};
+
+export const SideNavList = [
+  {
+    id: 'glStreamTopNav',
+
+    navOptions: SideNav,
+  },
+  {
+    id: 'glStreamBottonNav',
+    isLastOption: true,
+    navOptions: SideNavBottom,
+  },
+];
 
 export enum APP_NAV_VARIANT {
   ENTERPRISE_APP_SIDEBAR = 'ENTERPRISE_APP_SIDEBAR',
