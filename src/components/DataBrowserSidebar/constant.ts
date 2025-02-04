@@ -24,7 +24,7 @@ export const GLSteamDashboardRegex = /^\/gl-stream$/;
 const Settings: SideBarOption = {
   id: SideBarOptionsEnum.Settings,
   label: 'Settings',
-  path: SideBarRoutes[SideBarOptionsEnum.Settings],
+  path: `${SideBarRoutes[SideBarOptionsEnum.Settings]}?product=ENTERPRISE`,
   selectedIcon: GearDuotoneIcon,
   unselectedIcon: GearDuotoneIcon,
 };
