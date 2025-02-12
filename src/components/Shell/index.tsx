@@ -36,6 +36,7 @@ const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
   const state = useAuth();
   const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
+
   const commonReconProps = {
     reconMode: 'GL_STREAM' as ReconModeEnum,
     product: 'GL_STREAM',
@@ -45,9 +46,8 @@ const GLReconRoutes: React.FC = () => {
     homeRoute: '/gl-stream',
     matchType: query.reconType as CurrentMatchingInfoMatchTypeEnum,
     axiosInstance: AxiosInstance,
-    apiCallbacks: {
-      matchingTriggerFailure: useTriggerMatchingFailure(),
-    },
+
+    onMatchingTriggerSuccess: useTriggerMatchingFailure(),
   };
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
