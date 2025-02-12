@@ -10,19 +10,23 @@ export const useTriggerMatchingFailure = (failureCb?: () => void): ((errorResp: 
   const { Toast } = useToast();
 
   return useCallback(
-    (errorResp) => {
-      const notificationErrorMessage = getErrorNotifcationFromResponse(errorResp);
-      if (errorResp === TRIGGER_ERROR.DUPLICATE_REQUEST || errorResp?.payload === TRIGGER_ERROR.DUPLICATE_REQUEST) {
-        Toast.add(
-          getApiFailureNotification(
-            `Recon is in progress for "PAN/GSTIN". Please wait until it gets completed`,
-            notificationErrorMessage.header,
-          ),
-        );
-      } else {
-        Toast.add(getApiFailureNotification(notificationErrorMessage.message, notificationErrorMessage.header));
+    (response: any) => {
+      if (response.status >= 400) {
+        const errorResp: any = response?.response?.data;
+
+        const notificationErrorMessage = getErrorNotifcationFromResponse(errorResp);
+        if (errorResp === TRIGGER_ERROR.DUPLICATE_REQUEST || errorResp?.payload === TRIGGER_ERROR.DUPLICATE_REQUEST) {
+          Toast.add(
+            getApiFailureNotification(
+              `Recon is in progress for "PAN/GSTIN". Please wait until it gets completed`,
+              notificationErrorMessage.header,
+            ),
+          );
+        } else {
+          Toast.add(getApiFailureNotification(notificationErrorMessage.message, notificationErrorMessage.header));
+        }
+        if (failureCb) failureCb();
       }
-      if (failureCb) failureCb();
     },
     [Toast, failureCb],
   );
