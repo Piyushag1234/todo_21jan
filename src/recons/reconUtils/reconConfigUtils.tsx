@@ -1,5 +1,4 @@
-import { ReconRequestDtoMatchTypeEnum, UseRunReconReturnType } from '@cleartax/clear-recon-ui-core';
-import { ConfigState } from '@cleartax/clear-recon-ui-core/dist/framework/components/ReconConfig/config/types';
+import { ConfigState, ReconRequestDtoMatchTypeEnum, UseRunReconReturnType } from '@cleartax/clear-recon-ui-core';
 import React, { useEffect } from 'react';
 
 import { Alert } from '@/components/Alert/Alert';
@@ -22,7 +21,7 @@ export const usePostingDateChangeEffect = (runRecon: UseRunReconReturnType): voi
     if (postingDate) {
       onPostingDateChange(postingDate, runRecon.configState.setRhsConfigState);
     }
-  }, [postingDate]);
+  }, [postingDate, runRecon.configState.setRhsConfigState]);
 };
 
 type ConfigStateKey = 'commonConfigState' | 'lhsConfigState' | 'rhsConfigState';

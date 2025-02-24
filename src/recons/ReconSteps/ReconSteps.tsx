@@ -1,6 +1,6 @@
 import {
   CurrentMatchingInfoMatchTypeEnum,
-  ReconConfigStep,
+  // ReconConfigStep,
   ReconStepConfigType,
   TriggerReconStep,
   useQueryManager,
@@ -11,6 +11,7 @@ import React, { useCallback, useState } from 'react';
 import ImportGL from '../custom-steps/ImportGL';
 import ImportPRorSR from '../custom-steps/ImportPRorSR';
 import { getReconConfigUpdatedProps } from '../reconUtils/reconConfigUtils';
+import { ReconConfigStep } from '../custom-steps/ReconConfigStep';
 
 export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
   const [isGLImported, setGLImported] = useState<boolean>(false);
@@ -33,10 +34,7 @@ export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
 
   const ReconSteps: ReconStepConfigType[] = [
     {
-      Component: (props: UseRunReconReturnType) => {
-        const updatedProps = getReconConfigUpdatedProps(props);
-        return <ReconConfigStep {...updatedProps} />;
-      },
+      Component: ReconConfigStep,
       footerButtonText: 'Next: Import General Ledger',
     },
     {
