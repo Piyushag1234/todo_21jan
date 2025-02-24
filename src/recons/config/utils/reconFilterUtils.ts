@@ -117,6 +117,7 @@ export const generateDocumentFilters = (
   return [
     ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
     ...generateSummaryFilters(rowData, matchingInfo),
+    ...generateDocumentNumberFilter(rowData, reconType),
   ];
 };
 
@@ -132,6 +133,27 @@ const generateSummaryFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo
 
 const generateVoucherKeyFilter = (compositeKeyValue: string): any[] => {
   return [createFilter('erpVoucherKey', 'STRING', 'IN', compositeKeyValue)];
+};
+
+const generateDocumentNumberFilter = (rowData: any, reconType: ReconRequestDtoMatchTypeEnum) => {
+  let docNumberValues;
+  switch (reconType) {
+    case ReconRequestDtoMatchTypeEnum.IndGlVsPr:
+    case ReconRequestDtoMatchTypeEnum.IndExpGlVsPr:
+      docNumberValues = rowData?.purchase_doc_number;
+      break;
+    case ReconRequestDtoMatchTypeEnum.IndGlVsSr:
+    case ReconRequestDtoMatchTypeEnum.IndRevGlVsSr:
+      docNumberValues = rowData?.sales_doc_number;
+      break;
+  }
+
+  const filterValues = docNumberValues
+    ?.split(' | ')
+    .map((item: string) => item.trim())
+    .filter(Boolean);
+
+  return filterValues?.length ? [createFilter('documentNumber', 'STRING', 'IN', filterValues)] : [];
 };
 
 const getCompositeKeyValue = (rowData: any, compositeKey: string): string => {
