@@ -20,9 +20,9 @@ import {
 } from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
-import { businessHierarchyTransformer } from './utils';
+import { businessHierarchyTransformer, getCustomUpdateFilterValue, getNodeFromFilterBasedOnReconType } from './utils';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { CurrentMatchingInfoMatchTypeEnum, ReconModeEnum } from '@cleartax/clear-recon-ui-core';
+import { CurrentMatchingInfoMatchTypeEnum, ReconModeEnum, ReconProps } from '@cleartax/clear-recon-ui-core';
 
 // GL Recons
 import GLvsSR from '@/recons/GLvsSR';
@@ -46,9 +46,12 @@ const GLReconRoutes: React.FC = () => {
     homeRoute: '/gl-stream',
     matchType: query.reconType as CurrentMatchingInfoMatchTypeEnum,
     axiosInstance: AxiosInstance,
-
     onMatchingTriggerSuccess: useTriggerMatchingFailure(),
-  };
+    utilCallbacks: {
+      getNodeFromFilterBasedOnReconType: getNodeFromFilterBasedOnReconType,
+      getCustomUpdatedFiltersForTriggerReconPayload: getCustomUpdateFilterValue,
+    },
+  } as ReconProps;
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
       return <GLvsPR {...commonReconProps} />;
