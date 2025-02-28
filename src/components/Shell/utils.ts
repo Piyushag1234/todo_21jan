@@ -219,10 +219,13 @@ export const getCustomUpdateFilterValue = ({
     ) {
       return {
         ...filter,
-        filterValues: filter.filterValues[0]
-          .split(',')
-          .map((value: string) => value.trim())
-          .filter(Boolean),
+        filterValues:
+          filter.filterValues.length === 1
+            ? filter.filterValues[0]
+                .split(',')
+                .map((value: string) => value.trim())
+                .filter(Boolean)
+            : filter.filterValues,
       };
     }
     return filter;
