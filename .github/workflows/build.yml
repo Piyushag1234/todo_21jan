@@ -26,7 +26,7 @@ jobs:
       - name: Cache node modules
         # https://github.com/actions/cache/blob/master/examples.md#node---npm
         # https://help.github.com/en/actions/automating-your-workflow-with-github-actions/caching-dependencies-to-speed-up-workflows
-        uses: actions/cache@v1
+        uses: actions/cache@v4
         with:
           path: ~/.yarn
           key: ${{ runner.os }}-node-${{ hashFiles('**/yarn-lock.json') }}
