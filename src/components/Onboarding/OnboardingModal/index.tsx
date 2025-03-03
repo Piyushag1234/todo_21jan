@@ -1,7 +1,7 @@
 import { Product } from '@/components/DataBrowser/types';
 import { LaunchPadCardsCategory, useGetLaunchPad1Cards } from '@/queries/launchPadController';
 import { Button, If, Image, Modal, Text } from '@cleartax/mint';
-import { useToast } from '@cleartax/mtsg-ui';
+import { useToast } from 'enterprise-shell-remote/ToastService';
 import { CreateDefaultSchemaForOrgRequestTemplateTypeEnum } from 'clients/ingestion-config-service';
 import { getErrorToastConfig } from 'config/notificationConfig';
 import { useAuth } from 'enterprise-shell-remote/AuthService';

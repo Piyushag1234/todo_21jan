@@ -1,4 +1,4 @@
-import { useToast } from '@cleartax/mtsg-ui';
+import { useToast } from 'enterprise-shell-remote/ToastService';
 import { useCallback } from 'react';
 import { getApiFailureNotification, getErrorNotifcationFromResponse } from './notification';
 

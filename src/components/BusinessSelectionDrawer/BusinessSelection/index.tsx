@@ -1,4 +1,5 @@
-import { CheckboxOptionType, DropdownSelectWithCustomCheckbox, useToast } from '@cleartax/mtsg-ui';
+import { CheckboxOptionType, DropdownSelectWithCustomCheckbox } from '@cleartax/mtsg-ui';
+import { useToast } from 'enterprise-shell-remote/ToastService';
 import { useGetUserGstins } from 'queries/publicBusinessHierarchyController';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
