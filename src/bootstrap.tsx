@@ -1,7 +1,16 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
-
+import ReactDOM from 'react-dom/client';
 import App from './App';
 console.log(`APP Version : ${process.env.APP_VERSION}`);
 
-ReactDOM.render(<App />, document.getElementById('root'));
+const rootElement = document.getElementById('root');
+if (rootElement) {
+  const root = ReactDOM.createRoot(rootElement);
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  );
+} else {
+  console.error('Failed to find the root element');
+}

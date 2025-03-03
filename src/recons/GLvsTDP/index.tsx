@@ -23,10 +23,10 @@ import {
   useRunRecon,
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
-import { useNotification } from '@cleartax/mtsg-ui';
+import { useNotification } from 'enterprise-shell-remote/NotificationService';
 import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../config/GLvsTDP';
-import { FilterGstinNodeKey, FilterPostingDateKey } from '../config/commonConfig/constants';
-import { getValueFromRunReconConfigState, usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
+import { FilterGstinNodeKey } from '../config/commonConfig/constants';
+import { usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
 import { useGLvsTDPSteps } from './ReconSteps';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {

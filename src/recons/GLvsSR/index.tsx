@@ -25,7 +25,7 @@ import {
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
 import { DrawerStates } from '@cleartax/mint';
-import { useNotification } from '@cleartax/mtsg-ui';
+import { useNotification } from 'enterprise-shell-remote/NotificationService';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
 import { getGlVsSrRunReconConfig, getGlVsSrSections, ReconHeading } from '../config/GLvsSR';
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';

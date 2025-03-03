@@ -38,13 +38,13 @@
   "dependencies": {
     "@cleartax/analytics-fe": "^0.4.3",
     "@cleartax/clear-fe-util": "^0.5.6",
-    "@cleartax/clear-recon-ui-core": "^0.2.5",
+    "@cleartax/clear-recon-ui-core": "1.0.1",
     "@cleartax/ct-icons": "^1.5.7",
-    "@cleartax/enterprise-shell-configs": "^2.23.7",
-    "@cleartax/icons": "^1.23.24",
-    "@cleartax/mint": "^2.43.0",
-    "@cleartax/mtsg-ui": "^1.326.12",
-    "@cleartax/ui-repo": "^0.373.3",
+    "@cleartax/enterprise-shell-configs": "3.0.0",
+    "@cleartax/icons": "2.0.0",
+    "@cleartax/mint": "3.0.0",
+    "@cleartax/mtsg-ui": "2.0.0",
+    "@cleartax/ui-repo": "3.0.0",
     "@sentry/react": "^8.33.1",
     "@sentry/webpack-plugin": "^2.22.5",
     "@tanstack/react-query": "4",
@@ -128,8 +128,8 @@
     "css-what": "^5.0.1",
     "glob-parent": "^5.1.2",
     "lodash": "^4.17.21",
-    "@types/react": "^17.0.3",
-    "@types/react-dom": "^17.0.3"
+    "@types/react": "^18.3.13",
+    "@types/react-dom": "^18.0.3"
   },
   "husky": {
     "hooks": {

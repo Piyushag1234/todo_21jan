@@ -24,7 +24,7 @@ import {
   useRunRecon,
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
-import { useNotification } from '@cleartax/mtsg-ui';
+import { useNotification } from 'enterprise-shell-remote/NotificationService';
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { getRevGlVsSrRunReconConfig, getRevGlVsSrSections, ReconHeading } from '../config/RevGLvsSR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';

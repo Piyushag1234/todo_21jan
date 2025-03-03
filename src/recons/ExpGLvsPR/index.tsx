@@ -24,7 +24,7 @@ import {
 import { QueryClientProvider } from '@tanstack/react-query';
 
 // config
-import { useNotification } from '@cleartax/mtsg-ui';
+import { useNotification } from 'enterprise-shell-remote/NotificationService';
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { getExpGlVsPrRunReconConfig, getExpGlVsPrSections, ReconHeading } from '../config/ExpGLvsPR';
 import { useReconSteps } from '../ReconSteps/ReconSteps';
