@@ -17,10 +17,10 @@ export const useGLvsTDPSteps = (): { steps: ReconStepConfigType[] } => {
     },
     {
       Component: ImportGL,
-      footerButtonText: 'Import General Ledger',
-      isSkipButtonIncluded: true,
-      onAction: handleImportGL,
-      state: isGLImported,
+      footerButtonText: 'Next: Run Recon',
+      // isSkipButtonIncluded: true,
+      // onAction: handleImportGL,
+      // state: isGLImported,
     },
     {
       Component: TriggerReconStep,

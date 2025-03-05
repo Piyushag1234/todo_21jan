@@ -71,13 +71,13 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
   );
 
   const onImportClick = useCallback(() => {
-    if (stepCallback) {
-      stepCallback();
-    } else {
-      setOpenIngestionDrawer(!openIngestionDrawer);
-    }
+    setOpenIngestionDrawer(!openIngestionDrawer);
     trackGLReconEvent(GLReconEventNames.gl_recon_run_recon_import_gl_click, {});
-  }, [openIngestionDrawer, stepCallback, trackGLReconEvent]);
+  }, [openIngestionDrawer, trackGLReconEvent]);
+
+  const onIngestionClose = useCallback((ingestionOpenOrClose: boolean) => {
+    setOpenIngestionDrawer(ingestionOpenOrClose);
+  }, []);
 
   const postingDateRange = (updatedLhsFilters || []).find((v: any) => get(v, 'filterKey') === 'postingdate');
 
@@ -118,7 +118,7 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
       </>
       <If condition={(stepState as boolean) || openIngestionDrawer}>
         <IngestionDrawer
-          setIsIngestionDrawerOpen={onImportClick}
+          setIsIngestionDrawerOpen={onIngestionClose}
           ingestionTenant={Tenant.GENERALLEDGER}
           product={IngestionProduct.GL_STREAM}
           orgId={orgId}

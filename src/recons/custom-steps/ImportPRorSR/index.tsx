@@ -42,12 +42,12 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
   );
 
   const onImportClick = useCallback(() => {
-    if (stepCallback) {
-      stepCallback();
-    } else {
-      setOpenIngestionDrawer(!openIngestionDrawer);
-    }
-  }, [openIngestionDrawer, stepCallback]);
+    setOpenIngestionDrawer(!openIngestionDrawer);
+  }, [openIngestionDrawer]);
+
+  const onIngestionClose = useCallback((ingestionOpenOrClose: boolean) => {
+    setOpenIngestionDrawer(ingestionOpenOrClose);
+  }, []);
 
   const isPurchaseType =
     matchType === CurrentMatchingInfoMatchTypeEnum.IndExpGlVsPr ||
@@ -84,7 +84,7 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
       />
       <If condition={(stepState as boolean) || openIngestionDrawer}>
         <IngestionDrawer
-          setIsIngestionDrawerOpen={onImportClick}
+          setIsIngestionDrawerOpen={onIngestionClose}
           ingestionTenant={isPurchaseType ? Tenant.MaxItc : Tenant.GSTSALES}
           orgId={orgId}
           externalNodeId={externalNodeId}
