@@ -39,7 +39,6 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
 
   // For handing recon notifications
   useReconNotifications(
-    currentMatchingInfo as CurrentMatchingInfoResponse,
     [
       {
         eventType: EventTypes.MATCHING,
@@ -47,6 +46,7 @@ const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
       },
     ],
     useNotification as any,
+    props?.utilCallbacks?.updateMatchingParamsAndRefetch,
   );
 
   const sections: ReconSection[] = useMemo(() => getGlVsPTdpSections(), []);
