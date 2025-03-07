@@ -14,6 +14,10 @@ import {
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
 } from '@/utils/featureFlags';
+import { getCountry } from '@/utils/common';
+import { Country } from '@cleartax/ui-repo';
+import { getLaunchPad1CardsBasedOnCountry } from '../Launchpad/Launchpad1Cards/adaptor';
+import { LaunchPadCardResponse } from '@/clients/ct-orchestrator-api';
 
 export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ children }) => {
   const location = useLocation();
@@ -49,8 +53,23 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
 
   const isAccessibleThroughLicense = React.useMemo(() => {
     let isAccessible = false;
+
+    const envCountry = getCountry();
+
+    let cards;
+    switch (envCountry) {
+      case Country.sa:
+      case Country.my:
+        cards = getLaunchPad1CardsBasedOnCountry()[
+          cardCategory ?? LaunchPadCardsCategory.GL_RECON
+        ] as LaunchPadCardResponse[];
+        break;
+      default:
+        cards = cardsData?.data?.cards;
+    }
+
     if (!isFetching && cardsData && cardId) {
-      const card = cardsData?.data?.cards?.find((card) => card.cardId === cardId);
+      const card = cards?.find((card) => card.cardId === cardId);
       isAccessible = card?.isAccessibleThroughLicense ?? false;
 
       if (!isAccessible) {
@@ -59,7 +78,7 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
       }
     }
     return isAccessible;
-  }, [cardId, isFetching, cardsData, history]);
+  }, [isFetching, cardsData, cardId, cardCategory, history]);
   if (!isAccessibleThroughLicense) {
     return null;
   } else {
