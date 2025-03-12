@@ -10,6 +10,7 @@ import { Views } from './views';
 // client
 import {
   CurrentMatchingInfoResponse,
+  FilterMetaData,
   queryClient,
   ReconFilterResponseType,
   ReconProps,
@@ -48,6 +49,7 @@ const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
     ],
     useNotification as any,
     props?.utilCallbacks?.updateMatchingParamsAndRefetch,
+    reconType,
   );
 
   const sections: ReconSection[] = useMemo(() => getExpGlVsPrSections(), []);
@@ -61,7 +63,7 @@ const ExpGLvsPRIntegration: React.FC<ReconProps> = (props) => {
       currentMatchingInfo?.data?.data?.payload?.rhsDocumentFilter?.filters,
       reconFilters?.data?.data?.payload?.rhsDocumentFilter?.filters,
     ],
-  );
+  ) as FilterMetaData[] | undefined;
 
   const { steps } = useReconSteps();
   /**

@@ -12,6 +12,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 // config
 import {
   CurrentMatchingInfoResponse,
+  FilterMetaData,
   queryClient,
   ReconFilterResponseType,
   // useReconNotifications,
@@ -49,6 +50,7 @@ const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
     ],
     useNotification as any,
     props?.utilCallbacks?.updateMatchingParamsAndRefetch,
+    reconType,
   );
 
   const sections: ReconSection[] = useMemo(() => getGlVsSrSections(), []);
@@ -62,7 +64,7 @@ const GLvsSRIntegration: React.FC<ReconProps> = (props) => {
       currentMatchingInfo?.data?.data?.payload?.rhsDocumentFilter?.filters,
       reconFilters?.data?.data?.payload?.rhsDocumentFilter?.filters,
     ],
-  );
+  ) as FilterMetaData[] | undefined;
   const { steps } = useReconSteps();
   /**
    * Run Recon hook
