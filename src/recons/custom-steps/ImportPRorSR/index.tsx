@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 // styles
 import * as ReconStyles from 'recons/styles/ReconStyles/Style.module.scss';
@@ -45,9 +45,28 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
     setOpenIngestionDrawer(!openIngestionDrawer);
   }, [openIngestionDrawer]);
 
-  const onIngestionClose = useCallback((ingestionOpenOrClose: boolean) => {
-    setOpenIngestionDrawer(ingestionOpenOrClose);
-  }, []);
+  const onIngestionClose = useCallback(
+    (ingestionOpenOrClose: boolean) => {
+      setOpenIngestionDrawer(ingestionOpenOrClose);
+      if (stepState) stepCallback?.();
+    },
+    [stepCallback, stepState],
+  );
+
+  const hasRunRef = useRef(false);
+
+  useEffect(() => {
+    if (stepState === false) {
+      hasRunRef.current = false;
+    }
+  }, [stepState]);
+
+  useEffect(() => {
+    if (!hasRunRef.current && stepState === true) {
+      hasRunRef.current = true;
+      setOpenIngestionDrawer(true);
+    }
+  }, [stepState]); // TODO: Need to fix this in core library CC: @devoficial
 
   const isPurchaseType =
     matchType === CurrentMatchingInfoMatchTypeEnum.IndExpGlVsPr ||
@@ -82,7 +101,7 @@ const ImportPRorSR: React.FC<UseRunReconReturnType> = ({
         heading={isPurchaseType ? 'Import PR via excel' : 'Import SR via excel'}
         onImportClick={onImportClick}
       />
-      <If condition={(stepState as boolean) || openIngestionDrawer}>
+      <If condition={openIngestionDrawer}>
         <IngestionDrawer
           setIsIngestionDrawerOpen={onIngestionClose}
           ingestionTenant={isPurchaseType ? Tenant.MaxItc : Tenant.GSTSALES}

@@ -4,7 +4,7 @@ import {
   TriggerReconStep,
   useQueryManager,
 } from '@cleartax/clear-recon-ui-core';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 
 import ImportGL from '../custom-steps/ImportGL';
 import ImportPRorSR from '../custom-steps/ImportPRorSR';
@@ -21,13 +21,9 @@ export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
     reconType === CurrentMatchingInfoMatchTypeEnum.IndExpGlVsPr ||
     reconType === CurrentMatchingInfoMatchTypeEnum.IndGlVsPr;
 
-  const handleImportGL = useCallback(() => {
-    setGLImported(!isGLImported); // Ensuring compatibility with the generic type
-  }, [isGLImported]);
+  const handleImportGL = () => setGLImported(!isGLImported);
 
-  const handleImportPRorSR = useCallback(() => {
-    setPRorSRImported(!isPRorSRImported); // Ensuring compatibility with the generic type
-  }, [isPRorSRImported]);
+  const handleImportPRorSR = () => setPRorSRImported(!isPRorSRImported);
 
   const ReconSteps: ReconStepConfigType[] = [
     {
@@ -36,17 +32,17 @@ export const useReconSteps = (): { steps: ReconStepConfigType[] } => {
     },
     {
       Component: ImportGL,
-      footerButtonText: `Next: Import ${isPurchaseType ? 'Purchase Register' : 'Sales Register'}`,
-      // isSkipButtonIncluded: true,
-      // onAction: handleImportGL,
-      // state: isGLImported,
+      footerButtonText: `Import General Ledger`,
+      isSkipButtonIncluded: true,
+      onAction: handleImportGL,
+      state: isGLImported,
     },
     {
       Component: ImportPRorSR,
-      footerButtonText: 'Next: Run Recon',
-      // isSkipButtonIncluded: true,
-      // onAction: handleImportPRorSR,
-      // state: isPRorSRImported,
+      footerButtonText: `Import ${isPurchaseType ? 'Purchase Register' : 'Sales Register'}`,
+      isSkipButtonIncluded: true,
+      onAction: handleImportPRorSR,
+      state: isPRorSRImported,
     },
     {
       Component: TriggerReconStep,

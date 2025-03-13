@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import moment from 'moment';
 import get from 'lodash/get';
 
@@ -75,9 +75,28 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
     trackGLReconEvent(GLReconEventNames.gl_recon_run_recon_import_gl_click, {});
   }, [openIngestionDrawer, trackGLReconEvent]);
 
-  const onIngestionClose = useCallback((ingestionOpenOrClose: boolean) => {
-    setOpenIngestionDrawer(ingestionOpenOrClose);
-  }, []);
+  const onIngestionClose = useCallback(
+    (ingestionOpenOrClose: boolean) => {
+      setOpenIngestionDrawer(ingestionOpenOrClose);
+      if (stepState) stepCallback?.();
+    },
+    [stepCallback, stepState],
+  );
+
+  const hasRunRef = useRef(false);
+
+  useEffect(() => {
+    if (stepState === false) {
+      hasRunRef.current = false;
+    }
+  }, [stepState]);
+
+  useEffect(() => {
+    if (!hasRunRef.current && stepState === true) {
+      hasRunRef.current = true;
+      setOpenIngestionDrawer(true);
+    }
+  }, [stepState]); // TODO: Need to fix this in core library CC: @devoficial
 
   const postingDateRange = (updatedLhsFilters || []).find((v: any) => get(v, 'filterKey') === 'postingdate');
 
@@ -116,7 +135,7 @@ const ImportGL: React.FC<UseRunReconReturnType> = ({
           onImportClick={onImportClick}
         />
       </>
-      <If condition={(stepState as boolean) || openIngestionDrawer}>
+      <If condition={openIngestionDrawer}>
         <IngestionDrawer
           setIsIngestionDrawerOpen={onIngestionClose}
           ingestionTenant={Tenant.GENERALLEDGER}
