@@ -1,6 +1,7 @@
 // import ClearDataBrowser from '@/containers/ClearDataBrowser';
 import { FullPageLoader } from '@cleartax/mint';
 import React, { useEffect, useMemo, useState } from 'react';
+import * as Sentry from '@sentry/react';
 
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE, GL_STREAM_DOWNLOAD_CONFIG } from './constant';
@@ -16,6 +17,10 @@ import {
   useIsFeatureFlagEnabled,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
+
+// sentry
+import { beforeCapture, Fallback } from 'shared/sentry';
+
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
   baseFilter?: any[];
@@ -92,4 +97,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   );
 };
 
-export default DataBrowserContainer;
+export default Sentry.withErrorBoundary(DataBrowserContainer, {
+  beforeCapture,
+  fallback: <Fallback />,
+});

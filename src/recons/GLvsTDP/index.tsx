@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import * as Sentry from '@sentry/react';
 
 // types
 import { DrawerStates } from '@cleartax/mint';
@@ -29,6 +30,9 @@ import { getGlVsPTdpSections, getGlVsTdpRunReconConfig, ReconHeading } from '../
 import { FilterGstinNodeKey } from '../config/commonConfig/constants';
 import { usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
 import { useGLvsTDPSteps } from './ReconSteps';
+
+// sentry
+import { beforeCapture, Fallback } from 'shared/sentry';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {
@@ -128,4 +132,7 @@ const GLvsTDP: React.FC<ReconProps> = (props) => {
   );
 };
 
-export default React.memo(GLvsTDP);
+export default Sentry.withErrorBoundary(React.memo(GLvsTDP), {
+  beforeCapture,
+  fallback: <Fallback />,
+});

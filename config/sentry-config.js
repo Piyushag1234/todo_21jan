@@ -1,26 +1,26 @@
 const sentryConfig = {
   in: {
     enterprise: {
-      dsnId: 'https://0eef98b58add749a383957e769d3c778@sentry-v2.clear.in/28',
+      dsnId: 'https://a959dab62ce8cfca2ed37bc970c3f5b0@sentry-v2.clear.in//69',
       sentryOrg: 'cleartax',
-      project: 'ccc-data-browser',
-      releaseName: 'ccc-data-browser',
+      project: 'ccc-gl-stream',
+      releaseName: 'ccc-gl-stream',
     },
   },
   my: {
     enterprise: {
-      dsnId: 'https://0eef98b58add749a383957e769d3c778@sentry-v2.clear.in/28',
+      dsnId: 'https://a959dab62ce8cfca2ed37bc970c3f5b0@sentry-v2.clear.in//69',
       sentryOrg: 'cleartax',
-      project: 'ccc-data-browser',
-      releaseName: 'ccc-data-browser',
+      project: 'ccc-gl-stream',
+      releaseName: 'ccc-gl-stream',
     },
   },
   sa: {
     enterprise: {
-      dsnId: 'https://0eef98b58add749a383957e769d3c778@sentry-v2.clear.in/28',
+      dsnId: 'https://a959dab62ce8cfca2ed37bc970c3f5b0@sentry-v2.clear.in//69',
       sentryOrg: 'cleartax',
-      project: 'ccc-data-browser',
-      releaseName: 'ccc-data-browser',
+      project: 'ccc-gl-stream',
+      releaseName: 'ccc-gl-stream',
     },
   },
 };

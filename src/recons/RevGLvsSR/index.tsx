@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import * as Sentry from '@sentry/react';
 
 // types
 import { DrawerStates } from '@cleartax/mint';
@@ -9,6 +10,9 @@ import { Views } from './views';
 
 // client
 import { QueryClientProvider } from '@tanstack/react-query';
+
+// sentry
+import { beforeCapture, Fallback } from 'shared/sentry';
 
 // config
 import {
@@ -129,4 +133,7 @@ const RevGLvsSR: React.FC<ReconProps> = (props) => {
   );
 };
 
-export default React.memo(RevGLvsSR);
+export default Sentry.withErrorBoundary(React.memo(RevGLvsSR), {
+  beforeCapture,
+  fallback: <Fallback />,
+});

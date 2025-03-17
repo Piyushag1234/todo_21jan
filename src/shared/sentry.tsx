@@ -7,6 +7,7 @@ export const REMOTE = 'gl-stream-fe-remote';
 export const beforeCapture = (scope: Scope): Scope => {
   scope.setTag('remote', REMOTE);
   scope.setTag('page_crash', 'true');
+  scope.setTag('release_version', `ccc-gl-stream@${process.env.APP_VERSION}`);
   return scope;
 };
 

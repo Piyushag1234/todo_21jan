@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import * as Sentry from '@sentry/react';
 
 // types
 import { EventTypes } from 'notification/types';
@@ -22,6 +23,9 @@ import {
   withReconciliation,
 } from '@cleartax/clear-recon-ui-core';
 import { QueryClientProvider } from '@tanstack/react-query';
+
+// sentry
+import { beforeCapture, Fallback } from 'shared/sentry';
 
 // config
 import { DrawerStates } from '@cleartax/mint';
@@ -128,4 +132,7 @@ const GLvsPR: React.FC<ReconProps> = (props) => {
   );
 };
 
-export default React.memo(GLvsPR);
+export default Sentry.withErrorBoundary(React.memo(GLvsPR), {
+  beforeCapture,
+  fallback: <Fallback />,
+});
