@@ -66,6 +66,7 @@ const createFilter = (key: string, type: string, operator: string, value: string
     operator,
     Array.isArray(value) ? value.join(',') : value,
     logicOp,
+    { isMatchingCase: true },
   );
 
 const mapToDataBrowserFilters = (filters: FilterMetaData[]): any[] => {
