@@ -110,7 +110,7 @@ export const GLvsTDPCustomRenderer: {
       [SummaryStyles['missing-in-pr-cell']]: isMissing,
       [SummaryStyles['total']]: isTotal,
       [SummaryStyles['numeric']]: isValueNumeric,
-      [SummaryStyles['pointer']]: isTotal && totalCellTDPorGL,
+      // [SummaryStyles['pointer']]: isTotal && totalCellTDPorGL,
       [SummaryStyles['action-cell-disable']]: isActionColumn && noDocsPresent,
       [SummaryStyles['cell-child']]: columnId === 'matching_status' && !!parent,
       [SummaryStyles['action-cell']]: isActionColumn,
@@ -146,13 +146,13 @@ export const GLvsTDPCustomRenderer: {
 
     const displayValue = isValueNumeric ? moneyConversion(cellValue) : cellValue;
 
-    if (totalCellTDPorGL && isTotal) {
-      return (
-        <div className={CELL_CLASSES} onClick={handleCellClick}>
-          {displayValue}
-        </div>
-      );
-    }
+    // if (totalCellTDPorGL && isTotal) {
+    //   return (
+    //     <div className={CELL_CLASSES} onClick={handleCellClick}>
+    //       {displayValue}
+    //     </div>
+    //   );
+    // }
 
     return (
       <div className={CELL_CLASSES} onClick={handleCellClick}>

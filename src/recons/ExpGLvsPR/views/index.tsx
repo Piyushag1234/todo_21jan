@@ -135,13 +135,13 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
 
         if (isCell) {
           const columnId = get(info, 'column.id');
-          const isTotal = matchingStatusCellValue === 'Total';
-          const totalCellPRorGL = columnId === 'no_of_docs_gl' || columnId === 'no_of_docs_pr';
-          if (isTotal && totalCellPRorGL) {
-            setOpenTotalDoc(info); //TODO: enable once the modal is ready
-          }
-          if (columnId === 'no_of_docs_gl') setTabIndex(1);
-          if (columnId === 'no_of_docs_pr') setTabIndex(0);
+          // const isTotal = matchingStatusCellValue === 'Total';
+          // const totalCellPRorGL = columnId === 'no_of_docs_gl' || columnId === 'no_of_docs_pr';
+          // if (isTotal && totalCellPRorGL) {
+          //   setOpenTotalDoc(info); //TODO: enable once the modal is ready
+          // }
+          // if (columnId === 'no_of_docs_gl') setTabIndex(1);
+          // if (columnId === 'no_of_docs_pr') setTabIndex(0);
 
           trackGLReconEvent(GLReconEventNames.gl_recon_summary_table_cell_click, {
             primaryDetailsFieldName: EventPrimaryDetailsFieldName.total_row_column_id,
