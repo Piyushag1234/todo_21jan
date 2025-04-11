@@ -76,3 +76,24 @@ export interface DataViewerProps {
   defaultSort?: Array<ColumnSort>;
   nativeFilterState?: FitlerStateType;
 }
+
+export enum FieldConfigScopeEnum {
+  Select = 'SELECT',
+  Filter = 'FILTER',
+  View = 'VIEW',
+  All = 'ALL',
+}
+
+export interface UseDataViewerActionResponse {
+  models: {
+    summaryTableConfigData: any;
+    isSummaryTableConfigLoading: boolean;
+    summaryTableData: any;
+    isSummaryTableDataLoading: boolean;
+    updatedTableConfig: any;
+    isIngestionErrorReportBannerVisible: boolean;
+  };
+  actions: {
+    onDownload: () => void;
+  };
+}

@@ -1,0 +1,20 @@
+.ingestion-error-report-banner-container {
+  background-color: #FCF2F1;
+  border-radius: var(--mint-sys-corner-radius-xs);
+  justify-content: space-between;
+  padding-left: 0.5rem;
+
+  .ingestion-error-report-banner-text {
+    align-items: center;
+    > * {
+      margin-right: 0.5rem;
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+  }
+
+  .ingestion-error-report-banner-button {
+    margin: 0 !important;
+  }
+}

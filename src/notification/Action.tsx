@@ -19,6 +19,7 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
 
   switch (type) {
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
+    case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       if (status === NotificationType.SUCCESS) {
         return (
           <>

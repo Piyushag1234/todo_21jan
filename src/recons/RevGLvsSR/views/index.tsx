@@ -10,7 +10,11 @@ import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module
 import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // icons
-import { ArrowLeftSLabelIcon, RefreshCcw05LBodytextIcon } from '@cleartax/ct-icons';
+import {
+  ArrowLeftSLabelIcon,
+  FileDownload02XtraSmallBodytextIcon,
+  RefreshCcw05LBodytextIcon,
+} from '@cleartax/ct-icons';
 
 // utils
 import { useLocationQuery } from '@cleartax/ui-repo';
@@ -106,6 +110,27 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         },
       ] as DataViewerCustomAction[];
     }, [reconViewsConfigs, trackGLReconEvent]);
+
+    const CustomTableActions = useMemo(() => {
+      return [
+        {
+          heading: '',
+          separator: true,
+          actions: [
+            // Download Ingestion Error Report action in the data browser
+            {
+              icon: <FileDownload02XtraSmallBodytextIcon />,
+              label: 'Error Report',
+              id: 'error-report',
+              onActionClick: (id: string, toggleDropdown: () => void) => {
+                trackGLReconEvent(GLReconEventNames.gl_recon_ingestion_error_report_download, {});
+                toggleDropdown && toggleDropdown();
+              },
+            },
+          ],
+        },
+      ] as DataViewerCustomAction[];
+    }, [trackGLReconEvent]);
 
     const handleSummaryCellClick = useCallback(
       (info: unknown, isAction?: boolean, isCell?: boolean) => {
@@ -226,6 +251,9 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         tableClassName: DocumentStyles['document-view-container'],
         downloadConfig: REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG,
         tableConfig: {
+          actionConfig: {
+            customTableActions: CustomTableActions,
+          },
           customRenderers: getCustomRenderer(
             RevGLvsSRCustomRenderer.document,
             RevGLvsSRReconViewsColumns.document,
@@ -243,7 +271,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
           { key: 'sub_bucket', type: 'STRING', op: 'EQ', value: query?.sub_bucket as string, logicalOp: 'AND' },
         ]),
       }),
-      [customReconTimeComponent, handleDocCellClick, query?.matching_status, query?.sub_bucket],
+      [CustomTableActions, customReconTimeComponent, handleDocCellClick, query?.matching_status, query?.sub_bucket],
     );
 
     const getDataViewerCustomProps = (section: string) => {

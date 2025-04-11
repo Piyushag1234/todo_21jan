@@ -73,6 +73,17 @@ const getContent = (message: MessageParams<NotificationPayload>) => {
         );
       }
       return null;
+    case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
+      if ([NotificationType.SUCCESS].includes(status)) {
+        return (
+          <div title={metaInfo?.notificationArgs?.metadata?.fileName}>
+            <Text size='xsmall' colorClass='text-gray-700' className={NotificationStyles['file-name-trim']}>
+              {metaInfo?.notificationArgs?.metadata?.fileName}
+            </Text>
+          </div>
+        );
+      }
+      return null;
     default:
       return null;
   }
@@ -90,6 +101,8 @@ const getHeadingIcon = (message: MessageParams<NotificationPayload>) => {
     case EventTypes.RECOVER_DOCS_COMPLETED:
       return <ChecksIcon width={18} height={18} />;
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
+      return <DownloadFillIcon width={18} height={18} />;
+    case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       return <DownloadFillIcon width={18} height={18} />;
     default:
       return null;
@@ -113,6 +126,8 @@ const getHeadingText = (message: MessageParams<NotificationPayload>) => {
       return `Records restored successfully`;
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
       return `${moment(message.updatedAt).format('h:mm a DD MMM YY')}`;
+    case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
+      return `Ingestion error report`;
     default:
       return '';
   }
@@ -148,6 +163,7 @@ export const getNotificationConfigs = (
     case EventTypes.MATCHING:
       return getMatchingNotificationConfig(message);
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
+    case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       return {
         headingIcon: getHeadingIcon(message),
         heading: getHeadingText(message),

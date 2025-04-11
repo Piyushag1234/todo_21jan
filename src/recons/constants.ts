@@ -54,3 +54,6 @@ export const createGenerateRlsTokenWrapperInput = (
 export enum IngestionProduct {
   GL_STREAM = 'GL_STREAM',
 }
+
+export const IngestionErrorTooltip =
+  'Ingestion errors consists of all the failures while ingestion for maximum time period of last 3 months';

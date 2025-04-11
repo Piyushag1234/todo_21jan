@@ -11,6 +11,7 @@ export const GLReconEventNames = {
   gl_recon_run_recon_import_gl_click: 'gl_recon_run_recon_import_gl_click',
   gl_recon_run_recon_close: 'gl_recon_run_recon_close',
   gl_recon_run_recon_skip_step: 'gl_recon_run_recon_skip_step',
+  gl_recon_ingestion_error_report_download: 'gl_recon_ingestion_error_report_download',
 };
 
 export const EventPrimaryDetailsFieldName = {
