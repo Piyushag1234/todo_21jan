@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import * as Sentry from '@sentry/react';
 
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
-import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE, GL_STREAM_DOWNLOAD_CONFIG } from './constant';
+import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE } from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
@@ -77,7 +77,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
     <>
       <React.Suspense fallback={<FullPageLoader />}>
         <ClearDataBrowser
-          downloadConfig={GL_STREAM_DOWNLOAD_CONFIG}
           {...dataBrowserConfig}
           tableConfig={{ ...dataBrowserConfig?.tableConfig }}
           customTimeComponent={
