@@ -90,7 +90,16 @@ export const DataViewer: React.FC<DataViewerProps> = React.memo(
     rls = { expiry: '', token: '' },
   }) => {
     return (
-      <ClearDataBrowserProviderWrapper>
+      <ClearDataBrowserProviderWrapper
+        preFilter={preFilter}
+        product={product}
+        dataBrowserClientProperties={{
+          dataBrowserDataType: dataType,
+          dataBrowserTenant: tenant,
+          dataBrowserIdempotentKey: idempotentKey,
+          product: product,
+        }}
+      >
         <DataViewerTable
           tableConfig={tableConfig}
           dataType={dataType}
