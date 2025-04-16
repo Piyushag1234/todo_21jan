@@ -17,31 +17,26 @@ const config = {
   local: {
     'ingestion-ui-remote': `IngestionUI@${S3_INGESTION_DEV_URL}ingestion/ingestion-ui-remote.js`,
     'enterprise-shell-remote': 'EnterpriseShell@http://localhost:8000/enterprise-shell-remote.js',
-    'max-onboarding-remote': 'MaxOnboarding@http://localhost:3001/max-onboarding-remote.js',
     'notice-management-remote': `NoticeManagement@${baseUrls.S3_ENTERPRISE_APP_DEV_URL}notice-management/notice-management-remote.js`,
   },
   development: {
     'ingestion-ui-remote': `IngestionUI@${S3_INGESTION_DEV_URL}ingestion/ingestion-ui-remote.js`,
     'enterprise-shell-remote': `EnterpriseShell@${S3_ENTERPRISE_APP_DEV_URL}enterprise-shell-remote.js`,
-    'max-onboarding-remote': `MaxOnboarding@${S3_ENTERPRISE_APP_DEV_URL}max-itc/max-onboarding/max-onboarding-remote.js`,
     'notice-management-remote': `NoticeManagement@${baseUrls.S3_ENTERPRISE_APP_DEV_URL}notice-management/notice-management-remote.js`,
   },
   sandbox: {
     'ingestion-ui-remote': `IngestionUI@${S3_INGESTION_SANDBOX_URL}ingestion/ingestion-ui-remote.js`,
     'enterprise-shell-remote': `EnterpriseShell@${S3_ENTERPRISE_APP_SANDBOX_URL}enterprise-shell-remote.js`,
-    'max-onboarding-remote': `MaxOnboarding@${S3_ENTERPRISE_APP_SANDBOX_URL}max-itc/max-onboarding/max-onboarding-remote.js`,
     'notice-management-remote': `NoticeManagement@${baseUrls.S3_ENTERPRISE_APP_SANDBOX_URL}notice-management/notice-management-remote.js`,
   },
   qa: {
     'ingestion-ui-remote': `IngestionUI@${S3_INGESTION_QA_URL}ingestion/ingestion-ui-remote.js`,
     'enterprise-shell-remote': `EnterpriseShell@${S3_ENTERPRISE_APP_QA_URL}enterprise-shell-remote.js`,
-    'max-onboarding-remote': `MaxOnboarding@${S3_ENTERPRISE_APP_QA_URL}max-itc/max-onboarding/max-onboarding-remote.js`,
     'notice-management-remote': `NoticeManagement@${baseUrls.S3_ENTERPRISE_APP_QA_URL}notice-management/notice-management-remote.js`,
   },
   production: {
     'ingestion-ui-remote': `IngestionUI@${S3_INGESTION_PROD_URL}ingestion/ingestion-ui-remote.js`,
     'enterprise-shell-remote': `EnterpriseShell@${S3_ENTERPRISE_APP_PROD_URL}enterprise-shell-remote.js`,
-    'max-onboarding-remote': `MaxOnboarding@${S3_ENTERPRISE_APP_PROD_URL}max-itc/max-onboarding/max-onboarding-remote.js`,
     'notice-management-remote': `NoticeManagement@${baseUrls.S3_ENTERPRISE_APP_PROD_URL}notice-management/notice-management-remote.js`,
   },
 };
