@@ -3,12 +3,18 @@ import get from 'lodash/get';
 import React from 'react';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 
+// icons
+import { InfoIcon } from '@cleartax/icons';
+
 // styles
 import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module.scss';
 import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // components
 import { Button, If, moneyConversion } from '@cleartax/mint';
+
+// constants
+import { IngestionErrorTooltip } from '@/recons/constants';
 
 const getFormattedDateValueForDateColumns = (fieldValue: string | number) => {
   if (ClearDataBrowserUtils?.getFormattedDate) {
@@ -92,6 +98,7 @@ export const RevGLvsSRCustomRenderer: {
     const isMismatched = matchingStatusCellValue === 'Mismatch';
     const isMissing = `${matchingStatusCellValue}`?.includes('Missing in');
     const isTotal = matchingStatusCellValue === 'Total';
+    const isIngestionError = matchingStatusCellValue === 'Ingestion Error';
 
     const totalCellSRorGL = columnId === 'no_of_docs_gl' || columnId === 'no_of_docs_sr';
 
@@ -143,6 +150,17 @@ export const RevGLvsSRCustomRenderer: {
     }
 
     const displayValue = isValueNumeric ? moneyConversion(cellValue) : cellValue;
+
+    if (columnId === 'matching_status' && isIngestionError) {
+      return (
+        <div className={CELL_CLASSES} onClick={handleCellClick}>
+          {displayValue}
+          <div className={SummaryStyles['info-icon-style']} title={IngestionErrorTooltip}>
+            <InfoIcon width={16} height={16} />
+          </div>
+        </div>
+      );
+    }
 
     return (
       <div className={CELL_CLASSES} onClick={handleCellClick}>
