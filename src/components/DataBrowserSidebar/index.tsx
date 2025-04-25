@@ -10,6 +10,10 @@ import { APP_NAV_VARIANT, SideNavList } from './constant';
 // styles
 import * as Styles from './styles.module.scss';
 
+// sentry
+import * as Sentry from '@sentry/react';
+import { beforeCapture, Fallback } from '@/shared/sentry';
+
 const ReportsSidebar: React.FC = () => {
   const history = useHistory();
   const location = useLocation();
@@ -62,4 +66,7 @@ const SidebarWrapper: React.FC = () => {
   );
 };
 
-export default React.memo(SidebarWrapper);
+export default Sentry.withErrorBoundary(React.memo(SidebarWrapper), {
+  beforeCapture,
+  fallback: <Fallback />,
+});

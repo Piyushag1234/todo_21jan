@@ -19,7 +19,7 @@ import {
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 
 // sentry
-import { beforeCapture, Fallback } from 'shared/sentry';
+import { beforeCapture, Fallback } from '@/shared/sentry';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;

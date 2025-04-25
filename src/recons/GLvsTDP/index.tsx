@@ -32,7 +32,7 @@ import { usePostingDateChangeEffect } from '../reconUtils/reconConfigUtils';
 import { useGLvsTDPSteps } from './ReconSteps';
 
 // sentry
-import { beforeCapture, Fallback } from 'shared/sentry';
+import { beforeCapture, Fallback } from '@/shared/sentry';
 
 const GLvsTDPIntegration: React.FC<ReconProps> = (props) => {
   const {

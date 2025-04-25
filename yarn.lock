@@ -1097,16 +1097,15 @@
   dependencies:
     luxon "^3.4.3"
 
-"@cleartax/clear-recon-ui-core@^1.0.7":
-  version "1.0.7"
-  resolved "https://npm.pkg.github.com/download/@cleartax/clear-recon-ui-core/1.0.7/c84323bcf9342c6425cb17eceb6ea279ea060fa6#c84323bcf9342c6425cb17eceb6ea279ea060fa6"
-  integrity sha512-Xgo9uJHqbWCvnqQFig6okq7Yh9V95Fa/D1jJxjVEDwjsnh+Rn35eW+KBoZEHKJJ4+vPAxjz5bLBFMNBf3AJWiA==
+"@cleartax/clear-recon-ui-core@^1.2.3":
+  version "1.2.3"
+  resolved "https://npm.pkg.github.com/download/@cleartax/clear-recon-ui-core/1.2.3/8fc15a00d22c1d7caf491ca0c955a812f04af701#8fc15a00d22c1d7caf491ca0c955a812f04af701"
+  integrity sha512-L8r8EHnrmfbqepHNUIaw3Bud3N7q6NGVgZEdw6miaW3s0ZOz2B49S8XuyhAyWBmaAEVkLU5gi7DuytmwK1WdLg==
   dependencies:
     "@cleartax/icons" "^2.0.0"
     "@cleartax/mint" "^3.0.0"
     "@cleartax/mtsg-ui" "^2.0.0"
     "@cleartax/rollup-plugin-postcss" "^3.1.2"
-    "@cleartax/ui-repo" "^3.0.0"
     zustand "4.5.5"
 
 "@cleartax/ct-icons@^1.5.5", "@cleartax/ct-icons@^1.5.7":
@@ -1134,11 +1133,12 @@
     react-tooltip "^5.13.1"
     style-inject "^0.3.0"
 
-"@cleartax/enterprise-shell-configs@^3.0.0":
-  version "3.0.0"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/enterprise-shell-configs/3.0.0/ab994566845e2d65d784998d57974459ee69126b#ab994566845e2d65d784998d57974459ee69126b"
-  integrity sha512-mWKKwcwWks9kMkVYxlKMXs9zJqfHCJmGKo/0VnouTj5+6uEvlWGMiQxXDlSNcT54cRYuIwuswq9mky6stn54dA==
+"@cleartax/enterprise-shell-configs@^3.2.3":
+  version "3.2.3"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/enterprise-shell-configs/3.2.3/6103bf6a00e23c507a0fd51edd51ac8d1e914561#6103bf6a00e23c507a0fd51edd51ac8d1e914561"
+  integrity sha512-m9zzy36ys8pJu2qOKmq6H00+VWEA70cc/+AVwxzPxJWpcyekFcwG2deO/MC4ccNs+mJwbotMUcz7Qp8p+da/rQ==
   dependencies:
+    "@sentry/react" "^8.55.0"
     axios "0.26.1"
     moment "^2.29.1"
     node-fetch "2"
@@ -1290,41 +1290,14 @@
     safe-identifier "^0.4.2"
     style-inject "^0.3.0"
 
-"@cleartax/ui-repo@^3.0.0":
-  version "3.0.0"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/ui-repo/3.0.0/74b7658c997105c210454d46c3dd0584ec4f4952#74b7658c997105c210454d46c3dd0584ec4f4952"
-  integrity sha512-Ezq1QzdJ6Ih5mMGxd8zQckNo6UyXE79ExOMyu8znb5t70ulPE+uc9rC6FxvFItwzNaZ3JdTYN6yRPCJHcyV9hA==
+"@cleartax/ui-repo@^3.6.0":
+  version "3.6.0"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/ui-repo/3.6.0/fe92eeb886fc898fc2beffa3a9c2d4c125e6514b#fe92eeb886fc898fc2beffa3a9c2d4c125e6514b"
+  integrity sha512-l5vF3QTRjdmT6sYqINxBimIHDOdDABPOZ5+iGh2nVmBLIur/mNnv3r6KhSTpHRWjb6XIAugrgddEykGyDRfx2Q==
   dependencies:
     "@cleartax/ctdatatable" "^5.0.0"
     "@draft-js-plugins/editor" "4.1.3"
     "@draft-js-plugins/mention" "5.2.1"
-    "@sentry/react" "^7.17.4"
-    classnames "^2.3.1"
-    dom-to-image "^2.6.0"
-    dompurify "^2.4.1"
-    draft-js "^0.11.7"
-    i18next "^23.6.0"
-    i18next-browser-languagedetector "^7.1.0"
-    i18next-http-backend "^2.3.1"
-    lodash "^4.17.21"
-    qs "^6.11.1"
-    rc-tooltip "^5.1.1"
-    react-i18next "^13.3.1"
-    react-markdown "6.0.0"
-    react-router-dom "5.3.4"
-    react-toastify "^7.0.4"
-    signature_pad "^5.0.4"
-    style-inject "^0.3.0"
-
-"@cleartax/ui-repo@^3.0.6":
-  version "3.0.7"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/ui-repo/3.0.7/f19f845c8e574f8d242e7e1020689dd97efd2d75#f19f845c8e574f8d242e7e1020689dd97efd2d75"
-  integrity sha512-dfHquV40jofLYt/5eBkfHqS1iovk/RuVeeNBX+UXYm63iIAfmlLAvuWwIoMiGFaRQrcgIKZ79YZNOgEYg5Ey7w==
-  dependencies:
-    "@cleartax/ctdatatable" "^5.0.0"
-    "@draft-js-plugins/editor" "4.1.3"
-    "@draft-js-plugins/mention" "5.2.1"
-    "@sentry/react" "^7.17.4"
     classnames "^2.3.1"
     dom-to-image "^2.6.0"
     dompurify "^3.2.4"
@@ -2415,31 +2388,12 @@
   dependencies:
     "@sentry/core" "8.55.0"
 
-"@sentry-internal/feedback@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/feedback/-/feedback-7.120.3.tgz#e37c9fe42f361963710c040727dcc8975fbd0fcd"
-  integrity sha512-ewJJIQ0mbsOX6jfiVFvqMjokxNtgP3dNwUv+4nenN+iJJPQsM6a0ocro3iscxwVdbkjw5hY3BUV2ICI5Q0UWoA==
-  dependencies:
-    "@sentry/core" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
-
 "@sentry-internal/feedback@8.55.0":
   version "8.55.0"
   resolved "https://registry.yarnpkg.com/@sentry-internal/feedback/-/feedback-8.55.0.tgz#170b8e96a36ce6f71f53daad680f1a0c98381314"
   integrity sha512-cP3BD/Q6pquVQ+YL+rwCnorKuTXiS9KXW8HNKu4nmmBAyf7urjs+F6Hr1k9MXP5yQ8W3yK7jRWd09Yu6DHWOiw==
   dependencies:
     "@sentry/core" "8.55.0"
-
-"@sentry-internal/replay-canvas@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/replay-canvas/-/replay-canvas-7.120.3.tgz#748c40deeae628097193553c8460644d8398519a"
-  integrity sha512-s5xy+bVL1eDZchM6gmaOiXvTqpAsUfO7122DxVdEDMtwVq3e22bS2aiGa8CUgOiJkulZ+09q73nufM77kOmT/A==
-  dependencies:
-    "@sentry/core" "7.120.3"
-    "@sentry/replay" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
 
 "@sentry-internal/replay-canvas@8.55.0":
   version "8.55.0"
@@ -2457,33 +2411,10 @@
     "@sentry-internal/browser-utils" "8.55.0"
     "@sentry/core" "8.55.0"
 
-"@sentry-internal/tracing@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry-internal/tracing/-/tracing-7.120.3.tgz#a54e67c39d23576a72b3f349c1a3fae13e27f2f1"
-  integrity sha512-Ausx+Jw1pAMbIBHStoQ6ZqDZR60PsCByvHdw/jdH9AqPrNE9xlBSf9EwcycvmrzwyKspSLaB52grlje2cRIUMg==
-  dependencies:
-    "@sentry/core" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
-
 "@sentry/babel-plugin-component-annotate@2.23.0":
   version "2.23.0"
   resolved "https://registry.yarnpkg.com/@sentry/babel-plugin-component-annotate/-/babel-plugin-component-annotate-2.23.0.tgz#f7312e733d9e3b23ccc55d05d811de709e11e9b1"
   integrity sha512-+uLqaCKeYmH/W2YUV1XHkFEtpHdx/aFjCQahPVsvXyqg13dfkR6jaygPL4DB5DJtUSmPFCUE3MEk9ZO5JlhJYg==
-
-"@sentry/browser@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/browser/-/browser-7.120.3.tgz#484cffab5a5ab5f91166eedf241c03baf0c668e0"
-  integrity sha512-i9vGcK9N8zZ/JQo1TCEfHHYZ2miidOvgOABRUc9zQKhYdcYQB2/LU1kqlj77Pxdxf4wOa9137d6rPrSn9iiBxg==
-  dependencies:
-    "@sentry-internal/feedback" "7.120.3"
-    "@sentry-internal/replay-canvas" "7.120.3"
-    "@sentry-internal/tracing" "7.120.3"
-    "@sentry/core" "7.120.3"
-    "@sentry/integrations" "7.120.3"
-    "@sentry/replay" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
 
 "@sentry/browser@8.55.0":
   version "8.55.0"
@@ -2564,41 +2495,12 @@
     "@sentry/cli-win32-i686" "2.39.1"
     "@sentry/cli-win32-x64" "2.39.1"
 
-"@sentry/core@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/core/-/core-7.120.3.tgz#88ae2f8c242afce59e32bdee7f866d8788e86c03"
-  integrity sha512-vyy11fCGpkGK3qI5DSXOjgIboBZTriw0YDx/0KyX5CjIjDDNgp5AGgpgFkfZyiYiaU2Ww3iFuKo4wHmBusz1uA==
-  dependencies:
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
-
 "@sentry/core@8.55.0":
   version "8.55.0"
   resolved "https://registry.yarnpkg.com/@sentry/core/-/core-8.55.0.tgz#4964920229fcf649237ef13b1533dfc4b9f6b22e"
   integrity sha512-6g7jpbefjHYs821Z+EBJ8r4Z7LT5h80YSWRJaylGS4nW5W5Z2KXzpdnyFarv37O7QjauzVC2E+PABmpkw5/JGA==
 
-"@sentry/integrations@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/integrations/-/integrations-7.120.3.tgz#ea6812b77dea7d0090a5cf85383f154b3bd5b073"
-  integrity sha512-6i/lYp0BubHPDTg91/uxHvNui427df9r17SsIEXa2eKDwQ9gW2qRx5IWgvnxs2GV/GfSbwcx4swUB3RfEWrXrQ==
-  dependencies:
-    "@sentry/core" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
-    localforage "^1.8.1"
-
-"@sentry/react@^7.17.4":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/react/-/react-7.120.3.tgz#4d11803db3fd6dadc265cd521151f4b7b36d20b1"
-  integrity sha512-BcpoK9dwblfb20xwjn/1DRtplvPEXFc3XCRkYSnTfnfZNU8yPOcVX4X2X0I8R+/gsg+MWiFOdEtXJ3FqpJiJ4Q==
-  dependencies:
-    "@sentry/browser" "7.120.3"
-    "@sentry/core" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
-    hoist-non-react-statics "^3.3.2"
-
-"@sentry/react@^8.33.1":
+"@sentry/react@^8.55.0":
   version "8.55.0"
   resolved "https://registry.yarnpkg.com/@sentry/react/-/react-8.55.0.tgz#309f005837956a98e79275ef8c2c2b5952c8be93"
   integrity sha512-/qNBvFLpvSa/Rmia0jpKfJdy16d4YZaAnH/TuKLAtm0BWlsPQzbXCU4h8C5Hsst0Do0zG613MEtEmWpWrVOqWA==
@@ -2606,28 +2508,6 @@
     "@sentry/browser" "8.55.0"
     "@sentry/core" "8.55.0"
     hoist-non-react-statics "^3.3.2"
-
-"@sentry/replay@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/replay/-/replay-7.120.3.tgz#270d561a4dcd116ed4d5f31c1f0dc71462e04394"
-  integrity sha512-CjVq1fP6bpDiX8VQxudD5MPWwatfXk8EJ2jQhJTcWu/4bCSOQmHxnnmBM+GVn5acKUBCodWHBN+IUZgnJheZSg==
-  dependencies:
-    "@sentry-internal/tracing" "7.120.3"
-    "@sentry/core" "7.120.3"
-    "@sentry/types" "7.120.3"
-    "@sentry/utils" "7.120.3"
-
-"@sentry/types@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/types/-/types-7.120.3.tgz#25f69ae27f0c8430f1863ad2a9ee9cab7fccf232"
-  integrity sha512-C4z+3kGWNFJ303FC+FxAd4KkHvxpNFYAFN8iMIgBwJdpIl25KZ8Q/VdGn0MLLUEHNLvjob0+wvwlcRBBNLXOow==
-
-"@sentry/utils@7.120.3":
-  version "7.120.3"
-  resolved "https://registry.yarnpkg.com/@sentry/utils/-/utils-7.120.3.tgz#0cc891c315d3894eb80c2e7298efd7437e939a5d"
-  integrity sha512-UDAOQJtJDxZHQ5Nm1olycBIsz2wdGX8SdzyGVHmD8EOQYAeDZQyIlQYohDe9nazdIOQLZCIc3fU0G9gqVLkaGQ==
-  dependencies:
-    "@sentry/types" "7.120.3"
 
 "@sentry/webpack-plugin@^2.22.5":
   version "2.23.0"
@@ -5589,7 +5469,7 @@ domhandler@^4.2.0, domhandler@^4.3.1:
   dependencies:
     domelementtype "^2.2.0"
 
-dompurify@^2.1.1, dompurify@^2.3.3, dompurify@^2.3.4, dompurify@^2.4.1:
+dompurify@^2.1.1, dompurify@^2.3.3, dompurify@^2.3.4:
   version "2.5.8"
   resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-2.5.8.tgz#2809d89d7e528dc7a071dea440d7376df676f824"
   integrity sha512-o1vSNgrmYMQObbSSvF/1brBYEQPHhV1+gsmrusO7/GXtp1T9rCS8cXFqVxK/9crT1jA6Ccv+5MTSjBNqr7Sovw==
@@ -7260,11 +7140,6 @@ ignore@^5.1.8, ignore@^5.2.0:
   resolved "https://registry.yarnpkg.com/ignore/-/ignore-5.3.2.tgz#3cd40e729f3643fd87cb04e50bf0eb722bc596f5"
   integrity sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==
 
-immediate@~3.0.5:
-  version "3.0.6"
-  resolved "https://registry.yarnpkg.com/immediate/-/immediate-3.0.6.tgz#9db1dbd0faf8de6fbe0f5dd5e56bb606280de69b"
-  integrity sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==
-
 immutable@^5.0.2:
   version "5.0.3"
   resolved "https://registry.yarnpkg.com/immutable/-/immutable-5.0.3.tgz#aa037e2313ea7b5d400cd9298fa14e404c933db1"
@@ -8520,13 +8395,6 @@ levn@~0.3.0:
     prelude-ls "~1.1.2"
     type-check "~0.3.2"
 
-lie@3.1.1:
-  version "3.1.1"
-  resolved "https://registry.yarnpkg.com/lie/-/lie-3.1.1.tgz#9a436b2cc7746ca59de7a41fa469b3efb76bd87e"
-  integrity sha512-RiNhHysUjhrDQntfYSfY4MU24coXXdEOgw9WGcKHNeEwffDYbF//u87M1EWaMGzuFoSbqW0C9C6lEEhDOAswfw==
-  dependencies:
-    immediate "~3.0.5"
-
 lil-uuid@^0.1.1:
   version "0.1.1"
   resolved "https://registry.yarnpkg.com/lil-uuid/-/lil-uuid-0.1.1.tgz#f9edcf23f00e42bf43f0f843d98d8b53f3341f16"
@@ -8594,13 +8462,6 @@ loader-utils@^3.2.0:
   version "3.3.1"
   resolved "https://registry.yarnpkg.com/loader-utils/-/loader-utils-3.3.1.tgz#735b9a19fd63648ca7adbd31c2327dfe281304e5"
   integrity sha512-FMJTLMXfCLMLfJxcX9PFqX5qD88Z5MRGaZCVzfuqeZSPsyiBzs+pahDQjbIWz2QIzPZz0NX9Zy4FX3lmK6YHIg==
-
-localforage@^1.8.1:
-  version "1.10.0"
-  resolved "https://registry.yarnpkg.com/localforage/-/localforage-1.10.0.tgz#5c465dc5f62b2807c3a84c0c6a1b1b3212781dd4"
-  integrity sha512-14/H1aX7hzBBmmh7sGPd+AOMkkIrHM3Z1PAyGgZigA1H1p5O5ANnMyWzvpAETtG68/dC4pC0ncy3+PPGzXZHPg==
-  dependencies:
-    lie "3.1.1"
 
 locate-path@^5.0.0:
   version "5.0.0"

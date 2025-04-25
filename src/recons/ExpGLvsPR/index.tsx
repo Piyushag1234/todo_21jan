@@ -26,7 +26,7 @@ import {
 import { QueryClientProvider } from '@tanstack/react-query';
 
 // sentry
-import { beforeCapture, Fallback } from 'shared/sentry';
+import { beforeCapture, Fallback } from '@/shared/sentry';
 
 // config
 import { useNotification } from 'enterprise-shell-remote/NotificationService';

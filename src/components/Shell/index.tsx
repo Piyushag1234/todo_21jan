@@ -32,6 +32,10 @@ import GLvsTDP from '@/recons/GLvsTDP';
 import RevGLvsSR from '@/recons/RevGLvsSR';
 import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
 
+// sentry
+import * as Sentry from '@sentry/react';
+import { beforeCapture, Fallback } from '@/shared/sentry';
+
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
   const state = useAuth();
@@ -127,4 +131,7 @@ const Shell: React.FC = () => {
   );
 };
 
-export default Shell;
+export default Sentry.withErrorBoundary(React.memo(Shell), {
+  beforeCapture,
+  fallback: <Fallback />,
+});

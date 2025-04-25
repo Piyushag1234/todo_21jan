@@ -10,37 +10,46 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import { EventTypes, NotificationPayload } from './types';
 import { Tenant } from '@/queries/types';
 
-export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isLiveNotification?: boolean }> = ({
-  message,
-}) => {
-  const type = message?.payload?.activityType || '';
-  const status = message?.payload?.activityStatus || '';
-  const { handleReportDownload } = ClearDataBrowserUtils?.useDownload?.();
+// sentry
+import * as Sentry from '@sentry/react';
+import { beforeCapture, Fallback } from '@/shared/sentry';
 
-  switch (type) {
-    case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
-    case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
-      if (status === NotificationType.SUCCESS) {
-        return (
-          <>
-            <Button
-              variant='text'
-              text='Download Report'
-              onClick={() => {
-                handleReportDownload(
-                  message?.payload?.meta.notificationArgs?.taskId,
-                  getOrgIdFromStorage(),
-                  getWorkspaceIdFromStorage(),
-                  Tenant.GL_STREAM,
-                );
-              }}
-              color='primary'
-            />
-          </>
-        );
+export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isLiveNotification?: boolean }> =
+  Sentry.withErrorBoundary(
+    React.memo(({ message }) => {
+      const type = message?.payload?.activityType || '';
+      const status = message?.payload?.activityStatus || '';
+      const { handleReportDownload } = ClearDataBrowserUtils?.useDownload?.();
+
+      switch (type) {
+        case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
+        case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
+          if (status === NotificationType.SUCCESS) {
+            return (
+              <>
+                <Button
+                  variant='text'
+                  text='Download Report'
+                  onClick={() => {
+                    handleReportDownload(
+                      message?.payload?.meta.notificationArgs?.taskId,
+                      getOrgIdFromStorage(),
+                      getWorkspaceIdFromStorage(),
+                      Tenant.GL_STREAM,
+                    );
+                  }}
+                  color='primary'
+                />
+              </>
+            );
+          }
+          return null;
+        default:
+          return null;
       }
-      return null;
-    default:
-      return null;
-  }
-};
+    }),
+    {
+      beforeCapture,
+      fallback: <Fallback />,
+    },
+  );
