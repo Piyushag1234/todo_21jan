@@ -58,7 +58,7 @@ const DataBrowser = () => {
         <Text className={DataBrowserStyles['header-text']} align='center' bold='semibold'>
           {dataBrowserConfig?.headerLabel ?? 'Data Browser'}
         </Text>
-        <If condition={Boolean(dataPullActivityId)}>
+        <If condition={true}>
           <div>
             <BusinessSelectionWithHeaderV2
               product={PRODUCT_NAME.GST}

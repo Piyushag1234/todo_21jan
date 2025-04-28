@@ -63,6 +63,7 @@ const HomePage = () => {
     (cardId: string) => () => {
       const dataBrowserViewName = getGlDataBrowserViewFromLaunchPadCardId(cardId);
       console.log('dataBrowserViewName', dataBrowserViewName, isGlStreamBusinessSelectionEnabled);
+
       if (isGlStreamBusinessSelectionEnabled && BUSINESS_SELECTION_ENABLED_VIEWS.includes(dataBrowserViewName)) {
         setShowDataPullSidebar(
           dataBrowserViewName as DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER,
@@ -73,12 +74,35 @@ const HomePage = () => {
     },
     [isGlStreamBusinessSelectionEnabled, history],
   );
-  const onBusinessSelectionSuccess = useCallback(() => {
-    if (showDataPullSidebar)
-      return (dataPullActivityId: string) => {
-        history.push(`/gl-stream/data-browser?view=${showDataPullSidebar}&dataPullActivityId=${dataPullActivityId}`);
-      };
-  }, [showDataPullSidebar, history]);
+
+  const handleBusinessSelection = useCallback(
+    (selectedData: {
+      gstinNodeIds: string[];
+      panNodeIds: string[];
+      nodeType: string;
+      returnPeriod: [string, string];
+    }) => {
+      if (showDataPullSidebar) {
+        const params = new URLSearchParams();
+        params.append('view', showDataPullSidebar);
+
+        if (selectedData.nodeType) {
+          params.append('nodeType', selectedData.nodeType);
+
+          if (selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0) {
+            params.append('selectedNodeId', selectedData.gstinNodeIds[0]);
+          } else if (selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0) {
+            params.append('selectedNodeId', selectedData.panNodeIds[0]);
+          }
+        }
+
+        setShowDataPullSidebar(false);
+
+        history.push(`/gl-stream/data-browser?${params.toString()}`);
+      }
+    },
+    [showDataPullSidebar, history],
+  );
 
   return (
     <div>
@@ -87,13 +111,7 @@ const HomePage = () => {
           product={PRODUCT_NAME.GST}
           isOpen={Boolean(showDataPullSidebar)}
           onClose={() => setShowDataPullSidebar(false)}
-          onContinue={(selectedData) => {
-            setShowDataPullSidebar(false);
-            if (showDataPullSidebar) {
-              console.log('selectedData', selectedData);
-              history.push(`/gl-stream/data-browser?view=${showDataPullSidebar}`);
-            }
-          }}
+          onContinue={handleBusinessSelection}
         />
       </If>
 

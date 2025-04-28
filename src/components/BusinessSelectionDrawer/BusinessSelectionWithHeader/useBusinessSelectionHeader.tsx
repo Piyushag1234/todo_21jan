@@ -31,7 +31,7 @@ export const useBusinessSelectionHeader = (userGstinsData: any, pullRequestInfo:
           headerComponents: (
             <BusinessSelectionHeader
               businessName={selectedBusinessName}
-              pans={selectedPan}
+              panOrGstin={selectedPan}
               monthRange={[dateRange[0], getLastItemFromArray(dateRange)]}
               openBusinessDrawer={toggleDrawer}
             />
