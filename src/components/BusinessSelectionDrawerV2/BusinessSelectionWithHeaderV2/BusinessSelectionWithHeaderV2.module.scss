@@ -1,0 +1,18 @@
+.container {
+  display: inline-block;
+}
+
+.toggleButton {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  
+  &:hover {
+    background-color: var(--primary-hover-color, #0056b3);
+  }
+} 

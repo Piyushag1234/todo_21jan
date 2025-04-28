@@ -5,7 +5,7 @@ import { useQuery } from 'shared/hooks/useQuery';
 
 import * as DataBrowserStyles from './DataBrowser.module.scss';
 
-import { BusinessSelectionWithHeader } from 'components/BusinessSelectionDrawer/BusinessSelectionWithHeader';
+import { BusinessSelectionWithHeaderV2 } from 'components/BusinessSelectionV2';
 import { getDataPullTenantForDataBrowserView } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import { useGetPullStatus } from 'queries/dataPullController';
@@ -60,10 +60,12 @@ const DataBrowser = () => {
         </Text>
         <If condition={Boolean(dataPullActivityId)}>
           <div>
-            <BusinessSelectionWithHeader
+            <BusinessSelectionWithHeaderV2
               product={PRODUCT_NAME.GST}
-              tenant={getDataPullTenantForDataBrowserView(viewName)}
-              pullStatusData={pullStatusData}
+              onContinue={(selectedData) => {
+                // Handle the continue action as needed
+                console.log('Selected business data:', selectedData);
+              }}
             />
           </div>
         </If>

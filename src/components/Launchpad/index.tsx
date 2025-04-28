@@ -4,7 +4,7 @@ import * as Styles from './styles.module.scss';
 
 import { LaunchPadCardsCategory } from '@/queries/launchPadController';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BusinessSelectionDrawer } from 'components/BusinessSelectionDrawer';
+import { BusinessSelectionDrawerV2 } from 'components/BusinessSelectionV2';
 import {
   BUSINESS_SELECTION_ENABLED_VIEWS,
   getDataPullTenantForDataBrowserView,
@@ -62,6 +62,7 @@ const HomePage = () => {
   const onGlDataBrowserCardClick = useCallback(
     (cardId: string) => () => {
       const dataBrowserViewName = getGlDataBrowserViewFromLaunchPadCardId(cardId);
+      console.log('dataBrowserViewName', dataBrowserViewName, isGlStreamBusinessSelectionEnabled);
       if (isGlStreamBusinessSelectionEnabled && BUSINESS_SELECTION_ENABLED_VIEWS.includes(dataBrowserViewName)) {
         setShowDataPullSidebar(
           dataBrowserViewName as DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER,
@@ -82,12 +83,17 @@ const HomePage = () => {
   return (
     <div>
       <If condition={Boolean(showDataPullSidebar)}>
-        <BusinessSelectionDrawer
+        <BusinessSelectionDrawerV2
           product={PRODUCT_NAME.GST}
           isOpen={Boolean(showDataPullSidebar)}
-          tenant={getDataPullTenantForDataBrowserView(showDataPullSidebar as DataViewerViews)}
           onClose={() => setShowDataPullSidebar(false)}
-          onSuccess={onBusinessSelectionSuccess()}
+          onContinue={(selectedData) => {
+            setShowDataPullSidebar(false);
+            if (showDataPullSidebar) {
+              console.log('selectedData', selectedData);
+              history.push(`/gl-stream/data-browser?view=${showDataPullSidebar}`);
+            }
+          }}
         />
       </If>
 
