@@ -5,6 +5,8 @@ import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHea
 import { useQuery } from 'shared/hooks/useQuery';
 import { useHistory } from 'react-router-dom';
 import { useBusinessSelectionHeaderV2 } from './useBusinessSelectionHeaderV2';
+import { generateKeyAndSaveDataToStorage, getDataFromLocalStorage } from 'utils/localStorageUtil';
+import qs from 'qs';
 
 export interface BusinessSelectionWithHeaderV2Props {
   product: string;
@@ -21,12 +23,8 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
   onContinue,
 }) => {
   const [open, setOpen] = useState(false);
-  const { pathname, newQuery, query } = useQuery();
+  const { pathname, query, localStorageKey } = useQuery();
   const history = useHistory();
-
-  // Get default values from URL query params
-  const nodeType = query.nodeType as string;
-  const selectedNodeId = query.selectedNodeId as string;
 
   // Default returnPeriod - use current month and previous month
   const now = new Date();
@@ -34,7 +32,7 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
   const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1).toISOString().substring(0, 7);
   const defaultReturnPeriod: [string, string] = [prevMonth, currentMonth];
 
-  // Set default selected values based on the nodeType
+  // Set default selected values based on localStorage
   let defaultValues:
     | {
         gstinNodeIds?: string[];
@@ -43,16 +41,24 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
       }
     | undefined;
 
-  if (nodeType === 'GSTIN' && selectedNodeId) {
-    defaultValues = {
-      gstinNodeIds: [selectedNodeId],
-      returnPeriod: defaultReturnPeriod,
-    };
-  } else if (nodeType === 'PAN' && selectedNodeId) {
-    defaultValues = {
-      panNodeIds: [selectedNodeId],
-      returnPeriod: defaultReturnPeriod,
-    };
+  // Get default values from localStorage
+  if (localStorageKey) {
+    const storedData = getDataFromLocalStorage(localStorageKey);
+    if (storedData) {
+      const { nodeType, nodeId, returnPeriod: storedReturnPeriod } = storedData;
+
+      if (nodeType === 'GSTIN' && nodeId) {
+        defaultValues = {
+          gstinNodeIds: [nodeId],
+          returnPeriod: storedReturnPeriod || defaultReturnPeriod,
+        };
+      } else if (nodeType === 'PAN' && nodeId) {
+        defaultValues = {
+          panNodeIds: [nodeId],
+          returnPeriod: storedReturnPeriod || defaultReturnPeriod,
+        };
+      }
+    }
   }
 
   const toggleDrawer = useCallback(() => {
@@ -72,40 +78,53 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
       // Close the drawer
       setOpen(false);
 
-      // Build query parameters with selected business data
-      const params: Record<string, string> = {};
+      // Store the selected business data in localStorage
+      const nodeId =
+        selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
+          ? selectedData.gstinNodeIds[0]
+          : selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0
+          ? selectedData.panNodeIds[0]
+          : '';
 
-      // Preserve existing query parameters
-      Object.entries(query).forEach(([key, value]) => {
-        if (key !== 'nodeType' && key !== 'selectedNodeId') {
-          params[key] = value as string;
-        }
-      });
+      // Only proceed if we have a valid nodeId
+      if (nodeId) {
+        // Store data in localStorage and get key
+        const storageKey = generateKeyAndSaveDataToStorage({
+          nodeId: nodeId,
+          pageContext: product,
+          data: {
+            nodeType: selectedData.nodeType,
+            nodeId: nodeId,
+            returnPeriod: selectedData.returnPeriod,
+          },
+        });
 
-      // Add the node type and selected node ID
-      if (selectedData.nodeType) {
-        params.nodeType = selectedData.nodeType;
+        // Build query parameters with just the localStorage key
+        const params: Record<string, string> = {};
 
-        if (selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0) {
-          params.selectedNodeId = selectedData.gstinNodeIds[0];
-        } else if (selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0) {
-          params.selectedNodeId = selectedData.panNodeIds[0];
-        }
+        // Preserve existing query parameters except business selection related ones
+        Object.entries(query).forEach(([key, value]) => {
+          if (key !== 'nodeType' && key !== 'selectedNodeId' && key !== 'key') {
+            params[key] = value as string;
+          }
+        });
+
+        // Add the localStorage key to query params
+        params.key = storageKey;
+
+        // Update URL with the proper query string
+        history.replace({
+          pathname,
+          search: `?${qs.stringify(params)}`,
+        });
       }
-
-      // Update URL with selected business info
-      const updatedQuery = newQuery(params);
-      history.replace({
-        pathname,
-        search: updatedQuery,
-      });
 
       // Call the onContinue prop if provided
       if (onContinue) {
         onContinue(selectedData);
       }
     },
-    [history, newQuery, onContinue, pathname, query],
+    [history, onContinue, pathname, query, product],
   );
 
   return (

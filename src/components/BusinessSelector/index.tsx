@@ -57,7 +57,7 @@ export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
         <DropdownSelectWithCustomCheckbox
           disableCheckbox={isLoading}
           isAdvancedPicker
-          singleGstinSelect
+          singleGstinSelect={false}
           allowInactiveGstinCheck
           showSelectedBusinessDetail
           placeHolderText={'Select Business / GSTIN'}

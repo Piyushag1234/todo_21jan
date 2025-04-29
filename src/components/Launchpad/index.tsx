@@ -22,6 +22,7 @@ import {
 import { DataViewerViews } from './constant';
 import Launchpad1Cards from './Launchpad1Cards';
 import { getGlDataBrowserViewFromLaunchPadCardId, getReconTypeFromLaunchPadCardId } from './Launchpad1Cards/utils';
+import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
 
 export default function Launchpad(): React.JSX.Element {
   const queryClient = new QueryClient();
@@ -86,14 +87,29 @@ const HomePage = () => {
         const params = new URLSearchParams();
         params.append('view', showDataPullSidebar);
 
-        if (selectedData.nodeType) {
-          params.append('nodeType', selectedData.nodeType);
+        // Store the selected business data in localStorage
+        const nodeId =
+          selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
+            ? selectedData.gstinNodeIds[0]
+            : selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0
+            ? selectedData.panNodeIds[0]
+            : '';
 
-          if (selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0) {
-            params.append('selectedNodeId', selectedData.gstinNodeIds[0]);
-          } else if (selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0) {
-            params.append('selectedNodeId', selectedData.panNodeIds[0]);
-          }
+        // Only proceed if we have a valid nodeId
+        if (nodeId) {
+          // Store data in localStorage and get key
+          const storageKey = generateKeyAndSaveDataToStorage({
+            nodeId: nodeId,
+            pageContext: PRODUCT_NAME.GST,
+            data: {
+              nodeType: selectedData.nodeType,
+              nodeId: nodeId,
+              returnPeriod: selectedData.returnPeriod,
+            },
+          });
+
+          // Add the localStorage key to query params
+          params.append('key', storageKey);
         }
 
         setShowDataPullSidebar(false);
