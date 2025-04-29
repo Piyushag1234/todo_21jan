@@ -79,6 +79,12 @@ export interface ActivityBody {
     ingestionChannel?: ActivityBodyIngestionChannelEnum;
     /**
      * 
+     * @type {string}
+     * @memberof ActivityBody
+     */
+    erpInstanceId?: string;
+    /**
+     * 
      * @type {boolean}
      * @memberof ActivityBody
      */

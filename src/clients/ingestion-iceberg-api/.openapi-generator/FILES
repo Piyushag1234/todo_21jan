@@ -10,6 +10,7 @@ api/expression-controller-api.ts
 api/file-upload-controller-api.ts
 api/ingest-json-controller-api.ts
 api/ingest-json-private-controller-api.ts
+api/internal-document-controller-api.ts
 api/public-activity-controller-api.ts
 api/public-document-populate-controller-api.ts
 api/public-document-read-controller-api.ts
@@ -90,6 +91,7 @@ models/filter-meta-data.ts
 models/filter-query-request.ts
 models/filter-query-response.ts
 models/generate-avro-schema-request-dto.ts
+models/generate-avro-schema-response-dto.ts
 models/generate-documents-file-response.ts
 models/generate-rls-token-response.ts
 models/gst-in-level-stats.ts
@@ -131,15 +133,17 @@ models/response-rule-template-response.ts
 models/response-string.ts
 models/response-update-document-response.ts
 models/response-update-many-document-dto.ts
-models/response-void.ts
 models/row-data.ts
 models/row-error-response.ts
 models/rule-details.ts
 models/rule-expressions.ts
 models/rule-template-response.ts
 models/rule-template.ts
+models/segregate-document-count.ts
 models/segregate-document-summary.ts
+models/segregated-document-count-response-dto.ts
 models/sheet-config.ts
+models/sheet-level-action.ts
 models/sheet-level-stats.ts
 models/stage-sequence.ts
 models/system-feedback.ts
@@ -147,11 +151,11 @@ models/total-document-summary.ts
 models/update-document-dto.ts
 models/update-document-response.ts
 models/update-many-document-dto.ts
+models/user-action-request.ts
 models/user-header.ts
 models/user-input-args.ts
 models/validation-error-dto.ts
 models/validation-error.ts
-models/vendor-payment-result.ts
 models/view-custom-fields-response-dto.ts
 models/view-document-dto.ts
 models/view-document-response-dto.ts

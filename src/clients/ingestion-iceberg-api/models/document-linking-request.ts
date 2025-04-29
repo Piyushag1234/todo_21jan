@@ -92,7 +92,8 @@ export enum DocumentLinkingRequestDocumentTypeEnum {
     Refund = 'REFUND',
     ConsignmentNote = 'CONSIGNMENT_NOTE',
     DeliveryChallan = 'DELIVERY_CHALLAN',
-    Einvoice = 'EINVOICE'
+    Einvoice = 'EINVOICE',
+    AdvanceAdjustment = 'ADVANCE_ADJUSTMENT'
 }
 /**
     * @export

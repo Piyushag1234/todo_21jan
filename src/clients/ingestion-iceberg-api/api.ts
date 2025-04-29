@@ -23,6 +23,7 @@ export * from './api/expression-controller-api';
 export * from './api/file-upload-controller-api';
 export * from './api/ingest-json-controller-api';
 export * from './api/ingest-json-private-controller-api';
+export * from './api/internal-document-controller-api';
 export * from './api/public-activity-controller-api';
 export * from './api/public-document-populate-controller-api';
 export * from './api/public-document-read-controller-api';
