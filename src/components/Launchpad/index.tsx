@@ -1,4 +1,4 @@
-import { If, Text, Unless } from '@cleartax/mint';
+import { If, Text, Unless, FullPageLoader } from '@cleartax/mint';
 import React, { useCallback, useEffect, useState } from 'react';
 import * as Styles from './styles.module.scss';
 
@@ -39,6 +39,7 @@ const HomePage = () => {
   >(false);
 
   const {
+    models: { isGetFeatureFlagsLoading },
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
     featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
@@ -87,7 +88,6 @@ const HomePage = () => {
         const params = new URLSearchParams();
         params.append('view', showDataPullSidebar);
 
-        // Get primary nodeId for the storage key, but store all data
         const nodeId =
           selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
             ? selectedData.gstinNodeIds[0]
@@ -95,14 +95,11 @@ const HomePage = () => {
             ? selectedData.panNodeIds[0]
             : '';
 
-        // Only proceed if we have a valid nodeId
         if (nodeId) {
-          // Store ALL business selection data in localStorage and get key
           const storageKey = generateKeyAndSaveDataToStorage({
             nodeId: nodeId,
             pageContext: PRODUCT_NAME.GST,
             data: {
-              // Store all fields
               nodeType: selectedData.nodeType,
               nodeId: nodeId,
               gstinNodeIds: selectedData.gstinNodeIds,
@@ -144,18 +141,25 @@ const HomePage = () => {
           <Unless condition={isHideOnboardingModalEnabled}>
             <OnboardingModal />
           </Unless>
-          <Launchpad1Cards
-            layoutHeading='Data Browser'
-            layoutSubHeading='Explore and analyze your data'
-            cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
-            onCardClick={onGlDataBrowserCardClick}
-          />
-          <Launchpad1Cards
-            layoutHeading='GL reconciliations'
-            layoutSubHeading='Reconcile your GL and your Registers'
-            cardCategory={LaunchPadCardsCategory.GL_RECON}
-            onCardClick={onGlReconCardClick}
-          />
+          <Unless condition={isGetFeatureFlagsLoading}>
+            <Launchpad1Cards
+              layoutHeading='Data Browser'
+              layoutSubHeading='Explore and analyze your data'
+              cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
+              onCardClick={onGlDataBrowserCardClick}
+            />
+            <Launchpad1Cards
+              layoutHeading='GL reconciliations'
+              layoutSubHeading='Reconcile your GL and your Registers'
+              cardCategory={LaunchPadCardsCategory.GL_RECON}
+              onCardClick={onGlReconCardClick}
+            />
+          </Unless>
+          <If condition={isGetFeatureFlagsLoading}>
+            <div className={Styles['loading-container']}>
+              <FullPageLoader />
+            </div>
+          </If>
         </div>
         <div>{/* Placeholder for Announcements */}</div>
       </div>
