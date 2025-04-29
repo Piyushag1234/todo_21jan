@@ -68,8 +68,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     return config;
   }, [viewName, isGlSalesTrinoEnabled, isGlPurchaseTrinoEnabled]);
 
-  console.log('gstinNodeIds', gstinNodeIds);
-
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
@@ -79,6 +77,34 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     'GSTIN',
     gstinNodeIds?.join(','),
   );
+  const multiIdempotentKeys = useMemo(() => {
+    return [panNodeIds?.join(','), dataBrowserConfig.idempotentKey];
+  }, [dataBrowserConfig.idempotentKey, panNodeIds]);
+
+  const browserProps = useMemo(() => {
+    const baseProps = {
+      ...dataBrowserConfig,
+      tableConfig: { ...dataBrowserConfig?.tableConfig },
+      customTimeComponent: (
+        <ImportFile
+          refreshData={() => {
+            setRefreshData(true);
+          }}
+        />
+      ),
+      product: Product.GL_STREAM,
+      baseFilters: baseFilter,
+      reloadData: refreshData,
+      rls: rlsTokenData?.data,
+    };
+
+    return {
+      ...baseProps,
+      ...((viewName === DataViewerViews.PURCHASE_REGISTER || viewName === DataViewerViews.SALES_REGISTER) && {
+        multiIdempotentKeys,
+      }),
+    };
+  }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys, viewName]);
 
   if (isFetchingRlsToken) {
     return null;
@@ -87,21 +113,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   return (
     <>
       <React.Suspense fallback={<FullPageLoader />}>
-        <ClearDataBrowser
-          {...dataBrowserConfig}
-          tableConfig={{ ...dataBrowserConfig?.tableConfig }}
-          customTimeComponent={
-            <ImportFile
-              refreshData={() => {
-                setRefreshData(true);
-              }}
-            />
-          }
-          product={Product.GL_STREAM}
-          baseFilters={baseFilter}
-          reloadData={refreshData}
-          rls={rlsTokenData?.data}
-        />
+        <ClearDataBrowser {...browserProps} />
       </React.Suspense>
     </>
   );
