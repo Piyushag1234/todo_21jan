@@ -1,15 +1,20 @@
 import { If } from '@cleartax/mint';
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import { BusinessSelectionDrawerV2 } from '..';
 import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHeaderV2.module.scss';
 import { useQuery } from 'shared/hooks/useQuery';
 import { useHistory } from 'react-router-dom';
 import { useBusinessSelectionHeaderV2 } from './useBusinessSelectionHeaderV2';
-import { generateKeyAndSaveDataToStorage, getDataFromLocalStorage } from 'utils/localStorageUtil';
+import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
 import qs from 'qs';
 
 export interface BusinessSelectionWithHeaderV2Props {
   product: string;
+  defaultSelectedValues?: {
+    gstinNodeIds?: string[];
+    panNodeIds?: string[];
+    returnPeriod?: [string, string];
+  };
   onContinue?: (selectedData: {
     gstinNodeIds: string[];
     panNodeIds: string[];
@@ -20,51 +25,12 @@ export interface BusinessSelectionWithHeaderV2Props {
 
 export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeaderV2Props> = ({
   product,
+  defaultSelectedValues,
   onContinue,
 }) => {
   const [open, setOpen] = useState(false);
   const { pathname, query, localStorageKey } = useQuery();
   const history = useHistory();
-
-  // Default returnPeriod - use current month and previous month
-  const now = new Date();
-  const currentMonth = now.toISOString().substring(0, 7);
-  const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1).toISOString().substring(0, 7);
-  const defaultReturnPeriod: [string, string] = [prevMonth, currentMonth];
-
-  // Set default selected values based on localStorage inside useMemo to prevent infinite re-rendering
-  const defaultValues = useMemo(() => {
-    let values:
-      | {
-          gstinNodeIds?: string[];
-          panNodeIds?: string[];
-          returnPeriod?: [string, string];
-        }
-      | undefined;
-
-    // Get default values from localStorage
-    if (localStorageKey) {
-      const storedData = getDataFromLocalStorage(localStorageKey);
-
-      if (storedData) {
-        const { nodeType, nodeId, returnPeriod: storedReturnPeriod } = storedData;
-
-        if (nodeType === 'GSTIN' && nodeId) {
-          values = {
-            gstinNodeIds: [nodeId],
-            returnPeriod: storedReturnPeriod || defaultReturnPeriod,
-          };
-        } else if (nodeType === 'PAN' && nodeId) {
-          values = {
-            panNodeIds: [nodeId],
-            returnPeriod: storedReturnPeriod || defaultReturnPeriod,
-          };
-        }
-      }
-    }
-
-    return values;
-  }, [localStorageKey, defaultReturnPeriod]);
 
   const toggleDrawer = useCallback(() => {
     setOpen((prevOpen) => !prevOpen);
@@ -83,7 +49,7 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
       // Close the drawer
       setOpen(false);
 
-      // Store the selected business data in localStorage
+      // Get the primary nodeId for the URL
       const nodeId =
         selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
           ? selectedData.gstinNodeIds[0]
@@ -93,13 +59,16 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
 
       // Only proceed if we have a valid nodeId
       if (nodeId) {
-        // Store data in localStorage and get key
+        // Store data in localStorage and get key - always include all fields
         const storageKey = generateKeyAndSaveDataToStorage({
           nodeId: nodeId,
           pageContext: product,
           data: {
             nodeType: selectedData.nodeType,
             nodeId: nodeId,
+            // Always include all fields
+            gstinNodeIds: selectedData.gstinNodeIds,
+            panNodeIds: selectedData.panNodeIds,
             returnPeriod: selectedData.returnPeriod,
           },
         });
@@ -139,7 +108,7 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
           product={product}
           isOpen={open}
           onClose={toggleDrawer}
-          defaultSelectedValues={defaultValues}
+          defaultSelectedValues={defaultSelectedValues}
           onContinue={handleContinue}
         />
       </If>

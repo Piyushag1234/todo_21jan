@@ -4,7 +4,7 @@ const BASE_URL = `${process.env.INGESTION_GL_ICEBERG_API}`;
 export const PublicRlsControllerApiService = new PublicRlsControllerApi(undefined, BASE_URL, AxiosInstance);
 
 import { useQuery } from '@tanstack/react-query';
-import { TableType, Tenant } from './types';
+import { NodeType, TableType, Tenant } from './types';
 
 export const useGetPublicRlsToken = (
   xOrganisationId: string,
@@ -12,11 +12,22 @@ export const useGetPublicRlsToken = (
   xTenantName: Tenant,
   tableType: Set<TableType>,
   enabled: boolean,
+  xClearNodeType?: NodeType,
+  xClearNodeId?: string,
 ) => {
   return useQuery({
     queryKey: ['PublicRlsControllerApi', 'fetchRlsToken'],
     queryFn: () =>
-      PublicRlsControllerApiService.fetchRlsToken('gl-iceberg', xWorkspaceId, xOrganisationId, xTenantName, tableType),
+      PublicRlsControllerApiService.fetchRlsToken(
+        'gl-iceberg',
+        xWorkspaceId,
+        xOrganisationId,
+        xTenantName,
+        '',
+        tableType,
+        xClearNodeType,
+        xClearNodeId,
+      ),
     refetchOnWindowFocus: false,
     enabled,
   });

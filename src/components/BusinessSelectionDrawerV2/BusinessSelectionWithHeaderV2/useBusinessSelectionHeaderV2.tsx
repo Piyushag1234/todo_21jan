@@ -8,6 +8,14 @@ import { useQuery } from 'shared/hooks/useQuery';
 import BusinessSelectionHeader from 'components/BusinessSelectionDrawer/BusinessSelectionHeader/BusinessSelectionHeader';
 import { getDataFromLocalStorage } from 'utils/localStorageUtil';
 
+interface BusinessData {
+  nodeType: string;
+  nodeId: string;
+  gstinNodeIds: string[];
+  panNodeIds: string[];
+  returnPeriod: [string, string];
+}
+
 export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () => void) => {
   const { dispatch } = useHeaderContext();
   const { localStorageKey } = useQuery();
@@ -27,6 +35,9 @@ export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () =
     return {
       nodeType: storedData.nodeType,
       nodeId: storedData.nodeId,
+      gstinNodeIds: storedData.gstinNodeIds || [],
+      panNodeIds: storedData.panNodeIds || [],
+      returnPeriod: storedData.returnPeriod || ['', ''],
     };
   }, [localStorageKey]);
 
@@ -40,8 +51,6 @@ export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () =
     let selectedGstin = '';
     let selectedList: string[] = [];
     let found = false;
-
-    console.log('businessDropDownData', businessDropDownData);
 
     // Find selected business details
     Object.values(businessDropDownData).forEach((panData) => {
@@ -76,6 +85,12 @@ export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () =
           selectedPan,
           selectedGstin,
           selectedList,
+          // Include all business data
+          nodeType: businessData.nodeType,
+          nodeId: businessData.nodeId,
+          gstinNodeIds: businessData.gstinNodeIds,
+          panNodeIds: businessData.panNodeIds,
+          returnPeriod: businessData.returnPeriod,
         }
       : null;
   }, [userGstinsData, businessData]);

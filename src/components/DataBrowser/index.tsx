@@ -32,13 +32,94 @@ const DataBrowser = () => {
     return null;
   }, [localStorageKey]);
 
-  const { data: pullStatusData, isFetching: isFetching } = useGetPullStatus(
-    getOrgIdFromStorage(),
-    getWorkspaceIdFromStorage(),
-    getDataPullTenantForDataBrowserView(viewName),
-    PRODUCT_NAME.GST,
-    dataPullActivityId,
-  );
+  // Calculate default selected values for BusinessSelectionWithHeaderV2
+  const defaultSelectedValues = useMemo(() => {
+    // Default returnPeriod - use current month and previous month
+    let values:
+      | {
+          gstinNodeIds?: string[];
+          panNodeIds?: string[];
+        }
+      | undefined;
+
+    if (businessData) {
+      values = {
+        gstinNodeIds: businessData.gstinNodeIds,
+        panNodeIds: businessData.panNodeIds,
+      };
+    }
+    return values;
+  }, [businessData]);
+
+  const { gstinNodeIds, panNodeIds } = businessData ?? {};
+
+  // const { data: pullStatusData, isFetching: isFetching } = useGetPullStatus(
+  //   getOrgIdFromStorage(),
+  //   getWorkspaceIdFromStorage(),
+  //   getDataPullTenantForDataBrowserView(viewName),
+  //   PRODUCT_NAME.GST,
+  //   dataPullActivityId,
+  // );
+
+  // // Create base filters for DataBrowserContainer
+  // const baseFilter = useMemo(() => {
+  //   // If we have business data from localStorage, create filters based on that
+  //   if (businessData) {
+  //     const filters = [];
+
+  //     // If we have gstinNodeIds, create a filter for those
+  //     if (businessData.gstinNodeIds && businessData.gstinNodeIds.length > 0) {
+  //       const gstinNodeIdsFilter = ClearDataBrowserUtils?.createFilterConfig(
+  //         'gstin_node_id',
+  //         'STRING',
+  //         'IN',
+  //         businessData.gstinNodeIds.join(','),
+  //         'AND',
+  //       );
+  //       filters.push(gstinNodeIdsFilter);
+  //     }
+
+  //     // If we have panNodeIds, create a filter for those
+  //     if (businessData.panNodeIds && businessData.panNodeIds.length > 0) {
+  //       const panNodeIdsFilter = ClearDataBrowserUtils?.createFilterConfig(
+  //         'pan_node_id',
+  //         'STRING',
+  //         'IN',
+  //         businessData.panNodeIds.join(','),
+  //         'AND',
+  //       );
+  //       filters.push(panNodeIdsFilter);
+  //     }
+
+  //     // If we have return period, create a filter for that
+  //     if (
+  //       businessData.returnPeriod &&
+  //       businessData.returnPeriod.length === 2 &&
+  //       businessData.returnPeriod[0] &&
+  //       businessData.returnPeriod[1]
+  //     ) {
+  //       const returnPeriodFilter = ClearDataBrowserUtils?.createFilterConfig(
+  //         'return_period',
+  //         'STRING',
+  //         'BETWEEN',
+  //         businessData.returnPeriod.join(','),
+  //         'AND',
+  //       );
+  //       filters.push(returnPeriodFilter);
+  //     }
+
+  //     if (filters.length > 0) {
+  //       return filters;
+  //     }
+  //   }
+
+  //   // Fall back to pullStatusData if available
+  //   if (pullStatusData?.data) {
+  //     return ClearDataBrowserUtils?.createFilterConfig(pullStatusData?.data) || [];
+  //   }
+
+  //   return [];
+  // }, [businessData, pullStatusData?.data]);
 
   const [refreshData, setRefreshData] = useState(false);
   useEffect(() => {
@@ -51,9 +132,9 @@ const DataBrowser = () => {
     return ClearDataBrowserConfig[viewName];
   }, [viewName]);
 
-  if (isFetching) {
-    return null;
-  }
+  // if (isFetching) {
+  //   return null;
+  // }
   return (
     <div className={DataBrowserStyles['data-browser']}>
       <ToastContainer></ToastContainer>
@@ -65,16 +146,16 @@ const DataBrowser = () => {
           <div>
             <BusinessSelectionWithHeaderV2
               product={PRODUCT_NAME.GST}
+              defaultSelectedValues={defaultSelectedValues}
               onContinue={(selectedData) => {
-                // Refresh the page to apply the new filters after business selection
-                window.location.reload();
+                //window.location.reload();
               }}
             />
           </div>
         </If>
       </div>
       <div className={DataBrowserStyles['data-browser-container']}>
-        <DataBrowserContainer viewName={viewName} />
+        <DataBrowserContainer viewName={viewName} gstinNodeIds={gstinNodeIds} panNodeIds={panNodeIds} />
       </div>
     </div>
   );

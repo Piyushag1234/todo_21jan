@@ -87,7 +87,7 @@ const HomePage = () => {
         const params = new URLSearchParams();
         params.append('view', showDataPullSidebar);
 
-        // Store the selected business data in localStorage
+        // Get primary nodeId for the storage key, but store all data
         const nodeId =
           selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
             ? selectedData.gstinNodeIds[0]
@@ -97,18 +97,20 @@ const HomePage = () => {
 
         // Only proceed if we have a valid nodeId
         if (nodeId) {
-          // Store data in localStorage and get key
+          // Store ALL business selection data in localStorage and get key
           const storageKey = generateKeyAndSaveDataToStorage({
             nodeId: nodeId,
             pageContext: PRODUCT_NAME.GST,
             data: {
+              // Store all fields
               nodeType: selectedData.nodeType,
               nodeId: nodeId,
+              gstinNodeIds: selectedData.gstinNodeIds,
+              panNodeIds: selectedData.panNodeIds,
               returnPeriod: selectedData.returnPeriod,
             },
           });
 
-          // Add the localStorage key to query params
           params.append('key', storageKey);
         }
 

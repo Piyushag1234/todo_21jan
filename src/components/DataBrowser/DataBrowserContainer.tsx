@@ -24,9 +24,16 @@ import { beforeCapture, Fallback } from '@/shared/sentry';
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
   baseFilter?: any[];
+  gstinNodeIds?: string[];
+  panNodeIds?: string[];
 }
 
-const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, baseFilter }) => {
+const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
+  viewName,
+  baseFilter,
+  gstinNodeIds,
+  panNodeIds,
+}) => {
   const [refreshData, setRefreshData] = useState(false);
   const {
     actions: { getFeatureFlagsResponse },
@@ -61,12 +68,16 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
     return config;
   }, [viewName, isGlSalesTrinoEnabled, isGlPurchaseTrinoEnabled]);
 
+  console.log('gstinNodeIds', gstinNodeIds);
+
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
-    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType), // invoke this API call if rlsToken is not already present.
+    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
+    'GSTIN',
+    gstinNodeIds?.join(','),
   );
 
   if (isFetchingRlsToken) {
