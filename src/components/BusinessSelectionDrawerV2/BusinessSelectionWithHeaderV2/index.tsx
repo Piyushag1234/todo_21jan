@@ -1,5 +1,5 @@
 import { If } from '@cleartax/mint';
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { BusinessSelectionDrawerV2 } from '..';
 import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHeaderV2.module.scss';
 import { useQuery } from 'shared/hooks/useQuery';
@@ -32,34 +32,39 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
   const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1).toISOString().substring(0, 7);
   const defaultReturnPeriod: [string, string] = [prevMonth, currentMonth];
 
-  // Set default selected values based on localStorage
-  let defaultValues:
-    | {
-        gstinNodeIds?: string[];
-        panNodeIds?: string[];
-        returnPeriod?: [string, string];
-      }
-    | undefined;
+  // Set default selected values based on localStorage inside useMemo to prevent infinite re-rendering
+  const defaultValues = useMemo(() => {
+    let values:
+      | {
+          gstinNodeIds?: string[];
+          panNodeIds?: string[];
+          returnPeriod?: [string, string];
+        }
+      | undefined;
 
-  // Get default values from localStorage
-  if (localStorageKey) {
-    const storedData = getDataFromLocalStorage(localStorageKey);
-    if (storedData) {
-      const { nodeType, nodeId, returnPeriod: storedReturnPeriod } = storedData;
+    // Get default values from localStorage
+    if (localStorageKey) {
+      const storedData = getDataFromLocalStorage(localStorageKey);
 
-      if (nodeType === 'GSTIN' && nodeId) {
-        defaultValues = {
-          gstinNodeIds: [nodeId],
-          returnPeriod: storedReturnPeriod || defaultReturnPeriod,
-        };
-      } else if (nodeType === 'PAN' && nodeId) {
-        defaultValues = {
-          panNodeIds: [nodeId],
-          returnPeriod: storedReturnPeriod || defaultReturnPeriod,
-        };
+      if (storedData) {
+        const { nodeType, nodeId, returnPeriod: storedReturnPeriod } = storedData;
+
+        if (nodeType === 'GSTIN' && nodeId) {
+          values = {
+            gstinNodeIds: [nodeId],
+            returnPeriod: storedReturnPeriod || defaultReturnPeriod,
+          };
+        } else if (nodeType === 'PAN' && nodeId) {
+          values = {
+            panNodeIds: [nodeId],
+            returnPeriod: storedReturnPeriod || defaultReturnPeriod,
+          };
+        }
       }
     }
-  }
+
+    return values;
+  }, [localStorageKey, defaultReturnPeriod]);
 
   const toggleDrawer = useCallback(() => {
     setOpen((prevOpen) => !prevOpen);
