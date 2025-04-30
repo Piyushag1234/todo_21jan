@@ -1,10 +1,10 @@
-import { If, Text, Unless } from '@cleartax/mint';
+import { If, Text, Unless, FullPageLoader } from '@cleartax/mint';
 import React, { useCallback, useEffect, useState } from 'react';
 import * as Styles from './styles.module.scss';
 
 import { LaunchPadCardsCategory } from '@/queries/launchPadController';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { BusinessSelectionDrawer } from 'components/BusinessSelectionDrawer';
+import { BusinessSelectionDrawerV2 } from 'components/BusinessSelectionV2';
 import {
   BUSINESS_SELECTION_ENABLED_VIEWS,
   getDataPullTenantForDataBrowserView,
@@ -22,6 +22,12 @@ import {
 import { DataViewerViews } from './constant';
 import Launchpad1Cards from './Launchpad1Cards';
 import { getGlDataBrowserViewFromLaunchPadCardId, getReconTypeFromLaunchPadCardId } from './Launchpad1Cards/utils';
+import {
+  SelectedBusinessData,
+  getPrimaryNodeId,
+  saveBusinessDataToStorage,
+  buildDataBrowserUrl,
+} from 'utils/businessSelectionUtils';
 
 export default function Launchpad(): React.JSX.Element {
   const queryClient = new QueryClient();
@@ -38,6 +44,7 @@ const HomePage = () => {
   >(false);
 
   const {
+    models: { isGetFeatureFlagsLoading },
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
     featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
@@ -45,8 +52,6 @@ const HomePage = () => {
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
-
-  const isGlStreamBusinessSelectionEnabled = useIsFeatureFlagEnabled(GL_STREAM_BUSINESS_SELECTION);
 
   const isHideOnboardingModalEnabled = useIsFeatureFlagEnabled(HIDE_ONBOARDING_MODAL);
   const history = useHistory();
@@ -62,7 +67,8 @@ const HomePage = () => {
   const onGlDataBrowserCardClick = useCallback(
     (cardId: string) => () => {
       const dataBrowserViewName = getGlDataBrowserViewFromLaunchPadCardId(cardId);
-      if (isGlStreamBusinessSelectionEnabled && BUSINESS_SELECTION_ENABLED_VIEWS.includes(dataBrowserViewName)) {
+
+      if (BUSINESS_SELECTION_ENABLED_VIEWS.includes(dataBrowserViewName)) {
         setShowDataPullSidebar(
           dataBrowserViewName as DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER,
         );
@@ -70,24 +76,41 @@ const HomePage = () => {
         history.push(`/gl-stream/data-browser?view=${dataBrowserViewName}`);
       }
     },
-    [isGlStreamBusinessSelectionEnabled, history],
+    [history],
   );
-  const onBusinessSelectionSuccess = useCallback(() => {
-    if (showDataPullSidebar)
-      return (dataPullActivityId: string) => {
-        history.push(`/gl-stream/data-browser?view=${showDataPullSidebar}&dataPullActivityId=${dataPullActivityId}`);
-      };
-  }, [showDataPullSidebar, history]);
+
+  const handleBusinessSelection = useCallback(
+    (selectedData: SelectedBusinessData) => {
+      // Only proceed if sidebar is showing
+      if (!showDataPullSidebar) return;
+
+      const nodeId = getPrimaryNodeId(selectedData);
+      const view = showDataPullSidebar;
+
+      // Build URL with or without storage key
+      let url;
+      if (nodeId) {
+        const storageKey = saveBusinessDataToStorage(selectedData, nodeId, PRODUCT_NAME.GL_STREAM);
+        url = buildDataBrowserUrl(view, storageKey);
+      } else {
+        url = buildDataBrowserUrl(view);
+      }
+
+      // Close sidebar and navigate
+      setShowDataPullSidebar(false);
+      history.push(url);
+    },
+    [showDataPullSidebar, history],
+  );
 
   return (
     <div>
       <If condition={Boolean(showDataPullSidebar)}>
-        <BusinessSelectionDrawer
+        <BusinessSelectionDrawerV2
           product={PRODUCT_NAME.GST}
           isOpen={Boolean(showDataPullSidebar)}
-          tenant={getDataPullTenantForDataBrowserView(showDataPullSidebar as DataViewerViews)}
           onClose={() => setShowDataPullSidebar(false)}
-          onSuccess={onBusinessSelectionSuccess()}
+          onContinue={handleBusinessSelection}
         />
       </If>
 
@@ -102,18 +125,25 @@ const HomePage = () => {
           <Unless condition={isHideOnboardingModalEnabled}>
             <OnboardingModal />
           </Unless>
-          <Launchpad1Cards
-            layoutHeading='Data Browser'
-            layoutSubHeading='Explore and analyze your data'
-            cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
-            onCardClick={onGlDataBrowserCardClick}
-          />
-          <Launchpad1Cards
-            layoutHeading='GL reconciliations'
-            layoutSubHeading='Reconcile your GL and your Registers'
-            cardCategory={LaunchPadCardsCategory.GL_RECON}
-            onCardClick={onGlReconCardClick}
-          />
+          <Unless condition={isGetFeatureFlagsLoading}>
+            <Launchpad1Cards
+              layoutHeading='Data Browser'
+              layoutSubHeading='Explore and analyze your data'
+              cardCategory={LaunchPadCardsCategory.GL_DATA_BROWSER}
+              onCardClick={onGlDataBrowserCardClick}
+            />
+            <Launchpad1Cards
+              layoutHeading='GL reconciliations'
+              layoutSubHeading='Reconcile your GL and your Registers'
+              cardCategory={LaunchPadCardsCategory.GL_RECON}
+              onCardClick={onGlReconCardClick}
+            />
+          </Unless>
+          <If condition={isGetFeatureFlagsLoading}>
+            <div className={Styles['loading-container']}>
+              <FullPageLoader />
+            </div>
+          </If>
         </div>
         <div>{/* Placeholder for Announcements */}</div>
       </div>

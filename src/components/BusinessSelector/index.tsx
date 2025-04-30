@@ -1,0 +1,92 @@
+import React from 'react';
+
+// components
+import { DropdownSelectWithCustomCheckbox, Text, Button } from '@cleartax/mint';
+import { ArrowNarrowRightSLabelIcon } from '@cleartax/ct-icons';
+
+//hooks
+import { useBusinessSelectionV2 } from '../../hooks/useBusinessSelection';
+
+//styles
+import * as BusinessSelectorV2Styles from './BusinessSelectorV2.module.scss';
+
+export interface BusinessSelectorV2Props {
+  product: string;
+  defaultSelectedValues?: {
+    returnPeriod?: [string, string];
+    gstinNodeIds?: string[];
+  };
+  onContinue: (selectedData: {
+    gstinNodeIds: string[];
+    panNodeIds: string[];
+    nodeType: string;
+    returnPeriod: [string, string];
+  }) => void;
+}
+
+export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
+  product,
+  defaultSelectedValues,
+  onContinue,
+}) => {
+  const {
+    selectedGstinNodeIds,
+    selectedPanNodeIds,
+    nodeType,
+    businessDropDownOptions,
+    selectedReturnPeriod,
+    isLoading,
+    handleBusinessChange,
+    handleReturnPeriodChange,
+    isActionDisabled,
+  } = useBusinessSelectionV2({
+    product,
+    defaultSelectedValues,
+  });
+
+  const handleContinueClick = () => {
+    onContinue({
+      gstinNodeIds: selectedGstinNodeIds,
+      panNodeIds: selectedPanNodeIds,
+      nodeType,
+      returnPeriod: selectedReturnPeriod,
+    });
+  };
+
+  return (
+    <div className={BusinessSelectorV2Styles['business-selection-section']}>
+      <div className={BusinessSelectorV2Styles['business-selection-item']}>
+        <Text size='small' className={BusinessSelectorV2Styles['item-label']}>
+          Business Selection
+        </Text>
+        <DropdownSelectWithCustomCheckbox
+          disableCheckbox={isLoading}
+          isAdvancedPicker
+          singleGstinSelect={false}
+          allowInactiveGstinCheck
+          showSelectedBusinessDetail
+          placeHolderText={'Select Business / GSTIN'}
+          multiSelect={false}
+          allowSelectAll={false}
+          checkboxOptions={businessDropDownOptions}
+          handleChange={handleBusinessChange}
+          ellipsisLength={8}
+          truncateState={true}
+          variant={'large'}
+          className='w-full'
+        />
+      </div>
+      <div className={BusinessSelectorV2Styles['business-selection-action']}>
+        <Button
+          fullWidth={true}
+          disabled={isLoading || selectedGstinNodeIds.length === 0}
+          loading={isLoading}
+          onClick={handleContinueClick}
+          iconRight={<ArrowNarrowRightSLabelIcon />}
+        >
+          Continue
+        </Button>
+      </div>
+    </div>
+  );
+};

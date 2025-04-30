@@ -42,3 +42,19 @@ export type TableType =
 export enum Tenant {
   GL_STREAM = 'GL_STREAM',
 }
+
+export type NodeType =
+  | 'WORKSPACE'
+  | 'ORGANISATION'
+  | 'PAN'
+  | 'TIN'
+  | 'GSTIN'
+  | 'URP'
+  | 'TAN'
+  | 'VAT'
+  | 'BRANCH_L2'
+  | 'BRANCH'
+  | 'PARTY'
+  | 'CONTACT'
+  | 'COMMUNICATION_TEMPLATE'
+  | 'PAYMENT_DETAIL';

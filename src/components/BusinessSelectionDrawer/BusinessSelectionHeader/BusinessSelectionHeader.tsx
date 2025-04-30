@@ -13,14 +13,14 @@ const GL_STREAM_BUSINESS_SELECTION_HEADER_ID = 'gl_stream-business_selection_hea
 const BusinessSelectionHeader: React.FC<{
   openBusinessDrawer: () => void;
   businessName?: string;
-  pans: string[];
-  monthRange: [string, string];
-}> = ({ openBusinessDrawer, pans, monthRange, businessName }) => {
+  panOrGstin: string[];
+  monthRange?: [string, string];
+}> = ({ openBusinessDrawer, panOrGstin, monthRange, businessName }) => {
   return (
     <Header
       customComponent={
         <Stack className={HeaderStyles['header-style']}>
-          <If condition={Array.isArray(pans) && pans.length > 0}>
+          <If condition={Array.isArray(panOrGstin) && panOrGstin.length > 0}>
             <Stack direction={StackDirection.LeftToRight}>
               <Button
                 variant={'text'}
@@ -30,16 +30,16 @@ const BusinessSelectionHeader: React.FC<{
                 onClick={openBusinessDrawer}
               >
                 <>
-                  <If condition={pans.length > 1}>
+                  <If condition={panOrGstin.length > 1}>
                     <Text size='small'>{'Multiple Gstins'}</Text>
                   </If>
-                  <If condition={pans.length === 1}>
+                  <If condition={panOrGstin.length === 1}>
                     <div data-tip data-for={GL_STREAM_BUSINESS_SELECTION_HEADER_ID}>
                       <Stack>
                         <If condition={!!businessName}>
-                          <Text size='small'>{ellipsis(businessName || '', 8)}</Text>
+                          <Text size='small'>{ellipsis(businessName || '', 20)}</Text>
                         </If>
-                        <Text size='small'>{pans?.[0]}</Text>
+                        <Text size='small'>{panOrGstin?.[0]}</Text>
                       </Stack>
                     </div>
                     <If condition={!!businessName && businessName?.length >= 8}>
@@ -57,17 +57,21 @@ const BusinessSelectionHeader: React.FC<{
               </Button>
             </Stack>
           </If>
-          <Button
-            variant={'text'}
-            color={'default'}
-            iconLeft={<CalendarBlankDuotoneIcon />}
-            iconRight={<ChevronDownIcon />}
-            onClick={openBusinessDrawer}
-          >
-            <Text size='small'>
-              {`${getReturnPeriodInDisplayFormat(monthRange[0])} -> ${getReturnPeriodInDisplayFormat(monthRange[1])}`}
-            </Text>
-          </Button>
+          <If condition={!!monthRange && monthRange.length > 0}>
+            <Button
+              variant={'text'}
+              color={'default'}
+              iconLeft={<CalendarBlankDuotoneIcon />}
+              iconRight={<ChevronDownIcon />}
+              onClick={openBusinessDrawer}
+            >
+              <Text size='small'>
+                {`${getReturnPeriodInDisplayFormat(monthRange?.[0])} -> ${getReturnPeriodInDisplayFormat(
+                  monthRange?.[1],
+                )}`}
+              </Text>
+            </Button>
+          </If>
         </Stack>
       }
     />

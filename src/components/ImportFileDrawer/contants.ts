@@ -7,6 +7,7 @@ export const enum TENANT {
 }
 export const enum PRODUCT_NAME {
   GST = 'GST',
+  GL_STREAM = 'GL_STREAM',
 }
 export const enum NODE_TYPE {
   ORGANISATION = 'ORGANISATION',

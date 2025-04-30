@@ -5,7 +5,7 @@ import { useQuery } from 'shared/hooks/useQuery';
 
 import * as DataBrowserStyles from './DataBrowser.module.scss';
 
-import { BusinessSelectionWithHeader } from 'components/BusinessSelectionDrawer/BusinessSelectionWithHeader';
+import { BusinessSelectionWithHeaderV2 } from 'components/BusinessSelectionV2';
 import { getDataPullTenantForDataBrowserView } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import { useGetPullStatus } from 'queries/dataPullController';
@@ -14,28 +14,39 @@ import { GL_STREAM_BUSINESS_SELECTION, useIsFeatureFlagEnabled } from 'utils/fea
 import { ClearDataBrowserConfig } from './constant';
 import DataBrowserContainer from './DataBrowserContainer';
 import { DataViewerViews } from './types';
+import { getDataFromLocalStorage } from 'utils/localStorageUtil';
 
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
+
 const DataBrowser = () => {
-  const { query } = useQuery();
+  const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
-  const isGlStreamBusinessSelectionEnabled = useIsFeatureFlagEnabled(GL_STREAM_BUSINESS_SELECTION);
-  const dataPullActivityId = isGlStreamBusinessSelectionEnabled ? ((query?.dataPullActivityId ?? '') as string) : '';
 
-  const { data: pullStatusData, isFetching: isFetching } = useGetPullStatus(
-    getOrgIdFromStorage(),
-    getWorkspaceIdFromStorage(),
-    getDataPullTenantForDataBrowserView(viewName),
-    PRODUCT_NAME.GST,
-    dataPullActivityId,
-  );
-
-  const baseFilter = useMemo(() => {
-    if (pullStatusData?.data) {
-      ClearDataBrowserUtils?.createFilterConfig(pullStatusData?.data);
+  // Get business data from localStorage using the key only
+  const businessData = useMemo(() => {
+    if (localStorageKey) {
+      return getDataFromLocalStorage(localStorageKey);
     }
-    return [];
-  }, [pullStatusData?.data]);
+    return null;
+  }, [localStorageKey]);
+  const defaultSelectedValues = useMemo(() => {
+    let values:
+      | {
+          gstinNodeIds?: string[];
+          panNodeIds?: string[];
+        }
+      | undefined;
+
+    if (businessData) {
+      values = {
+        gstinNodeIds: businessData.gstinNodeIds,
+        panNodeIds: businessData.panNodeIds,
+      };
+    }
+    return values;
+  }, [businessData]);
+
+  const { gstinNodeIds, panNodeIds } = businessData ?? {};
 
   const [refreshData, setRefreshData] = useState(false);
   useEffect(() => {
@@ -48,9 +59,6 @@ const DataBrowser = () => {
     return ClearDataBrowserConfig[viewName];
   }, [viewName]);
 
-  if (isFetching) {
-    return null;
-  }
   return (
     <div className={DataBrowserStyles['data-browser']}>
       <ToastContainer></ToastContainer>
@@ -58,18 +66,20 @@ const DataBrowser = () => {
         <Text className={DataBrowserStyles['header-text']} align='center' bold='semibold'>
           {dataBrowserConfig?.headerLabel ?? 'Data Browser'}
         </Text>
-        <If condition={Boolean(dataPullActivityId)}>
+        <If condition={true}>
           <div>
-            <BusinessSelectionWithHeader
+            <BusinessSelectionWithHeaderV2
               product={PRODUCT_NAME.GST}
-              tenant={getDataPullTenantForDataBrowserView(viewName)}
-              pullStatusData={pullStatusData}
+              defaultSelectedValues={defaultSelectedValues}
+              onContinue={(selectedData) => {
+                //window.location.reload();
+              }}
             />
           </div>
         </If>
       </div>
       <div className={DataBrowserStyles['data-browser-container']}>
-        <DataBrowserContainer viewName={viewName} baseFilter={baseFilter} />
+        <DataBrowserContainer viewName={viewName} gstinNodeIds={gstinNodeIds} panNodeIds={panNodeIds} />
       </div>
     </div>
   );

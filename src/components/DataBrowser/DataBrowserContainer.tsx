@@ -24,9 +24,16 @@ import { beforeCapture, Fallback } from '@/shared/sentry';
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
   baseFilter?: any[];
+  gstinNodeIds?: string[];
+  panNodeIds?: string[];
 }
 
-const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, baseFilter }) => {
+const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
+  viewName,
+  baseFilter,
+  gstinNodeIds,
+  panNodeIds,
+}) => {
   const [refreshData, setRefreshData] = useState(false);
   const {
     actions: { getFeatureFlagsResponse },
@@ -43,8 +50,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
     getFeatureFlagsResponse?.();
   }, []);
 
-  const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
-  const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
   useEffect(() => {
     if (refreshData) {
       setRefreshData(false);
@@ -52,22 +57,46 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   }, [refreshData]);
   const dataBrowserConfig = useMemo(() => {
     const config = ClearDataBrowserConfig[viewName];
-    // different feature flags for different tables as Both tables are not migrated currently but will be
-    if (isGlPurchaseTrinoEnabled && viewName === DataViewerViews.PURCHASE_REGISTER) {
-      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
-    } else if (isGlSalesTrinoEnabled && viewName === DataViewerViews.SALES_REGISTER) {
-      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
-    }
     return config;
-  }, [viewName, isGlSalesTrinoEnabled, isGlPurchaseTrinoEnabled]);
+  }, [viewName]);
 
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
-    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType), // invoke this API call if rlsToken is not already present.
+    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
+    'GSTIN',
+    gstinNodeIds?.join(','),
   );
+  const multiIdempotentKeys = useMemo(() => {
+    return [panNodeIds?.join(','), dataBrowserConfig.idempotentKey];
+  }, [dataBrowserConfig.idempotentKey, panNodeIds]);
+
+  const browserProps = useMemo(() => {
+    const baseProps = {
+      ...dataBrowserConfig,
+      tableConfig: { ...dataBrowserConfig?.tableConfig },
+      customTimeComponent: (
+        <ImportFile
+          refreshData={() => {
+            setRefreshData(true);
+          }}
+        />
+      ),
+      product: Product.GL_STREAM,
+      baseFilters: baseFilter,
+      reloadData: refreshData,
+      rls: rlsTokenData?.data,
+    };
+
+    return {
+      ...baseProps,
+      ...((viewName === DataViewerViews.PURCHASE_REGISTER || viewName === DataViewerViews.SALES_REGISTER) && {
+        multiIdempotentKeys,
+      }),
+    };
+  }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys, viewName]);
 
   if (isFetchingRlsToken) {
     return null;
@@ -76,21 +105,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({ viewName, b
   return (
     <>
       <React.Suspense fallback={<FullPageLoader />}>
-        <ClearDataBrowser
-          {...dataBrowserConfig}
-          tableConfig={{ ...dataBrowserConfig?.tableConfig }}
-          customTimeComponent={
-            <ImportFile
-              refreshData={() => {
-                setRefreshData(true);
-              }}
-            />
-          }
-          product={Product.GL_STREAM}
-          baseFilters={baseFilter}
-          reloadData={refreshData}
-          rls={rlsTokenData?.data}
-        />
+        <ClearDataBrowser {...browserProps} />
       </React.Suspense>
     </>
   );

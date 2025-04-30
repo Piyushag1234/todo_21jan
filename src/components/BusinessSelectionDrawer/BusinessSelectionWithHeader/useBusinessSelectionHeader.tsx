@@ -22,16 +22,16 @@ export const useBusinessSelectionHeader = (userGstinsData: any, pullRequestInfo:
           }
         });
       });
-      const selectedPan = Array.from(selectedPans.keys());
-      const selectedBusinessName = selectedPans.get(selectedPan[0]);
-      if (selectedPan.length) {
+      const currentPan = Array.from(selectedPans.keys());
+      const currentBusinessName = selectedPans.get(currentPan[0]);
+      if (currentPan.length) {
         dispatch({
           type: HeaderActions.UPDATE_HEADER,
           configuredHeader: true,
           headerComponents: (
             <BusinessSelectionHeader
-              businessName={selectedBusinessName}
-              pans={selectedPan}
+              businessName={currentBusinessName}
+              panOrGstin={currentPan}
               monthRange={[dateRange[0], getLastItemFromArray(dateRange)]}
               openBusinessDrawer={toggleDrawer}
             />

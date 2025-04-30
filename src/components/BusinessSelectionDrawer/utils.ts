@@ -26,7 +26,7 @@ export const getDownloadStatusFromPullStatus = (data?: PullStatusResponse): Pull
   return downloadStatus;
 };
 
-export const getReturnPeriodInDisplayFormat = (returnPeriod: string): string => {
+export const getReturnPeriodInDisplayFormat = (returnPeriod?: string): string => {
   return moment(returnPeriod, RETURN_PERIOD_FORMAT).format(RETURN_PERIOD_SHORTHAND_DISPLAY_FORMAT);
 };
 export const getLastItemFromArray = (list: any[]): any => {
