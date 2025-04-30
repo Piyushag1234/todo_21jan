@@ -22,7 +22,12 @@ import {
 import { DataViewerViews } from './constant';
 import Launchpad1Cards from './Launchpad1Cards';
 import { getGlDataBrowserViewFromLaunchPadCardId, getReconTypeFromLaunchPadCardId } from './Launchpad1Cards/utils';
-import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
+import {
+  SelectedBusinessData,
+  getPrimaryNodeId,
+  saveBusinessDataToStorage,
+  buildDataBrowserUrl,
+} from 'utils/businessSelectionUtils';
 
 export default function Launchpad(): React.JSX.Element {
   const queryClient = new QueryClient();
@@ -75,43 +80,25 @@ const HomePage = () => {
   );
 
   const handleBusinessSelection = useCallback(
-    (selectedData: {
-      gstinNodeIds: string[];
-      panNodeIds: string[];
-      nodeType: string;
-      returnPeriod: [string, string];
-    }) => {
-      if (showDataPullSidebar) {
-        const params = new URLSearchParams();
-        params.append('view', showDataPullSidebar);
+    (selectedData: SelectedBusinessData) => {
+      // Only proceed if sidebar is showing
+      if (!showDataPullSidebar) return;
 
-        const nodeId =
-          selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
-            ? selectedData.gstinNodeIds[0]
-            : selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0
-            ? selectedData.panNodeIds[0]
-            : '';
+      const nodeId = getPrimaryNodeId(selectedData);
+      const view = showDataPullSidebar;
 
-        if (nodeId) {
-          const storageKey = generateKeyAndSaveDataToStorage({
-            nodeId: nodeId,
-            pageContext: PRODUCT_NAME.GL_STREAM,
-            data: {
-              nodeType: selectedData.nodeType,
-              nodeId: nodeId,
-              gstinNodeIds: selectedData.gstinNodeIds,
-              panNodeIds: selectedData.panNodeIds,
-              returnPeriod: selectedData.returnPeriod,
-            },
-          });
-
-          params.append('key', storageKey);
-        }
-
-        setShowDataPullSidebar(false);
-
-        history.push(`/gl-stream/data-browser?${params.toString()}`);
+      // Build URL with or without storage key
+      let url;
+      if (nodeId) {
+        const storageKey = saveBusinessDataToStorage(selectedData, nodeId, PRODUCT_NAME.GL_STREAM);
+        url = buildDataBrowserUrl(view, storageKey);
+      } else {
+        url = buildDataBrowserUrl(view);
       }
+
+      // Close sidebar and navigate
+      setShowDataPullSidebar(false);
+      history.push(url);
     },
     [showDataPullSidebar, history],
   );

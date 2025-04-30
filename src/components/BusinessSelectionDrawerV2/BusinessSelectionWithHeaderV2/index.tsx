@@ -4,7 +4,12 @@ import React, { useState, useCallback } from 'react';
 // Utils
 import { useHistory } from 'react-router-dom';
 import qs from 'qs';
-import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
+import {
+  getPrimaryNodeId,
+  saveBusinessDataToStorage,
+  buildUpdatedUrlParams,
+  SelectedBusinessData,
+} from 'utils/businessSelectionUtils';
 
 // Custom Hooks
 import { useQuery } from 'shared/hooks/useQuery';
@@ -17,14 +22,6 @@ import { If } from '@cleartax/mint';
 // Styles
 import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHeaderV2.module.scss';
 
-// Types
-interface SelectedData {
-  gstinNodeIds: string[];
-  panNodeIds: string[];
-  nodeType: string;
-  returnPeriod: [string, string];
-}
-
 export interface BusinessSelectionWithHeaderV2Props {
   product: string;
   defaultSelectedValues?: {
@@ -32,7 +29,7 @@ export interface BusinessSelectionWithHeaderV2Props {
     panNodeIds?: string[];
     returnPeriod?: [string, string];
   };
-  onContinue?: (selectedData: SelectedData) => void;
+  onContinue?: (selectedData: SelectedBusinessData) => void;
 }
 
 export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeaderV2Props> = ({
@@ -50,42 +47,9 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
 
   useBusinessSelectionHeaderV2(product, toggleDrawer);
 
-  const getPrimaryNodeId = useCallback((selectedData: SelectedData): string => {
-    return selectedData.nodeType === 'GSTIN' && selectedData.gstinNodeIds.length > 0
-      ? selectedData.gstinNodeIds[0]
-      : selectedData.nodeType === 'PAN' && selectedData.panNodeIds.length > 0
-      ? selectedData.panNodeIds[0]
-      : '';
-  }, []);
-
-  const saveDataToStorage = useCallback(
-    (selectedData: SelectedData, nodeId: string): string => {
-      return generateKeyAndSaveDataToStorage({
-        nodeId: nodeId,
-        pageContext: product,
-        data: {
-          nodeType: selectedData.nodeType,
-          nodeId: nodeId,
-          gstinNodeIds: selectedData.gstinNodeIds,
-          panNodeIds: selectedData.panNodeIds,
-          returnPeriod: selectedData.returnPeriod,
-        },
-      });
-    },
-    [product],
-  );
-
   const updateUrl = useCallback(
     (storageKey: string) => {
-      const params: Record<string, string> = {};
-
-      Object.entries(query).forEach(([key, value]) => {
-        if (key !== 'nodeType' && key !== 'selectedNodeId' && key !== 'key') {
-          params[key] = value as string;
-        }
-      });
-
-      params.key = storageKey;
+      const params = buildUpdatedUrlParams(query, storageKey);
 
       history.replace({
         pathname,
@@ -96,12 +60,12 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
   );
 
   const handleContinue = useCallback(
-    (selectedData: SelectedData) => {
+    (selectedData: SelectedBusinessData) => {
       setOpen(false);
       const nodeId = getPrimaryNodeId(selectedData);
 
       if (nodeId) {
-        const storageKey = saveDataToStorage(selectedData, nodeId);
+        const storageKey = saveBusinessDataToStorage(selectedData, nodeId, product);
         updateUrl(storageKey);
       }
 
@@ -109,7 +73,7 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
         onContinue(selectedData);
       }
     },
-    [getPrimaryNodeId, saveDataToStorage, updateUrl, setOpen, onContinue],
+    [updateUrl, setOpen, onContinue, product],
   );
 
   return (
