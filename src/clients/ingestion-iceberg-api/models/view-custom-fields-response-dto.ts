@@ -32,6 +32,18 @@ export interface ViewCustomFieldsResponseDto {
      * @memberof ViewCustomFieldsResponseDto
      */
     lineItemLevelCustomFieldMap?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof ViewCustomFieldsResponseDto
+     */
+    documentLevelCustomFieldKeyValueMap?: { [key: string]: string; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof ViewCustomFieldsResponseDto
+     */
+    lineItemLevelCustomFieldKeyValueMap?: { [key: string]: string; };
 }
 
 

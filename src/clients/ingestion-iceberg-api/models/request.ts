@@ -141,7 +141,8 @@ export enum RequestTypeEnum {
     Delete = 'DELETE',
     LinkAmendments = 'LINK_AMENDMENTS',
     ActivityForErp = 'ACTIVITY_FOR_ERP',
-    RecoverDoc = 'RECOVER_DOC'
+    RecoverDoc = 'RECOVER_DOC',
+    S3SyncTrigger = 'S3_SYNC_TRIGGER'
 }
 /**
     * @export

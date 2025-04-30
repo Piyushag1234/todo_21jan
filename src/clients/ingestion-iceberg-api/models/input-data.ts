@@ -28,10 +28,10 @@ export interface InputData {
     key?: string;
     /**
      * 
-     * @type {string}
+     * @type {object}
      * @memberof InputData
      */
-    value?: string;
+    value?: object;
     /**
      * 
      * @type {string}

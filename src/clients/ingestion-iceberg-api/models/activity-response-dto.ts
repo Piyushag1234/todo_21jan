@@ -18,6 +18,7 @@ import { ActivityStatsDto } from './activity-stats-dto';
 import { ChildActivity } from './child-activity';
 import { ErrorFileBySheetDto } from './error-file-by-sheet-dto';
 import { GSTINProcessingStatDto } from './gstinprocessing-stat-dto';
+import { SheetLevelAction } from './sheet-level-action';
 import { SystemFeedback } from './system-feedback';
 import { UserHeader } from './user-header';
 
@@ -209,16 +210,34 @@ export interface ActivityResponseDto {
     metadata?: { [key: string]: object; };
     /**
      * 
-     * @type {Array<ChildActivity>}
+     * @type {string}
      * @memberof ActivityResponseDto
      */
-    discardHeaderIndexesMap?: Array<ChildActivity>;
+    businessHierarchyOrgId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ActivityResponseDto
+     */
+    businessHierarchyWorkspaceId?: string;
+    /**
+     * 
+     * @type {{ [key: string]: Array<SheetLevelAction>; }}
+     * @memberof ActivityResponseDto
+     */
+    userActionsBySheet?: { [key: string]: Array<SheetLevelAction>; };
     /**
      * 
      * @type {Array<GSTINProcessingStatDto>}
      * @memberof ActivityResponseDto
      */
     gstinprocessingStats?: Array<GSTINProcessingStatDto>;
+    /**
+     * 
+     * @type {Array<ChildActivity>}
+     * @memberof ActivityResponseDto
+     */
+    discardHeaderIndexesMap?: Array<ChildActivity>;
 }
 
 /**
@@ -240,6 +259,7 @@ export enum ActivityResponseDtoStateEnum {
     DuplicateWarningState = 'DUPLICATE_WARNING_STATE',
     DuplicateActionInProgress = 'DUPLICATE_ACTION_IN_PROGRESS',
     DuplicateMergeConflicts = 'DUPLICATE_MERGE_CONFLICTS',
+    ErrorCorrectionUserAction = 'ERROR_CORRECTION_USER_ACTION',
     ActivityCompleted = 'ACTIVITY_COMPLETED',
     ActivityDiscarded = 'ACTIVITY_DISCARDED'
 }
@@ -329,17 +349,24 @@ export enum ActivityResponseDtoTemplateTypeEnum {
     ApIndiaGlAccount = 'AP_INDIA_GL_ACCOUNT',
     ApIndiaCostCenter = 'AP_INDIA_COST_CENTER',
     ApIndiaProfitCenter = 'AP_INDIA_PROFIT_CENTER',
+    ApIndiaInvoiceAggregation = 'AP_INDIA_INVOICE_AGGREGATION',
     GeneralLedger = 'GENERAL_LEDGER',
     Gstr3BCtV2 = 'GSTR3B_CT_V2',
     Tdsv2Payable = 'TDSV2_PAYABLE',
     EinvoiceMySalesB2C = 'EINVOICE_MY_SALES_B2C',
     EinvoiceMySalesConsolidated = 'EINVOICE_MY_SALES_CONSOLIDATED',
     Tds26As = 'TDS_26AS',
+    ApIndiaTdsExemption = 'AP_INDIA_TDS_EXEMPTION',
     TdsTrl = 'TDS_TRL',
     EinvoiceMyPurchaseConsolidated = 'EINVOICE_MY_PURCHASE_CONSOLIDATED',
     SalesMy = 'SALES_MY',
     PurchaseMy = 'PURCHASE_MY',
-    ImsAction = 'IMS_ACTION'
+    ImsAction = 'IMS_ACTION',
+    ImsReconAction = 'IMS_RECON_ACTION',
+    Tdsv2Pr = 'TDSV2_PR',
+    SalesS3Table = 'SALES_S3_TABLE',
+    EinvoiceMyTransactionalRecon = 'EINVOICE_MY_TRANSACTIONAL_RECON',
+    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2'
 }
 /**
     * @export

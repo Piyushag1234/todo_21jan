@@ -22,10 +22,10 @@
 export interface InputRecord {
     /**
      * 
-     * @type {string}
+     * @type {object}
      * @memberof InputRecord
      */
-    value?: string;
+    value?: object;
     /**
      * 
      * @type {string}

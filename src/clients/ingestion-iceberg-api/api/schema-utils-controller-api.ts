@@ -23,6 +23,8 @@ import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } fr
 // @ts-ignore
 import { GenerateAvroSchemaRequestDto } from '../models';
 // @ts-ignore
+import { GenerateAvroSchemaResponseDto } from '../models';
+// @ts-ignore
 import { ResponseListString } from '../models';
 // @ts-ignore
 import { ResponseObject } from '../models';
@@ -83,7 +85,7 @@ export const SchemaUtilsControllerApiFp = function(configuration?: Configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async generateAvroSchema(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async generateAvroSchema(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<GenerateAvroSchemaResponseDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.generateAvroSchema(generateAvroSchemaRequestDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -103,7 +105,7 @@ export const SchemaUtilsControllerApiFactory = function (configuration?: Configu
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        generateAvroSchema(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): AxiosPromise<object> {
+        generateAvroSchema(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): AxiosPromise<GenerateAvroSchemaResponseDto> {
             return localVarFp.generateAvroSchema(generateAvroSchemaRequestDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -122,7 +124,7 @@ export interface SchemaUtilsControllerApiInterface {
      * @throws {RequiredError}
      * @memberof SchemaUtilsControllerApiInterface
      */
-    generateAvroSchema(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): AxiosPromise<object>;
+    generateAvroSchema(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): AxiosPromise<GenerateAvroSchemaResponseDto>;
 
 }
 
