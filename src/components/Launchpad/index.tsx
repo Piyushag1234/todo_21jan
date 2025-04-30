@@ -48,8 +48,6 @@ const HomePage = () => {
     getFeatureFlagsResponse?.();
   }, []);
 
-  const isGlStreamBusinessSelectionEnabled = useIsFeatureFlagEnabled(GL_STREAM_BUSINESS_SELECTION);
-
   const isHideOnboardingModalEnabled = useIsFeatureFlagEnabled(HIDE_ONBOARDING_MODAL);
   const history = useHistory();
   const onGlReconCardClick = useCallback(
@@ -64,9 +62,8 @@ const HomePage = () => {
   const onGlDataBrowserCardClick = useCallback(
     (cardId: string) => () => {
       const dataBrowserViewName = getGlDataBrowserViewFromLaunchPadCardId(cardId);
-      console.log('dataBrowserViewName', dataBrowserViewName, isGlStreamBusinessSelectionEnabled);
 
-      if (isGlStreamBusinessSelectionEnabled && BUSINESS_SELECTION_ENABLED_VIEWS.includes(dataBrowserViewName)) {
+      if (BUSINESS_SELECTION_ENABLED_VIEWS.includes(dataBrowserViewName)) {
         setShowDataPullSidebar(
           dataBrowserViewName as DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER,
         );
@@ -74,7 +71,7 @@ const HomePage = () => {
         history.push(`/gl-stream/data-browser?view=${dataBrowserViewName}`);
       }
     },
-    [isGlStreamBusinessSelectionEnabled, history],
+    [history],
   );
 
   const handleBusinessSelection = useCallback(
@@ -98,7 +95,7 @@ const HomePage = () => {
         if (nodeId) {
           const storageKey = generateKeyAndSaveDataToStorage({
             nodeId: nodeId,
-            pageContext: PRODUCT_NAME.GST,
+            pageContext: PRODUCT_NAME.GL_STREAM,
             data: {
               nodeType: selectedData.nodeType,
               nodeId: nodeId,

@@ -21,6 +21,11 @@ export const GL_STREAM_DOWNLOAD_EXPORT_NAMES = {
   [DataViewerViews.PURCHASE_REGISTER]: 'PURCHASE_REGISTER_VIEW_DOWNLOAD',
 };
 
+export const GL_DATA_BROWSER_TRINO_DATATYPE = {
+  [DataViewerViews.PURCHASE_REGISTER]: 'PURCHASE_LINE_TRINO',
+  [DataViewerViews.SALES_REGISTER]: 'SALES_LINE_TRINO',
+};
+
 // Original static config
 export const GL_STREAM_DOWNLOAD_CONFIG = {
   onStart: {
@@ -77,7 +82,7 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
       ...CommonDataBrowserTableConfig,
     },
     idempotentKey: UITableConfigDataTypeEnum.SalesLine,
-    dataType: UITableConfigDataTypeEnum.SalesLine,
+    dataType: GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER],
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Sales Register View',
     filterConfig: {
@@ -93,7 +98,7 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
       ...CommonDataBrowserTableConfig,
     },
     idempotentKey: UITableConfigDataTypeEnum.PurchaseLine,
-    dataType: UITableConfigDataTypeEnum.PurchaseLine,
+    dataType: GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER],
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Purchase Register View',
     filterConfig: {
@@ -104,9 +109,4 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
       exportName: GL_STREAM_DOWNLOAD_EXPORT_NAMES[DataViewerViews.PURCHASE_REGISTER],
     },
   },
-};
-
-export const GL_DATA_BROWSER_TRINO_DATATYPE = {
-  [DataViewerViews.PURCHASE_REGISTER]: 'PURCHASE_LINE_TRINO',
-  [DataViewerViews.SALES_REGISTER]: 'SALES_LINE_TRINO',
 };
