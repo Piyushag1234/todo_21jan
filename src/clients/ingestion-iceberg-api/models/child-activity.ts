@@ -168,6 +168,12 @@ export interface ChildActivity {
     dryRun?: boolean;
     /**
      * 
+     * @type {boolean}
+     * @memberof ChildActivity
+     */
+    activityProcessorV2Enabled?: boolean;
+    /**
+     * 
      * @type {Array<string>}
      * @memberof ChildActivity
      */
@@ -183,6 +189,7 @@ export enum ChildActivityStateEnum {
     ChildQueued = 'CHILD_QUEUED',
     ChildRecordsDbInsert = 'CHILD_RECORDS_DB_INSERT',
     SubActivityFanout = 'SUB_ACTIVITY_FANOUT',
+    ChildUserAction = 'CHILD_USER_ACTION',
     ChildCompleted = 'CHILD_COMPLETED'
 }
 /**

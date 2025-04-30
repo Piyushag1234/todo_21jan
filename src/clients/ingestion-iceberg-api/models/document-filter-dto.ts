@@ -257,17 +257,24 @@ export enum DocumentFilterDTOTemplateTypeEnum {
     ApIndiaGlAccount = 'AP_INDIA_GL_ACCOUNT',
     ApIndiaCostCenter = 'AP_INDIA_COST_CENTER',
     ApIndiaProfitCenter = 'AP_INDIA_PROFIT_CENTER',
+    ApIndiaInvoiceAggregation = 'AP_INDIA_INVOICE_AGGREGATION',
     GeneralLedger = 'GENERAL_LEDGER',
     Gstr3BCtV2 = 'GSTR3B_CT_V2',
     Tdsv2Payable = 'TDSV2_PAYABLE',
     EinvoiceMySalesB2C = 'EINVOICE_MY_SALES_B2C',
     EinvoiceMySalesConsolidated = 'EINVOICE_MY_SALES_CONSOLIDATED',
     Tds26As = 'TDS_26AS',
+    ApIndiaTdsExemption = 'AP_INDIA_TDS_EXEMPTION',
     TdsTrl = 'TDS_TRL',
     EinvoiceMyPurchaseConsolidated = 'EINVOICE_MY_PURCHASE_CONSOLIDATED',
     SalesMy = 'SALES_MY',
     PurchaseMy = 'PURCHASE_MY',
-    ImsAction = 'IMS_ACTION'
+    ImsAction = 'IMS_ACTION',
+    ImsReconAction = 'IMS_RECON_ACTION',
+    Tdsv2Pr = 'TDSV2_PR',
+    SalesS3Table = 'SALES_S3_TABLE',
+    EinvoiceMyTransactionalRecon = 'EINVOICE_MY_TRANSACTIONAL_RECON',
+    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2'
 }
 /**
     * @export

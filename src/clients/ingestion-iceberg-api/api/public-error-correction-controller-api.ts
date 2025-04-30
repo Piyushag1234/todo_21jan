@@ -40,6 +40,8 @@ import { FilterConfigResponse } from '../models';
 import { ResponseListString } from '../models';
 // @ts-ignore
 import { ResponseObject } from '../models';
+// @ts-ignore
+import { UserActionRequest } from '../models';
 /**
  * PublicErrorCorrectionControllerApi - axios parameter creator
  * @export
@@ -489,6 +491,94 @@ export const PublicErrorCorrectionControllerApiAxiosParamCreator = function (con
          * @param {string} mode 
          * @param {string} xCleartaxOrgunit 
          * @param {string} xCleartaxUser 
+         * @param {UserActionRequest} userActionRequest 
+         * @param {string} [cookie] 
+         * @param {string} [xCleartaxTenant] 
+         * @param {string} [xWorkspaceId] 
+         * @param {string} [xCleartaxProduct] 
+         * @param {string} [xClearNodeType] 
+         * @param {string} [xClearNodeId] 
+         * @param {string} [xCleartaxAuthToken] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        merge: async (mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, userActionRequest: UserActionRequest, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'mode' is not null or undefined
+            assertParamExists('merge', 'mode', mode)
+            // verify required parameter 'xCleartaxOrgunit' is not null or undefined
+            assertParamExists('merge', 'xCleartaxOrgunit', xCleartaxOrgunit)
+            // verify required parameter 'xCleartaxUser' is not null or undefined
+            assertParamExists('merge', 'xCleartaxUser', xCleartaxUser)
+            // verify required parameter 'userActionRequest' is not null or undefined
+            assertParamExists('merge', 'userActionRequest', userActionRequest)
+            const localVarPath = `/{mode}/public/errorCorrection/v1/records/userAction`
+                .replace(`{${"mode"}}`, encodeURIComponent(String(mode)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xCleartaxOrgunit !== undefined && xCleartaxOrgunit !== null) {
+                localVarHeaderParameter['x-cleartax-orgunit'] = String(xCleartaxOrgunit);
+            }
+
+            if (xCleartaxUser !== undefined && xCleartaxUser !== null) {
+                localVarHeaderParameter['x-cleartax-user'] = String(xCleartaxUser);
+            }
+
+            if (cookie !== undefined && cookie !== null) {
+                localVarHeaderParameter['cookie'] = String(cookie);
+            }
+
+            if (xCleartaxTenant !== undefined && xCleartaxTenant !== null) {
+                localVarHeaderParameter['x-cleartax-tenant'] = String(xCleartaxTenant);
+            }
+
+            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
+                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
+            }
+
+            if (xCleartaxProduct !== undefined && xCleartaxProduct !== null) {
+                localVarHeaderParameter['x-cleartax-product'] = String(xCleartaxProduct);
+            }
+
+            if (xClearNodeType !== undefined && xClearNodeType !== null) {
+                localVarHeaderParameter['x-clear-node-type'] = String(xClearNodeType);
+            }
+
+            if (xClearNodeId !== undefined && xClearNodeId !== null) {
+                localVarHeaderParameter['x-clear-node-id'] = String(xClearNodeId);
+            }
+
+            if (xCleartaxAuthToken !== undefined && xCleartaxAuthToken !== null) {
+                localVarHeaderParameter['x-cleartax-auth-token'] = String(xCleartaxAuthToken);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(userActionRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} mode 
+         * @param {string} xCleartaxOrgunit 
+         * @param {string} xCleartaxUser 
          * @param {ErrorCorrectionRequest} errorCorrectionRequest 
          * @param {string} [cookie] 
          * @param {string} [xCleartaxTenant] 
@@ -688,6 +778,26 @@ export const PublicErrorCorrectionControllerApiFp = function(configuration?: Con
          * @param {string} mode 
          * @param {string} xCleartaxOrgunit 
          * @param {string} xCleartaxUser 
+         * @param {UserActionRequest} userActionRequest 
+         * @param {string} [cookie] 
+         * @param {string} [xCleartaxTenant] 
+         * @param {string} [xWorkspaceId] 
+         * @param {string} [xCleartaxProduct] 
+         * @param {string} [xClearNodeType] 
+         * @param {string} [xClearNodeId] 
+         * @param {string} [xCleartaxAuthToken] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async merge(mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, userActionRequest: UserActionRequest, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.merge(mode, xCleartaxOrgunit, xCleartaxUser, userActionRequest, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {string} mode 
+         * @param {string} xCleartaxOrgunit 
+         * @param {string} xCleartaxUser 
          * @param {ErrorCorrectionRequest} errorCorrectionRequest 
          * @param {string} [cookie] 
          * @param {string} [xCleartaxTenant] 
@@ -814,6 +924,25 @@ export const PublicErrorCorrectionControllerApiFactory = function (configuration
          * @param {string} mode 
          * @param {string} xCleartaxOrgunit 
          * @param {string} xCleartaxUser 
+         * @param {UserActionRequest} userActionRequest 
+         * @param {string} [cookie] 
+         * @param {string} [xCleartaxTenant] 
+         * @param {string} [xWorkspaceId] 
+         * @param {string} [xCleartaxProduct] 
+         * @param {string} [xClearNodeType] 
+         * @param {string} [xClearNodeId] 
+         * @param {string} [xCleartaxAuthToken] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        merge(mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, userActionRequest: UserActionRequest, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): AxiosPromise<void> {
+            return localVarFp.merge(mode, xCleartaxOrgunit, xCleartaxUser, userActionRequest, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} mode 
+         * @param {string} xCleartaxOrgunit 
+         * @param {string} xCleartaxUser 
          * @param {ErrorCorrectionRequest} errorCorrectionRequest 
          * @param {string} [cookie] 
          * @param {string} [xCleartaxTenant] 
@@ -932,6 +1061,25 @@ export interface PublicErrorCorrectionControllerApiInterface {
      * @memberof PublicErrorCorrectionControllerApiInterface
      */
     getErrorsCount(mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, activityId: string, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): AxiosPromise<ErrorCountResponse>;
+
+    /**
+     * 
+     * @param {string} mode 
+     * @param {string} xCleartaxOrgunit 
+     * @param {string} xCleartaxUser 
+     * @param {UserActionRequest} userActionRequest 
+     * @param {string} [cookie] 
+     * @param {string} [xCleartaxTenant] 
+     * @param {string} [xWorkspaceId] 
+     * @param {string} [xCleartaxProduct] 
+     * @param {string} [xClearNodeType] 
+     * @param {string} [xClearNodeId] 
+     * @param {string} [xCleartaxAuthToken] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicErrorCorrectionControllerApiInterface
+     */
+    merge(mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, userActionRequest: UserActionRequest, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): AxiosPromise<void>;
 
     /**
      * 
@@ -1065,6 +1213,27 @@ export class PublicErrorCorrectionControllerApi extends BaseAPI implements Publi
      */
     public getErrorsCount(mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, activityId: string, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any) {
         return PublicErrorCorrectionControllerApiFp(this.configuration).getErrorsCount(mode, xCleartaxOrgunit, xCleartaxUser, activityId, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} mode 
+     * @param {string} xCleartaxOrgunit 
+     * @param {string} xCleartaxUser 
+     * @param {UserActionRequest} userActionRequest 
+     * @param {string} [cookie] 
+     * @param {string} [xCleartaxTenant] 
+     * @param {string} [xWorkspaceId] 
+     * @param {string} [xCleartaxProduct] 
+     * @param {string} [xClearNodeType] 
+     * @param {string} [xClearNodeId] 
+     * @param {string} [xCleartaxAuthToken] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicErrorCorrectionControllerApi
+     */
+    public merge(mode: string, xCleartaxOrgunit: string, xCleartaxUser: string, userActionRequest: UserActionRequest, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any) {
+        return PublicErrorCorrectionControllerApiFp(this.configuration).merge(mode, xCleartaxOrgunit, xCleartaxUser, userActionRequest, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

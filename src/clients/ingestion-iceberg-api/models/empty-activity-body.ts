@@ -78,6 +78,12 @@ export interface EmptyActivityBody {
     ingestionChannel?: EmptyActivityBodyIngestionChannelEnum;
     /**
      * 
+     * @type {string}
+     * @memberof EmptyActivityBody
+     */
+    erpInstanceId?: string;
+    /**
+     * 
      * @type {boolean}
      * @memberof EmptyActivityBody
      */
