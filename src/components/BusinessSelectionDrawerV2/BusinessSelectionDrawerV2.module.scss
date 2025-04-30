@@ -9,4 +9,17 @@
   z-index: 1;
   border-bottom: 1px solid var(--mint-ref-color-neutral-100);
   padding: var(--mint-sys-spacing-s-4);
+}
+
+.drawer-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.drawer-content {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
 } 
