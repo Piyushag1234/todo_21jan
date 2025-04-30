@@ -1,12 +1,23 @@
-import { If } from '@cleartax/mint';
+// React core
 import React, { useState, useCallback } from 'react';
-import { BusinessSelectionDrawerV2 } from '..';
-import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHeaderV2.module.scss';
-import { useQuery } from 'shared/hooks/useQuery';
+
+//utils
 import { useHistory } from 'react-router-dom';
-import { useBusinessSelectionHeaderV2 } from './useBusinessSelectionHeaderV2';
-import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
 import qs from 'qs';
+
+//utils
+import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
+
+// Custom Hooks
+import { useQuery } from 'shared/hooks/useQuery';
+import { useBusinessSelectionHeaderV2 } from './useBusinessSelectionHeaderV2';
+
+// Components
+import { BusinessSelectionDrawerV2 } from '..';
+import { If } from '@cleartax/mint';
+
+// Styles
+import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHeaderV2.module.scss';
 
 export interface BusinessSelectionWithHeaderV2Props {
   product: string;

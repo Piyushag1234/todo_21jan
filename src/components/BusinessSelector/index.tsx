@@ -1,8 +1,13 @@
 import React from 'react';
-import { DropdownSelectWithCustomCheckbox, MonthRangePickerV2, Text, Button } from '@cleartax/mint';
+
+// components
+import { DropdownSelectWithCustomCheckbox, Text, Button } from '@cleartax/mint';
 import { ArrowNarrowRightSLabelIcon } from '@cleartax/ct-icons';
+
+//hooks
 import { useBusinessSelectionV2 } from '../../hooks/useBusinessSelection';
-import { RETURN_PERIOD_FORMAT, RETURN_PERIOD_SHORTHAND_DISPLAY_FORMAT } from '@cleartax/clear-fe-util';
+
+//styles
 import * as BusinessSelectorV2Styles from './BusinessSelectorV2.module.scss';
 
 export interface BusinessSelectorV2Props {
@@ -71,20 +76,6 @@ export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
           className='w-full'
         />
       </div>
-      {/* 
-      <div className={BusinessSelectorV2Styles['business-selection-item']}>
-        <Text size='small' className={BusinessSelectorV2Styles['item-label']}>
-          Return Period
-        </Text>
-        <MonthRangePickerV2
-          disabled={isLoading}
-          value={selectedReturnPeriod}
-          format={RETURN_PERIOD_FORMAT}
-          displayFormat={RETURN_PERIOD_SHORTHAND_DISPLAY_FORMAT}
-          handleChange={handleReturnPeriodChange}
-        />
-      </div>
-      */}
       <div className={BusinessSelectorV2Styles['business-selection-action']}>
         <Button
           fullWidth={true}
