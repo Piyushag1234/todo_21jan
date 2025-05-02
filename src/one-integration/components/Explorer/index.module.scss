@@ -1,0 +1,39 @@
+.center {
+  align-items: center;
+}
+
+.selected {
+  background-color: #e2e0e0;
+}
+
+.file {
+  cursor: pointer;
+}
+
+.row-item {
+  padding: 2px 0;
+  &:hover {
+    cursor: pointer;
+    background-color: #e2e0e0;
+  }
+}
+
+.menu-item {
+  padding: 2px 0;
+  color: #ccc;
+  &:hover {
+    cursor: pointer;
+    background-color: #333;
+    color: #fff;
+  }
+}
+
+.menu {
+  position: absolute;
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 8px;
+  z-index: 1;
+  min-width: 200px;
+}

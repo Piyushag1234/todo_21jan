@@ -1,0 +1,28 @@
+.purple-card {
+  background: var(--mint-ref-color-purple-25);
+  padding: var(--mint-sys-spacing-s-8);
+  border-radius: var(--mint-sys-corner-radius-l);
+
+  .text-color {
+    color: var(--mint-ref-color-purple-500);
+  }
+  .label-text {
+    text-wrap: nowrap;
+    color: var(--mint-ref-color-neutral-800);
+  }
+  .text-field {
+    height: 2rem;
+  }
+
+  .form-field-container {
+    padding: var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-4);
+    border-radius: var(--mint-sys-corner-radius-l);
+    background: var(--mint-ref-color-purple-100);
+    gap: var(--mint-sys-spacing-s-3);
+  }
+  .end-content {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--mint-sys-spacing-s-3);
+  }
+}

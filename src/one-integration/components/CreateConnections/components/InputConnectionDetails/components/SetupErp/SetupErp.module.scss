@@ -1,0 +1,167 @@
+.form-content {
+  padding: var(--mint-sys-spacing-s-5) var(--mint-sys-spacing-s-8);
+  gap: var(--mint-sys-spacing-s-5);
+}
+.card-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--mint-sys-spacing-s-10) var(--mint-sys-spacing-s-8);
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  border-radius: var(--mint-sys-corner-radius-l);
+  background: var(--mint-ref-color-neutral-50);
+
+  .header-details {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--mint-sys-spacing-s-2);
+  }
+
+  .card-tag {
+    margin-bottom: var(--mint-sys-spacing-s-2);
+  }
+
+  .tag-content {
+    display: flex;
+    align-items: center;
+    gap: var(--mint-sys-spacing-s-2);
+  }
+
+  .title {
+    font-size: var(--mint-sys-label-l-size);
+    font-weight: var(--mint-sys-label-m-weight);
+    line-height: var(--mint-sys-label-l-line-height);
+    color: var(--mint-ref-color-neutral-500);
+  }
+  .sub-title {
+    font-size: var(--mint-sys-label-l-size);
+    font-weight: var(--mint-sys-label-m-weight);
+    line-height: var(--mint-sys-label-l-line-height);
+    color: var(--mint-ref-color-neutral-400);
+  }
+}
+.footer-box {
+  padding-top: var(--mint-sys-spacing-s-5);
+  gap: var(--mint-sys-spacing-s-2);
+  border-top: 1px solid var(--mint-ref-color-neutral-200);
+
+  &-title {
+    font-size: var(--mint-sys-label-s-size);
+    font-weight: var(--mint-sys-label-l-weight);
+    line-height: var(--mint-sys-label-s-line-height);
+    color: var(--mint-ref-color-neutral-500);
+  }
+  &-subtitle {
+    font-size: var(--mint-sys-label-s-size);
+    font-weight: var(--mint-sys-label-s-weight);
+    line-height: var(--mint-sys-label-s-line-height);
+    color: var(--mint-ref-color-neutral-500);
+  }
+}
+.gray-500-text {
+  color: var(--mint-ref-color-neutral-500);
+}
+.black-700-text {
+  color: var(--mint-ref-color-primary-700);
+}
+.help-url {
+  cursor: pointer;
+  padding: 0 var(--mint-sys-spacing-s-2);
+}
+.text-container {
+  padding-top: var(--mint-sys-spacing-s-8);
+  gap: var(--mint-sys-spacing-s-6);
+}
+.header-section {
+  gap: var(--mint-sys-spacing-s-5);
+}
+.video-preview-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+
+  .img-container {
+    border-radius: var(--mint-sys-corner-radius-l);
+  }
+  .play-icon {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    fill: var(--mint-ref-color-critical-600);
+  }
+}
+.card-description-box {
+  display: flex;
+  justify-content: space-between;
+}
+.help-modal-title {
+  gap: var(--mint-sys-spacing-s-3);
+}
+.established-card {
+  width: 100%;
+  gap: var(--mint-sys-spacing-s-6);
+}
+.show-secret-token-card {
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  border-radius: var(--mint-sys-corner-radius-s);
+  padding: 0 var(--mint-sys-spacing-s-6);
+  background: var(--mint-ref-color-base-white);
+
+  .secrets-section {
+    padding: var(--mint-sys-spacing-s-6) 0;
+  }
+  .instance-section {
+    border-top: 1px solid var(--mint-ref-color-neutral-200);
+    padding: var(--mint-sys-spacing-s-6) 0;
+  }
+  .descriptions {
+    display: flex;
+    padding: var(--mint-sys-spacing-s-3) 0;
+    gap: var(--mint-sys-spacing-s-3);
+  }
+  .lock-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    background: var(--mint-ref-color-neutral-300);
+  }
+  .lock-icon {
+    width: 0.75rem;
+    height: 0.75rem;
+    fill: var(--mint-ref-color-yellow-500)
+  }
+  .copy-icon {
+    width: 1rem;
+    height: 1rem;
+    fill: var(--mint-ref-color-primary-700);
+    margin: 0 var(--mint-sys-spacing-s-2);
+  }
+  .yellow-banner-text {
+    display: flex;
+    align-items: center;
+    padding: var(--mint-sys-spacing-s-3);
+    background: var(--mint-ref-color-orange-100);
+    color: var(--mint-ref-color-yellow-700);
+  }
+  .secret-content {
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--mint-sys-spacing-s-3);
+  }
+  .secret-content-container {
+    border: 1px solid var(--mint-ref-color-neutral-200);
+    border-radius: var(--mint-sys-corner-radius-s);
+    overflow: hidden;
+  }
+}
+.copy-card-texts {
+  gap: var(--mint-sys-spacing-s-3);
+}
+.copy-card-container {
+  padding: var(--mint-sys-spacing-s-6);
+  gap: var(--mint-sys-spacing-s-3);
+}

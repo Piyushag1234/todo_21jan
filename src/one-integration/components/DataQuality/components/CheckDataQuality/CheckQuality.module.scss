@@ -1,0 +1,39 @@
+.form-container {
+  width: 100%;
+  height: 100%;
+  padding: var(--mint-sys-spacing-s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--mint-sys-spacing-s-2);
+
+  .form-box {
+    gap: var(--mint-sys-spacing-s-5);
+    padding: 0 var(--mint-sys-spacing-s-5);
+  }
+}
+.form-card-title {
+  color: var(--mint-ref-color-neutral-600);
+  font-size: var(--mint-sys-label-m-size);
+  line-height: var(--mint-sys-label-m-line-height);
+  font-weight: var(--mint-sys-label-m-weight);
+}
+.subtitle-text{
+  color: var(--mint-ref-color-neutral-500);
+  font-size: var(--mint-sys-label-s-size);
+  line-height: var(--mint-sys-label-s-line-height);
+  font-weight: var(--mint-sys-label-s-weight);
+}
+.add-return {
+  gap: var(--mint-sys-spacing-s-8);
+}
+.date-range-picker {
+  z-index: 100;
+}
+.action-button-container {
+  position: absolute;
+  bottom: 1rem;
+  text-align: right;
+  background: var(--mint-ref-color-base-white);
+  padding-top: var(--mint-sys-spacing-s-6);
+  width: 100%;
+}

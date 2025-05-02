@@ -1,0 +1,3 @@
+export enum MANAGE_SETTING_TYPE {
+  DATA_LOGS = 'DATA_LOGS',
+}

@@ -1,0 +1,33 @@
+.connections-card {
+  width: 15rem;
+  border-radius: var(--mint-sys-corner-radius-m);
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  background: var(--mint-ref-color-base);
+  padding: var(--mint-sys-spacing-s-6);
+  gap: var(--mint-sys-spacing-s-3);
+
+  .card-title {
+    color: var(--mint-ref-color-neutral-800);
+    font-size: var(--mint-sys-body-m-size);
+    font-weight: var(--mint-sys-body-m-weight);
+    line-height: var(--mint-sys-body-m-line-height);
+  }
+
+  .card-sub-title {
+    color: var(--mint-ref-color-neutral-500);
+    font-size: var(--mint-sys-body-m-size);
+    font-weight: var(--mint-sys-body-s-weight);
+    line-height: var(--mint-sys-body-m-line-height);
+  }
+
+  .card-text {
+    color: var(--mint-ref-color-neutral-400);
+    font-size: var(--mint-sys-body-m-size);
+    font-weight: var(--mint-sys-body-s-weight);
+    line-height: var(--mint-sys-body-m-line-height);
+  }
+}
+.connection-card-text-container {
+  gap: var(--mint-sys-spacing-s-1);
+  padding-bottom: var(--mint-sys-spacing-s-3);
+}

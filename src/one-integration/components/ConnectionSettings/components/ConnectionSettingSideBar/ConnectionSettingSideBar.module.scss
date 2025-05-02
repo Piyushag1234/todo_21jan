@@ -1,0 +1,58 @@
+.side-bar-container {
+  padding: var(--mint-sys-spacing-s-6);
+}
+.title-text {
+  color: var(--mint-ref-color-neutral-600);
+  font-size: var(--mint-sys-title-sm-size);
+}
+.connection-setting {
+  display: flex;
+  gap: var(--mint-sys-spacing-s-2);
+  align-items: center;
+  color: var(--mint-ref-color-neutral-800);
+  padding: var(--mint-sys-spacing-s-3) 0;
+
+  &-selected {
+    color: var(--mint-ref-color-primary-700);
+    background: var(--mint-ref-color-primary-300);
+  }
+  .icon {
+    color: var(--mint-ref-color-neutral-800);
+  }
+  .text {
+    color: var(--mint-ref-color-neutral-800);
+    font-size: var(--mint-sys-label-m-size);
+  }
+}
+.setting-icon-text {
+  width: 100%;
+  cursor: pointer;
+  color: var(--mint-sys-color-on-surface-base);
+  padding: var(--mint-sys-spacing-s-3, 0.5rem);
+  display: flex;
+  gap: var(--mint-sys-spacing-s-3, 0.5rem);
+  .setting-label {
+    color: var(--mint-sys-color-on-surface-base);
+  }
+  &:hover {
+    background: var(
+      --neutral-base-hover-light-bg,
+      linear-gradient(0deg, rgba(52, 64, 84, 0.05) 0%, rgba(52, 64, 84, 0.05) 100%),
+      #fff
+    );
+    border-radius: var(--mint-sys-corner-radius-s, 0.5rem);
+  }
+}
+.selected-icon-text {
+  width: 100%;
+  cursor: pointer;
+  color: var(--mint-sys-color-on-primary-container);
+  padding: var(--mint-sys-spacing-s-3, 0.5rem);
+  display: flex;
+  gap: var(--mint-sys-spacing-s-3, 0.5rem);
+  border-radius: var(--mint-sys-corner-radius-s, 0.5rem);
+  background: var(--mint-sys-color-primary-container);
+  .selected-setting-label {
+    color: var(--mint-sys-color-on-primary-container);
+  }
+}

@@ -1,0 +1,23 @@
+.card-content {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--mint-sys-spacing-s-9) var(--mint-sys-spacing-s-8);
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  border-radius: var(--mint-sys-corner-radius-l);
+  background: var(--mint-ref-color-neutral-50);
+
+  .title {
+    font-size: var(--mint-sys-label-l-size);
+    font-weight: var(--mint-sys-label-m-weight);
+    line-height: var(--mint-sys-label-l-line-height);
+    color: var(--mint-ref-color-neutral-500);
+  }
+
+  .sub-title {
+    font-size: var(--mint-sys-label-l-size);
+    font-weight: var(--mint-sys-label-m-weight);
+    line-height: var(--mint-sys-label-l-line-height);
+    color: var(--mint-ref-color-neutral-400);
+  }
+}

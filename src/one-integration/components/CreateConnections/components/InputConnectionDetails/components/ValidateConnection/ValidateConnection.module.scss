@@ -1,0 +1,55 @@
+.form-container {
+  width: 100%;
+  height: 100%;
+  padding: var(--mint-sys-spacing-s-8);
+}
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--mint-sys-spacing-s-9);
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  border-radius: var(--mint-sys-corner-radius-l);
+  margin: var(--mint-sys-spacing-s-5);
+  height: 50vh;
+}
+.divider {
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  width: 5rem;
+}
+.connection-loader-box {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  .sap-logo {
+    grid-column: span 2;
+  }
+  .app-logo {
+    grid-column: span 2;
+    width: 10rem;
+  }
+}
+.text-container {
+  display: flex;
+  align-items: center;
+  gap: var(--mint-sys-spacing-s-3);
+}
+.title-text {
+  font-size: var(--mint-sys-headline-s-size);
+  line-height: var(--mint-sys-headline-s-line-height);
+  font-weight: var(--mint-sys-headline-m-weight);
+}
+.gray-500-text {
+  color: var(--mint-ref-color-neutral-500);
+}
+.banner-text {
+  width: 100%;
+  gap: var(--mint-sys-spacing-s-2);
+  background: var(--mint-ref-color-purple-50);
+  padding: var(--mint-sys-spacing-s-6) var(--mint-sys-spacing-s-7);
+  border-radius: var(--mint-sys-corner-radius-m);
+}
+.action-button-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

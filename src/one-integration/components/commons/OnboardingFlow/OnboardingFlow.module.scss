@@ -1,0 +1,43 @@
+.input-connection-flow {
+  height: 100%;
+  padding-bottom: var(--mint-sys-spacing-s-5);
+
+  .footer-action-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: space-between;
+    position: relative;
+    padding: var(--mint-sys-spacing-s-5);
+  }
+
+  .action-button-prev {
+    justify-self: start;
+    background: none;
+    color: var(--mint-ref-color-base-white);
+  }
+
+  .action-button-text {
+    color:var(--mint-ref-color-base-white);
+  }
+
+  .action-button-next {
+    justify-self: end;
+    grid-column: 2;
+    background: none;
+    color: var(--mint-ref-color-base-white);
+  }
+}
+.input-connection-flow-container {
+  align-items: flex-start;
+  height: 100%;
+  padding: var(--mint-sys-spacing-s-5);
+
+  & > div:nth-child(1) {
+    width: 100%;
+    background: none;
+  }
+
+  & > div:nth-child(2) {
+    display: none;
+  }
+}

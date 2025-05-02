@@ -1,0 +1,29 @@
+.need-connection-view-container {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--mint-sys-spacing-s-6);
+  overflow: hidden;
+  position: relative;
+  padding: var(--mint-sys-spacing-s-6);
+  border-radius: var(--mint-sys-corner-radius-m);
+  border: 1px solid var(--mint-ref-color-neutral-200);
+
+  .need-connection-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .text-title {
+    color: var(--mint-ref-color-neutral-800);
+    font-weight: var(--mint-sys-title-m-weight);
+    font-size: var(--mint-sys-title-l-size);
+    line-height: var(--mint-sys-title-l-line-height);
+  }
+  .subtitle-text {
+    color: var(--mint-ref-color-neutral-600);
+    font-weight: var(--mint-sys-body-s-weight);
+    font-size: var(--mint-sys-body-s-size);
+    line-height: var(--mint-sys-body-m-line-height);
+  }
+}

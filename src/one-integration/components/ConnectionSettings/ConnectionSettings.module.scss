@@ -1,0 +1,10 @@
+.main-content {
+  display: flex;
+  width: 100%;
+}
+
+.side-bar {
+  width: 250px;
+  height: 100vh;
+  border-right: 1px solid var(--mint-ref-color-neutral-200);
+}

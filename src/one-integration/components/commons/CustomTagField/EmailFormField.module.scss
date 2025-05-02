@@ -1,0 +1,30 @@
+.notification-container {
+  flex-wrap: wrap;
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  min-height: 2.875rem;
+  border-radius: var(--mint-sys-spacing-s-3);
+  padding: var(--mint-sys-spacing-s-2) var(--mint-sys-spacing-s-4) ;
+  gap: var(--mint-sys-spacing-s-2);
+  width: 100%;
+
+  .tag-content {
+    align-items: center;
+    gap: var(--mint-sys-spacing-s-2);
+  }
+
+  &:focus-within {
+    border: 1px solid var(--mint-ref-color-primary-700);
+  }
+
+  .input-tag {
+    flex-grow: 1;
+    resize: horizontal;
+    outline: none;
+    font-size: var(--mint-sys-body-s-size);
+    line-height: var(--mint-sys-body-s-line-height);
+  }
+
+  .tool-tip-center {
+    margin: auto;
+  }
+}

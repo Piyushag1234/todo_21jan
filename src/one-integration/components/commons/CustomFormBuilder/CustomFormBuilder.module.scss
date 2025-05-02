@@ -1,0 +1,24 @@
+.mandatory-fields-container {
+  padding-bottom: var(--mint-sys-spacing-s-8);
+
+  .label-text {
+    font-weight: var(--mint-sys-label-m-weight);
+    color: var(--mint-ref-color-neutral-500);
+  }
+  .required-label {
+    padding: 0 var(--mint-sys-spacing-s-1);
+    color: var(--mint-sys-color-critical);
+  }
+  .action-button {
+    margin-top: var(--mint-sys-spacing-s-5);
+    width: max-content;
+  }
+   hr {
+    margin-top: 1rem;
+   }
+}
+.hide-section-divider {
+  hr {
+    display: none;
+  }
+}

@@ -1,0 +1,43 @@
+.footer-text-box {
+  gap: var(--mint-sys-spacing-s-2);
+  padding: var(--mint-sys-spacing-s-14) var(--mint-sys-spacing-s-12);
+
+  .subtitle-text {
+    color: var(--mint-ref-color-base-white);
+    font-size: var(--mint-sys-label-l-size);
+    font-weight: var(--mint-sys-label-m-weight);
+    line-height: var(--mint-sys-label-l-line-height);
+  }
+  .footer-text {
+    color: var(--mint-ref-color-base-white);
+    font-size: var(--mint-sys-label-m-size);
+    line-height: var(--mint-sys-label-s-line-height);
+    font-weight: var(--mint-sys-label-l-weight);
+  }
+}
+.certificate-details {
+  gap: var(--mint-sys-spacing-s-2);
+}
+.view-certificate {
+  background-color: rgba(41, 48, 86, 0.5);
+}
+.sap-certificate-img {
+  height: 1rem;
+  width: 2rem;
+  object-fit: cover;
+}
+.sap-certificate-modal {
+  max-height: 80vh;
+
+  .modal-header{
+    color: var(--mint-ref-color-base-white);
+    font-size: var(--mint-sys-label-l-size);
+    font-weight: var(--mint-sys-label-m-weight);
+    line-height: var(--mint-sys-label-l-line-height);
+  }
+
+  .sap-certificate-container {
+    overflow: auto;
+    height: 60vh;
+  }
+}

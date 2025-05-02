@@ -1,0 +1,7 @@
+.editor-container {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  height: calc(100vh - 90px);
+  width: 100%;
+  overflow: hidden;
+}

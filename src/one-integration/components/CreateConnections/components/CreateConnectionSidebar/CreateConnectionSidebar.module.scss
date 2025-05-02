@@ -1,0 +1,14 @@
+.intro-container {
+  background: var(--mint-ref-color-gray-neutral-900);
+  height: 100%;
+  padding: var(--mint-sys-spacing-s-8);
+  gap: var(--mint-sys-spacing-s-8);
+
+  .inner-box {
+    background: rgba(41, 48, 86, 0.50);
+    height: 100%;
+    display: flex;
+    justify-content: flex-start;
+
+  }
+}

@@ -1,0 +1,14 @@
+.help-modal-container {
+  height: 60vh;
+  min-width: 60vw;
+  max-width: 60vw;
+  & > div {
+    height: 90%;
+  }
+}
+.help-modal-content {
+ height: 100%;
+}
+.help-modal-header {
+  border-bottom: 1px solid var(--mint-ref-color-neutral-200);
+}
