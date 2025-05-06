@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { get } from 'lodash';
 
 // types
@@ -99,16 +99,19 @@ export const getDocumentViewModalProps = ({
   typedReconType,
   reconViewsConfigs,
   isPurchaseTrinoEnabled,
+  ownerId,
 }: DocumentViewModalPropsParams): ModalProps => {
   const generateTabConfig = ({
     title,
     dataType,
     idempotentKey,
+    multiIdempotentKeys,
     preFilter,
   }: {
     title: string;
     dataType: string;
-    idempotentKey: string;
+    idempotentKey?: string;
+    multiIdempotentKeys?: string[];
     preFilter: any;
   }) => ({
     TabTitle: title,
@@ -119,7 +122,7 @@ export const getDocumentViewModalProps = ({
         downloadConfig={GL_RECON_DOWNLOAD_CONFIG}
         tenant={DATA_BROWSER_TENANT.GL_STREAM}
         product={DATA_BROWSER_PRODUCT.GL_STREAM}
-        idempotentKey={idempotentKey}
+        {...(multiIdempotentKeys ? { multiIdempotentKeys } : { idempotentKey })}
         preFilter={preFilter}
         tableConfig={{
           customRenderers: {},
@@ -130,11 +133,13 @@ export const getDocumentViewModalProps = ({
     key: dataType,
   });
 
+  const multiIdempotentKeys = ownerId ? [ownerId, DocumentLevelKeys.PURCHASE_LINE] : [DocumentLevelKeys.PURCHASE_LINE];
+
   const tabConfig = [
     generateTabConfig({
       title: DocumentLevelTabs.PURCHASE,
-      dataType: isPurchaseTrinoEnabled ? DocumentLevelKeys.PURCHASE_LINE_TRINO : DocumentLevelKeys.PURCHASE_LINE,
-      idempotentKey: DocumentLevelKeys.PURCHASE_LINE,
+      dataType: DocumentLevelKeys.PURCHASE_LINE_TRINO,
+      multiIdempotentKeys: multiIdempotentKeys,
       preFilter:
         typedSection === SectionType.document
           ? generateDocumentFilters(

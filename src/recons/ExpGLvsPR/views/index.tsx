@@ -64,7 +64,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
     } = useFeatureFlagsState();
     const isPurchaseTrinoEnabled = !!isFeatureAllowed(featureFlags, FEATURE_FLAGS.GL_PURCHASE_TRINO_ENABLED);
 
-    const { taskId: currentMatchingTaskId = '' } = useMemo(
+    const { taskId: currentMatchingTaskId = '', ownerId } = useMemo(
       () => reconViewsConfigs?.getCurrentMatchingResponse()?.payload || {},
       [reconViewsConfigs],
     );
@@ -281,6 +281,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         typedReconType,
         reconViewsConfigs,
         isPurchaseTrinoEnabled,
+        ownerId,
       });
 
       // Add the funnel metric tracking logic
@@ -305,6 +306,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       reconViewsConfigs,
       isPurchaseTrinoEnabled,
       trackGLReconEvent,
+      ownerId,
     ]);
 
     return (

@@ -38,4 +38,5 @@ export interface DocumentViewModalPropsParams {
   reconViewsConfigs: useReconViewsProps;
   isSalesTrinoEnabled?: boolean;
   isPurchaseTrinoEnabled?: boolean;
+  ownerId?: string;
 }

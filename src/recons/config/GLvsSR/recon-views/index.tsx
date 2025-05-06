@@ -169,17 +169,20 @@ export const getDocumentViewModalProps = ({
   typedReconType,
   reconViewsConfigs,
   isSalesTrinoEnabled,
+  ownerId,
 }: DocumentViewModalPropsParams): ModalProps => {
   const generateTabConfig = ({
     title,
     dataType,
     idempotentKey,
     preFilter,
+    multiIdempotentKeys,
   }: {
     title: string;
     dataType: string;
-    idempotentKey: string;
+    idempotentKey?: string;
     preFilter: any;
+    multiIdempotentKeys?: string[];
   }) => ({
     TabTitle: title,
     disabled: false,
@@ -189,7 +192,7 @@ export const getDocumentViewModalProps = ({
         downloadConfig={GL_RECON_DOWNLOAD_CONFIG}
         tenant={DATA_BROWSER_TENANT.GL_STREAM}
         product={DATA_BROWSER_PRODUCT.GL_STREAM}
-        idempotentKey={idempotentKey}
+        {...(multiIdempotentKeys ? { multiIdempotentKeys } : { idempotentKey })}
         preFilter={preFilter}
         tableConfig={{
           customRenderers: {},
@@ -200,11 +203,13 @@ export const getDocumentViewModalProps = ({
     key: dataType,
   });
 
+  const multiIdempotentKeys = ownerId ? [ownerId, DocumentLevelKeys.SALES_LINE] : [DocumentLevelKeys.SALES_LINE];
+
   const tabConfig = [
     generateTabConfig({
       title: DocumentLevelTabs.SALES,
-      dataType: isSalesTrinoEnabled ? DocumentLevelKeys.SALES_LINE_TRINO : DocumentLevelKeys.SALES_LINE,
-      idempotentKey: DocumentLevelKeys.SALES_LINE,
+      dataType: DocumentLevelKeys.SALES_LINE_TRINO,
+      multiIdempotentKeys: multiIdempotentKeys,
       preFilter:
         typedSection === SectionType.document
           ? generateDocumentFilters(
