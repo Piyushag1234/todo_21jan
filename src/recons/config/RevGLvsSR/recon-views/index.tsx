@@ -11,6 +11,7 @@ import {
   generateDocumentFilters,
   generateGLVoucherFilters,
   generateStatusCancelledFilters,
+  extractGstinNodeIds,
 } from '../../utils/reconFilterUtils';
 
 // components
@@ -26,6 +27,9 @@ import {
 
 import { ModalProps, ReconRequestDtoMatchTypeEnum, ReconSection, ReconStatus } from '@cleartax/clear-recon-ui-core';
 import { createReconSections } from '../../utils/reconSectionsUtil';
+import { useGetPublicRlsToken } from '@/queries/publicRlsController';
+import { Tenant } from '@/queries/types';
+import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 
 export const ReconHeading = 'Revenue GL vs Sales Register';
 
@@ -103,6 +107,48 @@ export const RevGlVsSrReconStatusList: ReconStatus[] = [
 
 export const REV_GL_VS_SR_RECON_DOWNLOAD_CONFIG = GL_RECON_DOWNLOAD_CONFIG;
 
+interface DataBrowserWrapperProps {
+  dataType: string;
+  preFilter: any;
+  idempotentKey?: string;
+  multiIdempotentKeys?: string[];
+}
+
+const DataBrowserWrapper: React.FC<DataBrowserWrapperProps> = ({
+  dataType,
+  preFilter,
+  idempotentKey,
+  multiIdempotentKeys,
+}) => {
+  const gstinNodeIds = extractGstinNodeIds(preFilter);
+
+  const { data: rlsTokenData } = useGetPublicRlsToken(
+    getOrgIdFromStorage(),
+    getWorkspaceIdFromStorage(),
+    Tenant.GL_STREAM,
+    dataType as any,
+    true,
+    'GSTIN',
+    gstinNodeIds,
+  );
+
+  return (
+    <ClearDataBrowser
+      dataType={dataType}
+      downloadConfig={GL_RECON_DOWNLOAD_CONFIG}
+      tenant={DATA_BROWSER_TENANT.GL_STREAM}
+      product={DATA_BROWSER_PRODUCT.GL_STREAM}
+      {...(multiIdempotentKeys ? { multiIdempotentKeys } : { idempotentKey })}
+      preFilter={preFilter}
+      tableConfig={{
+        customRenderers: {},
+        actionConfig: {},
+      }}
+      rls={rlsTokenData?.data}
+    />
+  );
+};
+
 export const getDocumentViewModalProps = ({
   typedSection,
   openTotalDoc,
@@ -112,65 +158,54 @@ export const getDocumentViewModalProps = ({
   typedReconType,
   reconViewsConfigs,
   isSalesTrinoEnabled,
+  ownerId,
 }: DocumentViewModalPropsParams): ModalProps => {
-  const generateTabConfig = ({
-    title,
-    dataType,
-    idempotentKey,
-    preFilter,
-  }: {
-    title: string;
-    dataType: string;
-    idempotentKey: string;
-    preFilter: any;
-  }) => ({
-    TabTitle: title,
-    disabled: false,
-    component: (
-      <ClearDataBrowser
-        dataType={dataType}
-        downloadConfig={GL_RECON_DOWNLOAD_CONFIG}
-        tenant={DATA_BROWSER_TENANT.GL_STREAM}
-        product={DATA_BROWSER_PRODUCT.GL_STREAM}
-        idempotentKey={idempotentKey}
-        preFilter={preFilter}
-        tableConfig={{
-          customRenderers: {},
-          actionConfig: {},
-        }}
-      />
-    ),
-    key: dataType,
-  });
+  const multiIdempotentKeys = ownerId ? [ownerId, DocumentLevelKeys.SALES_LINE] : [DocumentLevelKeys.SALES_LINE];
+
+  const salesPreFilter =
+    typedSection === SectionType.document
+      ? generateDocumentFilters(
+          documentData,
+          typedReconType || ReconRequestDtoMatchTypeEnum.IndRevGlVsSr,
+          reconViewsConfigs?.getCurrentMatchingResponse()?.payload,
+        )
+      : [
+          ...extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
+          ...generateStatusCancelledFilters(),
+        ];
+
+  const glPreFilter =
+    typedSection === SectionType.document
+      ? generateGLVoucherFilters(documentData, reconViewsConfigs?.getCurrentMatchingResponse()?.payload)
+      : extractFiltersForInput(
+          reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],
+        );
 
   const tabConfig = [
-    generateTabConfig({
-      title: DocumentLevelTabs.SALES,
-      dataType: isSalesTrinoEnabled ? DocumentLevelKeys.SALES_LINE_TRINO : DocumentLevelKeys.SALES_LINE,
-      idempotentKey: DocumentLevelKeys.SALES_LINE,
-      preFilter:
-        typedSection === SectionType.document
-          ? generateDocumentFilters(
-              documentData,
-              typedReconType || ReconRequestDtoMatchTypeEnum.IndRevGlVsSr,
-              reconViewsConfigs?.getCurrentMatchingResponse()?.payload,
-            )
-          : [
-              ...extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse()),
-              ...generateStatusCancelledFilters(),
-            ],
-    }),
-    generateTabConfig({
-      title: DocumentLevelTabs.GENERALLEDGER,
-      dataType: DocumentLevelKeys.GL,
-      idempotentKey: DocumentLevelKeys.GL,
-      preFilter:
-        typedSection === SectionType.document
-          ? generateGLVoucherFilters(documentData, reconViewsConfigs?.getCurrentMatchingResponse()?.payload)
-          : extractFiltersForInput(
-              reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],
-            ),
-    }),
+    {
+      TabTitle: DocumentLevelTabs.SALES,
+      disabled: false,
+      component: (
+        <DataBrowserWrapper
+          dataType={DocumentLevelKeys.SALES_LINE_TRINO}
+          multiIdempotentKeys={multiIdempotentKeys}
+          preFilter={salesPreFilter}
+        />
+      ),
+      key: DocumentLevelKeys.SALES_LINE_TRINO,
+    },
+    {
+      TabTitle: DocumentLevelTabs.GENERALLEDGER,
+      disabled: false,
+      component: (
+        <DataBrowserWrapper
+          dataType={DocumentLevelKeys.GL}
+          idempotentKey={DocumentLevelKeys.GL}
+          preFilter={glPreFilter}
+        />
+      ),
+      key: DocumentLevelKeys.GL,
+    },
   ];
 
   return {

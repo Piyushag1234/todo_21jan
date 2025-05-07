@@ -190,3 +190,16 @@ export const getSelectedPan = (
 
   return getPanDetailsForGstinNodeIds(preselectedGstins, indBusinessList);
 };
+
+export const extractGstinNodeIds = (preFilter: any[]): string => {
+  let gstinNodeIds = '';
+
+  if (preFilter && Array.isArray(preFilter)) {
+    const gstinFilter = preFilter.find((filter) => filter.lhs?.columnName === 'gstin_node_id');
+    if (gstinFilter?.rhs?.value) {
+      gstinNodeIds = gstinFilter.rhs.value;
+    }
+  }
+
+  return gstinNodeIds;
+};
