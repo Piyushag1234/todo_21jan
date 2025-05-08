@@ -1,3 +1,4 @@
+import { GST_LP } from '@/constants/pageIds';
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { PublicBusinessHierarchyControllerApi } from 'clients/ct-orchestrator-api';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
@@ -14,7 +15,7 @@ export const useGetUserGstins = (
   xCleartaxProduct: string,
   xOrganisationId: string,
   xWorkspaceId: string,
-  pageId = 'GST_FORMS_LP',
+  pageId = GST_LP,
   isTaxpayerTypeRequired = false,
   isTokenInfoRequired = false,
 ) => {

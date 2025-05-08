@@ -5,6 +5,7 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import { businessDataToDropdownTransformer } from '@cleartax/clear-fe-util';
 import { XClearNodeGstinType } from 'utils/commonConstant';
 import { getSelectedBusinessData } from 'utils/businessUtils';
+import { GL_STREAM_LP } from '@/constants/pageIds';
 
 interface BusinessSelectionState {
   selectedGstinNodeIds: string[];
@@ -47,7 +48,7 @@ export const useBusinessSelectionV2 = ({
     product,
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
-    'INGESTION_GENERALLEDGER_DATA_OVERVIEW',
+    GL_STREAM_LP,
   );
 
   // Handle business selection change
