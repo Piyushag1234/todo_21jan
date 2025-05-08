@@ -1,0 +1,3 @@
+export const GL_STREAM_LP = 'INGESTION_GENERALLEDGER_DATA_OVERVIEW';
+
+export const GST_LP = 'GST_FORMS_LP';
