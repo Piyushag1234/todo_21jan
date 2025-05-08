@@ -2,8 +2,9 @@ import { CheckboxOptionType } from '@cleartax/mtsg-ui';
 import { useGetUserGstins } from 'queries/publicBusinessHierarchyController';
 import { useCallback, useEffect, useState } from 'react';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
-import { businessDataToDropdownTransformer, getSelectedBusinessData } from '@cleartax/clear-fe-util';
+import { businessDataToDropdownTransformer } from '@cleartax/clear-fe-util';
 import { XClearNodeGstinType } from 'utils/commonConstant';
+import { getSelectedBusinessData } from 'utils/businessUtils';
 
 interface BusinessSelectionState {
   selectedGstinNodeIds: string[];
@@ -50,12 +51,13 @@ export const useBusinessSelectionV2 = ({
 
   // Handle business selection change
   const handleBusinessChange = useCallback((data: Record<string, CheckboxOptionType>) => {
-    const { selectedGstinNodeIds, selectedPanNodeIds } = getSelectedBusinessData(data as Record<string, any>);
+    const { selectedGstinNodeIds, selectedPanNodeIds, nodeType } = getSelectedBusinessData(data as Record<string, any>);
 
     setState((prevState) => ({
       ...prevState,
       selectedGstinNodeIds,
       selectedPanNodeIds,
+      nodeType,
       businessDropDownOptions: { ...data },
     }));
   }, []);

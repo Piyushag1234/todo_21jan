@@ -16,7 +16,7 @@ export const useGetPublicRlsToken = (
   xClearNodeId?: string,
 ) => {
   return useQuery({
-    queryKey: ['PublicRlsControllerApi', 'fetchRlsToken'],
+    queryKey: ['PublicRlsControllerApi', 'fetchRlsToken', tableType, xClearNodeType, xClearNodeId],
     queryFn: () =>
       PublicRlsControllerApiService.fetchRlsToken(
         'gl-iceberg',
