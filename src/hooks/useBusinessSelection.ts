@@ -47,6 +47,7 @@ export const useBusinessSelectionV2 = ({
     product,
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
+    'INGESTION_GENERALLEDGER_DATA_OVERVIEW',
   );
 
   // Handle business selection change

@@ -14,6 +14,7 @@ export const useGetUserGstins = (
   xCleartaxProduct: string,
   xOrganisationId: string,
   xWorkspaceId: string,
+  pageId = 'GST_FORMS_LP',
   isTaxpayerTypeRequired = false,
   isTokenInfoRequired = false,
 ) => {
@@ -37,7 +38,7 @@ export const useGetUserGstins = (
         undefined,
         undefined,
         undefined,
-        'GST_FORMS_LP',
+        pageId,
       ),
     refetchOnWindowFocus: false,
     enabled: Boolean(xCleartaxProduct && xOrganisationId && xCleartaxProduct),

@@ -13,7 +13,12 @@ export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () =
   const { localStorageKey } = useQuery();
 
   // Get user GSTINs data
-  const { data: userGstinsData } = useGetUserGstins(product, getOrgIdFromStorage(), getWorkspaceIdFromStorage());
+  const { data: userGstinsData } = useGetUserGstins(
+    product,
+    getOrgIdFromStorage(),
+    getWorkspaceIdFromStorage(),
+    'INGESTION_GENERALLEDGER_DATA_OVERVIEW',
+  );
 
   // Get business data from localStorage using useMemo to avoid recalculation
   const businessData = useMemo(() => {
