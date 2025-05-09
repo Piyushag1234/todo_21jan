@@ -196,18 +196,22 @@ export const getDocumentViewModalProps = ({
           reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],
         );
 
+  const purchaseDataType = isPurchaseTrinoEnabled
+    ? DocumentLevelKeys.PURCHASE_LINE_TRINO
+    : DocumentLevelKeys.PURCHASE_LINE;
+
   const tabConfig = [
     {
       TabTitle: DocumentLevelTabs.PURCHASE,
       disabled: false,
       component: (
         <DataBrowserWrapper
-          dataType={DocumentLevelKeys.PURCHASE_LINE_TRINO}
+          dataType={purchaseDataType}
           multiIdempotentKeys={multiIdempotentKeys}
           preFilter={purchasePreFilter}
         />
       ),
-      key: DocumentLevelKeys.PURCHASE_LINE_TRINO,
+      key: purchaseDataType,
     },
     {
       TabTitle: DocumentLevelTabs.GENERALLEDGER,

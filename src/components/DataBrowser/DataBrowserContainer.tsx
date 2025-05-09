@@ -50,6 +50,9 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     getFeatureFlagsResponse?.();
   }, []);
 
+  const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
+  const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
+
   useEffect(() => {
     if (refreshData) {
       setRefreshData(false);
@@ -57,8 +60,14 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   }, [refreshData]);
   const dataBrowserConfig = useMemo(() => {
     const config = ClearDataBrowserConfig[viewName];
+    // different feature flags for different tables as Both tables are not migrated currently but will be
+    if (isGlPurchaseTrinoEnabled && viewName === DataViewerViews.PURCHASE_REGISTER) {
+      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+    } else if (isGlSalesTrinoEnabled && viewName === DataViewerViews.SALES_REGISTER) {
+      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
+    }
     return config;
-  }, [viewName]);
+  }, [isGlPurchaseTrinoEnabled, isGlSalesTrinoEnabled, viewName]);
 
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),

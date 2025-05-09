@@ -82,7 +82,7 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
       ...CommonDataBrowserTableConfig,
     },
     idempotentKey: UITableConfigDataTypeEnum.SalesLine,
-    dataType: GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER],
+    dataType: UITableConfigDataTypeEnum.SalesLine,
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Sales Register View',
     filterConfig: {
@@ -98,7 +98,7 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
       ...CommonDataBrowserTableConfig,
     },
     idempotentKey: UITableConfigDataTypeEnum.PurchaseLine,
-    dataType: GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER],
+    dataType: UITableConfigDataTypeEnum.PurchaseLine,
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Purchase Register View',
     filterConfig: {
