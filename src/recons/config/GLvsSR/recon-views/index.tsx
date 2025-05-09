@@ -237,18 +237,20 @@ export const getDocumentViewModalProps = ({
           reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],
         );
 
+  const salesDataType = isSalesTrinoEnabled ? DocumentLevelKeys.SALES_LINE_TRINO : DocumentLevelKeys.SALES_LINE;
+
   const tabConfig = [
     {
       TabTitle: DocumentLevelTabs.SALES,
       disabled: false,
       component: (
         <DataBrowserWrapper
-          dataType={DocumentLevelKeys.SALES_LINE_TRINO}
+          dataType={salesDataType}
           multiIdempotentKeys={multiIdempotentKeys}
           preFilter={salesPreFilter}
         />
       ),
-      key: DocumentLevelKeys.SALES_LINE_TRINO,
+      key: salesDataType,
     },
     {
       TabTitle: DocumentLevelTabs.GENERALLEDGER,
