@@ -25,10 +25,16 @@ const getMatchingNotificationHeader = (message: MessageParams<NotificationPayloa
   const createdAt = getCurrentDateTimeFromUTC(message?.createdAt);
   const meta = message?.payload?.meta;
   const { gstin } = tryParseJSON(meta?.taskContext);
-  if (gstin) {
-    return `GSTIN: ${gstin || ''} - Recon triggered at ${createdAt}`;
+  const nodeId = meta?.message;
+  const isPAN = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test(nodeId);
+  const isGSTIN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[0-9A-Z]{3}$/.test(nodeId);
+  if (isGSTIN) {
+    return `GSTIN: ${meta?.message || gstin || ''} - Recon triggered at ${createdAt}`;
   }
-  return `PAN: ${meta?.message || ''} - Recon triggered at ${createdAt}`;
+  if (isPAN) {
+    return `PAN: ${meta?.message || ''} - Recon triggered at ${createdAt}`;
+  }
+  return `${meta?.message || ''} - Recon triggered at ${createdAt}`;
 };
 
 const ViewReconNoticiationAction: React.FC<{ message: MessageParams<NotificationPayload> }> = ({ message }) => {
