@@ -21,10 +21,11 @@ import {
   ViewOrDownloadDataZipEnabledStatuses,
 } from '@/components/ActivityLogs/renderer/constants';
 
+// types
+import { DataBrowserCustomRenderer } from '@/components/ActivityLogs/types';
+
 // styles
 import * as Styles from '@/components/ActivityLogs/renderer/Renderer.module.scss';
-
-export type DataBrowserCustomRenderer = Record<string, (info: any) => React.ReactNode>;
 
 export const getCustomRenderer = (
   renderer: (info: any, cb?: (actionType: string, info: any) => void) => React.ReactNode,

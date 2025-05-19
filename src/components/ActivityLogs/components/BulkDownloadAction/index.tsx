@@ -2,9 +2,11 @@ import React, { useMemo } from 'react';
 
 // components
 import { Button } from '@cleartax/mint';
+import { RefreshIcon } from '@cleartax/icons';
 
 // state
 import { useDataBrowserTableState } from 'clear-data-viewer-remote/ClearDataBrowserService';
+import useActivityLogsStore from '@/components/ActivityLogs/store';
 
 // utils
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
@@ -17,7 +19,7 @@ import * as Styles from '@/components/ActivityLogs/components/BulkDownloadAction
 
 const BulkDownloadAction: React.FC<ActionGroupProps> = ({ onClickDownload, erpInstanceId }) => {
   const { tableState } = useDataBrowserTableState();
-
+  const { setRemountActivityLogsTable } = useActivityLogsStore();
   const selectedRowIds = useMemo(
     () =>
       (tableState?.selectedRows ?? []).map((row: { original?: { id?: string } }) => row?.original?.id).filter(Boolean),
@@ -40,8 +42,21 @@ const BulkDownloadAction: React.FC<ActionGroupProps> = ({ onClickDownload, erpIn
     });
   };
 
+  const handleRefreshData = () => {
+    setRemountActivityLogsTable();
+  };
+
   return (
     <div className={Styles['bulk-download-action-container']}>
+      <Button
+        size='sm'
+        hierarchy='outlined-primary'
+        onClick={handleRefreshData}
+        iconLeft={<RefreshIcon width='0.75rem' height='0.75rem' />}
+        className={Styles['refresh-data-button']}
+      >
+        Refresh Data
+      </Button>
       <Button disabled={isBulkDownloadDisabled} size='sm' hierarchy='outlined-primary' onClick={handleClickDownload}>
         Bulk Download input zip
       </Button>

@@ -156,7 +156,7 @@ export const ActivityLogsStatusConfig = {
     variant: TagVariants.critical,
   },
   [ActivityLogsStatusKeys.DATA_FETCH_COMPLETED]: {
-    value: 'Data Fetched',
+    value: 'Completed',
     variant: TagVariants.success,
   },
   [ActivityLogsStatusKeys.TRANSFORMATION_STARTED]: {
