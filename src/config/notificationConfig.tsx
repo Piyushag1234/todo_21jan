@@ -1,4 +1,4 @@
-import { AlertCircleSLabelIcon, CheckCircleSLabelIcon, RefreshCcw03SLabelIcon } from '@cleartax/ct-icons';
+import { RedWarningCircleIcon, CheckCircleSuccessIcon, RefreshBlackIcon } from '@cleartax/icons';
 import { NotificationType, Stack, StackDirection, Text, ToastConfigType } from '@cleartax/mint';
 import React from 'react';
 
@@ -12,7 +12,7 @@ export const getSuccessToastConfig = ({ message, header, description }: ToastMes
     variant: NotificationType.SUCCESS,
     header: (
       <Stack direction={StackDirection.LeftToRight}>
-        <CheckCircleSLabelIcon height='14' width='14' color='#30A882' />
+        <CheckCircleSuccessIcon height='16' width='16' color='#30A882' />
         <Text className='text-sm ps-4 ml-2' colorClass={'text-gray-700'}>
           {header ?? 'Success'}
         </Text>
@@ -36,7 +36,7 @@ export const getInitiatedToastConfig = ({ header, message, description }: ToastM
     variant: NotificationType.IN_PROGRESS,
     header: (
       <Stack direction={StackDirection.LeftToRight}>
-        <RefreshCcw03SLabelIcon height='14' width='14' color='#4996FC' />
+        <RefreshBlackIcon height='16' width='16' color='#4996FC' />
         <Text className='text-sm ps-4 ml-2' colorClass={'text-gray-700'}>
           {header ?? 'Initiated'}
         </Text>
@@ -56,12 +56,37 @@ export const getInitiatedToastConfig = ({ header, message, description }: ToastM
   };
 };
 
+export const getWarningToastConfig = ({ message, header, description }: ToastMessageConfig): ToastConfigType => {
+  return {
+    variant: NotificationType.WARNING,
+    header: (
+      <Stack direction={StackDirection.LeftToRight}>
+        <RedWarningCircleIcon height='16' width='16' color='#F5A524' />
+        <Text className='text-sm ps-4 ml-2' colorClass={'text-gray-700'}>
+          {header ?? 'Warning'}
+        </Text>
+      </Stack>
+    ),
+    content: (
+      <div>
+        <Text colorClass={'text-gray-900'} size='medium'>
+          {message}
+        </Text>
+        <Text colorClass={'text-gray-900'} size='small'>
+          {description}
+        </Text>
+      </div>
+    ),
+    duration: 3000,
+  };
+};
+
 export const getErrorToastConfig = ({ header, message, description }: ToastMessageConfig): ToastConfigType => {
   return {
     variant: NotificationType.FAILURE,
     header: (
       <Stack direction={StackDirection.LeftToRight}>
-        <AlertCircleSLabelIcon color='#D0483D' height='16' width='16' />
+        <RedWarningCircleIcon color='#D0483D' height='16' width='16' />
 
         <Text className='text-sm ps-4  ml-2' colorClass={'text-gray-700'}>
           {header ?? 'Error'}

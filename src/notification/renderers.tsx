@@ -1,4 +1,4 @@
-import { MessageParams, Text } from '@cleartax/mtsg-ui';
+import { Button, MessageParams, Text } from '@cleartax/mtsg-ui';
 import React from 'react';
 
 import { ChecksIcon, DownloadFillIcon, UploadNewIcon } from '@cleartax/icons';
@@ -84,6 +84,13 @@ const getContent = (message: MessageParams<NotificationPayload>) => {
         );
       }
       return null;
+    case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
+      if ([NotificationType.IN_PROGRESS].includes(status)) {
+        return (
+          <Text size='xsmall' colorClass='text-gray-700'>{`You will be notified once the action is completed`}</Text>
+        );
+      }
+      return null;
     default:
       return null;
   }
@@ -103,6 +110,8 @@ const getHeadingIcon = (message: MessageParams<NotificationPayload>) => {
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
       return <DownloadFillIcon width={18} height={18} />;
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
+      return <DownloadFillIcon width={18} height={18} />;
+    case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
       return <DownloadFillIcon width={18} height={18} />;
     default:
       return null;
@@ -128,6 +137,8 @@ const getHeadingText = (message: MessageParams<NotificationPayload>) => {
       return `${moment(message.updatedAt).format('h:mm a DD MMM YY')}`;
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       return `Ingestion error report`;
+    case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
+      return `Bulk Download Report`;
     default:
       return '';
   }
@@ -164,6 +175,7 @@ export const getNotificationConfigs = (
       return getMatchingNotificationConfig(message);
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
+    case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
       return {
         headingIcon: getHeadingIcon(message),
         heading: getHeadingText(message),

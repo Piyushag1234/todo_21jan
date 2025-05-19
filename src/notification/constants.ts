@@ -54,6 +54,11 @@ export const title: Message = {
     [NotificationType.FAILED]: 'Ingestion error report could not be downloaded',
     [NotificationType.IN_PROGRESS]: 'Downloading ingestion error report',
   },
+  [EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD]: {
+    [NotificationType.IN_PROGRESS]: 'Downloading bulk download report',
+    [NotificationType.SUCCESS]: 'Bulk download report downloaded',
+    [NotificationType.FAILURE]: 'Bulk download report could not be downloaded',
+  },
 };
 export const hasAction: Record<string, Record<string, boolean>> = {
   [EventTypes.PULL_DOWNLOAD]: {
@@ -88,6 +93,10 @@ export const hasAction: Record<string, Record<string, boolean>> = {
     [NotificationType.FAILED]: false,
   },
   [EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD]: {
+    [NotificationType.SUCCESS]: true,
+    [NotificationType.FAILED]: false,
+  },
+  [EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD]: {
     [NotificationType.SUCCESS]: true,
     [NotificationType.FAILED]: false,
   },

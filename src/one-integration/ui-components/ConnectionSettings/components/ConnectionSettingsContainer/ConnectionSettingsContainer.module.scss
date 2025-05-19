@@ -48,8 +48,8 @@
   gap: var(--mint-sys-spacing-s-6);
 }
 .action-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  padding: 2px;
+  justify-content: center;
 }
 .no-data-wrapper {
   width: 100%;

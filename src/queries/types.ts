@@ -58,3 +58,41 @@ export type NodeType =
   | 'CONTACT'
   | 'COMMUNICATION_TEMPLATE'
   | 'PAYMENT_DETAIL';
+
+export type OneIntegrationTableType = 'ONE_INTEGRATION_REQUEST' | 'ONE_INTEGRATION_COMMAND';
+
+export type OneIntegrationCommandPresignedUrlParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};
+
+export type OneIntegrationRequestLevelDownloadParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};
+
+export type OneIntegrationWorkflowStatusParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};
+
+export type OneIntegrationTriggerManualCommandParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  xUserId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};
+
+export type OneIntegrationAbortTriggerParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};

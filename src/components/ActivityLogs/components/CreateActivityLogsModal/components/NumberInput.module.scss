@@ -1,0 +1,19 @@
+.number-input-arrows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 20px;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.arrow {
+  font-size: 10px;
+  user-select: none;
+  color: #111827;
+  line-height: 10px;
+}
+
+.text-field {
+  width: 40%;
+}

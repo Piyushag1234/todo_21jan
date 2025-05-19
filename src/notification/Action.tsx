@@ -44,6 +44,19 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
             );
           }
           return null;
+        case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
+          if (status === NotificationType.SUCCESS) {
+            return (
+              <Button
+                variant='text'
+                text='Download report'
+                onClick={() => {
+                  window.open(message?.payload?.meta?.notificationArgs?.s3Urls?.[0], '_blank');
+                }}
+              />
+            );
+          }
+          return null;
         default:
           return null;
       }

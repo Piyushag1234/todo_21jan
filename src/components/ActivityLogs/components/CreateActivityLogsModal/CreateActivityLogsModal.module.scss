@@ -1,0 +1,153 @@
+.overlay-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.overlay-box {
+  background: white;
+  border-radius: 8px;
+  width: 25rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.heading {
+  font-size: 1.5rem !important;
+  font-weight: 550 !important;
+}
+
+.header {
+  padding: 1.5rem;
+}
+
+.separator {
+  width: 100%;
+  height: .0625rem;
+  background-color: var(--mint-ref-color-neutral-200);
+}
+
+.options {
+  padding: 1.5rem;
+}
+
+.separator-space {
+  padding-bottom: 1rem;
+}
+
+.action-buttons {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-evenly;
+  gap: 1rem;
+}
+
+.headers {
+  font-size: .875rem !important;
+}
+
+.date-picker {
+  padding-top: 1rem;
+}
+
+.info-text {
+  font-size: .75rem !important;
+  color: var(--mint-ref-color-neutral-400) !important;
+}
+
+.dropdown {
+  height: 2.625rem;
+  text-align: start;
+}
+
+.vertical-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.radio-options {
+  font-size: .875rem !important;
+  color: var(--mint-ref-color-neutral-500) !important;
+}
+
+.custom-dropdown > div:first-child {
+  height: 42px;
+  line-height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+}
+.org-dropdown {
+  width: 250px;
+  & > div {
+    position: static;
+    & > div {
+      width: 250px;
+    }
+    & > button {
+      height: 42px;
+      border-radius: 0.75rem;
+    }
+  }
+}
+
+.asset-dropdown {
+  width: 100%;
+  & > div {
+    position: static;
+    & > div {
+      width: 100%;
+    }
+    & > button {
+      display: flex;
+      justify-content: space-between;
+      height: 42px;
+      border-radius: 0.75rem;
+    }
+  }
+}
+
+.error-header {
+  display: flex;
+  height: 1.875rem;
+  width: 100%;
+  align-items: center;
+  padding:var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-3);
+  background-color: var(--mint-ref-color-yellow-50);
+  .sub-heading {
+    color:var(--mint-ref-color-yellow-600);
+    font-weight: 450;
+    display: flex;
+  }
+}
+
+.button {
+  width: 50%;
+  justify-content: center;
+}
+
+.custom-selected-content-dropdown {
+  display: 'inline-block';
+  max-width: '300px';
+  overflow: 'hidden';
+  text-overflow: 'ellipsis';
+  white-space: 'nowrap';
+  vertical-align: 'middle';
+}
+
+.custom-selected-content-dropdown-text {
+  font-size: 0.75rem;
+  font-weight: normal;
+}
+
+.asset-dropdown-option {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}

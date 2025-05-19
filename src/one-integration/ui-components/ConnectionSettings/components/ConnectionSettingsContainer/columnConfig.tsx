@@ -90,12 +90,9 @@ export const getConnectionsTableConfig = ({
       render(value, record) {
         return (
           <Stack className={Styles['action-container']}>
-            <Button hierarchy='text-primary' onClick={() => handleViewConnection(value)}>
-              {t('View', 'View')}
-            </Button>
             <If condition={get(record, 'pingConnectionEstablished', false)}>
               <Button hierarchy='text-primary' onClick={() => handleViewLogs(value)}>
-                {t('Logs', 'Logs')}
+                {t('Activity Logs', 'Activity Logs')}
               </Button>
             </If>
           </Stack>

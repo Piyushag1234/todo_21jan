@@ -1,0 +1,134 @@
+.heading {
+  background-color: var(--mint-black-200);
+  height: 24px;
+  @apply text-xs pl-2 py-1 font-medium;
+}
+
+.disabled-dropdown-div {
+  @apply flex pl-3 py-2 text-sm items-center cursor-default pointer-events-none;
+  opacity: 0.4;
+}
+
+.dropdown-div {
+  @apply flex pl-3 py-2 text-sm items-center cursor-pointer;
+
+  &:hover {
+    background-color: var(--mint-black-200);
+  }
+}
+
+.dropdown-div,
+.disabled-dropdown-div {
+  .primary-label-text-styles {
+    width: 220px;
+  }
+}
+
+.wrapper {
+  width: 250px;
+}
+
+.dropdown-content-div {
+  @apply flex pl-3 py-2 text-sm items-center cursor-pointer;
+}
+
+.action_dropdown {
+  position: relative;
+  z-index: 5;
+
+  button {
+    height: 37px;
+    border-color: var(--mint-black-700);
+    @apply text-sm font-semibold;
+    color: var(--mint-black-700);
+  }
+  div {
+    max-height: unset;
+    min-width: 85px;
+    border-width: 0;
+
+    & > div {
+      margin-top: 0px;
+      min-width: 250px;
+      right: 0;
+      overflow: hidden;
+    }
+  }
+}
+
+.disabled_action_dropdown {
+  position: relative;
+  z-index: 5;
+
+  button {
+    height: 37px;
+    border-color: var(--mint-black-500);
+    background-color: white;
+    @apply text-sm font-semibold;
+    color: var(--mint-black-500);
+  }
+  div {
+    max-height: unset;
+    min-width: 85px;
+    border-width: 0;
+
+    & > div {
+      margin-top: 0px;
+      min-width: 250px;
+      right: 0;
+      overflow: hidden;
+    }
+  }
+}
+
+.dropdown {
+  @apply pt-1;
+  position: relative;
+  z-index: 5;
+
+  button {
+    @apply text-sm font-semibold;
+    height: 42px;
+    border-color: var(--mint-black-700);
+    color: var(--mint-black-700);
+  }
+
+  div {
+    max-height: unset;
+    min-width: 105px;
+
+    & > div {
+      @apply mt-0 right-0 left-0 overflow-hidden;
+      min-width: 200px;
+    }
+  }
+}
+
+.filter-dropdown {
+  z-index: 2;
+}
+
+.background-white {
+  background-color: white;
+}
+
+.custom-heading {
+  font-size: 10px;
+  color: var(--mint-gray-700);
+}
+
+.custom-heading-with-description {
+  @apply my-0 py-0 font-medium;
+  height: 20px;
+}
+
+.tooltip-custom {
+  font-weight: bold;
+  border-radius: 8px !important;
+  background-color: white;
+  max-width: 330px;
+  opacity: 1;
+  padding: 8px !important;
+  border: 1px solid var(--mint-gray-400) !important;
+  color: var(--mint-gray-400) !important;
+}

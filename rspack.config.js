@@ -101,6 +101,8 @@ module.exports = merge(
         },
         remotes: {
           ...remotes,
+          // 'enterprise-shell-remote': 'EnterpriseShell@http://localhost:8000/enterprise-shell-remote.js',
+          // 'gl-stream-fe-remote': 'GlStreamFe@http://localhost:3016/gl-stream-fe-remote.js',
         },
 
         shared: {

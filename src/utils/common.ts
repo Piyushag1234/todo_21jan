@@ -13,6 +13,10 @@ export const getWorkspaceIdFromStorage = (): string => {
   return sessionStorage.getItem('workspaceId') || '';
 };
 
+export const getUserIdFromStorage = (): string => {
+  return sessionStorage.getItem('userId') || '';
+};
+
 export const getFormattedDate = (value: string, endOfDayTime: boolean): string => {
   const inputDate = DateTime.fromFormat(value, 'dd/MM/yyyy');
   if (endOfDayTime) {

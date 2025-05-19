@@ -1,0 +1,157 @@
+import { DateTime } from 'luxon';
+import React, { useCallback } from 'react';
+import get from 'lodash/get';
+
+// components
+import MultiSelectDropdown from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/MultiSelectDropdown';
+import SingleSelectDropdown from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/SingleSelectDropdown';
+import RadioGroupVertical from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/RadioGroupVertical';
+import NumberInput from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/NumberInput';
+import { Button, DateRangePickerV2, If, Overlay, Stack, StackDirection, Text } from '@cleartax/mint';
+
+// hooks
+import { useActivityLogsForm } from '@/components/ActivityLogs/components/CreateActivityLogsModal/hooks/useActivityLogsForm';
+
+// constants
+import {
+  ActivityLogsAssetTypeOptions,
+  ReverseDatePreferenceMap,
+  ReverseDatePreferenceOptions,
+} from '@/components/ActivityLogs/components/CreateActivityLogsModal/constants';
+
+// utils
+import { calculateOffsetInMinutes } from '@/components/ActivityLogs/components/CreateActivityLogsModal/utils';
+
+// queries
+import { useQuery } from '@/shared/hooks/useQuery';
+
+// types
+import { CreateActivityLogsModalProps } from '@/components/ActivityLogs/components/CreateActivityLogsModal/types';
+
+// styles
+import * as Styles from '@/components/ActivityLogs/components/CreateActivityLogsModal/CreateActivityLogsModal.module.scss';
+
+const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, createNewActivity }) => {
+  const { query } = useQuery();
+  const erpInstanceId = get(query, 'erpInstanceId', '') as string;
+  const {
+    activityLogsFormState,
+    handleDateChange,
+    handleDatePreferenceChange,
+    handleOffsetValueChange,
+    handleOffsetUnitChange,
+    handleTransformationChange,
+    handleAssetTypeChange,
+    isSubmitEnabled,
+  } = useActivityLogsForm();
+
+  const handleSubmit = useCallback(() => {
+    const isoFromDateTime =
+      DateTime.fromFormat(activityLogsFormState.fromDateTime, 'dd-MM-yyyy', { zone: 'utc' }).toUTC().toISO() ??
+      undefined;
+    const isoToDateTime =
+      DateTime.fromFormat(activityLogsFormState.toDateTime, 'dd-MM-yyyy', { zone: 'utc' }).toUTC().toISO() ?? undefined;
+    const offsetInMinutes = calculateOffsetInMinutes({
+      offsetValue: activityLogsFormState.offsetValue,
+      offsetUnit: activityLogsFormState.offsetUnit,
+    });
+    const params = {
+      fromDateTime: isoFromDateTime,
+      toDateTime: isoToDateTime,
+      offsetInMinutes: offsetInMinutes,
+      ingestionTemplates: activityLogsFormState.assetType2,
+      preferredExtractionDateType: activityLogsFormState.datePreference,
+      extractOnly: activityLogsFormState.isTransformationSelected,
+    };
+    createNewActivity({ xErpInstanceId: erpInstanceId, backFillDataRequest: params });
+    onClose();
+  }, [
+    activityLogsFormState.assetType2,
+    activityLogsFormState.datePreference,
+    activityLogsFormState.fromDateTime,
+    activityLogsFormState.isTransformationSelected,
+    activityLogsFormState.offsetUnit,
+    activityLogsFormState.offsetValue,
+    activityLogsFormState.toDateTime,
+    createNewActivity,
+    erpInstanceId,
+    onClose,
+  ]);
+
+  return (
+    <Overlay wrapperClass={Styles['overlay-backdrop']}>
+      <div className={Styles['overlay-box']}>
+        <div className={Styles['header']}>
+          <Text className={Styles['heading']}>Create New Trigger</Text>
+        </div>
+        <div className={Styles['separator']}></div>
+        <div className={Styles['options']}>
+          <Text className={Styles['headers']}>Select date preference for creating new trigger</Text>
+          <RadioGroupVertical
+            options={ReverseDatePreferenceOptions}
+            defaultValue={ReverseDatePreferenceMap[activityLogsFormState.datePreference]}
+            onChange={handleDatePreferenceChange}
+          />
+          <div className={Styles['date-picker']}>
+            <DateRangePickerV2
+              isAdvancePicker={true}
+              value={[activityLogsFormState.fromDateTime, activityLogsFormState.toDateTime]}
+              defaultValue={[activityLogsFormState.fromDateTime, activityLogsFormState.toDateTime]}
+              format={'DD-MM-YYYY'}
+              disabled={false}
+              displayFormat={'DD/MM/YYYY'}
+              hideFutureDates={false}
+              handleChange={handleDateChange}
+            />
+          </div>
+          <div className={Styles['separator-space']}></div>
+          <Text className={Styles['headers']}>Define Offset</Text>
+          <Stack direction={StackDirection.LeftToRight}>
+            <NumberInput value={activityLogsFormState.offsetValue} onChange={handleOffsetValueChange} />
+            <SingleSelectDropdown
+              options={['Minutes', 'Hours', 'Days']}
+              defaultOption={activityLogsFormState.offsetUnit}
+              placeholder='Select Offset'
+              onChange={handleOffsetUnitChange}
+            />
+          </Stack>
+          <Text className={Styles['info-text']}>Note: If offset is high, data extraction can be at risk.</Text>
+          <div className={Styles['separator-space']}></div>
+          <Text className={Styles['headers']}>Do you want to transform & ingest artefacts?</Text>
+          <RadioGroupVertical
+            options={['Yes', 'No']}
+            defaultValue={activityLogsFormState.isTransformationSelected ? 'Yes' : 'No'}
+            onChange={handleTransformationChange}
+          />
+          <div className={Styles['separator-space']}></div>
+          <If condition={activityLogsFormState.isTransformationSelected}>
+            <div>
+              <Text className={Styles['headers']}>Select asset types required</Text>
+              <MultiSelectDropdown
+                options={ActivityLogsAssetTypeOptions.map((option) => option.label)}
+                defaultOptions={activityLogsFormState.assetType2}
+                onChange={handleAssetTypeChange}
+              />
+            </div>
+          </If>
+        </div>
+        <div className={Styles['error-header']}>
+          <Text size='xsmall' className={Styles['sub-heading']}>
+            {'Warning: if data is refetched, past data will be overwritten'}
+          </Text>
+        </div>
+        <div className={Styles['separator']}></div>
+        <div className={Styles['action-buttons']}>
+          <Button onClick={onClose} className={Styles['button']} hierarchy={'outlined-secondary'}>
+            Cancel
+          </Button>
+          <Button onClick={handleSubmit} className={Styles['button']} disabled={!isSubmitEnabled}>
+            Create Activity
+          </Button>
+        </div>
+      </div>
+    </Overlay>
+  );
+};
+
+export default NewActivityModal;

@@ -1,0 +1,57 @@
+.dropdown-with-search-text {
+  margin-top: 8px;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+
+  & > div {
+    & > button {
+      width: 100%;
+      height: 48px;
+      padding: 0;
+
+      & > div {
+        width: 100%;
+      }
+
+      &:focus {
+        box-shadow: none;
+      }
+    }
+
+    & > div {
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+  }
+}
+
+.search-box {
+  background: white;
+  display: flex;
+  height: 45px;
+  font-size: 1rem;
+  width: 100%;
+  color: var(--mint-gray-600);
+  padding: 0.68rem 0.75rem;
+}
+
+.drop-down-text {
+  @apply w-full px-2;
+}
+
+.default-text {
+  color: var(--mint-gray-500);
+}
+
+.selected-text {
+  color: var(--mint-gray-700);
+}
+
+.dropdown-div {
+  @apply flex pl-3 py-2 text-sm items-center cursor-pointer;
+
+  &:hover {
+    background-color: var(--mint-black-200);
+  }
+}
