@@ -90,6 +90,7 @@ export interface UseActivityLogsTableResponse {
     handleCloseCreateActivityModal: () => void;
     handleBackButtonClick: () => void;
     handleCellClick: (actionType: string, info: any) => void;
+    getDbtLogsByCommand: (params: any) => void;
   };
 }
 

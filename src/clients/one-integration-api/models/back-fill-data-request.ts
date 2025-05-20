@@ -73,7 +73,8 @@ export enum BackFillDataRequestIngestionTemplatesEnum {
     ApIndiaProfitCenter = 'AP_INDIA_PROFIT_CENTER',
     ApIndiaInternalOrder = 'AP_INDIA_INTERNAL_ORDER',
     ApIndiaGlAccount = 'AP_INDIA_GL_ACCOUNT',
-    ApIndiaCostCenter = 'AP_INDIA_COST_CENTER'
+    ApIndiaCostCenter = 'AP_INDIA_COST_CENTER',
+    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2'
 }
 /**
     * @export

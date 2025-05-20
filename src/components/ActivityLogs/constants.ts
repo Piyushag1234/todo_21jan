@@ -18,9 +18,19 @@ export const GET_PRESIGNED_URL_NO_CONTENT_NOTIFICATION_MESSAGE = {
   description: 'No content found for this request',
 };
 
+export const GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE = {
+  message: 'No logs found for this command',
+  description: 'No logs found for this command',
+};
+
 export const GET_PRESIGNED_URL_ERROR_NOTIFICATION_MESSAGE = {
   message: 'Failed to download data',
   description: 'Failed to get url for data download',
+};
+
+export const GET_DBT_LOGS_BY_COMMAND_ERROR_NOTIFICATION_MESSAGE = {
+  message: 'Logs are not available or Failed to download logs for this command',
+  description: 'Please try again.',
 };
 
 export const ABORT_TRIGGER_SUCCESS_NOTIFICATION_MESSAGE = {

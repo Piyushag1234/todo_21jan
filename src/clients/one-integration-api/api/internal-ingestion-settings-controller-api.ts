@@ -127,6 +127,62 @@ export const InternalIngestionSettingsControllerApiAxiosParamCreator = function 
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {string} xWorkspaceId 
+         * @param {string} xErpInstanceId 
+         * @param {string} xUserId 
+         * @param {IngestionSettingRequest} ingestionSettingRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        update1: async (xWorkspaceId: string, xErpInstanceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xWorkspaceId' is not null or undefined
+            assertParamExists('update1', 'xWorkspaceId', xWorkspaceId)
+            // verify required parameter 'xErpInstanceId' is not null or undefined
+            assertParamExists('update1', 'xErpInstanceId', xErpInstanceId)
+            // verify required parameter 'xUserId' is not null or undefined
+            assertParamExists('update1', 'xUserId', xUserId)
+            // verify required parameter 'ingestionSettingRequest' is not null or undefined
+            assertParamExists('update1', 'ingestionSettingRequest', ingestionSettingRequest)
+            const localVarPath = `/internal/ingestionSettings/`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
+                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
+            }
+
+            if (xErpInstanceId !== undefined && xErpInstanceId !== null) {
+                localVarHeaderParameter['x-erp-instance-id'] = String(xErpInstanceId);
+            }
+
+            if (xUserId !== undefined && xUserId !== null) {
+                localVarHeaderParameter['x-user-id'] = String(xUserId);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(ingestionSettingRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -161,6 +217,19 @@ export const InternalIngestionSettingsControllerApiFp = function(configuration?:
             const localVarAxiosArgs = await localVarAxiosParamCreator.post(xWorkspaceId, xUserId, ingestionSettingRequest, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
+        /**
+         * 
+         * @param {string} xWorkspaceId 
+         * @param {string} xErpInstanceId 
+         * @param {string} xUserId 
+         * @param {IngestionSettingRequest} ingestionSettingRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async update1(xWorkspaceId: string, xErpInstanceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.update1(xWorkspaceId, xErpInstanceId, xUserId, ingestionSettingRequest, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
     }
 };
 
@@ -193,6 +262,18 @@ export const InternalIngestionSettingsControllerApiFactory = function (configura
         post(xWorkspaceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any): AxiosPromise<string> {
             return localVarFp.post(xWorkspaceId, xUserId, ingestionSettingRequest, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {string} xWorkspaceId 
+         * @param {string} xErpInstanceId 
+         * @param {string} xUserId 
+         * @param {IngestionSettingRequest} ingestionSettingRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        update1(xWorkspaceId: string, xErpInstanceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any): AxiosPromise<string> {
+            return localVarFp.update1(xWorkspaceId, xErpInstanceId, xUserId, ingestionSettingRequest, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -223,6 +304,18 @@ export interface InternalIngestionSettingsControllerApiInterface {
      * @memberof InternalIngestionSettingsControllerApiInterface
      */
     post(xWorkspaceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any): AxiosPromise<string>;
+
+    /**
+     * 
+     * @param {string} xWorkspaceId 
+     * @param {string} xErpInstanceId 
+     * @param {string} xUserId 
+     * @param {IngestionSettingRequest} ingestionSettingRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof InternalIngestionSettingsControllerApiInterface
+     */
+    update1(xWorkspaceId: string, xErpInstanceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any): AxiosPromise<string>;
 
 }
 
@@ -257,5 +350,19 @@ export class InternalIngestionSettingsControllerApi extends BaseAPI implements I
      */
     public post(xWorkspaceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any) {
         return InternalIngestionSettingsControllerApiFp(this.configuration).post(xWorkspaceId, xUserId, ingestionSettingRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} xWorkspaceId 
+     * @param {string} xErpInstanceId 
+     * @param {string} xUserId 
+     * @param {IngestionSettingRequest} ingestionSettingRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof InternalIngestionSettingsControllerApi
+     */
+    public update1(xWorkspaceId: string, xErpInstanceId: string, xUserId: string, ingestionSettingRequest: IngestionSettingRequest, options?: any) {
+        return InternalIngestionSettingsControllerApiFp(this.configuration).update1(xWorkspaceId, xErpInstanceId, xUserId, ingestionSettingRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -12,7 +12,6 @@ import {
   PublicCommandControllerApi,
   PublicOneIntegrationCallerControllerApi,
   PublicRlsControllerApi,
-  PublicWorkflowControllerApi,
 } from '@/clients/one-integration-api';
 
 // AxiosInstance
@@ -25,10 +24,11 @@ const BASE_URL = `${process.env.ONE_INTEGRATION_API}`;
 import {
   OneIntegrationAbortTriggerParams,
   OneIntegrationCommandPresignedUrlParams,
+  OneIntegrationCreateNewActivityParams,
+  OneIntegrationDbtLogsByCommandParams,
   OneIntegrationRequestLevelDownloadParams,
   OneIntegrationTableType,
   OneIntegrationTriggerManualCommandParams,
-  OneIntegrationWorkflowStatusParams,
 } from './types';
 
 // services
@@ -39,12 +39,6 @@ export const OneIntegrationPublicRlsControllerApiService = new PublicRlsControll
 );
 
 export const OneIntegrationPublicCommandControllerApiService = new PublicCommandControllerApi(
-  undefined,
-  BASE_URL,
-  AxiosInstance,
-);
-
-export const OneIntegrationPublicWorkflowControllerApiService = new PublicWorkflowControllerApi(
   undefined,
   BASE_URL,
   AxiosInstance,
@@ -139,36 +133,6 @@ export const useGetOneIntegrationRequestLevelDownload = ({
   });
 };
 
-export const useGetOneIntegrationWorkflowStatus = ({
-  cookie,
-  xWorkspaceId,
-  onSuccess,
-  onError,
-}: OneIntegrationWorkflowStatusParams): UseMutationResult<
-  AxiosResponse<ApiResponseObject, any>,
-  unknown,
-  { xErpInstanceId: string; taskId: string },
-  unknown
-> => {
-  return useMutation({
-    mutationFn: async ({ xErpInstanceId, taskId }) => {
-      return OneIntegrationPublicWorkflowControllerApiService.getWorkflowStatus(
-        cookie,
-        xWorkspaceId,
-        xErpInstanceId,
-        taskId,
-      );
-    },
-    onSuccess: (response) => {
-      if (response?.status >= 400) {
-        onError?.(response);
-      } else {
-        onSuccess?.(response?.data);
-      }
-    },
-  });
-};
-
 export const useTriggerManualCommand = ({
   cookie,
   xWorkspaceId,
@@ -237,7 +201,7 @@ export const useCreateNewActivity = ({
   xWorkspaceId,
   onSuccess,
   onError,
-}: OneIntegrationAbortTriggerParams): UseMutationResult<
+}: OneIntegrationCreateNewActivityParams): UseMutationResult<
   AxiosResponse<ApiResponseObject, any>,
   unknown,
   { xErpInstanceId: string; backFillDataRequest: BackFillDataRequest },
@@ -259,6 +223,41 @@ export const useCreateNewActivity = ({
       } else {
         onSuccess?.(response?.data);
       }
+    },
+  });
+};
+
+export const useGetDbtLogsByCommand = ({
+  cookie,
+  xWorkspaceId,
+  xUserId,
+  onSuccess,
+  onError,
+}: OneIntegrationDbtLogsByCommandParams): UseMutationResult<
+  AxiosResponse<ApiResponseObject, any>,
+  unknown,
+  { xErpInstanceId: string; commandId: string },
+  unknown
+> => {
+  return useMutation({
+    mutationFn: async ({ xErpInstanceId, commandId }) => {
+      return OneIntegrationPublicCommandControllerApiService.getDbtLogsByCommand(
+        cookie,
+        xErpInstanceId,
+        xWorkspaceId,
+        xUserId,
+        commandId,
+      );
+    },
+    onSuccess: (response) => {
+      if (response?.status >= 400) {
+        onError?.(response);
+      } else {
+        onSuccess?.(response?.data);
+      }
+    },
+    onError: (error) => {
+      onError?.(error);
     },
   });
 };

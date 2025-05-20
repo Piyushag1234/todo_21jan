@@ -189,56 +189,6 @@ export const InternalWorkflowControllerApiAxiosParamCreator = function (configur
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * 
-         * @param {string} xWorkspaceId 
-         * @param {string} xErpInstanceId 
-         * @param {string} taskId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getWorkflowStatus1: async (xWorkspaceId: string, xErpInstanceId: string, taskId: string, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'xWorkspaceId' is not null or undefined
-            assertParamExists('getWorkflowStatus1', 'xWorkspaceId', xWorkspaceId)
-            // verify required parameter 'xErpInstanceId' is not null or undefined
-            assertParamExists('getWorkflowStatus1', 'xErpInstanceId', xErpInstanceId)
-            // verify required parameter 'taskId' is not null or undefined
-            assertParamExists('getWorkflowStatus1', 'taskId', taskId)
-            const localVarPath = `/internal/workflow/status`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            if (taskId !== undefined) {
-                localVarQueryParameter['taskId'] = taskId;
-            }
-
-            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
-                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
-            }
-
-            if (xErpInstanceId !== undefined && xErpInstanceId !== null) {
-                localVarHeaderParameter['x-erp-instance-id'] = String(xErpInstanceId);
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -291,18 +241,6 @@ export const InternalWorkflowControllerApiFp = function(configuration?: Configur
             const localVarAxiosArgs = await localVarAxiosParamCreator.getPresignUrl1(xWorkspaceId, xErpInstanceId, taskId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
-        /**
-         * 
-         * @param {string} xWorkspaceId 
-         * @param {string} xErpInstanceId 
-         * @param {string} taskId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getWorkflowStatus1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseObject>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getWorkflowStatus1(xWorkspaceId, xErpInstanceId, taskId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
     }
 };
 
@@ -351,17 +289,6 @@ export const InternalWorkflowControllerApiFactory = function (configuration?: Co
         getPresignUrl1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any): AxiosPromise<ApiResponseObject> {
             return localVarFp.getPresignUrl1(xWorkspaceId, xErpInstanceId, taskId, options).then((request) => request(axios, basePath));
         },
-        /**
-         * 
-         * @param {string} xWorkspaceId 
-         * @param {string} xErpInstanceId 
-         * @param {string} taskId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getWorkflowStatus1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any): AxiosPromise<ApiResponseObject> {
-            return localVarFp.getWorkflowStatus1(xWorkspaceId, xErpInstanceId, taskId, options).then((request) => request(axios, basePath));
-        },
     };
 };
 
@@ -408,17 +335,6 @@ export interface InternalWorkflowControllerApiInterface {
      * @memberof InternalWorkflowControllerApiInterface
      */
     getPresignUrl1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any): AxiosPromise<ApiResponseObject>;
-
-    /**
-     * 
-     * @param {string} xWorkspaceId 
-     * @param {string} xErpInstanceId 
-     * @param {string} taskId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof InternalWorkflowControllerApiInterface
-     */
-    getWorkflowStatus1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any): AxiosPromise<ApiResponseObject>;
 
 }
 
@@ -473,18 +389,5 @@ export class InternalWorkflowControllerApi extends BaseAPI implements InternalWo
      */
     public getPresignUrl1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any) {
         return InternalWorkflowControllerApiFp(this.configuration).getPresignUrl1(xWorkspaceId, xErpInstanceId, taskId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {string} xWorkspaceId 
-     * @param {string} xErpInstanceId 
-     * @param {string} taskId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof InternalWorkflowControllerApi
-     */
-    public getWorkflowStatus1(xWorkspaceId: string, xErpInstanceId: string, taskId: string, options?: any) {
-        return InternalWorkflowControllerApiFp(this.configuration).getWorkflowStatus1(xWorkspaceId, xErpInstanceId, taskId, options).then((request) => request(this.axios, this.basePath));
     }
 }

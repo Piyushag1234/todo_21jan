@@ -6,11 +6,17 @@ import get from 'lodash/get';
 
 // components
 import ActionCell from '@/components/ActivityLogs/renderer/ActionCell';
-import { CaretCircleDoubleRightDuotoneIcon, DownloadFillIcon, XCircleDuotoneIcon } from '@cleartax/icons';
+import {
+  BatteryWarningIcon,
+  CaretCircleDoubleRightDuotoneIcon,
+  DownloadFillIcon,
+  XCircleDuotoneIcon,
+} from '@cleartax/icons';
 import { ellipsis, If, moneyConversion, Tag, Text, Unless } from '@cleartax/mint';
 
 // constants
 import {
+  ActivityLogsBreakdownStatusKeys,
   ARTEFACT_MAPPER,
   DATA_TYPE_MAPPER,
   DATE_TYPE_MAPPER,
@@ -20,6 +26,7 @@ import {
   TRIGGER_TYPE_MAPPER,
   ViewOrDownloadDataZipEnabledStatuses,
 } from '@/components/ActivityLogs/renderer/constants';
+import { ActivityLogsTableActionTypes } from '@/components/ActivityLogs/components/ActivityLogsTable/constants';
 
 // types
 import { DataBrowserCustomRenderer } from '@/components/ActivityLogs/types';
@@ -61,6 +68,11 @@ export const activityLogsCustomRenderer: {
       !Boolean(info?.row?.original?.subRows) &&
       !ViewOrDownloadDataZipEnabledStatuses.includes(info?.row?.original?.status || '');
 
+    const isViewErrorLogsDisabled = ![
+      ActivityLogsBreakdownStatusKeys.FAILED,
+      ActivityLogsBreakdownStatusKeys.COMPLETED,
+    ].includes(info?.row?.original?.transformationStatus);
+
     const actionList = [
       {
         heading: 'Data Actions',
@@ -71,7 +83,7 @@ export const activityLogsCustomRenderer: {
                 fill={isViewOrDownloadDataZipDisabled ? 'var(--mint-gray-400)' : 'var(--mint-black-700)'}
               />
             ),
-            id: 'DOWNLOAD_DATA_ZIP',
+            id: ActivityLogsTableActionTypes.DOWNLOAD_DATA_ZIP,
             label: `Download data.zip`,
             disabled: isViewOrDownloadDataZipDisabled,
             onActionClick: (actionType: string, toggleDropDown?: () => void) => {
@@ -81,6 +93,22 @@ export const activityLogsCustomRenderer: {
               }
             },
           },
+          ...(info?.row?.subRows?.length === 0
+            ? [
+                {
+                  icon: <BatteryWarningIcon />,
+                  id: ActivityLogsTableActionTypes.GET_DBT_LOGS_BY_COMMAND,
+                  label: 'View Error Logs',
+                  disabled: isViewErrorLogsDisabled,
+                  onActionClick: (actionType: string, toggleDropDown?: () => void) => {
+                    if (!isViewErrorLogsDisabled) {
+                      cb?.(actionType, info);
+                      toggleDropDown?.();
+                    }
+                  },
+                },
+              ]
+            : []),
         ],
       },
       {
@@ -90,7 +118,7 @@ export const activityLogsCustomRenderer: {
             ? [
                 {
                   icon: <CaretCircleDoubleRightDuotoneIcon fill='var(--mint-black-700)' />,
-                  id: 'TRIGGER_MANUAL_RUN',
+                  id: ActivityLogsTableActionTypes.TRIGGER_MANUAL_RUN,
                   label: `Trigger Now`,
                   onActionClick: (actionType: string, toggleDropDown?: () => void) => {
                     cb?.(actionType, info);
@@ -101,7 +129,7 @@ export const activityLogsCustomRenderer: {
             : [
                 {
                   icon: <XCircleDuotoneIcon fill='var(--mint-red-700)' />,
-                  id: 'ABORT_TRIGGER',
+                  id: ActivityLogsTableActionTypes.ABORT_TRIGGER,
                   label: `Abort Request`,
                   onActionClick: (actionType: string, toggleDropDown?: () => void) => {
                     cb?.(actionType, info);

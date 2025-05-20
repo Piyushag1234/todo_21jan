@@ -6,6 +6,7 @@ import get from 'lodash/get';
 import {
   useAbortTrigger,
   useCreateNewActivity,
+  useGetDbtLogsByCommand,
   useGetOneIntegrationCommandPresignedUrl,
   useGetOneIntegrationRequestLevelDownload,
   useGetOneIntegrationRlsToken,
@@ -27,6 +28,8 @@ import {
   ABORT_TRIGGER_ERROR_NOTIFICATION_MESSAGE,
   ABORT_TRIGGER_SUCCESS_NOTIFICATION_MESSAGE,
   CREATE_NEW_ACTIVITY_ERROR_NOTIFICATION_MESSAGE,
+  GET_DBT_LOGS_BY_COMMAND_ERROR_NOTIFICATION_MESSAGE,
+  GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE,
   GET_PRESIGNED_URL_ERROR_NOTIFICATION_MESSAGE,
   GET_PRESIGNED_URL_NO_CONTENT_NOTIFICATION_MESSAGE,
   TRIGGER_BULK_DOWNLOAD_FAILED_NOTIFICATION_MESSAGE,
@@ -137,6 +140,23 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
     },
   });
 
+  const { mutate: getDbtLogsByCommand } = useGetDbtLogsByCommand({
+    cookie: '',
+    xWorkspaceId: getWorkspaceIdFromStorage(),
+    xUserId: getUserIdFromStorage(),
+    onSuccess: (data) => {
+      if (data?.status === 200 && data?.result?.status === 'NO_CONTENT') {
+        Toast.add(getWarningToastConfig(GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE));
+      }
+      if (data?.status === 200 && data?.result?.status === 'OK') {
+        window.open(data?.result?.payload, '_blank');
+      }
+    },
+    onError: () => {
+      Toast.add(getErrorToastConfig(GET_DBT_LOGS_BY_COMMAND_ERROR_NOTIFICATION_MESSAGE));
+    },
+  });
+
   const handleCellClick = useCallback(
     (actionType: string, info: any) => {
       if (actionType === ActivityLogsTableActionTypes.DOWNLOAD_DATA_ZIP) {
@@ -169,8 +189,14 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
             info?.row?.subRows?.length === 0 ? String(info?.row?.original?.childId) : String(info?.row?.original?.id),
         });
       }
+      if (actionType === ActivityLogsTableActionTypes.GET_DBT_LOGS_BY_COMMAND) {
+        getDbtLogsByCommand({
+          xErpInstanceId: erpInstanceId,
+          commandId: String(info?.row?.original?.id),
+        });
+      }
     },
-    [getPresignedUrl, erpInstanceId, getRequestLevelDownload, triggerManualCommand, abortTrigger],
+    [getPresignedUrl, erpInstanceId, getRequestLevelDownload, triggerManualCommand, abortTrigger, getDbtLogsByCommand],
   );
 
   const handleCreateActivity = () => {
@@ -212,6 +238,7 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
       handleCloseCreateActivityModal,
       handleBackButtonClick,
       handleCellClick,
+      getDbtLogsByCommand,
     },
   };
 };

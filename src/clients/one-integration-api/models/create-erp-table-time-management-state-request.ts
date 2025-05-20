@@ -13,6 +13,7 @@
  */
 
 
+import { WhereClause } from './where-clause';
 
 /**
  * 
@@ -32,6 +33,12 @@ export interface CreateErpTableTimeManagementStateRequest {
      * @memberof CreateErpTableTimeManagementStateRequest
      */
     fieldName?: string;
+    /**
+     * 
+     * @type {WhereClause}
+     * @memberof CreateErpTableTimeManagementStateRequest
+     */
+    whereClause?: WhereClause;
     /**
      * 
      * @type {string}

@@ -60,6 +60,18 @@ export interface UITransformationInputRequest {
     fileInfo?: FileInfo;
     /**
      * 
+     * @type {string}
+     * @memberof UITransformationInputRequest
+     */
+    mode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UITransformationInputRequest
+     */
+    tenant?: string;
+    /**
+     * 
      * @type {CallbackDetails}
      * @memberof UITransformationInputRequest
      */

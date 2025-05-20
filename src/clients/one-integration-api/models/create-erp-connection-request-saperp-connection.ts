@@ -35,6 +35,12 @@ export interface CreateErpConnectionRequestSAPErpConnection {
     erpType: CreateErpConnectionRequestSAPErpConnectionErpTypeEnum;
     /**
      * 
+     * @type {string}
+     * @memberof CreateErpConnectionRequestSAPErpConnection
+     */
+    erpSubType?: CreateErpConnectionRequestSAPErpConnectionErpSubTypeEnum;
+    /**
+     * 
      * @type {SAPErpConnection}
      * @memberof CreateErpConnectionRequestSAPErpConnection
      */
@@ -57,6 +63,20 @@ export enum CreateErpConnectionRequestSAPErpConnectionErpTypeEnum {
     SapCloud = 'SAP_CLOUD',
     Microsoft = 'MICROSOFT',
     Oracle = 'ORACLE',
+    Custom = 'CUSTOM'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum CreateErpConnectionRequestSAPErpConnectionErpSubTypeEnum {
+    SapEcc = 'SAP_ECC',
+    SapHana = 'SAP_HANA',
+    SapB1 = 'SAP_B1',
+    SapCloud = 'SAP_CLOUD',
+    MicrosoftD365Bc = 'MICROSOFT_D365_BC',
+    MicrosoftD365Fo = 'MICROSOFT_D365_FO',
+    OracleFusion = 'ORACLE_FUSION',
     Custom = 'CUSTOM'
 }
 

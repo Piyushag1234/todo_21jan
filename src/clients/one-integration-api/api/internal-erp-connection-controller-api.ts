@@ -277,13 +277,13 @@ export const InternalErpConnectionControllerApiAxiosParamCreator = function (con
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update1: async (xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options: any = {}): Promise<RequestArgs> => {
+        update2: async (xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xWorkspaceId' is not null or undefined
-            assertParamExists('update1', 'xWorkspaceId', xWorkspaceId)
+            assertParamExists('update2', 'xWorkspaceId', xWorkspaceId)
             // verify required parameter 'xErpInstanceId' is not null or undefined
-            assertParamExists('update1', 'xErpInstanceId', xErpInstanceId)
+            assertParamExists('update2', 'xErpInstanceId', xErpInstanceId)
             // verify required parameter 'createErpConnectionRequestSAPErpConnection' is not null or undefined
-            assertParamExists('update1', 'createErpConnectionRequestSAPErpConnection', createErpConnectionRequestSAPErpConnection)
+            assertParamExists('update2', 'createErpConnectionRequestSAPErpConnection', createErpConnectionRequestSAPErpConnection)
             const localVarPath = `/internal/erp_connection`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -445,8 +445,8 @@ export const InternalErpConnectionControllerApiFp = function(configuration?: Con
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async update1(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.update1(xWorkspaceId, xErpInstanceId, createErpConnectionRequestSAPErpConnection, options);
+        async update2(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.update2(xWorkspaceId, xErpInstanceId, createErpConnectionRequestSAPErpConnection, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -533,8 +533,8 @@ export const InternalErpConnectionControllerApiFactory = function (configuration
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        update1(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any): AxiosPromise<string> {
-            return localVarFp.update1(xWorkspaceId, xErpInstanceId, createErpConnectionRequestSAPErpConnection, options).then((request) => request(axios, basePath));
+        update2(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any): AxiosPromise<string> {
+            return localVarFp.update2(xWorkspaceId, xErpInstanceId, createErpConnectionRequestSAPErpConnection, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -619,7 +619,7 @@ export interface InternalErpConnectionControllerApiInterface {
      * @throws {RequiredError}
      * @memberof InternalErpConnectionControllerApiInterface
      */
-    update1(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any): AxiosPromise<string>;
+    update2(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any): AxiosPromise<string>;
 
     /**
      * 
@@ -714,8 +714,8 @@ export class InternalErpConnectionControllerApi extends BaseAPI implements Inter
      * @throws {RequiredError}
      * @memberof InternalErpConnectionControllerApi
      */
-    public update1(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any) {
-        return InternalErpConnectionControllerApiFp(this.configuration).update1(xWorkspaceId, xErpInstanceId, createErpConnectionRequestSAPErpConnection, options).then((request) => request(this.axios, this.basePath));
+    public update2(xWorkspaceId: string, xErpInstanceId: string, createErpConnectionRequestSAPErpConnection: CreateErpConnectionRequestSAPErpConnection, options?: any) {
+        return InternalErpConnectionControllerApiFp(this.configuration).update2(xWorkspaceId, xErpInstanceId, createErpConnectionRequestSAPErpConnection, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

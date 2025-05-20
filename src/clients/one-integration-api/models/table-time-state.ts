@@ -13,6 +13,7 @@
  */
 
 
+import { WhereClause } from './where-clause';
 
 /**
  * 
@@ -32,6 +33,12 @@ export interface TableTimeState {
      * @memberof TableTimeState
      */
     fieldName?: string;
+    /**
+     * 
+     * @type {WhereClause}
+     * @memberof TableTimeState
+     */
+    whereClause?: WhereClause;
     /**
      * 
      * @type {string}

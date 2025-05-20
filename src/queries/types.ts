@@ -75,13 +75,6 @@ export type OneIntegrationRequestLevelDownloadParams = {
   onError?: (error: any) => void;
 };
 
-export type OneIntegrationWorkflowStatusParams = {
-  cookie: string;
-  xWorkspaceId: string;
-  onSuccess?: (data: any) => void;
-  onError?: (error: any) => void;
-};
-
 export type OneIntegrationTriggerManualCommandParams = {
   cookie: string;
   xWorkspaceId: string;
@@ -93,6 +86,21 @@ export type OneIntegrationTriggerManualCommandParams = {
 export type OneIntegrationAbortTriggerParams = {
   cookie: string;
   xWorkspaceId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};
+
+export type OneIntegrationCreateNewActivityParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  onSuccess?: (data: any) => void;
+  onError?: (error: any) => void;
+};
+
+export type OneIntegrationDbtLogsByCommandParams = {
+  cookie: string;
+  xWorkspaceId: string;
+  xUserId: string;
   onSuccess?: (data: any) => void;
   onError?: (error: any) => void;
 };

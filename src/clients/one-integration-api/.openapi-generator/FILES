@@ -101,3 +101,4 @@ models/version-details.ts
 models/vpn-details.ts
 models/webhook-data-request.ts
 models/webhook-response.ts
+models/where-clause.ts

@@ -65,3 +65,4 @@ export * from './version-details';
 export * from './vpn-details';
 export * from './webhook-data-request';
 export * from './webhook-response';
+export * from './where-clause';

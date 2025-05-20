@@ -21,6 +21,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
 // @ts-ignore
+import { ApiResponseObject } from '../models';
+// @ts-ignore
 import { DownloadRequest } from '../models';
 // @ts-ignore
 import { GetResponseRequestResponse } from '../models';
@@ -179,6 +181,70 @@ export const PublicCommandControllerApiAxiosParamCreator = function (configurati
 
             if (xErpInstanceId !== undefined && xErpInstanceId !== null) {
                 localVarHeaderParameter['x-erp-instance-id'] = String(xErpInstanceId);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} cookie 
+         * @param {string} xErpInstanceId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xUserId 
+         * @param {string} commandId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDbtLogsByCommand: async (cookie: string, xErpInstanceId: string, xWorkspaceId: string, xUserId: string, commandId: string, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'cookie' is not null or undefined
+            assertParamExists('getDbtLogsByCommand', 'cookie', cookie)
+            // verify required parameter 'xErpInstanceId' is not null or undefined
+            assertParamExists('getDbtLogsByCommand', 'xErpInstanceId', xErpInstanceId)
+            // verify required parameter 'xWorkspaceId' is not null or undefined
+            assertParamExists('getDbtLogsByCommand', 'xWorkspaceId', xWorkspaceId)
+            // verify required parameter 'xUserId' is not null or undefined
+            assertParamExists('getDbtLogsByCommand', 'xUserId', xUserId)
+            // verify required parameter 'commandId' is not null or undefined
+            assertParamExists('getDbtLogsByCommand', 'commandId', commandId)
+            const localVarPath = `/public/command/getDbtLogsByCommand`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (cookie !== undefined && cookie !== null) {
+                localVarHeaderParameter['cookie'] = String(cookie);
+            }
+
+            if (xErpInstanceId !== undefined && xErpInstanceId !== null) {
+                localVarHeaderParameter['x-erp-instance-id'] = String(xErpInstanceId);
+            }
+
+            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
+                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
+            }
+
+            if (xUserId !== undefined && xUserId !== null) {
+                localVarHeaderParameter['x-user-id'] = String(xUserId);
+            }
+
+            if (commandId !== undefined && commandId !== null) {
+                localVarHeaderParameter['commandId'] = String(commandId);
             }
 
 
@@ -472,6 +538,20 @@ export const PublicCommandControllerApiFp = function(configuration?: Configurati
         /**
          * 
          * @param {string} cookie 
+         * @param {string} xErpInstanceId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xUserId 
+         * @param {string} commandId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getDbtLogsByCommand(cookie: string, xErpInstanceId: string, xWorkspaceId: string, xUserId: string, commandId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ApiResponseObject>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getDbtLogsByCommand(cookie, xErpInstanceId, xWorkspaceId, xUserId, commandId, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {string} cookie 
          * @param {string} xWorkspaceId 
          * @param {string} xErpInstanceId 
          * @param {GetStatementRequest} getStatementRequest 
@@ -570,6 +650,19 @@ export const PublicCommandControllerApiFactory = function (configuration?: Confi
         /**
          * 
          * @param {string} cookie 
+         * @param {string} xErpInstanceId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xUserId 
+         * @param {string} commandId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getDbtLogsByCommand(cookie: string, xErpInstanceId: string, xWorkspaceId: string, xUserId: string, commandId: string, options?: any): AxiosPromise<ApiResponseObject> {
+            return localVarFp.getDbtLogsByCommand(cookie, xErpInstanceId, xWorkspaceId, xUserId, commandId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} cookie 
          * @param {string} xWorkspaceId 
          * @param {string} xErpInstanceId 
          * @param {GetStatementRequest} getStatementRequest 
@@ -659,6 +752,19 @@ export interface PublicCommandControllerApiInterface {
      * @memberof PublicCommandControllerApiInterface
      */
     getCommandsByRequestId(cookie: string, xWorkspaceId: string, xErpInstanceId: string, requestId: string, options?: any): AxiosPromise<string>;
+
+    /**
+     * 
+     * @param {string} cookie 
+     * @param {string} xErpInstanceId 
+     * @param {string} xWorkspaceId 
+     * @param {string} xUserId 
+     * @param {string} commandId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicCommandControllerApiInterface
+     */
+    getDbtLogsByCommand(cookie: string, xErpInstanceId: string, xWorkspaceId: string, xUserId: string, commandId: string, options?: any): AxiosPromise<ApiResponseObject>;
 
     /**
      * 
@@ -757,6 +863,21 @@ export class PublicCommandControllerApi extends BaseAPI implements PublicCommand
      */
     public getCommandsByRequestId(cookie: string, xWorkspaceId: string, xErpInstanceId: string, requestId: string, options?: any) {
         return PublicCommandControllerApiFp(this.configuration).getCommandsByRequestId(cookie, xWorkspaceId, xErpInstanceId, requestId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} cookie 
+     * @param {string} xErpInstanceId 
+     * @param {string} xWorkspaceId 
+     * @param {string} xUserId 
+     * @param {string} commandId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicCommandControllerApi
+     */
+    public getDbtLogsByCommand(cookie: string, xErpInstanceId: string, xWorkspaceId: string, xUserId: string, commandId: string, options?: any) {
+        return PublicCommandControllerApiFp(this.configuration).getDbtLogsByCommand(cookie, xErpInstanceId, xWorkspaceId, xUserId, commandId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
