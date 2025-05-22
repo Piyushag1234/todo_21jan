@@ -5,7 +5,7 @@ export const DATE_TYPE_MAPPER = {
     value: 'Posting Date',
   },
   CREATED_AT: {
-    value: 'Creation Date',
+    value: 'Created/Modified Date',
   },
 };
 
