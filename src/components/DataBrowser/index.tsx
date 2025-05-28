@@ -40,13 +40,13 @@ const DataBrowser = () => {
       values = {
         gstinNodeIds: businessData.gstinNodeIds,
         panNodeIds: businessData.panNodeIds,
-        returnPeriod: businessData.returnPeriod, // Added returnPeriod
+        returnPeriod: businessData.returnPeriod,
       };
     }
     return values;
   }, [businessData]);
 
-  const { gstinNodeIds, panNodeIds, returnPeriod } = businessData ?? {}; // Added returnPeriod
+  const { gstinNodeIds, panNodeIds, returnPeriod } = businessData ?? {};
 
   const [refreshData, setRefreshData] = useState(false);
   useEffect(() => {
