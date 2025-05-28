@@ -14,6 +14,7 @@ export const useGetPublicRlsToken = (
   enabled: boolean,
   xClearNodeType?: NodeType,
   xClearNodeId?: string,
+  returnPeriods?: string,
 ) => {
   return useQuery({
     queryKey: ['PublicRlsControllerApi', 'fetchRlsToken', tableType, xClearNodeType, xClearNodeId],
