@@ -92,7 +92,7 @@ export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
       <div className={BusinessSelectorV2Styles['business-selection-action']}>
         <Button
           fullWidth={true}
-          disabled={isLoading || selectedGstinNodeIds.length === 0}
+          disabled={isLoading || isActionDisabled}
           loading={isLoading}
           onClick={handleContinueClick}
           iconRight={<ArrowNarrowRightSLabelIcon />}

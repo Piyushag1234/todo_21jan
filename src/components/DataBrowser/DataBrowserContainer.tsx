@@ -9,6 +9,7 @@ import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import { generateMonthRange } from '@cleartax/clear-fe-util';
 import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
@@ -26,6 +27,7 @@ interface DataBrowserContainerProps {
   baseFilter?: any[];
   gstinNodeIds?: string[];
   panNodeIds?: string[];
+  returnPeriod?: [string, string];
 }
 
 const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
@@ -33,6 +35,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   baseFilter,
   gstinNodeIds,
   panNodeIds,
+  returnPeriod,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
   const {
@@ -77,6 +80,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
     'GSTIN',
     gstinNodeIds?.join(','),
+    generateMonthRange(returnPeriod?.[0] || '', returnPeriod?.[1] || ''),
   );
   const multiIdempotentKeys = useMemo(() => {
     return [panNodeIds?.join(','), dataBrowserConfig.idempotentKey];

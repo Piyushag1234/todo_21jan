@@ -55,6 +55,7 @@ export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () =
             businessName={businessInfo.selectedBusinessName}
             panOrGstin={businessInfo.selectedList}
             openBusinessDrawer={toggleDrawer}
+            monthRange={businessData?.returnPeriod}
           />
         ),
       });

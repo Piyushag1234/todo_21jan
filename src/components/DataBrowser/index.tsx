@@ -15,9 +15,6 @@ import { ClearDataBrowserConfig } from './constant';
 import DataBrowserContainer from './DataBrowserContainer';
 import { DataViewerViews } from './types';
 import { getDataFromLocalStorage } from 'utils/localStorageUtil';
-
-import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
-
 const DataBrowser = () => {
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
@@ -29,11 +26,13 @@ const DataBrowser = () => {
     }
     return null;
   }, [localStorageKey]);
+
   const defaultSelectedValues = useMemo(() => {
     let values:
       | {
           gstinNodeIds?: string[];
           panNodeIds?: string[];
+          returnPeriod?: [string, string];
         }
       | undefined;
 
@@ -41,12 +40,13 @@ const DataBrowser = () => {
       values = {
         gstinNodeIds: businessData.gstinNodeIds,
         panNodeIds: businessData.panNodeIds,
+        returnPeriod: businessData.returnPeriod, // Added returnPeriod
       };
     }
     return values;
   }, [businessData]);
 
-  const { gstinNodeIds, panNodeIds } = businessData ?? {};
+  const { gstinNodeIds, panNodeIds, returnPeriod } = businessData ?? {}; // Added returnPeriod
 
   const [refreshData, setRefreshData] = useState(false);
   useEffect(() => {
@@ -79,7 +79,12 @@ const DataBrowser = () => {
         </If>
       </div>
       <div className={DataBrowserStyles['data-browser-container']}>
-        <DataBrowserContainer viewName={viewName} gstinNodeIds={gstinNodeIds} panNodeIds={panNodeIds} />
+        <DataBrowserContainer
+          viewName={viewName}
+          gstinNodeIds={gstinNodeIds}
+          panNodeIds={panNodeIds}
+          returnPeriod={returnPeriod}
+        />
       </div>
     </div>
   );
