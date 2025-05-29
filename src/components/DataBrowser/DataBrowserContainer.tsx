@@ -37,7 +37,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   panNodeIds,
   returnPeriod,
 }) => {
-  console.log('base filter', baseFilter);
   const [refreshData, setRefreshData] = useState(false);
   const {
     actions: { getFeatureFlagsResponse },
