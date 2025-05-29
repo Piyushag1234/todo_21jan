@@ -1,8 +1,10 @@
 import { PullStatusResponse } from '@/clients/clear-pull-orchestrator-api';
+import { generateMonthRange } from '@cleartax/clear-fe-util';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 const BaseFilterIds = {
   gstinNodeId: 'gstin_node_id',
   returnPeriod: 'returnPeriod',
+  returnFilingMonth: 'returnFilingMonth',
 };
 export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | undefined => {
   if (pullStatusData?.pullRequestInfo) {
@@ -27,31 +29,17 @@ export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | u
   return;
 };
 
-export const generateMonthRangeArray = (minMonth: string | number, maxMonth: string | number): string[] => {
-  if (!minMonth || !maxMonth) return [];
-
-  const formatMonth = (month: string | number): string => {
-    if (typeof month === 'number') {
-      const monthStr = month.toString();
-      const year = monthStr.slice(-4);
-      const monthPart = monthStr.slice(0, -4).padStart(2, '0');
-      return monthPart + year;
-    }
-    return month;
-  };
-
-  const minMonthStr = formatMonth(minMonth);
-  const maxMonthStr = formatMonth(maxMonth);
-
-  const minDate = new Date(parseInt(minMonthStr.slice(2), 10), parseInt(minMonthStr.slice(0, 2), 10) - 1);
-  const maxDate = new Date(parseInt(maxMonthStr.slice(2), 10), parseInt(maxMonthStr.slice(0, 2), 10) - 1);
-  const months: string[] = [];
-
-  while (minDate <= maxDate) {
-    const monthStr = (minDate.getMonth() + 1).toString().padStart(2, '0') + minDate.getFullYear().toString();
-    months.push(monthStr);
-    minDate.setMonth(minDate.getMonth() + 1);
+export const getBaseFilter = (returnPeriods: [string, string]): any[] | undefined => {
+  if (returnPeriods) {
+    return [
+      ClearDataBrowserUtils?.createFilterConfig(
+        BaseFilterIds.returnFilingMonth,
+        'STRING',
+        'IN',
+        generateMonthRange(returnPeriods[0], returnPeriods[1]),
+        'AND',
+        { isMatchingCase: true },
+      ),
+    ];
   }
-
-  return months;
 };

@@ -33,35 +33,3 @@ export const useGetPublicRlsToken = (
     enabled,
   });
 };
-
-export const useGetPublicRlsTokenV2 = (
-  xOrganisationId: string,
-  xWorkspaceId: string,
-  xTenantName: Tenant,
-  tableType: Set<TableType>,
-  enabled: boolean,
-  returnPeriods: string[],
-  xClearNodeType?: NodeType,
-  xClearNodeId?: string,
-) => {
-  const rlsVariablesRequestPayload: RlsVariablesRequest = {
-    rlsVariables: { RETURN_PERIOD: returnPeriods },
-  };
-  return useQuery({
-    queryKey: ['PublicRlsControllerApi', 'fetchRlsToken', tableType, xClearNodeType, xClearNodeId, returnPeriods],
-    queryFn: () =>
-      PublicRlsControllerApiServiceV2.fetchRlsToken(
-        'gl-iceberg',
-        xWorkspaceId,
-        xOrganisationId,
-        xTenantName,
-        '', // xBusinessId
-        tableType,
-        xClearNodeType,
-        xClearNodeId,
-        rlsVariablesRequestPayload,
-      ),
-    refetchOnWindowFocus: false,
-    enabled,
-  });
-};

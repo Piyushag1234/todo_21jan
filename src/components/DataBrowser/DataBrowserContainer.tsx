@@ -7,7 +7,7 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE } from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
-import { useGetPublicRlsTokenV2 } from '@/queries/publicRlsController';
+import { useGetPublicRlsToken } from '@/queries/publicRlsController';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 
 import {
@@ -21,7 +21,6 @@ const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/Clear
 
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
-import { generateMonthRangeArray } from './utils';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -38,6 +37,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   panNodeIds,
   returnPeriod,
 }) => {
+  console.log('base filter', baseFilter);
   const [refreshData, setRefreshData] = useState(false);
   const {
     actions: { getFeatureFlagsResponse },
@@ -73,13 +73,12 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     return config;
   }, [isGlPurchaseTrinoEnabled, isGlSalesTrinoEnabled, viewName]);
 
-  const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsTokenV2(
+  const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
     Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
-    generateMonthRangeArray(returnPeriod?.[0] || '', returnPeriod?.[1] || ''),
     'GSTIN',
     gstinNodeIds?.join(','),
   );

@@ -15,6 +15,7 @@ import { ClearDataBrowserConfig } from './constant';
 import DataBrowserContainer from './DataBrowserContainer';
 import { DataViewerViews } from './types';
 import { getDataFromLocalStorage } from 'utils/localStorageUtil';
+import { getBaseFilter } from './utils';
 const DataBrowser = () => {
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
@@ -84,6 +85,7 @@ const DataBrowser = () => {
           gstinNodeIds={gstinNodeIds}
           panNodeIds={panNodeIds}
           returnPeriod={returnPeriod}
+          baseFilter={getBaseFilter(returnPeriod)}
         />
       </div>
     </div>
