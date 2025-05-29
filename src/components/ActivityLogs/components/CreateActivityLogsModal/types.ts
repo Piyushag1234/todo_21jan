@@ -41,4 +41,5 @@ export interface UseActivityLogsFormResponse {
   handleTransformationChange: (val: string) => void;
   handleAssetTypeChange: (val: Array<string>) => void;
   isSubmitEnabled: boolean;
+  disableDatesForCreateActivityLogsModal: [string, string];
 }

@@ -43,6 +43,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, cre
     handleTransformationChange,
     handleAssetTypeChange,
     isSubmitEnabled,
+    disableDatesForCreateActivityLogsModal,
   } = useActivityLogsForm();
 
   const handleSubmit = useCallback(() => {
@@ -61,7 +62,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, cre
       offsetInMinutes: offsetInMinutes,
       ingestionTemplates: activityLogsFormState.assetType2,
       preferredExtractionDateType: activityLogsFormState.datePreference,
-      extractOnly: activityLogsFormState.isTransformationSelected,
+      extractOnly: !activityLogsFormState.isTransformationSelected,
     };
     createNewActivity({ xErpInstanceId: erpInstanceId, backFillDataRequest: params });
     onClose();
@@ -100,7 +101,8 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, cre
               format={'DD-MM-YYYY'}
               disabled={false}
               displayFormat={'DD/MM/YYYY'}
-              hideFutureDates={false}
+              hideFutureDates={true}
+              disableDates={disableDatesForCreateActivityLogsModal}
               handleChange={handleDateChange}
             />
           </div>
@@ -126,7 +128,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, cre
           <div className={Styles['separator-space']}></div>
           <If condition={activityLogsFormState.isTransformationSelected}>
             <div>
-              <Text className={Styles['headers']}>Select asset types required</Text>
+              <Text className={Styles['headers']}>Select Artefact types required</Text>
               <MultiSelectDropdown
                 options={ActivityLogsAssetTypeOptions.map((option) => option.label)}
                 defaultOptions={activityLogsFormState.assetType2}

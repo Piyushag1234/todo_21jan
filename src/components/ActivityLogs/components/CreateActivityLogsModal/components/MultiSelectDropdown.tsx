@@ -34,7 +34,7 @@ const MultiSelectDropdown = ({ options, defaultOptions, onChange }: MultiSelectD
           title={selectedOptions.length > 0 ? selectedOptions.join(', ') : 'Select asset types'}
         >
           <span className={Styles['custom-selected-content-dropdown-text']}>
-            {selectedOptions.length > 0 ? <>{selectedOptions.join(', ')}</> : <>Select asset types</>}
+            {selectedOptions.length > 0 ? <>{selectedOptions.join(', ')}</> : <>Select Artefact types</>}
           </span>
         </span>
       }

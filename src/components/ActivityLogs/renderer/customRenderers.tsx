@@ -17,6 +17,7 @@ import { ellipsis, If, moneyConversion, Tag, Text, Unless } from '@cleartax/mint
 // constants
 import {
   ActivityLogsBreakdownStatusKeys,
+  ActivityLogsStatusKeys,
   ARTEFACT_MAPPER,
   DATA_TYPE_MAPPER,
   DATE_TYPE_MAPPER,
@@ -131,6 +132,7 @@ export const activityLogsCustomRenderer: {
                   icon: <XCircleDuotoneIcon fill='var(--mint-red-700)' />,
                   id: ActivityLogsTableActionTypes.ABORT_TRIGGER,
                   label: `Abort Request`,
+                  disabled: info?.row?.original?.status === ActivityLogsStatusKeys.COMPLETED,
                   onActionClick: (actionType: string, toggleDropDown?: () => void) => {
                     cb?.(actionType, info);
                     toggleDropDown?.();

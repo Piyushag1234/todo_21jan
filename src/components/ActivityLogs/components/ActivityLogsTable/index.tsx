@@ -60,7 +60,7 @@ const ActivityLogsTable: React.FC = (): React.ReactElement => {
     () => ({
       showAggregateTable: false,
       showFilters: true,
-      showNativeFilters: false,
+      showNativeFilters: true,
       showActionDropdown: true,
       actionConfig: {
         customTableActions: [],

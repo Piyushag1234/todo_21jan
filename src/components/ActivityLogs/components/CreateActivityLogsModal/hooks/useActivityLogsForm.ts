@@ -1,4 +1,5 @@
 import { useState, useCallback, useMemo } from 'react';
+import moment from 'moment';
 
 // clients
 import { BackFillDataRequestPreferredExtractionDateTypeEnum } from '@/clients/one-integration-api';
@@ -83,6 +84,13 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
     );
   }, [activityLogsFormState]);
 
+  const disableDatesForCreateActivityLogsModal: [string, string] = useMemo(() => {
+    return [
+      moment().subtract(1, 'year').startOf('year').month(3).date(1).format('DD-MM-YYYY'),
+      moment().subtract(1, 'day').format('DD-MM-YYYY'),
+    ];
+  }, []);
+
   return {
     activityLogsFormState,
     handleDatePreferenceChange,
@@ -92,5 +100,6 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
     handleTransformationChange,
     handleAssetTypeChange,
     isSubmitEnabled,
+    disableDatesForCreateActivityLogsModal,
   };
 };
