@@ -1,8 +1,7 @@
-import { PublicRlsControllerApi, PublicRlsControllerV2Api, RlsVariablesRequest } from '@/clients/ingestion-iceberg-api';
+import { PublicRlsControllerApi } from '@/clients/ingestion-iceberg-api';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 const BASE_URL = `${process.env.INGESTION_GL_ICEBERG_API}`;
 export const PublicRlsControllerApiService = new PublicRlsControllerApi(undefined, BASE_URL, AxiosInstance);
-export const PublicRlsControllerApiServiceV2 = new PublicRlsControllerV2Api(undefined, BASE_URL, AxiosInstance);
 
 import { useQuery } from '@tanstack/react-query';
 import { NodeType, TableType, Tenant } from './types';
@@ -19,7 +18,7 @@ export const useGetPublicRlsToken = (
   return useQuery({
     queryKey: ['PublicRlsControllerApi', 'fetchRlsToken', tableType, xClearNodeType, xClearNodeId],
     queryFn: () =>
-      PublicRlsControllerApiService.fetchRlsToken1(
+      PublicRlsControllerApiService.fetchRlsToken(
         'gl-iceberg',
         xWorkspaceId,
         xOrganisationId,
