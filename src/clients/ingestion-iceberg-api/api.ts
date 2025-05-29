@@ -35,7 +35,6 @@ export * from './api/public-error-file-controller-api';
 export * from './api/public-file-upload-controller-api';
 export * from './api/public-records-controller-api';
 export * from './api/public-rls-controller-api';
-export * from './api/public-rls-controller-v2-api';
 export * from './api/rule-template-controller-api';
 export * from './api/schema-utils-controller-api';
 

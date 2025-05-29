@@ -22,7 +22,6 @@ api/public-error-file-controller-api.ts
 api/public-file-upload-controller-api.ts
 api/public-records-controller-api.ts
 api/public-rls-controller-api.ts
-api/public-rls-controller-v2-api.ts
 api/rule-template-controller-api.ts
 api/schema-utils-controller-api.ts
 base.ts
@@ -31,7 +30,6 @@ configuration.ts
 git_push.sh
 index.ts
 models/activity-body.ts
-models/activity-file-info.ts
 models/activity-processing-stats.ts
 models/activity-response-dto.ts
 models/activity-stat.ts
@@ -110,8 +108,6 @@ models/multipart-pre-signed-url.ts
 models/on-change-auto-populate-response-dto.ts
 models/on-load-auto-populate-response-dto.ts
 models/on-search-auto-populate-response-dto.ts
-models/one-integration-activity-info.ts
-models/one-integration-metadata.ts
 models/page-metadata.ts
 models/partial-update-response.ts
 models/record-dto.ts
@@ -137,7 +133,6 @@ models/response-rule-template-response.ts
 models/response-string.ts
 models/response-update-document-response.ts
 models/response-update-many-document-dto.ts
-models/rls-variables-request.ts
 models/row-data.ts
 models/row-error-response.ts
 models/rule-details.ts

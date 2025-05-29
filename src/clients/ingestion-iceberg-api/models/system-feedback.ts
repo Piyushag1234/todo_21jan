@@ -75,8 +75,7 @@ export enum SystemFeedbackSubTypeEnum {
     FileColumnExceedLimit = 'FILE_COLUMN_EXCEED_LIMIT',
     EmptyRowsExceedLimit = 'EMPTY_ROWS_EXCEED_LIMIT',
     ConsolidatorError = 'CONSOLIDATOR_ERROR',
-    UnableToMapTanToPan = 'UNABLE_TO_MAP_TAN_TO_PAN',
-    TransformationValidationFailed = 'TRANSFORMATION_VALIDATION_FAILED'
+    UnableToMapTanToPan = 'UNABLE_TO_MAP_TAN_TO_PAN'
 }
 
 
