@@ -98,7 +98,11 @@ export const useBusinessSelectionV2 = ({
   }, [userGstinsData, defaultSelectedValues?.gstinNodeIds]);
 
   // Whether Action button is enabled or disabled
-  const isActionDisabled = state.selectedGstinNodeIds.length === 0 || state.selectedReturnPeriod.includes('');
+  const isActionDisabled =
+    state.selectedGstinNodeIds.length === 0 ||
+    state.selectedReturnPeriod.includes('') ||
+    state.selectedReturnPeriod[0].length === 0 ||
+    state.selectedReturnPeriod[1].length === 0;
 
   return {
     ...state,

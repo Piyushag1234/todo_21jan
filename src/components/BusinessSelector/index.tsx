@@ -1,7 +1,7 @@
 import React from 'react';
 
 // components
-import { DropdownSelectWithCustomCheckbox, Text, Button } from '@cleartax/mint';
+import { DropdownSelectWithCustomCheckbox, Text, Button, MonthRangePickerV2 } from '@cleartax/mint';
 import { ArrowNarrowRightSLabelIcon } from '@cleartax/ct-icons';
 
 //hooks
@@ -9,6 +9,7 @@ import { useBusinessSelectionV2 } from '../../hooks/useBusinessSelection';
 
 //styles
 import * as BusinessSelectorV2Styles from './BusinessSelectorV2.module.scss';
+import { RETURN_PERIOD_FORMAT, RETURN_PERIOD_SHORTHAND_DISPLAY_FORMAT } from '@cleartax/clear-fe-util';
 
 export interface BusinessSelectorV2Props {
   product: string;
@@ -76,10 +77,22 @@ export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
           className='w-full'
         />
       </div>
+      <div className={BusinessSelectorV2Styles['business-selection-item']}>
+        <Text size='small' className={BusinessSelectorV2Styles['item-label']}>
+          Return Period
+        </Text>
+        <MonthRangePickerV2
+          disabled={isLoading}
+          value={selectedReturnPeriod}
+          format={RETURN_PERIOD_FORMAT}
+          displayFormat={RETURN_PERIOD_SHORTHAND_DISPLAY_FORMAT}
+          handleChange={handleReturnPeriodChange}
+        />
+      </div>
       <div className={BusinessSelectorV2Styles['business-selection-action']}>
         <Button
           fullWidth={true}
-          disabled={isLoading || selectedGstinNodeIds.length === 0}
+          disabled={isLoading || isActionDisabled}
           loading={isLoading}
           onClick={handleContinueClick}
           iconRight={<ArrowNarrowRightSLabelIcon />}
