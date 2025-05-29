@@ -9,7 +9,7 @@ import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsTokenV2 } from '@/queries/publicRlsController';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import { generateMonthRange } from '@cleartax/clear-fe-util';
+
 import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
@@ -21,6 +21,7 @@ const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/Clear
 
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
+import { generateMonthRangeArray } from './utils';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -78,7 +79,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
     Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
-    generateMonthRange(returnPeriod?.[0] || '', returnPeriod?.[1] || ''),
+    generateMonthRangeArray(returnPeriod?.[0] || '', returnPeriod?.[1] || ''),
     'GSTIN',
     gstinNodeIds?.join(','),
   );
