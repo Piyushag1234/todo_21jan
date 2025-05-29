@@ -7,7 +7,7 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE } from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
-import { useGetPublicRlsToken } from '@/queries/publicRlsController';
+import { useGetPublicRlsTokenV2 } from '@/queries/publicRlsController';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { generateMonthRange } from '@cleartax/clear-fe-util';
 import {
@@ -72,15 +72,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     return config;
   }, [isGlPurchaseTrinoEnabled, isGlSalesTrinoEnabled, viewName]);
 
-  const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
+  const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsTokenV2(
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
     dataBrowserConfig.tenant,
     [dataBrowserConfig.dataType] as any,
     Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
+    generateMonthRange(returnPeriod?.[0] || '', returnPeriod?.[1] || ''),
     'GSTIN',
     gstinNodeIds?.join(','),
-    generateMonthRange(returnPeriod?.[0] || '', returnPeriod?.[1] || ''),
   );
   const multiIdempotentKeys = useMemo(() => {
     return [panNodeIds?.join(','), dataBrowserConfig.idempotentKey];
