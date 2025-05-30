@@ -85,7 +85,7 @@ const DataBrowser = () => {
           gstinNodeIds={gstinNodeIds}
           panNodeIds={panNodeIds}
           returnPeriod={returnPeriod}
-          baseFilter={getBaseFilter(returnPeriod)}
+          baseFilter={getBaseFilter(returnPeriod, viewName)}
         />
       </div>
     </div>

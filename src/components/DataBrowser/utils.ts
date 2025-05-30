@@ -1,6 +1,7 @@
 import { PullStatusResponse } from '@/clients/clear-pull-orchestrator-api';
 import { generateMonthRange } from '@cleartax/clear-fe-util';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
+import { DataViewerViews } from './types';
 const BaseFilterIds = {
   gstinNodeId: 'gstin_node_id',
   returnPeriod: 'returnPeriod',
@@ -29,17 +30,42 @@ export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | u
   return;
 };
 
-export const getBaseFilter = (returnPeriods: [string, string]): any[] | undefined => {
-  if (returnPeriods) {
-    return [
-      ClearDataBrowserUtils?.createFilterConfig(
-        BaseFilterIds.returnFilingMonth,
-        'STRING',
-        'IN',
-        generateMonthRange(returnPeriods[0], returnPeriods[1]),
-        'AND',
-        { isMatchingCase: true },
-      ),
-    ];
+export const getBaseFilter = (returnPeriods: [string, string], viewName: DataViewerViews): any[] | undefined => {
+  if (!isValidReturnPeriods(returnPeriods)) {
+    return undefined;
+  }
+
+  const baseFilterId = getBaseFilterId(viewName);
+
+  if (!baseFilterId) {
+    return undefined;
+  }
+
+  return [
+    ClearDataBrowserUtils.createFilterConfig(
+      baseFilterId,
+      'STRING',
+      'IN',
+      generateMonthRange(returnPeriods[0], returnPeriods[1]),
+      'AND',
+      { isMatchingCase: true },
+    ),
+  ];
+};
+
+const isValidReturnPeriods = (returnPeriods: [string, string] | undefined): boolean => {
+  return Array.isArray(returnPeriods) && returnPeriods.length === 2;
+};
+
+const getBaseFilterId = (viewName: DataViewerViews): string | undefined => {
+  switch (viewName) {
+    case DataViewerViews.SALES_REGISTER:
+      return BaseFilterIds.returnPeriod;
+
+    case DataViewerViews.PURCHASE_REGISTER:
+      return BaseFilterIds.returnFilingMonth;
+
+    default:
+      return undefined;
   }
 };
