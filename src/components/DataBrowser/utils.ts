@@ -63,7 +63,7 @@ const getBaseFilterId = (viewName: DataViewerViews): string | undefined => {
       return BaseFilterIds.returnPeriod;
 
     case DataViewerViews.PURCHASE_REGISTER:
-      return BaseFilterIds.returnFilingMonth;
+      return BaseFilterIds.returnPeriod;
 
     default:
       return undefined;
