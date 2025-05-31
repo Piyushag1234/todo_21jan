@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 
 // components
@@ -9,6 +9,9 @@ import { If } from '@cleartax/mint';
 
 // states
 import { ConnectionSettingsProvider } from './states';
+
+// utils
+import { getWorkspaceIdFromStorage } from '@/utils/common';
 
 // types
 import { ConnectionSettingsProps } from './types';
@@ -26,6 +29,7 @@ const ConnectionSettingsComponent: React.FC<ConnectionSettingsProps> = (props) =
   const { query, newQuery, pathname } = useQuery();
   const { actionType } = query;
   const queryClient = new QueryClient();
+  const workSpaceId = getWorkspaceIdFromStorage();
 
   const handleViewLogs = (erpInstanceId: string) => {
     history.push({
@@ -38,6 +42,19 @@ const ConnectionSettingsComponent: React.FC<ConnectionSettingsProps> = (props) =
     ...props,
     handleViewLogs,
   };
+
+  useEffect(() => {
+    if (workSpaceId) {
+      const params = new URLSearchParams(location.search);
+      params.delete('actionType');
+      params.delete('erpInstanceId');
+      history.replace({
+        pathname: pathname,
+        search: params.toString(),
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workSpaceId]);
 
   return (
     <ConnectionSettingsProvider {...updatedProps}>
