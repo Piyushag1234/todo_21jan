@@ -26,8 +26,12 @@ import { OneIntegrationService } from '../../OneIntegrationService';
 import { ConnectionsRowData } from '../../types';
 // styles
 import * as Styles from './ConnectionSettingsContainer.module.scss';
+
+// constants
 import { LEARN_MORE_URL, NO_ACCESS_ICON } from '../../constants';
-import { useQuery } from '@/one-integration/hooks/useQuery';
+
+// utils
+import { getWorkspaceIdFromStorage } from '@/utils/common';
 
 const ConnectionSettingsContainer: React.FC = () => {
   const { direction, axiosInstance } = useContext(UIContext);
@@ -37,9 +41,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   const [tableData, setTableData] = useState<ConnectionsRowData[]>([]);
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
 
-  const {
-    query: { workspaceId },
-  } = useQuery();
+  const workspaceId = getWorkspaceIdFromStorage();
 
   const oneIntegrationService = useMemo(
     () =>

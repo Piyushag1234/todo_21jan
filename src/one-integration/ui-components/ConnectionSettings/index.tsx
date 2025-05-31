@@ -27,7 +27,7 @@ import * as Styles from './ConnectionSettings.module.scss';
 const ConnectionSettingsComponent: React.FC<ConnectionSettingsProps> = (props) => {
   const history = useHistory();
   const { query, newQuery, pathname } = useQuery();
-  const { actionType } = query;
+  const { actionType, workspaceId: queryWorkspaceId } = query;
   const queryClient = new QueryClient();
   const workSpaceId = getWorkspaceIdFromStorage();
 
@@ -55,6 +55,16 @@ const ConnectionSettingsComponent: React.FC<ConnectionSettingsProps> = (props) =
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workSpaceId]);
+
+  useEffect(() => {
+    if (!queryWorkspaceId) {
+      history.replace({
+        pathname: pathname,
+        search: newQuery({ ...query, workspaceId: workSpaceId }),
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryWorkspaceId, workSpaceId]);
 
   return (
     <ConnectionSettingsProvider {...updatedProps}>
