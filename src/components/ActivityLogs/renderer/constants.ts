@@ -144,7 +144,7 @@ export const ActivityLogsStatusConfig = {
     variant: TagVariants.primary,
   },
   [ActivityLogsStatusKeys.TIMED_OUT]: {
-    value: 'Failed',
+    value: 'Timed Out',
     variant: TagVariants.critical,
   },
   [ActivityLogsStatusKeys.NOT_PICKED]: {
@@ -234,4 +234,6 @@ export const ViewOrDownloadDataZipEnabledStatuses = [
   UpdateRequestStatusEnum.IngestionStarted,
   UpdateRequestStatusEnum.IngestionCompleted,
   UpdateRequestStatusEnum.Completed,
+  UpdateRequestStatusEnum.Failed,
+  UpdateRequestStatusEnum.RetryMaxReached,
 ];
