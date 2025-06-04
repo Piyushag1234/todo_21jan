@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { getIcon } from 'one-integration/components/icon';
 import { Directory, File } from 'one-integration/utils/file-tree';
-import ExplorerCSS from './index.module.scss';
+import * as ExplorerCSS from './index.module.scss';
 import { ActionMenu, MenuItems, contextMenuItemConfig } from './ActionMenu';
 import { EditorState } from 'one-integration/pages/code/state/type';
 import React from 'react';

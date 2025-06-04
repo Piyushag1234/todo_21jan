@@ -1,7 +1,7 @@
 import { CheckCircleFillIcon, ErrorIcon } from '@cleartax/icons';
 import { NotificationType, Spinner, Stack, StackDirection, Text } from '@cleartax/mtsg-ui';
 
-import ToastStyles from './Toast.module.scss';
+import * as ToastStyles from './Toast.module.scss';
 import { ToastConfig } from './types';
 import React from 'react';
 

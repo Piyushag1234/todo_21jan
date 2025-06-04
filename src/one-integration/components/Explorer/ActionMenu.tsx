@@ -1,5 +1,5 @@
 import { useState, useEffect, PropsWithChildren } from 'react';
-import ExplorerCss from './index.module.scss';
+import * as ExplorerCss from './index.module.scss';
 import React from 'react';
 
 type MenuItemsProps = {
