@@ -29,7 +29,8 @@ const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/Clear
 
 export const ReconHeading = 'Input/Receivable GL vs Purchase Register';
 
-export const getGlVsPrSections = (): ReconSection[] => createReconSections('GL_VS_PR_MATCHING');
+export const getGlVsPrSections = (): ReconSection[] =>
+  createReconSections('GL_VS_PR_MATCHING', 'GL_VS_PR_MATCHING_GLC', true);
 
 export const GLvsPRFilterText = new Map([
   [

@@ -1,7 +1,11 @@
 import { ReconSection } from '@cleartax/clear-recon-ui-core';
 
-export const createReconSections = (matchingType: string): ReconSection[] => {
-  return [
+export const createReconSections = (
+  matchingType: string,
+  matchingTypeGlc: string,
+  includeGlCodeTab: boolean,
+): ReconSection[] => {
+  const sections: ReconSection[] = [
     {
       name: 'summary',
       key: 1,
@@ -25,4 +29,20 @@ export const createReconSections = (matchingType: string): ReconSection[] => {
       matchingType: matchingType,
     },
   ];
+
+  if (includeGlCodeTab) {
+    sections.push({
+      name: 'document_gl_view',
+      key: 3,
+      showFilters: true,
+      sortable: true,
+      label: 'Document GL View',
+      dataBrowserProduct: 'GL_STREAM',
+      dataBrowserTenant: 'GL_STREAM',
+      dataBrowserIdempotentKey: 'DOCUMENT_GLC',
+      matchingType: matchingTypeGlc,
+    });
+  }
+
+  return sections;
 };
