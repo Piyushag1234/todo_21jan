@@ -22,19 +22,18 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
       const status = message?.payload?.activityStatus || '';
       const { handleReportDownload } = ClearDataBrowserUtils?.useDownload?.();
       const { Toast } = useToast();
-      const DATA_DOWNLOAD_SUCCESS_NOTIFICATION_MESSAGE= {
-        message: 'Data synced successfully',
-        description: 'Please wait we are getting your data downloaded',
-      }
+      const DATA_DOWNLOAD_SUCCESS_NOTIFICATION_MESSAGE = {
+        message: 'Your file is on its way',
+        description: 'It may take some time depending on the file size.',
+      };
       const handleDownloadReportClick = () => {
-        console.log('hello');
+        Toast.add(getSuccessToastConfig(DATA_DOWNLOAD_SUCCESS_NOTIFICATION_MESSAGE));
         handleReportDownload(
           message?.payload?.meta.notificationArgs?.taskId,
           getOrgIdFromStorage(),
           getWorkspaceIdFromStorage(),
           Tenant.GL_STREAM,
         );
-        Toast.add(getSuccessToastConfig(DATA_DOWNLOAD_SUCCESS_NOTIFICATION_MESSAGE));
       };
       switch (type) {
               case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
@@ -43,7 +42,7 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
                   <>
                     <Button
                       variant='text'
-                      text='downloadreportglstream'
+                      text='Download Report'
                       onClick={handleDownloadReportClick}
                       color='primary'
                     />
