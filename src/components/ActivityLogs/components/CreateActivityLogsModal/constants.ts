@@ -30,7 +30,7 @@ export const ActivityLogsAssetTypeOptions = [
     label: 'General Ledger',
   },
   {
-    value: BackFillDataRequestIngestionTemplatesEnum.Tdsv2Payable,
-    label: 'TDS Payable',
+    value: BackFillDataRequestIngestionTemplatesEnum.Tdsv2Pr,
+    label: 'TDS PR',
   },
 ];
