@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 
 import { Button, MessageParams, NotificationType } from '@cleartax/mtsg-ui';
 
@@ -26,7 +26,7 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
         message: 'Your file is on its way',
         description: 'It may take some time depending on the file size.',
       };
-      const handleDownloadReportClick = () => {
+      const handleDownloadReportClick = useCallback(() => {
         Toast.add(getSuccessToastConfig(DATA_DOWNLOAD_SUCCESS_NOTIFICATION_MESSAGE));
         handleReportDownload(
           message?.payload?.meta.notificationArgs?.taskId,
@@ -34,7 +34,7 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
           getWorkspaceIdFromStorage(),
           Tenant.GL_STREAM,
         );
-      };
+      }, []);
       switch (type) {
               case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
                 if(status=== NotificationType.SUCCESS) {
