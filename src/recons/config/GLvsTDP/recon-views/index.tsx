@@ -27,7 +27,7 @@ import { createReconSections } from '../../utils/reconSectionsUtil';
 
 export const ReconHeading = 'TDS Payable GL vs TDS deductions';
 
-export const getGlVsPTdpSections = (): ReconSection[] => createReconSections('GL_VS_TDP_MATCHING', '', false);
+export const getGlVsPTdpSections = (): ReconSection[] => createReconSections('GL_VS_TDP_MATCHING');
 
 export const GLvsTDPFilterText = new Map([
   [

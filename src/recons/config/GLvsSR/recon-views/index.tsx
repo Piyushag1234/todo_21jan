@@ -33,8 +33,7 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 
 export const ReconHeading = 'Output tax/Payable GL vs Sales Register';
 
-export const getGlVsSrSections = (): ReconSection[] =>
-  createReconSections('GL_VS_SR_MATCHING', 'GL_VS_SR_MATCHING_GLC', true);
+export const getGlVsSrSections = (): ReconSection[] => createReconSections('GL_VS_SR_MATCHING');
 
 export const GLvsSRFilterText = new Map([
   [
