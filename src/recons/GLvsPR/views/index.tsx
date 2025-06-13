@@ -51,6 +51,7 @@ import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEven
 import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
 import { FilterConfigDataTypeEnum } from '@/clients/data-browser-api';
 import { createGenerateRlsTokenWrapperInput } from '@/recons/constants';
+import { LightningFillIcon } from '@cleartax/icons';
 
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
@@ -286,6 +287,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
         case 'summary':
           return customSummaryProps;
         case 'document':
+        case 'document_gl_view':
           return customDocumentViewProps;
         default:
           return customSummaryProps;
@@ -383,8 +385,13 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                 return (
                   <TabPane
                     key={section?.sectionId}
-                    disabled={reconViewsConfigs?.showLoader && section?.sectionName === 'document'}
-                    tab={section?.label}
+                    disabled={reconViewsConfigs?.showLoader && section?.sectionName !== 'summary'}
+                    tab={
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        {section?.sectionName === 'document_gl_view' && <LightningFillIcon />}
+                        {section?.label}
+                      </span>
+                    }
                     tabId={section?.sectionId}
                   >
                     <If condition={!reconViewsConfigs.showLoader}>

@@ -29,7 +29,7 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 
 export const ReconHeading = 'Expense GL vs Purchase Register';
 
-export const getExpGlVsPrSections = (): ReconSection[] => createReconSections('EXP_GL_VS_PR_MATCHING');
+export const getExpGlVsPrSections = (): ReconSection[] => createReconSections('EXP_GL_VS_PR_MATCHING', '', false);
 
 export const ExpGLvsPRFilterText = new Map([
   [

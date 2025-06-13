@@ -11,7 +11,7 @@ import * as DocumentStyles from '../../GlStreamStyles/ViewStyles/Document.module
 import * as SummaryStyles from '../../GlStreamStyles/ViewStyles/Summary.module.scss';
 
 // components
-import { Button, If, moneyConversion } from '@cleartax/mint';
+import { Button, If, moneyConversion, ellipsis } from '@cleartax/mint';
 
 // constants
 import { IngestionErrorTooltip } from '@/recons/constants';
@@ -56,6 +56,10 @@ export const GLvsSRReconViewsColumns: {
     'diff_CESS_amount_(GL-SR)',
     'fiscal_year_GL',
     'fiscal_year_SR',
+    'gl_code',
+    'gl_code_description',
+    'amount_in_doc_currency',
+    'included_in_recon',
   ],
   summary: [
     'matching_status',
@@ -68,6 +72,8 @@ export const GLvsSRReconViewsColumns: {
   ],
 };
 
+const HIGHLIGHT_COLUMNS = ['gl_code', 'gl_code_description', 'amount_in_doc_currency', 'included_in_recon'];
+
 export const GLvsSRCustomRenderer: {
   document: (info: any, cb?: (val: unknown) => void) => React.ReactNode;
   summary: (info: any, cb?: (val: unknown, isAction?: boolean, isCell?: boolean) => void) => React.ReactNode;
@@ -75,6 +81,7 @@ export const GLvsSRCustomRenderer: {
   document(info, cb) {
     const columnId = get(info, 'column.id');
     const cellValue = get(info, 'getValue')();
+    const hasLongText = cellValue?.length > 20;
     const isValueNumeric = typeof cellValue === 'number';
     let displayValue = isValueNumeric ? moneyConversion(cellValue) : cellValue;
     if (isDateColumn(columnId)) {
@@ -88,10 +95,24 @@ export const GLvsSRCustomRenderer: {
       [DocumentStyles['pointer']]: ['document_number_GL', 'document_number_SR'].includes(columnId) && !!cellValue,
       [DocumentStyles['underline']]: ['document_number_GL', 'document_number_SR'].includes(columnId) && !!cellValue,
       [SummaryStyles['numeric']]: isValueNumeric,
+      [DocumentStyles['document-cell-column-highlight']]: HIGHLIGHT_COLUMNS.includes(columnId),
     });
     const handleCellClick = () => {
       cb && cb(info);
     };
+
+    if (HIGHLIGHT_COLUMNS.includes(columnId)) {
+      return hasLongText ? (
+        <div title={cellValue} className={CELL_CLASSES} onClick={handleCellClick}>
+          {ellipsis(displayValue, 20)}
+        </div>
+      ) : (
+        <div className={CELL_CLASSES} onClick={handleCellClick}>
+          {displayValue || '-'}
+        </div>
+      );
+    }
+
     return (
       <div onClick={handleCellClick} className={CELL_CLASSES}>
         {displayValue || '-'}
