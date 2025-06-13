@@ -16,6 +16,7 @@ export interface BusinessSelectorV2Props {
   defaultSelectedValues?: {
     returnPeriod?: [string, string];
     gstinNodeIds?: string[];
+    panNodeIds?: string[];
   };
   onContinue: (selectedData: {
     gstinNodeIds: string[];
