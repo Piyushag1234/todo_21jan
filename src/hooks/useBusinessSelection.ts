@@ -20,6 +20,7 @@ interface UseBusinessSelectionV2Props {
   defaultSelectedValues?: {
     returnPeriod?: [string, string];
     gstinNodeIds?: string[];
+    panNodeIds?: string[];
   };
 }
 
@@ -36,8 +37,8 @@ export const useBusinessSelectionV2 = ({
 }: UseBusinessSelectionV2Props): UseBusinessSelectionV2Return => {
   // State
   const [state, setState] = useState<BusinessSelectionState>({
-    selectedGstinNodeIds: [],
-    selectedPanNodeIds: [],
+    selectedGstinNodeIds: defaultSelectedValues?.gstinNodeIds || [],
+    selectedPanNodeIds: defaultSelectedValues?.panNodeIds || [],
     nodeType: XClearNodeGstinType,
     businessDropDownOptions: {},
     selectedReturnPeriod: defaultSelectedValues?.returnPeriod ?? ['', ''],
@@ -93,9 +94,10 @@ export const useBusinessSelectionV2 = ({
         ...prevState,
         businessDropDownOptions: transformedData,
         selectedGstinNodeIds: defaultSelectedValues?.gstinNodeIds || [],
+        selectedPanNodeIds: defaultSelectedValues?.panNodeIds || [],
       }));
     }
-  }, [userGstinsData, defaultSelectedValues?.gstinNodeIds]);
+  }, [userGstinsData, defaultSelectedValues?.gstinNodeIds, defaultSelectedValues?.panNodeIds]);
 
   // Whether Action button is enabled or disabled
   const isActionDisabled =
