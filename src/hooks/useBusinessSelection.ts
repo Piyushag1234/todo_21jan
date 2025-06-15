@@ -35,7 +35,6 @@ export const useBusinessSelectionV2 = ({
   product,
   defaultSelectedValues,
 }: UseBusinessSelectionV2Props): UseBusinessSelectionV2Return => {
-  // State
   const [state, setState] = useState<BusinessSelectionState>({
     selectedGstinNodeIds: defaultSelectedValues?.gstinNodeIds || [],
     selectedPanNodeIds: defaultSelectedValues?.panNodeIds || [],
@@ -65,7 +64,6 @@ export const useBusinessSelectionV2 = ({
     }));
   }, []);
 
-  // Handle return period selection change
   const handleReturnPeriodChange = useCallback((startAndEndreturnPeriod: [string, string]) => {
     setState((prevState) => ({
       ...prevState,
@@ -73,7 +71,6 @@ export const useBusinessSelectionV2 = ({
     }));
   }, []);
 
-  // Business selector effect
   useEffect(() => {
     if (userGstinsData) {
       const transformedData = businessDataToDropdownTransformer(userGstinsData);
@@ -90,11 +87,48 @@ export const useBusinessSelectionV2 = ({
         });
       }
 
+      let determinedNodeType = XClearNodeGstinType;
+
+      const panSelectionMap: Record<
+        string,
+        {
+          totalGstins: number;
+          selectedGstins: number;
+        }
+      > = {};
+
+      Object.values(transformedData).forEach((panData: any) => {
+        const pan = panData.pan || '';
+        const gstins = panData.gstins || [];
+
+        if (pan) {
+          panSelectionMap[pan] = {
+            totalGstins: gstins.length,
+            selectedGstins: 0,
+          };
+
+          gstins.forEach((gstinData: any) => {
+            if (gstinData.isChecked) {
+              panSelectionMap[pan].selectedGstins += 1;
+            }
+          });
+        }
+      });
+
+      const hasCompletelySelectedPan = Object.values(panSelectionMap).some(
+        (pan) => pan.totalGstins > 0 && pan.selectedGstins === pan.totalGstins,
+      );
+
+      if (hasCompletelySelectedPan) {
+        determinedNodeType = 'PAN';
+      }
+
       setState((prevState) => ({
         ...prevState,
         businessDropDownOptions: transformedData,
         selectedGstinNodeIds: defaultSelectedValues?.gstinNodeIds || [],
         selectedPanNodeIds: defaultSelectedValues?.panNodeIds || [],
+        nodeType: determinedNodeType,
       }));
     }
   }, [userGstinsData, defaultSelectedValues?.gstinNodeIds, defaultSelectedValues?.panNodeIds]);
