@@ -26,6 +26,7 @@ export enum DocumentLevelKeys {
 export enum SectionType {
   summary = 'summary',
   document = 'document',
+  document_gl_view = 'document_gl_view',
 }
 
 export interface DocumentViewModalPropsParams {

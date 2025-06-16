@@ -220,7 +220,7 @@ export const getDocumentViewModalProps = ({
   const multiIdempotentKeys = ownerId ? [ownerId, DocumentLevelKeys.SALES_LINE] : [DocumentLevelKeys.SALES_LINE];
 
   const salesPreFilter =
-    typedSection === SectionType.document
+    (typedSection === SectionType.document || typedSection === SectionType.document_gl_view)
       ? generateDocumentFilters(
           documentData,
           typedReconType || ReconRequestDtoMatchTypeEnum.IndGlVsSr,
@@ -232,7 +232,7 @@ export const getDocumentViewModalProps = ({
         ];
 
   const glPreFilter =
-    typedSection === SectionType.document
+    (typedSection === SectionType.document || typedSection === SectionType.document_gl_view)
       ? generateGLVoucherFilters(documentData, reconViewsConfigs?.getCurrentMatchingResponse()?.payload)
       : extractFiltersForInput(
           reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],

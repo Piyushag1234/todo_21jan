@@ -10,7 +10,6 @@ interface GLReconBaseProperties {
 export const useTrackGLReconEvent = (config: GLReconBaseProperties) => {
   const { trackEventV2 } = useTrackAnalyticsEvent();
   const { reconType, reconId } = config;
-
   return useCallback(
     (eventName: string, payload: any) => {
       const enrichedPayload = {
@@ -20,6 +19,6 @@ export const useTrackGLReconEvent = (config: GLReconBaseProperties) => {
       };
       trackEventV2(eventName, enrichedPayload);
     },
-    [trackEventV2, reconType, reconId],
+    [reconType, reconId], 
   );
 };
