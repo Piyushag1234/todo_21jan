@@ -75,7 +75,6 @@ const ActivityLogsTable: React.FC = (): React.ReactElement => {
       columnStyleConfig: columnStyleConfig,
       customRenderers: getCustomRenderer(activityLogsCustomRenderer.document, ACTIVITY_LOGS_COLUMNS, handleCellClick),
       rowSelectionConfig: {
-        selectChildRowsByDefault: false,
         showRowSelection: true,
         showSelectAll: true,
         customRowSelectionRenderer: (info: any) =>
