@@ -73,6 +73,17 @@ const getContent = (message: MessageParams<NotificationPayload>) => {
         );
       }
       return null;
+    case EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD:
+      if ([NotificationType.SUCCESS].includes(status)) {
+        return (
+          <div title={metaInfo?.notificationArgs?.metadata?.fileName}>
+            <Text size='xsmall' colorClass='text-gray-700' className={NotificationStyles['file-name-trim']}>
+              Please download the report to view the data
+            </Text>
+          </div>
+        );
+      }
+      return null;
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       if ([NotificationType.SUCCESS].includes(status)) {
         return (
@@ -109,6 +120,8 @@ const getHeadingIcon = (message: MessageParams<NotificationPayload>) => {
       return <ChecksIcon width={18} height={18} />;
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
       return <DownloadFillIcon width={18} height={18} />;
+    case EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD:
+      return <DownloadFillIcon width={18} height={18} />;
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       return <DownloadFillIcon width={18} height={18} />;
     case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
@@ -135,6 +148,8 @@ const getHeadingText = (message: MessageParams<NotificationPayload>) => {
       return `Records restored successfully`;
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
       return `${moment(message.updatedAt).format('h:mm a DD MMM YY')}`;
+    case EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD:
+      return `GL Recon Config Settings Report: ${moment(message.updatedAt).format('h:mm a DD MMM YY')}`;
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
       return `Ingestion error report`;
     case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
@@ -174,6 +189,7 @@ export const getNotificationConfigs = (
     case EventTypes.MATCHING:
       return getMatchingNotificationConfig(message);
     case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
+    case EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD:
     case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
     case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
       return {

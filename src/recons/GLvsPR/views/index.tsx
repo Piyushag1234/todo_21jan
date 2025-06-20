@@ -3,6 +3,7 @@ import React, { useCallback, useMemo, useState, useEffect } from 'react';
 
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
+import GLReconConfigMissing from '@/recons/components/GLReconConfigMissing';
 
 // styles
 import * as Styles from '../../GlStreamStyles/Recon.module.scss';
@@ -46,6 +47,7 @@ import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 // feature flags
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
+import { GL_STREAM_CONFIG_SETTINGS_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
 import { FEATURE_FLAGS } from 'shared/constants/featureFlags';
 import { useTrackGLReconEvent } from '@/recons/funnelMetrics/useTrackGLReconEvent';
 import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
@@ -53,12 +55,17 @@ import { FilterConfigDataTypeEnum } from '@/clients/data-browser-api';
 import { createGenerateRlsTokenWrapperInput } from '@/recons/constants';
 import { LightningFillIcon } from '@cleartax/icons';
 
+// store
+import useShellStore from '@/components/Shell/store';
+
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
     const [openTotalDoc, setOpenTotalDoc] = useState<unknown>();
     const [documentData, setDocumentData] = useState<unknown>();
     const [tabIndex, setTabIndex] = useState<number>(0);
     const { route, query } = useQueryManager();
+    const { reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading } = useShellStore();
+    const isGLStreamConfigSettingsEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_SETTINGS_ENABLED);
 
     const {
       featureFlagsState: { featureFlags },
@@ -334,6 +341,14 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       trackGLReconEvent,
       ownerId,
     ]);
+    const isReconConfigSettingsAvailable = useMemo(
+      () =>
+        !!reconSettingsData &&
+        reconSettingsData?.data?.rows?.length > 0 &&
+        !isReconSettingsDataLoading &&
+        !isReconSettingsConfigLoading,
+      [reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading],
+    );
 
     return (
       <>
@@ -406,11 +421,16 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                       <DataViewer {...dataViewerProps} rls={rlsData?.data?.data} />
                     </If>
                     <Unless condition={!reconViewsConfigs.showLoader}>
-                      <ReconLoader
-                        isDataViewReady={reconViewsConfigs?.getIsDataViewReady()}
-                        reconInProgress={reconViewsConfigs?.getIsReconProgress()}
-                        handleLoadRecon={reconViewsConfigs?.toggleDrawer}
-                      />
+                      <If condition={isGLStreamConfigSettingsEnabled ? isReconConfigSettingsAvailable : true}>
+                        <ReconLoader
+                          isDataViewReady={reconViewsConfigs?.getIsDataViewReady()}
+                          reconInProgress={reconViewsConfigs?.getIsReconProgress()}
+                          handleLoadRecon={reconViewsConfigs?.toggleDrawer}
+                        />
+                      </If>
+                      <If condition={isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable}>
+                        <GLReconConfigMissing />
+                      </If>
                     </Unless>
                   </TabPane>
                 );

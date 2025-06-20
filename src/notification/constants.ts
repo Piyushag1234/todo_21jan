@@ -48,6 +48,12 @@ export const title: Message = {
     [NotificationType.SUCCESS]: 'Ready to download',
     [NotificationType.FAILED]: 'File could not be downloaded',
   },
+  [EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD]: {
+    [NotificationType.IN_PROGRESS]: 'Downloading file',
+    [NotificationType.PROCESSING]: 'Downloading file',
+    [NotificationType.SUCCESS]: 'Ready to download',
+    [NotificationType.FAILED]: 'File could not be downloaded',
+  },
   [EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD]: {
     [NotificationType.SUCCESS]: 'Ingestion error report downloaded',
     [NotificationType.FAILURE]: 'Ingestion error report could not be downloaded',
@@ -97,6 +103,10 @@ export const hasAction: Record<string, Record<string, boolean>> = {
     [NotificationType.FAILED]: false,
   },
   [EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD]: {
+    [NotificationType.SUCCESS]: true,
+    [NotificationType.FAILED]: false,
+  },
+  [EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD]: {
     [NotificationType.SUCCESS]: true,
     [NotificationType.FAILED]: false,
   },

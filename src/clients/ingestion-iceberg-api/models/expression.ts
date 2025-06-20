@@ -13,7 +13,6 @@
  */
 
 
-import { ExpressionSignature } from './expression-signature';
 
 /**
  * 
@@ -26,79 +25,40 @@ export interface Expression {
      * @type {string}
      * @memberof Expression
      */
-    createdAt?: string;
+    alias?: string;
     /**
      * 
      * @type {string}
      * @memberof Expression
      */
-    createdBy?: string;
+    dataType?: ExpressionDataTypeEnum;
     /**
      * 
      * @type {string}
      * @memberof Expression
      */
-    updatedAt?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    updatedBy?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    deletedAt?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    deletedBy?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    id?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    expressionClass?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    expressionName?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Expression
-     */
-    expressionDisplayName?: string;
-    /**
-     * 
-     * @type {Array<ExpressionSignature>}
-     * @memberof Expression
-     */
-    expressionSignatures?: Array<ExpressionSignature>;
-    /**
-     * 
-     * @type {{ [key: string]: string; }}
-     * @memberof Expression
-     */
-    expressionSyntheses?: { [key: string]: string; };
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Expression
-     */
-    isActive?: boolean;
+    exp: string;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ExpressionDataTypeEnum {
+    Integer = 'INTEGER',
+    Decimal = 'DECIMAL',
+    BigDecimal = 'BIG_DECIMAL',
+    String = 'STRING',
+    Date = 'DATE',
+    Timestamp = 'TIMESTAMP',
+    Boolean = 'BOOLEAN',
+    ArrayString = 'ARRAY_STRING',
+    ArrayDecimal = 'ARRAY_DECIMAL',
+    Array = 'ARRAY',
+    Unknown = 'UNKNOWN',
+    Jsonb = 'JSONB',
+    Json = 'JSON'
+}
+
 
 

@@ -36,41 +36,37 @@ export const Action: React.FC<{ message: MessageParams<NotificationPayload>; isL
         );
       }, []);
       switch (type) {
-              case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
-                if(status=== NotificationType.SUCCESS) {
-                return (
-                  <>
-                    <Button
-                      variant='text'
-                      text='Download Report'
-                      onClick={handleDownloadReportClick}
-                      color='primary'
-                    />
-                  </>
-                );
-              }
-              return null;
-              case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
-                if (status === NotificationType.SUCCESS) {
-                  return (
-                    <>
-                      <Button
-                        variant='text'
-                        text='Download Report'
-                        onClick={() => {
-                          handleReportDownload(
-                            message?.payload?.meta.notificationArgs?.taskId,
-                            getOrgIdFromStorage(),
-                            getWorkspaceIdFromStorage(),
-                            Tenant.GL_STREAM,
-                          );
-                        }}
-                        color='primary'
-                      />
-                    </>
-                  );
-                }
-                return null;
+        case EventTypes.DATA_BROWSER_GL_DOWNLOAD:
+          if (status === NotificationType.SUCCESS) {
+            return (
+              <>
+                <Button variant='text' text='Download Report' onClick={handleDownloadReportClick} color='primary' />
+              </>
+            );
+          }
+          return null;
+        case EventTypes.INGESTION_ERROR_REPORT_DOWNLOAD:
+        case EventTypes.DATA_BROWSER_GL_RECON_CONFIG_SETTINGS_DOWNLOAD:
+          if (status === NotificationType.SUCCESS) {
+            return (
+              <>
+                <Button
+                  variant='text'
+                  text='Download Report'
+                  onClick={() => {
+                    handleReportDownload(
+                      message?.payload?.meta.notificationArgs?.taskId,
+                      getOrgIdFromStorage(),
+                      getWorkspaceIdFromStorage(),
+                      Tenant.GL_STREAM,
+                    );
+                  }}
+                  color='primary'
+                />
+              </>
+            );
+          }
+          return null;
         case EventTypes.ONE_INTEGRATION_BULK_COMMAND_DOWNLOAD:
           if (status === NotificationType.SUCCESS) {
             return (

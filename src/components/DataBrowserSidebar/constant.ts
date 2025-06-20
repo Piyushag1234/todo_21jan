@@ -1,5 +1,5 @@
 import { SideBarOption } from '@cleartax/mint';
-import { GearDuotoneIcon, GridFourIcon } from '@cleartax/icons';
+import { GearDuotoneIcon, GridFourIcon, EwbSettingsIcon as GlConfigIcon } from '@cleartax/icons';
 import { RefreshCcw05SLabelIcon, Database01SBodytextIcon, ClockFastForwardSLabelIcon } from '@cleartax/ct-icons';
 export enum SideBarOptionsEnum {
   Home = 'Home',
@@ -8,6 +8,7 @@ export enum SideBarOptionsEnum {
   ImportHistory = 'ImportHistory',
   GeneralLedgers = 'GeneralLedgers',
   Settings = 'Settings',
+  ReconConfig = 'ReconConfig',
 }
 
 export const SideBarRoutes = {
@@ -17,6 +18,7 @@ export const SideBarRoutes = {
   [SideBarOptionsEnum.Reconciliation]: '/gl-stream/reconciliation',
   [SideBarOptionsEnum.DataBrowser]: '/gl-stream/data-browser',
   [SideBarOptionsEnum.Settings]: '/settings',
+  [SideBarOptionsEnum.ReconConfig]: '/gl-stream/gl-config',
 };
 
 export const GLSteamDashboardRegex = /^\/gl-stream$/;
@@ -66,12 +68,31 @@ const Reconciliation: SideBarOption = {
   unselectedIcon: RefreshCcw05SLabelIcon,
 };
 
+export const GlReconConfig: SideBarOption = {
+  id: SideBarOptionsEnum.ReconConfig,
+  label: 'GL Config',
+  path: SideBarRoutes[SideBarOptionsEnum.ReconConfig],
+  selectedIcon: GlConfigIcon,
+  unselectedIcon: GlConfigIcon,
+};
+
+// When updating SideNav, also update SideNavWithReconConfig
 export const SideNav = {
   [SideBarOptionsEnum.Home]: Home,
   // [SideBarOptionsEnum.DataBrowser]: DataBrowser,
   // [SideBarOptionsEnum.Reconciliation]: Reconciliation,
   [SideBarOptionsEnum.ImportHistory]: ImportHistory,
 };
+
+// When updating SideNavWithReconConfig, also update SideNav
+export const SideNavWithReconConfig = {
+  [SideBarOptionsEnum.Home]: Home,
+  // [SideBarOptionsEnum.DataBrowser]: DataBrowser,
+  // [SideBarOptionsEnum.Reconciliation]: Reconciliation,
+  [SideBarOptionsEnum.ReconConfig]: GlReconConfig,
+  [SideBarOptionsEnum.ImportHistory]: ImportHistory,
+};
+
 export const SideNavBottom = {
   [SideBarOptionsEnum.Settings]: Settings,
 };

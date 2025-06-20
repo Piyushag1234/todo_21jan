@@ -1,0 +1,17 @@
+.activity-logs-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.header-back-button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.header-back-button-text {
+  margin-left: 0.25rem;
+}
+

@@ -11,6 +11,7 @@ export const SAP_LOGO_URL = `${S3_IMAGE_BASE_URL}/1708285214_sap_logo.png`;
 export const ERP_CONFIGURATION_HELP_IMAGE = `${S3_IMAGE_BASE_URL}/1703835654_supportmoduleposter.png`;
 export const NO_ACCESS_IMAGE = `${S3_IMAGE_BASE_URL}/1677046934_usernoaccess.png`;
 export const NO_DATA_IMAGE = `${S3_IMAGE_BASE_URL}/1694692124_nodata.png`;
+export const NO_RECON_CONFIG_IMAGE = `${S3_IMAGE_BASE_URL}/1749717191_cloudfilenotfound.svg`;
 
 export const READ_DOCS = {
   CREATE_CONNECTION: 'https://docs.cleartax.in/cleartax-docs/add-ons-and-extensions/sap-add-on',

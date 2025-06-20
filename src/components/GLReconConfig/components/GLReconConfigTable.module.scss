@@ -1,0 +1,15 @@
+.gl-recon-config-table-container {
+  margin: 0.5rem;
+}
+
+.gl-recon-config-table {
+  height: calc(100vh - 100px);
+
+  > div {
+    > div {
+      > div:nth-child(2) {
+        width: 50vw;
+      }
+    }
+  }
+}

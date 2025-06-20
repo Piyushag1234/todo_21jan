@@ -1,20 +1,18 @@
 import { If, Text, Unless, FullPageLoader } from '@cleartax/mint';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import * as Styles from './styles.module.scss';
 
 import { LaunchPadCardsCategory } from '@/queries/launchPadController';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BusinessSelectionDrawerV2 } from 'components/BusinessSelectionV2';
-import {
-  BUSINESS_SELECTION_ENABLED_VIEWS,
-  getDataPullTenantForDataBrowserView,
-} from 'components/BusinessSelectionDrawer/utils';
+import { BUSINESS_SELECTION_ENABLED_VIEWS } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import OnboardingModal from 'components/Onboarding/OnboardingModal';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
 import {
   GL_STREAM_BUSINESS_SELECTION,
+  GL_STREAM_CONFIG_SETTINGS_ENABLED,
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
@@ -29,6 +27,12 @@ import {
   buildDataBrowserUrl,
 } from 'utils/businessSelectionUtils';
 
+// components
+import GLReconSetupBanner from '@/components/Launchpad/GLReconSetupBanner';
+
+// store
+import useShellStore from '@/components/Shell/store';
+
 export default function Launchpad(): React.JSX.Element {
   const queryClient = new QueryClient();
   return (
@@ -42,6 +46,7 @@ const HomePage = () => {
   const [showDataPullSidebar, setShowDataPullSidebar] = useState<
     DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER | false
   >(false);
+  const { reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading } = useShellStore();
 
   const {
     models: { isGetFeatureFlagsLoading },
@@ -52,6 +57,16 @@ const HomePage = () => {
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
+
+  const isGLStreamConfigSettingsEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_SETTINGS_ENABLED);
+  const isReconConfigSettingsAvailable = useMemo(
+    () =>
+      !!reconSettingsData &&
+      reconSettingsData?.data?.rows?.length > 0 &&
+      !isReconSettingsDataLoading &&
+      !isReconSettingsConfigLoading,
+    [reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading],
+  );
 
   const isHideOnboardingModalEnabled = useIsFeatureFlagEnabled(HIDE_ONBOARDING_MODAL);
   const history = useHistory();
@@ -125,6 +140,9 @@ const HomePage = () => {
           <Unless condition={isHideOnboardingModalEnabled}>
             <OnboardingModal />
           </Unless>
+          <If condition={isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable}>
+            <GLReconSetupBanner />
+          </If>
           <Unless condition={isGetFeatureFlagsLoading}>
             <Launchpad1Cards
               layoutHeading='Data Browser'

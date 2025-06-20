@@ -3,6 +3,7 @@ import React, { useCallback, useMemo, useState, useEffect } from 'react';
 
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
+import GLReconConfigMissing from '@/recons/components/GLReconConfigMissing';
 
 // styles
 import * as Styles from '../../GlStreamStyles/Recon.module.scss';
@@ -48,12 +49,18 @@ import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnel
 import { FilterConfigDataTypeEnum } from '@/clients/data-browser-api';
 import { createGenerateRlsTokenWrapperInput } from '@/recons/constants';
 
+// store
+import useShellStore from '@/components/Shell/store';
+import { GL_STREAM_CONFIG_SETTINGS_ENABLED, useIsFeatureFlagEnabled } from '@/utils/featureFlags';
+
 export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProps }> = React.memo(
   ({ reconViewsConfigs, ...props }) => {
     const [openTotalDoc, setOpenTotalDoc] = useState<unknown>();
     const [documentData, setDocumentData] = useState<unknown>();
     const [tabIndex, setTabIndex] = useState<number>(0);
     const { route, query } = useQueryManager();
+    const { reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading } = useShellStore();
+    const isGLStreamConfigSettingsEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_SETTINGS_ENABLED);
 
     const {
       featureFlagsState: { featureFlags },
@@ -296,6 +303,15 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
       trackGLReconEvent,
     ]);
 
+    const isReconConfigSettingsAvailable = useMemo(
+      () =>
+        !!reconSettingsData &&
+        reconSettingsData?.data?.rows?.length > 0 &&
+        !isReconSettingsDataLoading &&
+        !isReconSettingsConfigLoading,
+      [reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading],
+    );
+
     return (
       <>
         <div className={Styles['recon-dashboard-header']}>
@@ -362,11 +378,16 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                       <DataViewer {...dataViewerProps} rls={rlsData?.data?.data} />
                     </If>
                     <Unless condition={!reconViewsConfigs.showLoader}>
-                      <ReconLoader
-                        isDataViewReady={reconViewsConfigs?.getIsDataViewReady()}
-                        reconInProgress={reconViewsConfigs?.getIsReconProgress()}
-                        handleLoadRecon={reconViewsConfigs?.toggleDrawer}
-                      />
+                      <If condition={isGLStreamConfigSettingsEnabled ? isReconConfigSettingsAvailable : true}>
+                        <ReconLoader
+                          isDataViewReady={reconViewsConfigs?.getIsDataViewReady()}
+                          reconInProgress={reconViewsConfigs?.getIsReconProgress()}
+                          handleLoadRecon={reconViewsConfigs?.toggleDrawer}
+                        />
+                      </If>
+                      <If condition={isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable}>
+                        <GLReconConfigMissing />
+                      </If>
                     </Unless>
                   </TabPane>
                 );

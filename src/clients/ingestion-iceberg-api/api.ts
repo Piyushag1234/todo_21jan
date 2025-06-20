@@ -29,6 +29,7 @@ export * from './api/public-document-populate-controller-api';
 export * from './api/public-document-read-controller-api';
 export * from './api/public-document-read-controller-v2-api';
 export * from './api/public-document-write-controller-api';
+export * from './api/public-document-write-controller-v2-api';
 export * from './api/public-duplicate-layer-controller-api';
 export * from './api/public-error-correction-controller-api';
 export * from './api/public-error-file-controller-api';

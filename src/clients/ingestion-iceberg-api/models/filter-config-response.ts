@@ -150,7 +150,9 @@ export enum FilterConfigResponseTemplateTypeEnum {
     Tdsv2Pr = 'TDSV2_PR',
     SalesS3Table = 'SALES_S3_TABLE',
     EinvoiceMyTransactionalRecon = 'EINVOICE_MY_TRANSACTIONAL_RECON',
-    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2'
+    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2',
+    GeneralLedgerKsa = 'GENERAL_LEDGER_KSA',
+    ReconSettings = 'RECON_SETTINGS'
 }
 
 

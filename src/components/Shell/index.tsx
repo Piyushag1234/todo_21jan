@@ -1,6 +1,7 @@
 import { FullPageLoader } from '@cleartax/mint';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import DataBrowser from 'components/DataBrowser';
+import GLReconConfig from '@/components/GLReconConfig';
 import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar/constant';
 import ImportHistoryTable from 'components/ImportHistoryTable';
 import Launchpad from 'components/Launchpad';
@@ -15,6 +16,7 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
+  GL_STREAM_CONFIG_SETTINGS_ENABLED,
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
 } from '@/utils/featureFlags';
@@ -32,14 +34,23 @@ import GLvsTDP from '@/recons/GLvsTDP';
 import RevGLvsSR from '@/recons/RevGLvsSR';
 import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
 
+// lazy import components
+const ClearDataBrowserProviderWrapper = React.lazy(
+  () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
+);
+
 // sentry
 import * as Sentry from '@sentry/react';
 import { beforeCapture, Fallback } from '@/shared/sentry';
+
+// hooks
+import useGLReconConfigData from '@/shared/hooks/useGLReconConfigData';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
   const state = useAuth();
   const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
+  useGLReconConfigData();
 
   const commonReconProps = {
     reconMode: 'GL_STREAM' as ReconModeEnum,
@@ -72,6 +83,11 @@ const GLReconRoutes: React.FC = () => {
   }
 };
 
+const GLReconLaunchpad: React.FC = () => {
+  useGLReconConfigData();
+  return <Launchpad />;
+};
+
 const Shell: React.FC = () => {
   const queryClient = new QueryClient();
   const { dispatch } = useHeaderContext();
@@ -91,6 +107,7 @@ const Shell: React.FC = () => {
       GL_STREAM_INGESTION_LICENSE_ENABLED,
       GL_SALES_TRINO_ENABLED,
       GL_PURCHASE_TRINO_ENABLED,
+      GL_STREAM_CONFIG_SETTINGS_ENABLED,
     ],
   });
 
@@ -106,13 +123,13 @@ const Shell: React.FC = () => {
     <QueryClientProvider client={queryClient}>
       <React.Suspense fallback={<FullPageLoader />}>
         <Switch>
-          <Route path={SideBarRoutes[SideBarOptionsEnum.Home]} exact={true}>
-            <Launchpad />
-          </Route>
           <Route path='/gl-stream/data-browser' exact={true}>
             <LicensedRoutes>
               <DataBrowser />
             </LicensedRoutes>
+          </Route>
+          <Route path={SideBarRoutes[SideBarOptionsEnum.ReconConfig]} exact={true}>
+            <GLReconConfig />
           </Route>
           {/* <Route path='/gl-stream/data-browser/v1' exact={true}>
         <DataBrowser />
@@ -120,11 +137,16 @@ const Shell: React.FC = () => {
           <Route path={SideBarRoutes[SideBarOptionsEnum.ImportHistory]} exact={true}>
             <ImportHistoryTable />
           </Route>
-          <Route path='/gl-stream/reconciliation' exact={true}>
-            <LicensedRoutes>
-              <GLReconRoutes />
-            </LicensedRoutes>
-          </Route>
+          <ClearDataBrowserProviderWrapper>
+            <Route path={SideBarRoutes[SideBarOptionsEnum.Home]} exact={true}>
+              <GLReconLaunchpad />
+            </Route>
+            <Route path='/gl-stream/reconciliation' exact={true}>
+              <LicensedRoutes>
+                <GLReconRoutes />
+              </LicensedRoutes>
+            </Route>
+          </ClearDataBrowserProviderWrapper>
         </Switch>
       </React.Suspense>
     </QueryClientProvider>
