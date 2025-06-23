@@ -9,7 +9,7 @@ const ClearDataBrowserTable = React.lazy(() => import('clear-data-viewer-remote/
 const ClearDataBrowserProviderWrapper = React.lazy(
   () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
 );
-
+import Loader from '@/shared/components/Loader';
 // hooks
 import useDataViewerActions from '@/recons/data-viewer/hooks/useDataViewerActions';
 
@@ -45,7 +45,7 @@ export const DataViewerTable: React.FC<DataViewerProps> = React.memo(
     });
 
     return (
-      <React.Suspense fallback={<p>Loading...</p>}>
+      <React.Suspense fallback ={<Loader/>}>
         <If condition={isIngestionErrorReportBannerVisible}>
           <IngestionErrorReportBanner onDownload={onDownload} />
         </If>

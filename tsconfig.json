@@ -81,7 +81,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": false,
-    "jsx": "react",
+    "jsx": "react-jsx",
     "sourceMap": true,
     "downlevelIteration": true
   },

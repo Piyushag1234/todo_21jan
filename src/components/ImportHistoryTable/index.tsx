@@ -9,6 +9,7 @@ import { IMPORT_HISTORY_MODE, IMPORT_HISTORY_TYPE } from './constant';
 import * as ImportHistoryTableStyles from './ImportHistoryTable.module.scss';
 import { useIsFeatureFlagEnabled, GL_STREAM_INGESTION_LICENSE_ENABLED } from '@/utils/featureFlags';
 import { DATA_BROWSER_PRODUCT } from '@/recons/config/constants';
+import Loader from '@/shared/components/Loader';
 
 const IngestionUIImportHistory = React.lazy(() => import('ingestion-ui-remote/IngestionUIImportHistory'));
 
@@ -26,7 +27,7 @@ const ImportHistoryTable = () => {
         </div>
       </div>
       <div className={ImportHistoryTableStyles['import-history-content']}>
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<Loader/>}>
           <>
             <IngestionUIImportHistory
               orgId={orgId}
