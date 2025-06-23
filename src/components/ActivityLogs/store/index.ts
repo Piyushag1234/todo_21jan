@@ -10,7 +10,8 @@ const useActivityLogsStore = create<ActivityLogsStore>((set) => ({
   isFetchingRlsToken: false,
   remountActivityLogsTable: 0,
   isCreateActivityModalOpen: false,
-
+  ingestionTemplates: [],
+  
   // Actions
   setRlsTokenData: (updatedRlsTokenData: GenerateRlsTokenResponse) => {
     set({
@@ -25,6 +26,11 @@ const useActivityLogsStore = create<ActivityLogsStore>((set) => ({
   setIsCreateActivityModalOpen: (isOpen: boolean) => {
     set({
       isCreateActivityModalOpen: isOpen,
+    });
+  },
+  setIngestionTemplates: (templates: string[]) => {
+    set({
+      ingestionTemplates: templates,
     });
   },
 }));

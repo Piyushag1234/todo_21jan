@@ -31,7 +31,7 @@ import { CreateActivityLogsModalProps } from '@/components/ActivityLogs/componen
 // styles
 import * as Styles from '@/components/ActivityLogs/components/CreateActivityLogsModal/CreateActivityLogsModal.module.scss';
 
-const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, createNewActivity }) => {
+const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ ingestionTemplates, onClose, createNewActivity }) => {
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
   const {
@@ -78,7 +78,6 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, cre
     erpInstanceId,
     onClose,
   ]);
-
   return (
     <Overlay wrapperClass={Styles['overlay-backdrop']}>
       <div className={Styles['overlay-box']}>
@@ -130,7 +129,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({ onClose, cre
             <div>
               <Text className={Styles['headers']}>Select Artefact types required</Text>
               <MultiSelectDropdown
-                options={ActivityLogsAssetTypeOptions.map((option) => option.label)}
+                options={ingestionTemplates}
                 defaultOptions={activityLogsFormState.assetType2}
                 onChange={handleAssetTypeChange}
               />

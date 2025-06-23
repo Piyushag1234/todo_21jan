@@ -19,15 +19,15 @@ export const DatePreferenceMap: Record<string, BackFillDataRequestPreferredExtra
 export const ActivityLogsAssetTypeOptions = [
   {
     value: BackFillDataRequestIngestionTemplatesEnum.Purchase,
-    label: 'Purchase',
+    label: 'PURCHASE',
   },
   {
     value: BackFillDataRequestIngestionTemplatesEnum.Sales,
-    label: 'Sales',
+    label: 'SALES',
   },
   {
     value: BackFillDataRequestIngestionTemplatesEnum.GeneralLedger,
-    label: 'General Ledger',
+    label: 'GENERAL LEDGER',
   },
   {
     value: BackFillDataRequestIngestionTemplatesEnum.Tdsv2Pr,

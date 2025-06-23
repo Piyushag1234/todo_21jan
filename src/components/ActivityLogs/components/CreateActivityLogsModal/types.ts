@@ -10,6 +10,7 @@ import {
 import { UseMutateFunction } from '@tanstack/react-query';
 
 export interface CreateActivityLogsModalProps {
+  ingestionTemplates: string[];
   onClose: () => void;
   createNewActivity: UseMutateFunction<
     AxiosResponse<ApiResponseObject, any>,

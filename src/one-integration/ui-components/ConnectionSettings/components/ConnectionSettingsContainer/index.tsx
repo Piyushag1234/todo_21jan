@@ -26,6 +26,8 @@ import { OneIntegrationService } from '../../OneIntegrationService';
 import { ConnectionsRowData } from '../../types';
 // styles
 import * as Styles from './ConnectionSettingsContainer.module.scss';
+// store
+import useActivityLogsStore from '@/components/ActivityLogs/store';
 
 // constants
 import { LEARN_MORE_URL, NO_ACCESS_ICON } from '../../constants';
@@ -37,6 +39,9 @@ const ConnectionSettingsContainer: React.FC = () => {
   const { direction, axiosInstance } = useContext(UIContext);
   const { handleViewConnection, onError, handleCreateConnection, t, handleViewLogs, isSuperAdmin } =
     useConnectionSettingsContext();
+  
+  // Zustand store
+  const { setIngestionTemplates } = useActivityLogsStore();
 
   const [tableData, setTableData] = useState<ConnectionsRowData[]>([]);
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
@@ -58,9 +63,10 @@ const ConnectionSettingsContainer: React.FC = () => {
   );
 
   const onSuccessFetchingConnections = useCallback((response: { data: { result: ConnectionsRowData[] } }) => {
-    setTableData(get(response, 'data.result', []));
-  }, []);
-
+    const data = get(response, 'data.result', []);
+    setTableData(data);
+    setIngestionTemplates(data[0]?.ingestionTemplates ?? []);
+  }, [setIngestionTemplates]);
   const onFailureFetchingConnections = useCallback(
     (error: any) => {
       onError(t('Error fetching connections', 'Error fetching connections'), error);

@@ -43,4 +43,5 @@ export interface ConnectionsFooterCardProps {
 
 export interface ConnectionsRowData extends ConnectionConfigProps {
   isChecked: boolean;
+  ingestionTemplates : string[];
 }
