@@ -52,7 +52,7 @@ const MemoizedClearDataBrowser = React.memo(ClearDataBrowser);
 
 const GLReconConfigTable: React.FC = (): React.ReactElement => {
   const {
-    models: { isFetchingRlsToken, rlsTokenData, glReconSettingsCustomActions, aliasMap },
+    models: { isFetchingRlsToken, rlsTokenData, aliasMap },
     actions: { handleBackButtonClick, handleBulkUpdateCallback, getActivityStatus, onCloseBulkUpdateDrawer },
   } = useGLReconConfig();
   const location = useLocation();
@@ -77,7 +77,6 @@ const GLReconConfigTable: React.FC = (): React.ReactElement => {
       showActionDropdown: true,
       actionConfig: {
         downloadActionHeading: 'Table level actions',
-        customTableActions: glReconSettingsCustomActions.customTableActions,
         customTableLevelActions: [],
         dropdownMenuWidth: 'width-lg',
         tableActions: {
@@ -93,7 +92,7 @@ const GLReconConfigTable: React.FC = (): React.ReactElement => {
         uniqueColumnKey: 'unique_id',
       },
     }),
-    [glReconSettingsCustomActions],
+    [],
   );
 
   useInterval(
