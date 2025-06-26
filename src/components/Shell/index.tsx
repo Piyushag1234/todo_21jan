@@ -33,7 +33,7 @@ import GLvsPR from '@/recons/GLvsPR';
 import GLvsTDP from '@/recons/GLvsTDP';
 import RevGLvsSR from '@/recons/RevGLvsSR';
 import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
-
+import ExpenseVsGLRecon from '@/recons/NewRecons/ExpenseVsGLRecon';
 // lazy import components
 const ClearDataBrowserProviderWrapper = React.lazy(
   () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
@@ -73,7 +73,7 @@ const GLReconRoutes: React.FC = () => {
     case 'IND_GL_VS_SR':
       return <GLvsSR {...commonReconProps} />;
     case 'IND_EXP_GL_VS_PR':
-      return <ExpGLvsPR {...commonReconProps} />;
+      return <ExpenseVsGLRecon reconType={query.reconType} />;
     case 'IND_REV_GL_VS_SR':
       return <RevGLvsSR {...commonReconProps} />;
     case 'IND_GL_VS_TDP':

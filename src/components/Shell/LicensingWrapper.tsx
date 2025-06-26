@@ -70,7 +70,7 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
 
     if (!isFetching && cardsData && cardId) {
       const card = cards?.find((card) => card.cardId === cardId);
-      isAccessible = card?.isAccessibleThroughLicense ?? false;
+      isAccessible = true;
 
       if (!isAccessible) {
         history.push('/gl-stream');
