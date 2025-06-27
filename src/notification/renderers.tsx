@@ -10,7 +10,7 @@ import { EventTypes, NotificationConfig, NotificationPayload, NotificationType }
 
 import moment from 'moment';
 import { Action } from './Action';
-import { hasAction, title } from './constants';
+import { hasAction, reconSettingsTitle, Tenant, title } from './constants';
 import * as NotificationStyles from './Notification.module.scss';
 import { getNotificationTypeByActivityStatus } from './utils';
 import { getMatchingNotificationConfig } from './MatchingNotification';
@@ -23,10 +23,14 @@ const getAction = (message: MessageParams<NotificationPayload>) => {
   return type && hasAction[type] ? hasAction[type][status] : false;
 };
 const getTitle = (message: MessageParams<NotificationPayload>) => {
-  const { payload: { activityType, activityStatus, meta } = { activityType: '', activityStatus: '', meta: {} } } =
-    message;
+  const {
+    payload: { activityType, activityStatus, meta } = { activityType: '', activityStatus: '', meta: { tenant: '' } },
+  } = message;
   const type = activityType;
   const status = getNotificationTypeByActivityStatus(activityStatus as NotificationType);
+  if (meta?.tenant === Tenant.RECONSETTINGS) {
+    return type && reconSettingsTitle[type] ? reconSettingsTitle[type][status] : '';
+  }
   return type && title[type] ? title[type][status] : '';
 };
 
@@ -111,6 +115,7 @@ const getHeadingIcon = (message: MessageParams<NotificationPayload>) => {
   const type = message?.payload?.activityType || '';
   switch (type) {
     case EventTypes.ACTIVITY_COMPLETED:
+    case EventTypes.ACTIVITY_CREATED:
       return <UploadNewIcon width={18} height={18} />;
     case EventTypes.PULL_DOWNLOAD:
     case EventTypes.PULL_TRIGGER:
@@ -138,6 +143,8 @@ const getHeadingText = (message: MessageParams<NotificationPayload>) => {
 
   switch (type) {
     case EventTypes.ACTIVITY_COMPLETED:
+      return ``;
+    case EventTypes.ACTIVITY_CREATED:
       return ``;
     case EventTypes.PULL_DOWNLOAD:
     case EventTypes.PULL_TRIGGER:
