@@ -1,115 +1,82 @@
-import React, { Suspense } from 'react';
-import { FullPageLoader, If } from '@cleartax/mint';
+import React, { lazy, Suspense } from 'react';
+import { FullPageLoader } from '@cleartax/mint';
+import { If } from '@cleartax/mtsg-ui';
 
-// config & constants
+// Constants, configs, & types
 import { basicStepsConfig, resultViewConfigs } from './configs';
 
-// store
-import { useExpenseVsGLReconStore } from './store';
+// Store
+import { useGLVsPRReconStore } from './store';
 
-// types
+// Remote components lazy loaded
+const TriggerReconDrawer = lazy(() => import('ct-recon-framework-remote/TriggerReconDrawer'));
+const ReconResultsView = lazy(() => import('ct-recon-framework-remote/ReconResultsView'));
+import { useReconResultViewStore } from 'ct-recon-framework-remote/reconFrameworkServices';
+import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 
-// hooks
-import { ActionProcessPayloadActionTypeEnum } from 'clients/recon-ultimatum';
+interface ExpGLvsPRReconProps {
+  reconType: ReconRequestDtoMatchTypeEnum;
+}
 
-// Remotes
-const TriggerReconDrawer = React.lazy(() => import('ct-recon-framework-remote/TriggerReconDrawer'));
-const ReconResultsView = React.lazy(() => import('ct-recon-framework-remote/ReconResultsView'));
-import {
-  useItcActionsWithProvider,
-  useReconResultViewStore,
-  useItcActionsStore,
-  useCheckUamPermission,
-} from 'ct-recon-framework-remote/reconFrameworkServices';
-
-const ExpenseVsGLRecon: React.FC<any> = (props) => {
+const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { reconType } = props;
-  const { showExpenseVsGLTriggerReconDrawer: showDrawer, setShowExpenseVsGLTriggerReconDrawer } =
-    useExpenseVsGLReconStore();
-  const { selectedBusiness, selectedMonthRange } = useReconResultViewStore();
-  const { handleRowLevelActionClick, handleActionClick } = useItcActionsWithProvider();
-  const { dataBrowserTableState } = useItcActionsStore();
-  const { checkUamPermission } = useCheckUamPermission();
 
-  const handleRowLevelActions = (
-    info: unknown,
-    actionType: ActionProcessPayloadActionTypeEnum | string,
-    isAction?: boolean,
-    isCell?: boolean,
-  ) => {
-    if (Object.values(ActionProcessPayloadActionTypeEnum).includes(actionType as ActionProcessPayloadActionTypeEnum)) {
-      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, isAction, isCell);
-    } else {
-      // handle here
-    }
-  };
+  // Store
+  const { showGLVsPRTriggerReconDrawer, setShowGLVsPRTriggerReconDrawer } = useGLVsPRReconStore();
+
+  const { selectedBusiness, selectedMonthRange } = useReconResultViewStore();
 
   return (
     <>
-      <If condition={showDrawer}>
+      <If condition={showGLVsPRTriggerReconDrawer}>
         <Suspense fallback={''}>
           <TriggerReconDrawer
-            isOpen={showDrawer}
+            isOpen={showGLVsPRTriggerReconDrawer}
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
-            product={'GST'}
-            header={`Run Reconciliation`}
-            closeDrawer={() => setShowExpenseVsGLTriggerReconDrawer(false)}
-            reconMode={null}
+            product={'GL_STREAM'}
+            header={`Run Expense GL vs PR Recon`}
+            closeDrawer={() => setShowGLVsPRTriggerReconDrawer(false)}
+            reconMode={'GL_STREAM'}
             selectedBusiness={selectedBusiness}
             selectedMonthRange={selectedMonthRange}
             showTriggerReconChecklist={false}
-            uamConfig={{
-              nodeIdsAcessLicenseResource: ['RECON_PAN_EWB', 'RECON_GSTIN_EWB'],
-            }}
             businessHierarchy={['PAN', 'GSTIN']}
-            businessFilterKey='commonDocumentFilter-nodeId'
-            showPreviousReconResult={true}
+            businessFilterKey='rhsDocumentFilter-gstinNodeId'
           />
         </Suspense>
       </If>
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
-          pageHeading={'EWB vs GSTR-1 Reconcilliation'}
+          pageHeading={'Expense GL vs PR Reconciliation'}
           pageDescription={
-            'View and validate EWB vs GSTR-1 reconciliation results and re-run reconcilliation as per your requirement.'
+            'Reconcile your Expense GL with Purchase Register data to identify mismatches and discrepancies.'
           }
-          homePath={'/reconciliation'}
+          homePath={'/gl-stream/reconciliation'}
           banners={[]}
           viewConfigs={resultViewConfigs(
-            setShowExpenseVsGLTriggerReconDrawer,
-            showDrawer,
-            handleRowLevelActions,
-            handleActionClick,
-            dataBrowserTableState,
-            checkUamPermission,
+            reconType as unknown as CurrentMatchingInfoMatchTypeEnum,
+            setShowGLVsPRTriggerReconDrawer,
+            showGLVsPRTriggerReconDrawer,
+            false,
           )}
           defaultView={'summary'}
           reconType={reconType as unknown as any}
-          reconMode={null}
-          product={'GST'}
-          pageId={'EXP_GL_VS_PR_RECON'}
-          toggleRunReconDrawer={(val: boolean) => setShowExpenseVsGLTriggerReconDrawer(val)}
-          isRunReconDrawerOpen={showDrawer}
-          uamConfig={{
-            nodeIdsAcessLicenseResource: ['RECON_PAN_EWB', 'RECON_GSTIN_EWB'],
-          }}
+          reconMode={'GL_STREAM'}
+          product={'GL_STREAM'}
+          pageId={''}
+          toggleRunReconDrawer={(val: boolean) => setShowGLVsPRTriggerReconDrawer(val)}
+          isRunReconDrawerOpen={showGLVsPRTriggerReconDrawer}
           businessHierarchy={['PAN', 'GSTIN']}
-          appHeaderConfig={{
-            disableRangePicker: true,
-          }}
-          businessFilterKey='commonDocumentFilter-nodeId'
-          uamActionsMap={{
-            resource: 'RECON',
-            TRIGGER_RECON: 'TRIGGER_RECON',
-            actions: {
-              [ActionProcessPayloadActionTypeEnum.RemarkV2]: 'ITC_ACTIONS',
-            },
-          }}
+          businessFilterKey='rhsDocumentFilter-gstinNodeId'
+          // uamConfig={{
+          //   nodeIdsAcessLicenseResource: [],
+          // }}
         />
       </Suspense>
     </>
   );
 };
 
-export default ExpenseVsGLRecon;
+export default ExpGLvsPRRecon;

@@ -1,154 +1,198 @@
 import React from 'react';
-import { ChatDotsIcon, RefreshBlackIcon } from '@cleartax/icons';
-import { ActionProcessPayloadActionTypeEnum } from '@/clients/recon-ultimatum';
-import { EXP_GL_VS_PR_RECON_DOWNLOAD_CONFIG } from '@/recons/config/ExpGLvsPR';
+import { RefreshBlackIcon } from '@cleartax/icons';
 
-// constants & config
+// Constants & config
 
+import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
+import { ExpGLvsPRReconViewCustomRenderers } from './customRenderer';
+import { ExpGLvsPRReconViewColumnsMap } from './constans';
+
+export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
+  onStart: {
+    callbackType: 'KRAMER',
+    metadata: {
+      notificationType: 'IND_EXP_GLVSPR_SUMMARY',
+      product: 'GL_STREAM',
+      tenant: 'IDT',
+      orgId: sessionStorage.getItem('orgId'),
+      workspaceId: sessionStorage.getItem('workspaceId'),
+    },
+  },
+  onFinish: {
+    callbackType: 'KRAMER',
+    metadata: {
+      notificationType: 'IND_EXP_GLVSPR_SUMMARY',
+      product: 'GL_STREAM',
+      tenant: 'IDT',
+      orgId: sessionStorage.getItem('orgId'),
+      workspaceId: sessionStorage.getItem('workspaceId'),
+    },
+  },
+  downloadActionBtnText: 'Download Excel',
+  exportName: 'IND_EXP_GLVSPR_SUMMARY',
+  showDownloadAction: true,
+};
+
+export const EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG = {
+  onStart: {
+    callbackType: 'KRAMER',
+    metadata: {
+      notificationType: 'IND_EXP_GLVSPR_DOCUMENTS',
+      product: 'GL_STREAM',
+      tenant: 'IDT',
+      orgId: sessionStorage.getItem('orgId'),
+      workspaceId: sessionStorage.getItem('workspaceId'),
+    },
+  },
+  onFinish: {
+    callbackType: 'KRAMER',
+    metadata: {
+      notificationType: 'IND_EXP_GLVSPR_DOCUMENTS',
+      product: 'GL_STREAM',
+      tenant: 'IDT',
+      orgId: sessionStorage.getItem('orgId'),
+      workspaceId: sessionStorage.getItem('workspaceId'),
+    },
+  },
+  downloadActionBtnText: 'Download Excel',
+  exportName: 'IND_EXP_GLVSPR_DOCUMENTS',
+  showDownloadAction: true,
+};
+
+// Define actions component
 const RerunReconDataBrowserAction = (
   setShowDrawer: (val: boolean) => void,
   showDrawer: boolean,
-  handleActionClick?: (
-    id: string,
-    actionType: ActionProcessPayloadActionTypeEnum,
-    toggleDropDown?: () => void,
-    selectedRows?: any[],
-    allRowsSelected?: boolean,
-    filters?: any[],
-  ) => void,
-  dataBrowserTableState?: any,
-  checkUamPermission?: (permission: string, resource: string) => boolean,
+  isReconAllowed: boolean,
 ) => {
-  const { allRowsSelected, selectedRows } = dataBrowserTableState || { allRowsSelected: false, selectedRows: [] };
-  const someRowsSelected = selectedRows?.length || 0;
-  const enableAddRemarks =
-    checkUamPermission && checkUamPermission('ITC_ACTIONS', 'RECON') && (someRowsSelected > 0 || allRowsSelected);
   return {
     summary: [
       {
         heading: '',
-        separator: false,
+        separator: true,
         actions: [
           {
             icon: <RefreshBlackIcon />,
             label: 'Run Recon',
-            id: 'EWB_VS_G1_RECON_RUN_RECON',
+            id: 'IND_EXP_GLVSPR_RUN_RECON',
             onActionClick: (id: string, toggleDropdown: () => void) => {
               setShowDrawer(!showDrawer);
               if (toggleDropdown) {
                 toggleDropdown();
               }
             },
-            disabled: checkUamPermission && !checkUamPermission('TRIGGER_RECON', 'RECON'),
+            disabled: isReconAllowed,
           },
         ],
       },
     ],
-    document: [
-      {
-        heading: 'Row Level Actions',
-        actions: [
-          {
-            icon: <ChatDotsIcon />,
-            label: 'Add Remarks',
-            id: 'EWB_VS_G1_RECON_ADD_REMARKS',
-            actionType: ActionProcessPayloadActionTypeEnum.RemarkV2,
-            disabled: !enableAddRemarks,
-            onActionClick: (
-              id: string,
-              toggleDropdown: () => void,
-              selectedRows?: any[],
-              allRowsSelected?: boolean,
-              filters?: any[],
-            ) => {
-              // setShowDrawer(!showDrawer);
-              handleActionClick &&
-                handleActionClick(
-                  id,
-                  ActionProcessPayloadActionTypeEnum.RemarkV2,
-                  toggleDropdown,
-                  selectedRows,
-                  allRowsSelected,
-                  filters,
-                );
-              if (toggleDropdown) {
-                toggleDropdown();
-              }
-            },
-          },
-        ],
-      },
-    ],
+    document: [],
   };
 };
 
+// Define step configuration
 export const basicStepsConfig: any[] = [
   {
-    title: 'Confirm Selection',
-    subtitle: 'Select the return period and business',
+    title: 'Add recon filters',
+    subtitle: 'these configs will be saved for future recons. You can also edit for every new recon',
     type: 'RECON_FILTERS',
+    showPreviousReconResult: false,
     footer: {
       primaryBtn: {
         visible: true,
         buttonRenderProps: {
           variant: 'default',
-          children: 'Update Data',
+          children: 'Next: Import General Ledger',
         },
       },
     },
   },
   {
-    title: 'Download data from Govt',
-    subtitle: 'Download GSTR-1 data',
-    type: 'DPO',
-    dpoConfig: {
-      dataSource: ['GST'],
-      tenant: 'DATA_SOURCE',
+    title: 'Update Input/receivable GL',
+    type: 'INGESTION',
+    ingestionConfig: {
+      tenant: 'GENERALLEDGER',
+      importViaExcelText: 'Import via excel',
+      btnText: 'Import',
+      subHeading: 'Recommended for non integrated users',
       filterKeys: {
         businessKey: 'commonDocumentFilter-nodeId',
         lhsReturnPeriodKey: 'lhsDocumentFilter-returnPeriod',
         rhsReturnPeriodKey: 'rhsDocumentFilter-returnPeriod',
       },
     },
-    className: 'dpo-step',
-  },
-  {
-    title: 'Run Reconciliation',
-    subtitle: 'Review and confirm your selections',
-    type: 'RECON_FILTERS',
-    isLastStep: true,
-    isDisabled: true,
     footer: {
       primaryBtn: {
         visible: true,
         buttonRenderProps: {
           variant: 'default',
+          children: 'Import General Ledger',
+        },
+      },
+      secondaryBtn: {
+        visible: true,
+        buttonRenderProps: {
+          variant: 'outline',
+          children: 'Skip',
         },
       },
     },
-    className: 'run-recon-step',
+  },
+  {
+    title: 'Update Purchase register',
+    type: 'INGESTION',
+    ingestionConfig: {
+      tenant: 'MaxItc',
+      importViaExcelText: 'Import via excel',
+      btnText: 'Import',
+      subHeading: '',
+      filterKeys: {
+        businessKey: 'commonDocumentFilter-nodeId',
+        lhsReturnPeriodKey: 'lhsDocumentFilter-returnPeriod',
+        rhsReturnPeriodKey: 'rhsDocumentFilter-returnPeriod',
+      },
+    },
+    footer: {
+      primaryBtn: {
+        visible: true,
+        buttonRenderProps: {
+          variant: 'default',
+          children: 'Import Purchase Ledger',
+        },
+      },
+      secondaryBtn: {
+        visible: true,
+        buttonRenderProps: {
+          variant: 'outline',
+          children: 'Skip',
+        },
+      },
+    },
+  },
+  {
+    title: 'Recon Summary',
+    subtitle: '',
+    type: 'RECON_FILTERS',
+    showPreviousReconResult: false,
+    footer: {
+      primaryBtn: {
+        visible: true,
+        buttonRenderProps: {
+          variant: 'default',
+          children: 'Run Recon',
+        },
+      },
+    },
   },
 ];
 
+// Define result view configurations
 export const resultViewConfigs = (
+  reconType: CurrentMatchingInfoMatchTypeEnum,
   setShowDrawer: (val: boolean) => void,
   showDrawer: boolean,
-  handleRowLevelActions: (
-    info: unknown,
-    actionType: ActionProcessPayloadActionTypeEnum | string,
-    isAction?: boolean,
-    isCell?: boolean,
-  ) => void,
-  handleActionClick: (
-    id: string,
-    actionType: ActionProcessPayloadActionTypeEnum,
-    toggleDropDown?: () => void,
-    selectedRows?: any[],
-    allRowsSelected?: boolean,
-    filters?: any[],
-  ) => void,
-  dataBrowserTableState?: any,
-  checkUamPermission?: (permission: string, resource: string) => boolean,
+  isReconAllowed: boolean,
 ): any => {
   return {
     summary: {
@@ -156,44 +200,45 @@ export const resultViewConfigs = (
       key: 'summary',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: EXP_GL_VS_PR_RECON_DOWNLOAD_CONFIG,
+        downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
           showNativeFilters: false,
           showFilters: false,
           actionConfig: {
-            customTableActions: RerunReconDataBrowserAction(
-              setShowDrawer,
-              showDrawer,
-              handleActionClick,
-              dataBrowserTableState,
-              checkUamPermission,
-            ).summary,
+            customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).summary,
             tableActions: {
               showPivotAction: false,
               showAggregateAction: false,
               showReorderColumnAction: false,
               showSortAction: false,
             },
-            downloadActionHeading: 'Table Actions',
-            showTableActions: true,
           },
         },
-        idempotentKey: 'EXP_GL_VS_PR_RECON_SUMMARY',
-        product: 'GL',
-        tenant: 'GL',
-        dataType: 'EXP_GL_VS_PR_RECON',
+        customRenderers: getCustomColumnOrchestrator(
+          ExpGLvsPRReconViewCustomRenderers.summary,
+          ExpGLvsPRReconViewColumnsMap.summary,
+        ),
+        idempotentKey: 'SUMMARY',
+        product: 'GL_STREAM',
+        tenant: 'GL_STREAM',
+        dataType: 'EXP_GL_VS_PR_MATCHING',
         sortable: true,
+        dataBrowserClientProperties: {
+          dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
+          dataBrowserTenant: 'GL_STREAM',
+          dataBrowserIdempotentKey: 'SUMMARY',
+          product: 'GL_STREAM',
+        },
       },
       setShowTriggerReconDrawer: setShowDrawer,
-      hasCustomColumns: false,
     },
     document: {
       label: 'Document View',
       key: 'document',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: EXP_GL_VS_PR_RECON_DOWNLOAD_CONFIG,
+        downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
           showNativeFilters: true,
@@ -205,13 +250,7 @@ export const resultViewConfigs = (
             uniqueColumnKey: 'match_key',
           },
           actionConfig: {
-            customTableActions: RerunReconDataBrowserAction(
-              setShowDrawer,
-              showDrawer,
-              handleActionClick,
-              dataBrowserTableState,
-              checkUamPermission,
-            ).document,
+            customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
             tableActions: {
               showPivotAction: false,
               showAggregateAction: false,
@@ -221,15 +260,24 @@ export const resultViewConfigs = (
             downloadActionHeading: 'Table Actions',
             showTableActions: true,
           },
+          customRenderers: getCustomColumnOrchestrator(
+            ExpGLvsPRReconViewCustomRenderers.document,
+            ExpGLvsPRReconViewColumnsMap.document,
+          ),
         },
-        idempotentKey: 'EXP_GL_VS_PR_RECON_DOCUMENT',
-        product: 'GL',
-        tenant: 'GL',
-        dataType: 'EXP_GL_VS_PR_RECON',
+        idempotentKey: 'DOCUMENT',
+        product: 'GL_STREAM',
+        tenant: 'GL_STREAM',
+        dataType: 'EXP_GL_VS_PR_MATCHING',
         sortable: true,
+        dataBrowserClientProperties: {
+          dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
+          dataBrowserTenant: 'GL_STREAM',
+          dataBrowserIdempotentKey: 'DOCUMENT',
+          product: 'GL_STREAM',
+        },
       },
       setShowTriggerReconDrawer: setShowDrawer,
-      hasCustomColumns: true,
     },
   };
 };
