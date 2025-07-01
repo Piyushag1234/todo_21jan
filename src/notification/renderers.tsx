@@ -63,6 +63,9 @@ const getContent = (message: MessageParams<NotificationPayload>) => {
           NotificationType.FAILED,
         ].includes(status)
       ) {
+        if (metaInfo?.tenant === Tenant.RECONSETTINGS) {
+          return <Text size='xsmall' colorClass='text-gray-700'>{`GL Recon Settings configured`}</Text>;
+        }
         return <Text size='xsmall' colorClass='text-gray-700'>{`${metaInfo?.filename || ''}`}</Text>;
       }
       return null;
@@ -143,8 +146,14 @@ const getHeadingText = (message: MessageParams<NotificationPayload>) => {
 
   switch (type) {
     case EventTypes.ACTIVITY_COMPLETED:
+      if (meta?.tenant === Tenant.RECONSETTINGS) {
+        return `${moment(message.updatedAt).format('h:mm a DD MMM YY')}`;
+      }
       return ``;
     case EventTypes.ACTIVITY_CREATED:
+      if (meta?.tenant === Tenant.RECONSETTINGS) {
+        return `${moment(message.updatedAt).format('h:mm a DD MMM YY')}`;
+      }
       return ``;
     case EventTypes.PULL_DOWNLOAD:
     case EventTypes.PULL_TRIGGER:
