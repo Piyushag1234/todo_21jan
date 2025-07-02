@@ -273,5 +273,48 @@ export const resultViewConfigs = (
       },
       setShowTriggerReconDrawer: setShowDrawer,
     },
+    document_gl_view: {
+      label: 'GL Document View',
+      key: 'document-gl-view',
+      useDataBrowser: true,
+      dataBrowserConfig: {
+        downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
+        tableVariant: 'VIRTUALIZED',
+        tableConfig: {
+          showNativeFilters: true,
+          showFilters: true,
+          showActionDropdown: true,
+          rowSelectionConfig: {
+            showSelectAll: true,
+            showRowSelection: true,
+            uniqueColumnKey: 'match_key',
+          },
+          actionConfig: {
+            customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
+            tableActions: {
+              showPivotAction: false,
+              showAggregateAction: false,
+              showReorderColumnAction: false,
+              showSortAction: false,
+            },
+            downloadActionHeading: 'Table Actions',
+            showTableActions: true,
+          },
+          customRenderers: getCustomColumnOrchestrator(GLvsPRCustomRenderer.document, GLvsPRReconViewsColumns.document),
+        },
+        idempotentKey: 'DOCUMENT_GLC',
+        product: 'GL_STREAM',
+        tenant: 'GL_STREAM',
+        dataType: 'GL_VS_PR_MATCHING',
+        sortable: true,
+        dataBrowserClientProperties: {
+          dataBrowserDataType: 'GL_VS_PR_MATCHING',
+          dataBrowserTenant: 'GL_STREAM',
+          dataBrowserIdempotentKey: 'DOCUMENT_GLC',
+          product: 'GL_STREAM',
+        },
+      },
+      setShowTriggerReconDrawer: setShowDrawer,
+    },
   };
 };

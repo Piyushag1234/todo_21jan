@@ -1,6 +1,7 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { FullPageLoader } from '@cleartax/mint';
 import { If } from '@cleartax/mtsg-ui';
+import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 
 // Constants, configs, & types
 import { basicStepsConfig, resultViewConfigs } from './configs';
@@ -14,6 +15,7 @@ const ReconResultsView = lazy(() => import('ct-recon-framework-remote/ReconResul
 import { useReconResultViewStore } from 'ct-recon-framework-remote/reconFrameworkServices';
 import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import { Product } from '@/components/DataBrowser/types';
 
 interface ExpGLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
@@ -21,6 +23,10 @@ interface ExpGLvsPRReconProps {
 
 const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { reconType } = props;
+
+  useEffect(() => {
+    setHeader('x-cleartax-product', Product.GL_STREAM);
+  }, []);
 
   // Store
   const { showGLVsPRTriggerReconDrawer, setShowGLVsPRTriggerReconDrawer } = useGLVsPRReconStore();
@@ -50,7 +56,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
           pageHeading={'GL vs PR Reconciliation'}
-          pageDescription={'Reconcile your GL with Purchase Register data to identify mismatches and discrepancies.'}
+          pageDescription={'Input/Receivable GL vs Purchase Register'}
           homePath={'/gl-stream/reconciliation'}
           banners={[]}
           viewConfigs={resultViewConfigs(
