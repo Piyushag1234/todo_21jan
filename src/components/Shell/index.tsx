@@ -35,13 +35,12 @@ import {
 } from '@cleartax/clear-recon-ui-core';
 
 // GL Recons
-import GLvsSR from '@/recons/GLvsSR';
-import ExpGLvsPR from '@/recons/ExpGLvsPR';
-import GLvsPR from '@/recons/GLvsPR';
-import GLvsTDP from '@/recons/GLvsTDP';
-import RevGLvsSR from '@/recons/RevGLvsSR';
+import GLvsPR from '@/recons/NewRecons/GLVsPR';
 import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
 import ExpenseVsGLRecon from '@/recons/NewRecons/ExpenseVsGLRecon';
+import GLvsSR from '@/recons/NewRecons/GLvsSR';
+import GLvsTDP from '@/recons/NewRecons/GLvsTDP';
+import RevGLvsSR from '@/recons/NewRecons/RevGLVsSR';
 // lazy import components
 const ClearDataBrowserProviderWrapper = React.lazy(
   () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
@@ -94,9 +93,13 @@ const GLReconRoutes: React.FC = () => {
   } as ReconProps;
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
-      return <GLvsPR {...commonReconProps} />;
+      return (
+        <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
+          <GLvsPR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />
+        </UI>
+      );
     case 'IND_GL_VS_SR':
-      return <GLvsSR {...commonReconProps} />;
+      return <GLvsSR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />;
     case 'IND_EXP_GL_VS_PR':
       return (
         <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
@@ -104,9 +107,9 @@ const GLReconRoutes: React.FC = () => {
         </UI>
       );
     case 'IND_REV_GL_VS_SR':
-      return <RevGLvsSR {...commonReconProps} />;
+      return <RevGLvsSR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />;
     case 'IND_GL_VS_TDP':
-      return <GLvsTDP {...commonReconProps} />;
+      return <GLvsTDP reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />;
     default:
       return null;
   }
