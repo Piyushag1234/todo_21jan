@@ -137,7 +137,7 @@ const Shell: React.FC = () => {
           <Route path={SideBarRoutes[SideBarOptionsEnum.ImportHistory]} exact={true}>
             <ImportHistoryTable />
           </Route>
-          <ClearDataBrowserProviderWrapper>
+          <ClearDataBrowserProviderWrapper product={Product.GL_STREAM}>
             <Route path={SideBarRoutes[SideBarOptionsEnum.Home]} exact={true}>
               <GLReconLaunchpad />
             </Route>
