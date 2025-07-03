@@ -3,6 +3,7 @@ import { create } from 'zustand';
 // types
 import { ActivityLogsStore } from '@/components/ActivityLogs/store/types';
 import { GenerateRlsTokenResponse } from '@/clients/one-integration-api';
+import { ConnectionsRowData } from '@/one-integration/ui-components/ConnectionSettings/types';
 
 const useActivityLogsStore = create<ActivityLogsStore>((set) => ({
   // Initial state
@@ -11,7 +12,8 @@ const useActivityLogsStore = create<ActivityLogsStore>((set) => ({
   remountActivityLogsTable: 0,
   isCreateActivityModalOpen: false,
   ingestionTemplates: [],
-  
+  integrationConnectionTableData: [],
+
   // Actions
   setRlsTokenData: (updatedRlsTokenData: GenerateRlsTokenResponse) => {
     set({
@@ -31,6 +33,11 @@ const useActivityLogsStore = create<ActivityLogsStore>((set) => ({
   setIngestionTemplates: (templates: string[]) => {
     set({
       ingestionTemplates: templates,
+    });
+  },
+  setIntegrationConnectionTableData: (data: ConnectionsRowData[] | []) => {
+    set({
+      integrationConnectionTableData: data,
     });
   },
 }));

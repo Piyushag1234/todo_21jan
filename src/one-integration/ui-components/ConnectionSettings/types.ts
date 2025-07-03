@@ -5,7 +5,7 @@ export interface ConnectionSettingsProps {
   onError: (msg: string, errorDetails?: any) => void;
   onSuccess: (msg: string) => void;
   handleViewConnection: (connectionId: string) => void;
-  handleViewLogs: (connectionId: string) => void;
+  handleViewLogs: (connectionId: string, index: number) => void;
   handleCreateConnection: (type?: string) => void;
   children?: React.ReactNode;
 }
@@ -15,7 +15,7 @@ export interface ConnectionColumnConfigProps {
   isAllSelected: boolean;
   handleChange: (erpInstanceId: string) => void;
   handleViewConnection: (connectionId: string) => void;
-  handleViewLogs: (connectionId: string) => void;
+  handleViewLogs: (connectionId: string, index: number) => void;
   t: TFunction<'connectionSettings'>;
 }
 
@@ -43,5 +43,5 @@ export interface ConnectionsFooterCardProps {
 
 export interface ConnectionsRowData extends ConnectionConfigProps {
   isChecked: boolean;
-  ingestionTemplates : string[];
+  ingestionTemplates: string[];
 }
