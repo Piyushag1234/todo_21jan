@@ -212,7 +212,7 @@ export const getDocumentViewModalProps = ({
   ];
 
   return {
-    title: typedSection === SectionType.summary ? 'Documents' : 'Voucher Number',
+    title: typedSection === SectionType.summary ? 'Documents' : '',
     subTitle:
       typedSection === SectionType.summary
         ? ''

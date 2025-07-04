@@ -15,6 +15,7 @@ import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+import { ItcActionsProvider } from 'ct-recon-framework-remote/reconFrameworkServices';
 
 import {
   GL_PURCHASE_TRINO_ENABLED,
@@ -95,7 +96,9 @@ const GLReconRoutes: React.FC = () => {
     case 'IND_GL_VS_PR':
       return (
         <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
-          <GLvsPR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />
+          <ItcActionsProvider>
+            <GLvsPR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />
+          </ItcActionsProvider>
         </UI>
       );
     case 'IND_GL_VS_SR':

@@ -1,4 +1,4 @@
-import { useReconViewsProps } from '@cleartax/clear-recon-ui-core';
+import { useReconViewsProps, CurrentMatchingInfo } from '@cleartax/clear-recon-ui-core';
 import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 
 export interface FilterLabelType {
@@ -40,4 +40,5 @@ export interface DocumentViewModalPropsParams {
   isSalesTrinoEnabled?: boolean;
   isPurchaseTrinoEnabled?: boolean;
   ownerId?: string;
+  currentMatchingInfo?: CurrentMatchingInfo;
 }

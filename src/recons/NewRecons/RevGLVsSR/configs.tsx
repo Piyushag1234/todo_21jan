@@ -2,7 +2,10 @@ import React from 'react';
 import { RefreshBlackIcon } from '@cleartax/icons';
 
 // Constants & config
-import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import {
+  ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 
 export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
   onStart: {
@@ -189,6 +192,12 @@ export const resultViewConfigs = (
   setShowDrawer: (val: boolean) => void,
   showDrawer: boolean,
   isReconAllowed: boolean,
+  handleRowLevelActions?: (
+    info: unknown,
+    actionType: ActionProcessPayloadActionTypeEnum | string,
+    isAction?: boolean,
+    isCell?: boolean,
+  ) => void,
 ): any => {
   return {
     summary: {

@@ -3,7 +3,10 @@ import { RefreshBlackIcon } from '@cleartax/icons';
 
 // Constants & config
 
-import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import {
+  ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { GLvsSRCustomRenderer } from './customRenderer';
 import { GLvsSRReconViewsColumns } from './constans';
@@ -193,6 +196,12 @@ export const resultViewConfigs = (
   setShowDrawer: (val: boolean) => void,
   showDrawer: boolean,
   isReconAllowed: boolean,
+  handleRowLevelActions: (
+    info: unknown,
+    actionType: ActionProcessPayloadActionTypeEnum | string,
+    isAction?: boolean,
+    isCell?: boolean,
+  ) => void,
 ): any => {
   return {
     summary: {
@@ -215,7 +224,11 @@ export const resultViewConfigs = (
             },
           },
         },
-        customRenderers: getCustomColumnOrchestrator(GLvsSRCustomRenderer.summary, GLvsSRReconViewsColumns.summary),
+        customRenderers: getCustomColumnOrchestrator(
+          GLvsSRCustomRenderer.summary,
+          GLvsSRReconViewsColumns.summary,
+          handleRowLevelActions,
+        ),
         idempotentKey: 'SUMMARY',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
@@ -229,6 +242,7 @@ export const resultViewConfigs = (
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,
+      handleRowLevelActions,
     },
     document: {
       label: 'Document View',
@@ -257,7 +271,11 @@ export const resultViewConfigs = (
             downloadActionHeading: 'Table Actions',
             showTableActions: true,
           },
-          customRenderers: getCustomColumnOrchestrator(GLvsSRCustomRenderer.document, GLvsSRReconViewsColumns.document),
+          customRenderers: getCustomColumnOrchestrator(
+            GLvsSRCustomRenderer.document,
+            GLvsSRReconViewsColumns.document,
+            handleRowLevelActions,
+          ),
         },
         idempotentKey: 'DOCUMENT',
         product: 'GL_STREAM',

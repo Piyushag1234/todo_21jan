@@ -3,7 +3,10 @@ import { RefreshBlackIcon } from '@cleartax/icons';
 
 // Constants & config
 
-import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import {
+  ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { GLvsPRCustomRenderer } from './customRenderer';
 import { GLvsPRReconViewsColumns } from './constanst';
@@ -193,6 +196,12 @@ export const resultViewConfigs = (
   setShowDrawer: (val: boolean) => void,
   showDrawer: boolean,
   isReconAllowed: boolean,
+  handleRowLevelActions?: (
+    info: unknown,
+    actionType: ActionProcessPayloadActionTypeEnum | string,
+    isAction?: boolean,
+    isCell?: boolean,
+  ) => void,
 ): any => {
   return {
     summary: {
@@ -203,6 +212,12 @@ export const resultViewConfigs = (
         downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
+          tableHeight: '800px',
+          customRenderers: getCustomColumnOrchestrator(
+            GLvsPRCustomRenderer.summary,
+            GLvsPRReconViewsColumns.summary,
+            handleRowLevelActions,
+          ),
           showNativeFilters: false,
           showFilters: false,
           actionConfig: {
@@ -215,7 +230,7 @@ export const resultViewConfigs = (
             },
           },
         },
-        customRenderers: getCustomColumnOrchestrator(GLvsPRCustomRenderer.summary, GLvsPRReconViewsColumns.summary),
+
         idempotentKey: 'SUMMARY',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
@@ -238,7 +253,12 @@ export const resultViewConfigs = (
         downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
-          showNativeFilters: true,
+          customRenderers: getCustomColumnOrchestrator(
+            GLvsPRCustomRenderer.document,
+            GLvsPRReconViewsColumns.document,
+            handleRowLevelActions,
+          ),
+          showNativeFilters: false,
           showFilters: true,
           showActionDropdown: true,
           rowSelectionConfig: {
@@ -249,16 +269,16 @@ export const resultViewConfigs = (
           actionConfig: {
             customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
             tableActions: {
-              showPivotAction: false,
-              showAggregateAction: false,
-              showReorderColumnAction: false,
-              showSortAction: false,
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
             },
             downloadActionHeading: 'Table Actions',
             showTableActions: true,
           },
-          customRenderers: getCustomColumnOrchestrator(GLvsPRCustomRenderer.document, GLvsPRReconViewsColumns.document),
         },
+
         idempotentKey: 'DOCUMENT',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
@@ -281,7 +301,7 @@ export const resultViewConfigs = (
         downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
-          showNativeFilters: true,
+          showNativeFilters: false,
           showFilters: true,
           showActionDropdown: true,
           rowSelectionConfig: {
@@ -292,23 +312,27 @@ export const resultViewConfigs = (
           actionConfig: {
             customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
             tableActions: {
-              showPivotAction: false,
-              showAggregateAction: false,
-              showReorderColumnAction: false,
-              showSortAction: false,
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
             },
             downloadActionHeading: 'Table Actions',
             showTableActions: true,
           },
-          customRenderers: getCustomColumnOrchestrator(GLvsPRCustomRenderer.document, GLvsPRReconViewsColumns.document),
+          customRenderers: getCustomColumnOrchestrator(
+            GLvsPRCustomRenderer.document,
+            GLvsPRReconViewsColumns.document,
+            handleRowLevelActions,
+          ),
         },
         idempotentKey: 'DOCUMENT_GLC',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
-        dataType: 'GL_VS_PR_MATCHING',
+        dataType: 'GL_VS_PR_MATCHING_GLC',
         sortable: true,
         dataBrowserClientProperties: {
-          dataBrowserDataType: 'GL_VS_PR_MATCHING',
+          dataBrowserDataType: 'GL_VS_PR_MATCHING_GLC',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'DOCUMENT_GLC',
           product: 'GL_STREAM',

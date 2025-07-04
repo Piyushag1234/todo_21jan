@@ -3,7 +3,10 @@ import { RefreshBlackIcon } from '@cleartax/icons';
 
 // Constants & config
 
-import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import {
+  ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { GLvsTDPCustomRenderer } from './customRenderer';
 import { GLvsTDPReconViewsColumns } from './constans';
@@ -193,6 +196,12 @@ export const resultViewConfigs = (
   setShowDrawer: (val: boolean) => void,
   showDrawer: boolean,
   isReconAllowed: boolean,
+  handleRowLevelActions?: (
+    info: unknown,
+    actionType: ActionProcessPayloadActionTypeEnum | string,
+    isAction?: boolean,
+    isCell?: boolean,
+  ) => void,
 ): any => {
   return {
     summary: {
@@ -215,7 +224,11 @@ export const resultViewConfigs = (
             },
           },
         },
-        customRenderers: getCustomColumnOrchestrator(GLvsTDPCustomRenderer.summary, GLvsTDPReconViewsColumns.summary),
+        customRenderers: getCustomColumnOrchestrator(
+          GLvsTDPCustomRenderer.summary,
+          GLvsTDPReconViewsColumns.summary,
+          handleRowLevelActions,
+        ),
         idempotentKey: 'SUMMARY',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
@@ -260,6 +273,7 @@ export const resultViewConfigs = (
           customRenderers: getCustomColumnOrchestrator(
             GLvsTDPCustomRenderer.document,
             GLvsTDPReconViewsColumns.document,
+            handleRowLevelActions,
           ),
         },
         idempotentKey: 'DOCUMENT',

@@ -126,9 +126,11 @@ export const GLvsPRCustomRenderer: {
       [SummaryStyles['action-cell']]: isActionColumn,
     });
 
-    const handleActionClick = () => {
+    const handleActionClick = (actionType: string) => {
       if (noDocsPresent) return;
-      cb && cb(info, '', true, false);
+      return () => {
+        cb && cb(info, actionType, false, true);
+      };
     };
 
     const handleCellClick = () => {
@@ -145,7 +147,7 @@ export const GLvsPRCustomRenderer: {
               disabled={noDocsPresent}
               hierarchy='text-primary'
               className={SummaryStyles['view-button']}
-              onClick={handleActionClick}
+              onClick={handleActionClick('ROUTE_TO_DOCUMENT_VIEW')}
             >
               View
             </Button>

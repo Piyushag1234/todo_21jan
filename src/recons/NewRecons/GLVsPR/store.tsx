@@ -1,15 +1,15 @@
 import { create } from 'zustand';
 
-interface ExpenseVsGLReconStore {
-  showExpenseVsGLTriggerReconDrawer: boolean;
-  setShowExpenseVsGLTriggerReconDrawer: (va: boolean) => void;
+interface GLVsPRReconStore {
+  showGLVsPRTriggerReconDrawer: boolean;
+  setShowGLVsPRTriggerReconDrawer: (va: boolean) => void;
 }
 
-export const useExpenseVsGLReconStore = create<ExpenseVsGLReconStore>((set) => ({
-  showExpenseVsGLTriggerReconDrawer: false,
-  setShowExpenseVsGLTriggerReconDrawer: (val) => set((state) => ({ showExpenseVsGLTriggerReconDrawer: val })),
-  expenseVsGLReconStoreReset: () =>
+export const useGLVsPRReconStore = create<GLVsPRReconStore>((set) => ({
+  showGLVsPRTriggerReconDrawer: false,
+  setShowGLVsPRTriggerReconDrawer: (val) => set((state) => ({ showGLVsPRTriggerReconDrawer: val })),
+  glVsPRReconStoreReset: () =>
     set((state) => ({
-      showExpenseVsGLTriggerReconDrawer: false,
+      showGLVsPRTriggerReconDrawer: false,
     })),
 }));

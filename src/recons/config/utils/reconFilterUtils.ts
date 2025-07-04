@@ -109,6 +109,14 @@ export const extractFiltersForSummaryView = (response?: ResponseCurrentMatchingI
   return mapToDataBrowserFilters(filters ?? []);
 };
 
+export const extractFiltersForSummaryViewInNewRecons = (response?: CurrentMatchingInfo): any[] => {
+  const filters = response?.rhsDocumentFilter?.filters?.map((filter) => ({
+    ...filter,
+    filterKey: filter.filterKey === 'gstinNodeId' ? FilterKeys.NODE_ID : filter.filterKey,
+  }));
+  return mapToDataBrowserFilters(filters ?? []);
+};
+
 export const generateDocumentFilters = (
   rowData: any,
   reconType: ReconRequestDtoMatchTypeEnum,
