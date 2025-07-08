@@ -1,8 +1,5 @@
-.activity-logs-table-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.25rem;
+.gl-recon-config-header-container {
+  margin-top: 0.25rem;
 }
 
 .header-back-button {
@@ -13,5 +10,22 @@
 
 .header-back-button-text {
   margin-left: 0.25rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: var(--mint-sys-corner-radius-s);
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  padding: var(--mint-sys-spacing-s-3);
+  background-color: var(--mint-ref-color-success-50);
+  width: 100%;
 }
 
