@@ -14,6 +14,7 @@ const FilterKeys = {
   NODE_ID: 'gstin_node_id',
   SOURCE_SYSTEM: 'sourcesystem',
   STATUS: 'status',
+  RETURN_PERIOD: 'returnPeriod',
 };
 
 const CompositeKeys = {
@@ -128,8 +129,19 @@ export const generateStatusCancelledFilters = () => {
 
 const generateSummaryFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
   const rhsFilters = matchingInfo?.rhsDocumentFilter?.filters ?? [];
-  const nodeIdFilterValues = rhsFilters.find((filter) => filter.filterKey === 'gstinNodeId')?.filterValues ?? [];
-  return nodeIdFilterValues.length ? [createFilter(FilterKeys.NODE_ID, 'STRING', 'IN', nodeIdFilterValues)] : [];
+  const rowDataGstinNodeId = rowData?.gstin_node_id;
+  const rowDataReturnPeriod = rowData?.return_period;
+  const nodeIdFilterValues = rowDataGstinNodeId
+    ? [rowDataGstinNodeId]
+    : rhsFilters.find((filter) => filter.filterKey === 'gstinNodeId')?.filterValues ?? [];
+  return nodeIdFilterValues?.length || Boolean(rowDataReturnPeriod)
+    ? [
+        ...(nodeIdFilterValues?.length ? [createFilter(FilterKeys.NODE_ID, 'STRING', 'IN', nodeIdFilterValues)] : []),
+        ...(Boolean(rowDataReturnPeriod)
+          ? [createFilter(FilterKeys.RETURN_PERIOD, 'STRING', 'IN', rowDataReturnPeriod)]
+          : []),
+      ]
+    : [];
 };
 
 const generateVoucherKeyFilter = (compositeKeyValue: string): any[] => {
