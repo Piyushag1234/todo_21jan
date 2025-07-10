@@ -39,9 +39,9 @@ const ConnectionSettingsContainer: React.FC = () => {
   const { direction, axiosInstance } = useContext(UIContext);
   const { handleViewConnection, onError, handleCreateConnection, t, handleViewLogs, isSuperAdmin } =
     useConnectionSettingsContext();
-  
+
   // Zustand store
-  const { setIngestionTemplates } = useActivityLogsStore();
+  const { setIntegrationConnectionTableData } = useActivityLogsStore();
 
   const [tableData, setTableData] = useState<ConnectionsRowData[]>([]);
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
@@ -62,11 +62,14 @@ const ConnectionSettingsContainer: React.FC = () => {
     [axiosInstance, workspaceId],
   );
 
-  const onSuccessFetchingConnections = useCallback((response: { data: { result: ConnectionsRowData[] } }) => {
-    const data = get(response, 'data.result', []);
-    setTableData(data);
-    setIngestionTemplates(data[0]?.ingestionTemplates ?? []);
-  }, [setIngestionTemplates]);
+  const onSuccessFetchingConnections = useCallback(
+    (response: { data: { result: ConnectionsRowData[] } }) => {
+      const data = get(response, 'data.result', []);
+      setTableData(data);
+      setIntegrationConnectionTableData(data);
+    },
+    [setIntegrationConnectionTableData],
+  );
   const onFailureFetchingConnections = useCallback(
     (error: any) => {
       onError(t('Error fetching connections', 'Error fetching connections'), error);

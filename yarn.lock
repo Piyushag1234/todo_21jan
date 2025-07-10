@@ -1154,6 +1154,14 @@
     "@babel/preset-typescript" "^7.26.0"
     tslib "^2.4.0"
 
+"@cleartax/icons@^2.5.0":
+  version "2.5.0"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/icons/2.5.0/a9c2516d5f33d644c5b0c8a400329fca6d615d99#a9c2516d5f33d644c5b0c8a400329fca6d615d99"
+  integrity sha512-dHg4+zISJJcFCIxXPIVvOqO1mnsN8gq3vdGptiDej3PRPgA0X/g3QGK2/YVkHuULZ3rBQcolnTYMZKt2NwVC7w==
+  dependencies:
+    "@babel/preset-typescript" "^7.26.0"
+    tslib "^2.4.0"
+
 "@cleartax/in-app-notification-client@1.1.6":
   version "1.1.6"
   resolved "https://npm.pkg.github.com/download/@ClearTax/in-app-notification-client/1.1.6/d447b0a256b9771860374602b68b1a894e3a28c5#d447b0a256b9771860374602b68b1a894e3a28c5"

@@ -10,6 +10,9 @@ import { If } from '@cleartax/mint';
 // states
 import { ConnectionSettingsProvider } from './states';
 
+// store
+import useActivityLogsStore from '@/components/ActivityLogs/store';
+
 // utils
 import { getWorkspaceIdFromStorage } from '@/utils/common';
 
@@ -27,11 +30,13 @@ import * as Styles from './ConnectionSettings.module.scss';
 const ConnectionSettingsComponent: React.FC<ConnectionSettingsProps> = (props) => {
   const history = useHistory();
   const { query, newQuery, pathname } = useQuery();
+  const { integrationConnectionTableData, setIngestionTemplates } = useActivityLogsStore();
   const { actionType, workspaceId: queryWorkspaceId } = query;
   const queryClient = new QueryClient();
   const workSpaceId = getWorkspaceIdFromStorage();
 
-  const handleViewLogs = (erpInstanceId: string) => {
+  const handleViewLogs = (erpInstanceId: string, index: number) => {
+    setIngestionTemplates(integrationConnectionTableData[index]?.ingestionTemplates ?? []);
     history.push({
       pathname: pathname,
       search: newQuery({ ...query, erpInstanceId, actionType: 'VIEW_LOGS' }),

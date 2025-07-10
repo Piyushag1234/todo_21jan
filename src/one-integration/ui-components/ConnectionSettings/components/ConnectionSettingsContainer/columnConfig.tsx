@@ -87,11 +87,11 @@ export const getConnectionsTableConfig = ({
       width: 200,
       align: 'center',
       className: 'text-center',
-      render(value, record) {
+      render(value, record, index) {
         return (
           <Stack className={Styles['action-container']}>
             <If condition={get(record, 'pingConnectionEstablished', false)}>
-              <Button hierarchy='text-primary' onClick={() => handleViewLogs(value)}>
+              <Button hierarchy='text-primary' onClick={() => handleViewLogs(value, index)}>
                 {t('Activity Logs', 'Activity Logs')}
               </Button>
             </If>

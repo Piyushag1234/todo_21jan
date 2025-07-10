@@ -115,7 +115,7 @@ const GLReconConfigTable: React.FC = (): React.ReactElement => {
       downloadConfig: GL_RECON_CONFIG_SETTINGS_DOWNLOAD_CONFIG,
       customTimeComponent: <CustomImportConfigurations />,
       filterConfig: {
-        isMatchingCaseEnabled: true,
+        isMatchingCaseEnabled: false,
       },
       idempotentKey: GLReconConfigTableIdempotencyKey,
     }),
