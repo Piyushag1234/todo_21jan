@@ -100,7 +100,8 @@ export enum ActionResponseRequestTypeEnum {
     ItcReversedRule37 = 'ITC_REVERSED_RULE_37',
     ReclaimItcReversedRule37Pr = 'RECLAIM_ITC_REVERSED_RULE_37_PR',
     ReclaimItcReversedRule37Govt = 'RECLAIM_ITC_REVERSED_RULE_37_GOVT',
-    RemarkV2 = 'REMARK_V2'
+    RemarkV2 = 'REMARK_V2',
+    SkipPrDocFromRecon = 'SKIP_PR_DOC_FROM_RECON'
 }
 /**
     * @export

@@ -69,7 +69,12 @@ export enum FetchPurchaseMatchingInfoForTable4RequestDocumentTypesEnum {
     Impg = 'IMPG',
     ImpgSez = 'IMPG_SEZ',
     Na = 'NA',
-    Receipt = 'RECEIPT'
+    Receipt = 'RECEIPT',
+    BillOfSupply = 'BILL_OF_SUPPLY',
+    BillOfEntry = 'BILL_OF_ENTRY',
+    DeliveryChallan = 'DELIVERY_CHALLAN',
+    Others = 'OTHERS',
+    AdvanceAdjustment = 'ADVANCE_ADJUSTMENT'
 }
 /**
     * @export

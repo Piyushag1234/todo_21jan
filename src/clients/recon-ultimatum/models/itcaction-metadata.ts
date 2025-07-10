@@ -61,6 +61,12 @@ export interface ITCActionMetadata {
      * @type {string}
      * @memberof ITCActionMetadata
      */
+    action?: ITCActionMetadataActionEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof ITCActionMetadata
+     */
     gstnSyncStatus?: ITCActionMetadataGstnSyncStatusEnum;
     /**
      * 
@@ -70,6 +76,17 @@ export interface ITCActionMetadata {
     externalIdForSync?: string;
 }
 
+/**
+    * @export
+    * @enum {string}
+    */
+export enum ITCActionMetadataActionEnum {
+    Accept = 'ACCEPT',
+    Pending = 'PENDING',
+    Reject = 'REJECT',
+    NoAction = 'NO_ACTION',
+    SkipFromReconciliation = 'SKIP_FROM_RECONCILIATION'
+}
 /**
     * @export
     * @enum {string}

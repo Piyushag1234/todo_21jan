@@ -37,6 +37,12 @@ export interface Expression {
      * @type {string}
      * @memberof Expression
      */
+    sig?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Expression
+     */
     exp: string;
 }
 
@@ -53,11 +59,13 @@ export enum ExpressionDataTypeEnum {
     Timestamp = 'TIMESTAMP',
     Boolean = 'BOOLEAN',
     ArrayString = 'ARRAY_STRING',
+    ArrayInteger = 'ARRAY_INTEGER',
     ArrayDecimal = 'ARRAY_DECIMAL',
+    ArrayDate = 'ARRAY_DATE',
+    ArrayTimestamp = 'ARRAY_TIMESTAMP',
+    ArrayBoolean = 'ARRAY_BOOLEAN',
     Array = 'ARRAY',
-    Unknown = 'UNKNOWN',
-    Jsonb = 'JSONB',
-    Json = 'JSON'
+    Unknown = 'UNKNOWN'
 }
 
 

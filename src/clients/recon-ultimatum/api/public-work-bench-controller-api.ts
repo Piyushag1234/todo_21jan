@@ -27,7 +27,7 @@ import { ResponseCustomFieldMetadata } from '../models';
 // @ts-ignore
 import { ResponseDocumentDetailTable } from '../models';
 // @ts-ignore
-import { ResponseDocumentInfoDtoObjectObject } from '../models';
+import { ResponseDocumentInfoDto } from '../models';
 // @ts-ignore
 import { ResponseFilterRangeResponse } from '../models';
 // @ts-ignore
@@ -666,7 +666,7 @@ export const PublicWorkBenchControllerApiFp = function(configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async lineItems(xMatchingTaskId: string, xWorkspaceId: string, matchKey: string, xOrganisationId?: string, xCleartaxProduct?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseDocumentInfoDtoObjectObject>> {
+        async lineItems(xMatchingTaskId: string, xWorkspaceId: string, matchKey: string, xOrganisationId?: string, xCleartaxProduct?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseDocumentInfoDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.lineItems(xMatchingTaskId, xWorkspaceId, matchKey, xOrganisationId, xCleartaxProduct, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -792,7 +792,7 @@ export const PublicWorkBenchControllerApiFactory = function (configuration?: Con
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        lineItems(xMatchingTaskId: string, xWorkspaceId: string, matchKey: string, xOrganisationId?: string, xCleartaxProduct?: string, options?: any): AxiosPromise<ResponseDocumentInfoDtoObjectObject> {
+        lineItems(xMatchingTaskId: string, xWorkspaceId: string, matchKey: string, xOrganisationId?: string, xCleartaxProduct?: string, options?: any): AxiosPromise<ResponseDocumentInfoDto> {
             return localVarFp.lineItems(xMatchingTaskId, xWorkspaceId, matchKey, xOrganisationId, xCleartaxProduct, options).then((request) => request(axios, basePath));
         },
         /**
@@ -916,7 +916,7 @@ export interface PublicWorkBenchControllerApiInterface {
      * @throws {RequiredError}
      * @memberof PublicWorkBenchControllerApiInterface
      */
-    lineItems(xMatchingTaskId: string, xWorkspaceId: string, matchKey: string, xOrganisationId?: string, xCleartaxProduct?: string, options?: any): AxiosPromise<ResponseDocumentInfoDtoObjectObject>;
+    lineItems(xMatchingTaskId: string, xWorkspaceId: string, matchKey: string, xOrganisationId?: string, xCleartaxProduct?: string, options?: any): AxiosPromise<ResponseDocumentInfoDto>;
 
     /**
      * 

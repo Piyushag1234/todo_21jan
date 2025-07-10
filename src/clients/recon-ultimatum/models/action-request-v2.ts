@@ -45,6 +45,7 @@ import { RejectedActionPayload } from './rejected-action-payload';
 import { RemarkActionPayload } from './remark-action-payload';
 import { ResetActionPayload } from './reset-action-payload';
 import { ResetImsActionPayload } from './reset-ims-action-payload';
+import { SkipPRDocFromRecon } from './skip-prdoc-from-recon';
 
 /**
  * 
@@ -114,10 +115,10 @@ export interface ActionRequestV2 {
     userId?: string;
     /**
      * 
-     * @type {AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload}
+     * @type {AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload | SkipPRDocFromRecon}
      * @memberof ActionRequestV2
      */
-    actionPayload?: AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload;
+    actionPayload?: AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload | SkipPRDocFromRecon;
     /**
      * 
      * @type {string}

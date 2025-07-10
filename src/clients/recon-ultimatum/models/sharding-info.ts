@@ -141,8 +141,7 @@ export enum ShardingInfoProductEnum {
     ClearCompass = 'ClearCompass',
     NoticeManagement = 'NOTICE_MANAGEMENT',
     PartnerManagement = 'PARTNER_MANAGEMENT',
-    I2F = 'I2F',
-    ClearComplianceCloud = 'CLEAR_COMPLIANCE_CLOUD'
+    I2F = 'I2F'
 }
 
 

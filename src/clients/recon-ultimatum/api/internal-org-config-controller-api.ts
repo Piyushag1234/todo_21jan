@@ -32,11 +32,12 @@ export const InternalOrgConfigControllerApiAxiosParamCreator = function (configu
     return {
         /**
          * 
+         * @summary Get organization level configuration
          * @param {string} [xOrganisationId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getConfig1: async (xOrganisationId?: string, options: any = {}): Promise<RequestArgs> => {
+        getConfigInternal: async (xOrganisationId?: string, options: any = {}): Promise<RequestArgs> => {
             const localVarPath = `/internal/config`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -116,12 +117,13 @@ export const InternalOrgConfigControllerApiFp = function(configuration?: Configu
     return {
         /**
          * 
+         * @summary Get organization level configuration
          * @param {string} [xOrganisationId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getConfig1(xOrganisationId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OrgLevelConfigInfoResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getConfig1(xOrganisationId, options);
+        async getConfigInternal(xOrganisationId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OrgLevelConfigInfoResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getConfigInternal(xOrganisationId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -147,12 +149,13 @@ export const InternalOrgConfigControllerApiFactory = function (configuration?: C
     return {
         /**
          * 
+         * @summary Get organization level configuration
          * @param {string} [xOrganisationId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getConfig1(xOrganisationId?: string, options?: any): AxiosPromise<OrgLevelConfigInfoResponse> {
-            return localVarFp.getConfig1(xOrganisationId, options).then((request) => request(axios, basePath));
+        getConfigInternal(xOrganisationId?: string, options?: any): AxiosPromise<OrgLevelConfigInfoResponse> {
+            return localVarFp.getConfigInternal(xOrganisationId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -175,12 +178,13 @@ export const InternalOrgConfigControllerApiFactory = function (configuration?: C
 export interface InternalOrgConfigControllerApiInterface {
     /**
      * 
+     * @summary Get organization level configuration
      * @param {string} [xOrganisationId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InternalOrgConfigControllerApiInterface
      */
-    getConfig1(xOrganisationId?: string, options?: any): AxiosPromise<OrgLevelConfigInfoResponse>;
+    getConfigInternal(xOrganisationId?: string, options?: any): AxiosPromise<OrgLevelConfigInfoResponse>;
 
     /**
      * 
@@ -203,13 +207,14 @@ export interface InternalOrgConfigControllerApiInterface {
 export class InternalOrgConfigControllerApi extends BaseAPI implements InternalOrgConfigControllerApiInterface {
     /**
      * 
+     * @summary Get organization level configuration
      * @param {string} [xOrganisationId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InternalOrgConfigControllerApi
      */
-    public getConfig1(xOrganisationId?: string, options?: any) {
-        return InternalOrgConfigControllerApiFp(this.configuration).getConfig1(xOrganisationId, options).then((request) => request(this.axios, this.basePath));
+    public getConfigInternal(xOrganisationId?: string, options?: any) {
+        return InternalOrgConfigControllerApiFp(this.configuration).getConfigInternal(xOrganisationId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

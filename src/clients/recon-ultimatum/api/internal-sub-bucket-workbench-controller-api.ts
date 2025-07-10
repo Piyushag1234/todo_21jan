@@ -30,16 +30,52 @@ export const InternalSubBucketWorkbenchControllerApiAxiosParamCreator = function
     return {
         /**
          * 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSubBucketGroups1: async (matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'matchingRequestType' is not null or undefined
+            assertParamExists('getSubBucketGroups1', 'matchingRequestType', matchingRequestType)
+            const localVarPath = `/internal/workbench/sub_bucket/config`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (matchingRequestType !== undefined) {
+                localVarQueryParameter['matchingRequestType'] = matchingRequestType;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {string} xCleartaxUserId 
          * @param {ReconSubBucketConfig} reconSubBucketConfig 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSubBucketGroups1: async (xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options: any = {}): Promise<RequestArgs> => {
+        getSubBucketGroups2: async (xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCleartaxUserId' is not null or undefined
-            assertParamExists('getSubBucketGroups1', 'xCleartaxUserId', xCleartaxUserId)
+            assertParamExists('getSubBucketGroups2', 'xCleartaxUserId', xCleartaxUserId)
             // verify required parameter 'reconSubBucketConfig' is not null or undefined
-            assertParamExists('getSubBucketGroups1', 'reconSubBucketConfig', reconSubBucketConfig)
+            assertParamExists('getSubBucketGroups2', 'reconSubBucketConfig', reconSubBucketConfig)
             const localVarPath = `/internal/workbench/sub_bucket/config`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -70,42 +106,6 @@ export const InternalSubBucketWorkbenchControllerApiAxiosParamCreator = function
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getSubBucketGroups2: async (matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'matchingRequestType' is not null or undefined
-            assertParamExists('getSubBucketGroups2', 'matchingRequestType', matchingRequestType)
-            const localVarPath = `/internal/workbench/sub_bucket/config`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            if (matchingRequestType !== undefined) {
-                localVarQueryParameter['matchingRequestType'] = matchingRequestType;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -118,23 +118,23 @@ export const InternalSubBucketWorkbenchControllerApiFp = function(configuration?
     return {
         /**
          * 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getSubBucketGroups1(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReconSubBucketConfig>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubBucketGroups1(matchingRequestType, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @param {string} xCleartaxUserId 
          * @param {ReconSubBucketConfig} reconSubBucketConfig 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSubBucketGroups1(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReconSubBucketConfig>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubBucketGroups1(xCleartaxUserId, reconSubBucketConfig, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getSubBucketGroups2(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReconSubBucketConfig>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubBucketGroups2(matchingRequestType, options);
+        async getSubBucketGroups2(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ReconSubBucketConfig>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getSubBucketGroups2(xCleartaxUserId, reconSubBucketConfig, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
     }
@@ -149,22 +149,22 @@ export const InternalSubBucketWorkbenchControllerApiFactory = function (configur
     return {
         /**
          * 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getSubBucketGroups1(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any): AxiosPromise<ReconSubBucketConfig> {
+            return localVarFp.getSubBucketGroups1(matchingRequestType, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @param {string} xCleartaxUserId 
          * @param {ReconSubBucketConfig} reconSubBucketConfig 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSubBucketGroups1(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any): AxiosPromise<ReconSubBucketConfig> {
-            return localVarFp.getSubBucketGroups1(xCleartaxUserId, reconSubBucketConfig, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getSubBucketGroups2(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any): AxiosPromise<ReconSubBucketConfig> {
-            return localVarFp.getSubBucketGroups2(matchingRequestType, options).then((request) => request(axios, basePath));
+        getSubBucketGroups2(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any): AxiosPromise<ReconSubBucketConfig> {
+            return localVarFp.getSubBucketGroups2(xCleartaxUserId, reconSubBucketConfig, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -177,22 +177,22 @@ export const InternalSubBucketWorkbenchControllerApiFactory = function (configur
 export interface InternalSubBucketWorkbenchControllerApiInterface {
     /**
      * 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof InternalSubBucketWorkbenchControllerApiInterface
+     */
+    getSubBucketGroups1(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any): AxiosPromise<ReconSubBucketConfig>;
+
+    /**
+     * 
      * @param {string} xCleartaxUserId 
      * @param {ReconSubBucketConfig} reconSubBucketConfig 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InternalSubBucketWorkbenchControllerApiInterface
      */
-    getSubBucketGroups1(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any): AxiosPromise<ReconSubBucketConfig>;
-
-    /**
-     * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof InternalSubBucketWorkbenchControllerApiInterface
-     */
-    getSubBucketGroups2(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any): AxiosPromise<ReconSubBucketConfig>;
+    getSubBucketGroups2(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any): AxiosPromise<ReconSubBucketConfig>;
 
 }
 
@@ -205,24 +205,24 @@ export interface InternalSubBucketWorkbenchControllerApiInterface {
 export class InternalSubBucketWorkbenchControllerApi extends BaseAPI implements InternalSubBucketWorkbenchControllerApiInterface {
     /**
      * 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof InternalSubBucketWorkbenchControllerApi
+     */
+    public getSubBucketGroups1(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any) {
+        return InternalSubBucketWorkbenchControllerApiFp(this.configuration).getSubBucketGroups1(matchingRequestType, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @param {string} xCleartaxUserId 
      * @param {ReconSubBucketConfig} reconSubBucketConfig 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InternalSubBucketWorkbenchControllerApi
      */
-    public getSubBucketGroups1(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any) {
-        return InternalSubBucketWorkbenchControllerApiFp(this.configuration).getSubBucketGroups1(xCleartaxUserId, reconSubBucketConfig, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof InternalSubBucketWorkbenchControllerApi
-     */
-    public getSubBucketGroups2(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', options?: any) {
-        return InternalSubBucketWorkbenchControllerApiFp(this.configuration).getSubBucketGroups2(matchingRequestType, options).then((request) => request(this.axios, this.basePath));
+    public getSubBucketGroups2(xCleartaxUserId: string, reconSubBucketConfig: ReconSubBucketConfig, options?: any) {
+        return InternalSubBucketWorkbenchControllerApiFp(this.configuration).getSubBucketGroups2(xCleartaxUserId, reconSubBucketConfig, options).then((request) => request(this.axios, this.basePath));
     }
 }

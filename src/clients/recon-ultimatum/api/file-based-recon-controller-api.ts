@@ -227,7 +227,7 @@ export const FileBasedReconControllerApiFp = function(configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async downloadMatchingTaskResult(matchingTaskId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<string>>> {
+        async downloadMatchingTaskResult(matchingTaskId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.downloadMatchingTaskResult(matchingTaskId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -289,7 +289,7 @@ export const FileBasedReconControllerApiFactory = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        downloadMatchingTaskResult(matchingTaskId: string, options?: any): AxiosPromise<Array<string>> {
+        downloadMatchingTaskResult(matchingTaskId: string, options?: any): AxiosPromise<string> {
             return localVarFp.downloadMatchingTaskResult(matchingTaskId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -346,7 +346,7 @@ export interface FileBasedReconControllerApiInterface {
      * @throws {RequiredError}
      * @memberof FileBasedReconControllerApiInterface
      */
-    downloadMatchingTaskResult(matchingTaskId: string, options?: any): AxiosPromise<Array<string>>;
+    downloadMatchingTaskResult(matchingTaskId: string, options?: any): AxiosPromise<string>;
 
     /**
      * 

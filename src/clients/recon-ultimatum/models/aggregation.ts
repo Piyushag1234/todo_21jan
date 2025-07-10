@@ -52,7 +52,9 @@ export enum AggregationOpEnum {
     Min = 'MIN',
     Sum = 'SUM',
     Avg = 'AVG',
-    Any = 'ANY'
+    Any = 'ANY',
+    First = 'FIRST',
+    Last = 'LAST'
 }
 
 

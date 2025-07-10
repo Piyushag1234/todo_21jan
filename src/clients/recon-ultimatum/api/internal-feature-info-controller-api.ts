@@ -94,39 +94,6 @@ export const InternalFeatureInfoControllerApiAxiosParamCreator = function (confi
         /**
          * 
          * @param {string} orgId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getFeatureInfo1: async (orgId: string, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'orgId' is not null or undefined
-            assertParamExists('getFeatureInfo1', 'orgId', orgId)
-            const localVarPath = `/internal/feature/{orgId}`
-                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {string} orgId 
          * @param {'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2'} featureType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -152,6 +119,40 @@ export const InternalFeatureInfoControllerApiAxiosParamCreator = function (confi
             if (featureType !== undefined) {
                 localVarQueryParameter['featureType'] = featureType;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Get feature info for the organization
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFeatureInfoInternal: async (orgId: string, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'orgId' is not null or undefined
+            assertParamExists('getFeatureInfoInternal', 'orgId', orgId)
+            const localVarPath = `/internal/feature/{orgId}`
+                .replace(`{${"orgId"}}`, encodeURIComponent(String(orgId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
 
 
     
@@ -248,22 +249,23 @@ export const InternalFeatureInfoControllerApiFp = function(configuration?: Confi
         /**
          * 
          * @param {string} orgId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getFeatureInfo1(orgId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListMaxItcFeatureInfo>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getFeatureInfo1(orgId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {string} orgId 
          * @param {'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2'} featureType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         async getFeatureInfoByType(orgId: string, featureType: 'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseMaxItcFeatureInfo>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getFeatureInfoByType(orgId, featureType, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Get feature info for the organization
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getFeatureInfoInternal(orgId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListMaxItcFeatureInfo>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getFeatureInfoInternal(orgId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -306,21 +308,22 @@ export const InternalFeatureInfoControllerApiFactory = function (configuration?:
         /**
          * 
          * @param {string} orgId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getFeatureInfo1(orgId: string, options?: any): AxiosPromise<ResponseListMaxItcFeatureInfo> {
-            return localVarFp.getFeatureInfo1(orgId, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {string} orgId 
          * @param {'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2'} featureType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         getFeatureInfoByType(orgId: string, featureType: 'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2', options?: any): AxiosPromise<ResponseMaxItcFeatureInfo> {
             return localVarFp.getFeatureInfoByType(orgId, featureType, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Get feature info for the organization
+         * @param {string} orgId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getFeatureInfoInternal(orgId: string, options?: any): AxiosPromise<ResponseListMaxItcFeatureInfo> {
+            return localVarFp.getFeatureInfoInternal(orgId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -360,21 +363,22 @@ export interface InternalFeatureInfoControllerApiInterface {
     /**
      * 
      * @param {string} orgId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof InternalFeatureInfoControllerApiInterface
-     */
-    getFeatureInfo1(orgId: string, options?: any): AxiosPromise<ResponseListMaxItcFeatureInfo>;
-
-    /**
-     * 
-     * @param {string} orgId 
      * @param {'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2'} featureType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InternalFeatureInfoControllerApiInterface
      */
     getFeatureInfoByType(orgId: string, featureType: 'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2', options?: any): AxiosPromise<ResponseMaxItcFeatureInfo>;
+
+    /**
+     * 
+     * @summary Get feature info for the organization
+     * @param {string} orgId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof InternalFeatureInfoControllerApiInterface
+     */
+    getFeatureInfoInternal(orgId: string, options?: any): AxiosPromise<ResponseListMaxItcFeatureInfo>;
 
     /**
      * 
@@ -416,17 +420,6 @@ export class InternalFeatureInfoControllerApi extends BaseAPI implements Interna
     /**
      * 
      * @param {string} orgId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof InternalFeatureInfoControllerApi
-     */
-    public getFeatureInfo1(orgId: string, options?: any) {
-        return InternalFeatureInfoControllerApiFp(this.configuration).getFeatureInfo1(orgId, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {string} orgId 
      * @param {'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2'} featureType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -434,6 +427,18 @@ export class InternalFeatureInfoControllerApi extends BaseAPI implements Interna
      */
     public getFeatureInfoByType(orgId: string, featureType: 'ADVANCE_RECON' | 'CUSTOM_RETURN_PERIOD' | 'ADVANCE_VENDOR_PAYMENT' | 'VENDOR_PAYMENT_BLOCKING' | 'PAYMENT_BLOCKING_V3' | 'VENDOR_PAYMENT_DOCUMENT_TRACKING_V2' | 'RECON_ULTIMATUM_DATA_VIEW' | 'RECON_ULTIMATUM_2A_2B' | 'ACTION_INGESTION' | 'ACTION_ERROR_REPORT_GENERATION' | 'RECON_ULTIMATUM_G1_VS_SR' | 'RECON_ULTIMATUM_PR_VS_2B' | 'RECON_ULTIMATUM_PR_VS_2A' | 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS' | 'RECON_ULTIMATUM_EWB' | 'VENDOR_RISK' | 'IMS_UNION_2B_VS_PR' | 'IND_IMS_OR_2B_VS_PR__IND_2B_IMS' | 'IND_IMS_OR_2B_VS_PR__IND_IMS' | 'PR_GROUP_TAGGING' | 'IND_IMS_ONLY_ACTION_ERROR_REPORT_GENERATION' | 'PR_RECON_CONFIGURABLE_RULES' | 'PR_VS_2B_RECON_ACTION_INGESTION' | 'GL_STREAM_LARGE_RECON' | 'DISABLE_OUT_OF_RANGE_DATA_FETCH' | 'ACTIONS_V2', options?: any) {
         return InternalFeatureInfoControllerApiFp(this.configuration).getFeatureInfoByType(orgId, featureType, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Get feature info for the organization
+     * @param {string} orgId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof InternalFeatureInfoControllerApi
+     */
+    public getFeatureInfoInternal(orgId: string, options?: any) {
+        return InternalFeatureInfoControllerApiFp(this.configuration).getFeatureInfoInternal(orgId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

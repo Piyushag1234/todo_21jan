@@ -102,6 +102,12 @@ export interface CurrentMatchingInfo {
      * @type {string}
      * @memberof CurrentMatchingInfo
      */
+    documentViewIdempotentKey?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CurrentMatchingInfo
+     */
     status?: CurrentMatchingInfoStatusEnum;
     /**
      * 
@@ -308,7 +314,8 @@ export enum CurrentMatchingInfoStatusEnum {
     */
 export enum CurrentMatchingInfoReconPurposeEnum {
     Compliance = 'COMPLIANCE',
-    PaymentBlocking = 'PAYMENT_BLOCKING'
+    PaymentBlocking = 'PAYMENT_BLOCKING',
+    Clause44 = 'CLAUSE_44'
 }
 
 

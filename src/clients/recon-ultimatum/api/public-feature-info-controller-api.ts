@@ -30,6 +30,7 @@ export const PublicFeatureInfoControllerApiAxiosParamCreator = function (configu
     return {
         /**
          * 
+         * @summary Get feature info
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
          * @param {string} [xCleartaxProduct] 
@@ -99,6 +100,7 @@ export const PublicFeatureInfoControllerApiFp = function(configuration?: Configu
     return {
         /**
          * 
+         * @summary Get feature info
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
          * @param {string} [xCleartaxProduct] 
@@ -124,6 +126,7 @@ export const PublicFeatureInfoControllerApiFactory = function (configuration?: C
     return {
         /**
          * 
+         * @summary Get feature info
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
          * @param {string} [xCleartaxProduct] 
@@ -147,6 +150,7 @@ export const PublicFeatureInfoControllerApiFactory = function (configuration?: C
 export interface PublicFeatureInfoControllerApiInterface {
     /**
      * 
+     * @summary Get feature info
      * @param {string} [xWorkspaceId] 
      * @param {string} [xOrganisationId] 
      * @param {string} [xCleartaxProduct] 
@@ -170,6 +174,7 @@ export interface PublicFeatureInfoControllerApiInterface {
 export class PublicFeatureInfoControllerApi extends BaseAPI implements PublicFeatureInfoControllerApiInterface {
     /**
      * 
+     * @summary Get feature info
      * @param {string} [xWorkspaceId] 
      * @param {string} [xOrganisationId] 
      * @param {string} [xCleartaxProduct] 

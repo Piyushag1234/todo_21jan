@@ -54,11 +54,11 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING'} [reconPurpose] 
+         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCurrent: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING', options: any = {}): Promise<RequestArgs> => {
+        getCurrent: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xWorkspaceId' is not null or undefined
             assertParamExists('getCurrent', 'xWorkspaceId', xWorkspaceId)
             // verify required parameter 'xOrganisationId' is not null or undefined
@@ -611,11 +611,11 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING'} [reconPurpose] 
+         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseCurrentMatchingInfo>> {
+        async getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseCurrentMatchingInfo>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getCurrent(xWorkspaceId, xOrganisationId, xCleartaxProduct, xCleartaxMatchingType, xReconMode, xClearNodeType, xClearNodeId, xCleartaxMatchingTaskStatus, reconPurpose, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -742,11 +742,11 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING'} [reconPurpose] 
+         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING', options?: any): AxiosPromise<ResponseCurrentMatchingInfo> {
+        getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any): AxiosPromise<ResponseCurrentMatchingInfo> {
             return localVarFp.getCurrent(xWorkspaceId, xOrganisationId, xCleartaxProduct, xCleartaxMatchingType, xReconMode, xClearNodeType, xClearNodeId, xCleartaxMatchingTaskStatus, reconPurpose, options).then((request) => request(axios, basePath));
         },
         /**
@@ -864,12 +864,12 @@ export interface PublicMatchingControllerApiInterface {
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
      * @param {string} [xClearNodeId] 
      * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING'} [reconPurpose] 
+     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApiInterface
      */
-    getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING', options?: any): AxiosPromise<ResponseCurrentMatchingInfo>;
+    getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any): AxiosPromise<ResponseCurrentMatchingInfo>;
 
     /**
      * 
@@ -986,12 +986,12 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
      * @param {string} [xClearNodeId] 
      * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING'} [reconPurpose] 
+     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApi
      */
-    public getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING', options?: any) {
+    public getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any) {
         return PublicMatchingControllerApiFp(this.configuration).getCurrent(xWorkspaceId, xOrganisationId, xCleartaxProduct, xCleartaxMatchingType, xReconMode, xClearNodeType, xClearNodeId, xCleartaxMatchingTaskStatus, reconPurpose, options).then((request) => request(this.axios, this.basePath));
     }
 

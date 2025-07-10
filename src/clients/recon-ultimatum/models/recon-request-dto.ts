@@ -297,7 +297,8 @@ export enum ReconRequestDtoLhsSourceEnum {
     */
 export enum ReconRequestDtoReconPurposeEnum {
     Compliance = 'COMPLIANCE',
-    PaymentBlocking = 'PAYMENT_BLOCKING'
+    PaymentBlocking = 'PAYMENT_BLOCKING',
+    Clause44 = 'CLAUSE_44'
 }
 /**
     * @export

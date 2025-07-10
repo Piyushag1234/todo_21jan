@@ -61,6 +61,7 @@ export enum ResponseFilterRangeResponseStatusEnum {
     _100Continue = '100 CONTINUE',
     _101SwitchingProtocols = '101 SWITCHING_PROTOCOLS',
     _102Processing = '102 PROCESSING',
+    _103EarlyHints = '103 EARLY_HINTS',
     _103Checkpoint = '103 CHECKPOINT',
     _200Ok = '200 OK',
     _201Created = '201 CREATED',

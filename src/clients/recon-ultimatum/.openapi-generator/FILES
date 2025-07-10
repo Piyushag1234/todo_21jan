@@ -1,6 +1,5 @@
 .gitignore
 .npmignore
-.openapi-generator-ignore
 api.ts
 api/action-document-controller-api.ts
 api/batch-management-controller-api.ts
@@ -100,7 +99,7 @@ models/delete-group-action-payload.ts
 models/delete-manual-group-action-request-dto.ts
 models/delete-sr-action-payload.ts
 models/document-detail-table.ts
-models/document-info-dto-object-object.ts
+models/document-info-dto.ts
 models/document-link-pair.ts
 models/document-source-count-request.ts
 models/document-source-count-response.ts
@@ -219,7 +218,7 @@ models/response-batch-request-meta-data.ts
 models/response-current-matching-info.ts
 models/response-custom-field-metadata.ts
 models/response-document-detail-table.ts
-models/response-document-info-dto-object-object.ts
+models/response-document-info-dto.ts
 models/response-document-source-count-response.ts
 models/response-filter-range-response.ts
 models/response-list-batch-child-meta-data.ts
@@ -247,6 +246,7 @@ models/restricted-data-pull-by-return-period-detail.ts
 models/row-data.ts
 models/sales-config.ts
 models/sharding-info.ts
+models/skip-prdoc-from-recon.ts
 models/sub-bucket-action-request.ts
 models/sub-bucket-group-data.ts
 models/sub-bucket-group-response.ts
