@@ -1,5 +1,9 @@
 import { Message, EventTypes, NotificationType } from './types';
 
+export const Tenant = {
+  RECONSETTINGS: 'RECONSETTINGS',
+};
+
 export const title: Message = {
   [EventTypes.PULL_DOWNLOAD]: {
     [NotificationType.SUCCESS]: 'Downloading data completed',
@@ -66,6 +70,19 @@ export const title: Message = {
     [NotificationType.FAILURE]: 'Bulk download report could not be downloaded',
   },
 };
+
+export const reconSettingsTitle: Message = {
+  [EventTypes.ACTIVITY_CREATED]: {
+    [NotificationType.SUCCESS]: 'Importing GL Recon Settings',
+    [NotificationType.IN_PROGRESS]: 'Importing GL Recon Settings',
+  },
+  [EventTypes.ACTIVITY_COMPLETED]: {
+    [NotificationType.SUCCESS]: 'GL Recon Settings imported',
+    [NotificationType.FAILURE]: 'GL Recon Settings import failed. Try again.',
+    [NotificationType.FAILED]: 'GL Recon Settings import failed. Try again.',
+  },
+};
+
 export const hasAction: Record<string, Record<string, boolean>> = {
   [EventTypes.PULL_DOWNLOAD]: {
     [NotificationType.SUCCESS]: true,

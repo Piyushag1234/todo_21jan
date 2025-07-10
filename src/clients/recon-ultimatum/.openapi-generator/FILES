@@ -1,5 +1,6 @@
 .gitignore
 .npmignore
+.openapi-generator-ignore
 api.ts
 api/action-document-controller-api.ts
 api/batch-management-controller-api.ts
