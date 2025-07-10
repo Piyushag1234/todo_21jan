@@ -1,19 +1,20 @@
-import { FullPageLoader } from '@cleartax/mint';
-import { UI, ENVS } from '@cleartax/ui-repo';
+import { FullPageLoader, If, Unless } from '@cleartax/mint';
+import { UI } from '@cleartax/ui-repo';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import DataBrowser from 'components/DataBrowser';
 import GLReconConfig from '@/components/GLReconConfig';
 import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar/constant';
 import ImportHistoryTable from 'components/ImportHistoryTable';
 import Launchpad from 'components/Launchpad';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Route, Switch } from 'react-router-dom';
 import { Actions as HeaderActions, useHeaderContext } from 'enterprise-shell-remote/HeaderContext';
 import Header from 'components/Header/Header';
 import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
-import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import { useFeatureFlags, useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
+import { isFeatureAllowed as isFeatureAllowedUtil } from 'enterprise-shell-remote/FeatureFlagUtil';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { ItcActionsProvider } from 'ct-recon-framework-remote/reconFrameworkServices';
 
@@ -23,10 +24,16 @@ import {
   GL_STREAM_CONFIG_SETTINGS_ENABLED,
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
+  ENABLE_NEW_GL_RECON_UI,
 } from '@/utils/featureFlags';
 import { useLocationQuery } from '@cleartax/ui-repo';
 import { useAuth } from 'enterprise-shell-remote/AuthService';
-import { businessHierarchyTransformer, getCustomUpdateFilterValue, getNodeFromFilterBasedOnReconType } from './utils';
+import {
+  businessHierarchyTransformer,
+  getCustomUpdateFilterValue,
+  getNodeFromFilterBasedOnReconType,
+  getUIEnv,
+} from './utils';
 
 import {
   CurrentMatchingInfoMatchTypeEnum,
@@ -35,13 +42,20 @@ import {
   ReconRequestDtoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core';
 
-// GL Recons
-import GLvsPR from '@/recons/NewRecons/GLVsPR';
-import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
+// New GL Recons
+import NewGLvsPR from '@/recons/NewRecons/GLVsPR';
 import ExpenseVsGLRecon from '@/recons/NewRecons/ExpenseVsGLRecon';
-import GLvsSR from '@/recons/NewRecons/GLvsSR';
-import GLvsTDP from '@/recons/NewRecons/GLvsTDP';
-import RevGLvsSR from '@/recons/NewRecons/RevGLVsSR';
+import NewGLvsSR from '@/recons/NewRecons/GLvsSR';
+import NewGLvsTDP from '@/recons/NewRecons/GLvsTDP';
+import NewRevGLvsSR from '@/recons/NewRecons/RevGLVsSR';
+
+// GL Recons
+import GLvsSR from '@/recons/GLvsSR';
+import ExpGLvsPR from '@/recons/ExpGLvsPR';
+import GLvsPR from '@/recons/GLvsPR';
+import GLvsTDP from '@/recons/GLvsTDP';
+import RevGLvsSR from '@/recons/RevGLvsSR';
+import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
 // lazy import components
 const ClearDataBrowserProviderWrapper = React.lazy(
   () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
@@ -53,23 +67,6 @@ import { beforeCapture, Fallback } from '@/shared/sentry';
 
 // hooks
 import useGLReconConfigData from '@/shared/hooks/useGLReconConfigData';
-
-export const getUIEnv = (): ENVS => {
-  switch (process.env.APP_ENV) {
-    case 'development':
-    case 'dev':
-    case 'local':
-      return ENVS.development;
-    case 'qa':
-      return ENVS.qa;
-    case 'sandbox':
-      return ENVS.sandbox;
-    case 'production':
-      return ENVS.production;
-    default:
-      return ENVS.development;
-  }
-};
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -94,28 +91,43 @@ const GLReconRoutes: React.FC = () => {
   } as ReconProps;
   switch (query.reconType) {
     case 'IND_GL_VS_PR':
-      return (
-        <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
-          <ItcActionsProvider>
-            <GLvsPR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />
-          </ItcActionsProvider>
-        </UI>
-      );
+      return <GLvsPR {...commonReconProps} />;
     case 'IND_GL_VS_SR':
-      return <GLvsSR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />;
+      return <GLvsSR {...commonReconProps} />;
     case 'IND_EXP_GL_VS_PR':
-      return (
-        <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
-          <ExpenseVsGLRecon reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />
-        </UI>
-      );
+      return <ExpGLvsPR {...commonReconProps} />;
     case 'IND_REV_GL_VS_SR':
-      return <RevGLvsSR reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />;
+      return <RevGLvsSR {...commonReconProps} />;
     case 'IND_GL_VS_TDP':
-      return <GLvsTDP reconType={query.reconType as ReconRequestDtoMatchTypeEnum} />;
+      return <GLvsTDP {...commonReconProps} />;
     default:
       return null;
   }
+};
+
+const NewReconRoutes: React.FC = () => {
+  const { query } = useLocationQuery();
+  const getReconRoute = (reconType: ReconRequestDtoMatchTypeEnum) => {
+    switch (reconType) {
+      case 'IND_EXP_GL_VS_PR':
+        return <ExpenseVsGLRecon reconType={reconType} />;
+      case 'IND_GL_VS_PR':
+        return <NewGLvsPR reconType={reconType} />;
+      case 'IND_GL_VS_SR':
+        return <NewGLvsSR reconType={reconType} />;
+      case 'IND_GL_VS_TDP':
+        return <NewGLvsTDP reconType={reconType} />;
+      case 'IND_REV_GL_VS_SR':
+        return <NewRevGLvsSR reconType={reconType} />;
+      default:
+        return null;
+    }
+  };
+  return (
+    <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
+      <ItcActionsProvider>{getReconRoute(query.reconType as ReconRequestDtoMatchTypeEnum)}</ItcActionsProvider>
+    </UI>
+  );
 };
 
 const GLReconLaunchpad: React.FC = () => {
@@ -133,6 +145,7 @@ const Shell: React.FC = () => {
       headerComponents: <Header />,
     });
   }, []);
+
   const {
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
@@ -143,8 +156,17 @@ const Shell: React.FC = () => {
       GL_SALES_TRINO_ENABLED,
       GL_PURCHASE_TRINO_ENABLED,
       GL_STREAM_CONFIG_SETTINGS_ENABLED,
+      ENABLE_NEW_GL_RECON_UI,
     ],
   });
+
+  const {
+    featureFlagsState: { featureFlags },
+  } = useFeatureFlagsState();
+
+  const isNewReconUIEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_GL_RECON_UI);
+  }, [featureFlags]);
 
   useEffect(() => {
     getFeatureFlagsResponse?.();
@@ -178,7 +200,14 @@ const Shell: React.FC = () => {
             </Route>
             <Route path='/gl-stream/reconciliation' exact={true}>
               <LicensedRoutes>
-                <GLReconRoutes />
+                <>
+                  <If condition={isNewReconUIEnabled}>
+                    <NewReconRoutes />
+                  </If>
+                  <Unless condition={isNewReconUIEnabled}>
+                    <GLReconRoutes />
+                  </Unless>
+                </>
               </LicensedRoutes>
             </Route>
           </ClearDataBrowserProviderWrapper>

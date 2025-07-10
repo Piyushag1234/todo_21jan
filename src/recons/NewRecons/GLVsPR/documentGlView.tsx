@@ -2,17 +2,9 @@ import React from 'react';
 import { get } from 'lodash';
 
 // types
-import { DocumentLevelKeys, SectionType } from '@/recons/config/types';
-import { ModalProps, ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
-import {
-  DATA_BROWSER_TENANT,
-  DATA_BROWSER_PRODUCT,
-  GL_RECON_DOWNLOAD_CONFIG,
-  DocumentLevelTabs,
-} from '@/recons/config/constants';
+import { DATA_BROWSER_TENANT, DATA_BROWSER_PRODUCT, GL_RECON_DOWNLOAD_CONFIG } from '@/recons/config/constants';
 import {
   generateDocumentFilters,
-  extractFiltersForSummaryView,
   generateGLVoucherFilters,
   extractFiltersForInput,
   extractGstinNodeIds,

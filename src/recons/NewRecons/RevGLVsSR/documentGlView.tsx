@@ -12,7 +12,6 @@ import {
 } from '@/recons/config/constants';
 import {
   generateDocumentFilters,
-  extractFiltersForSummaryView,
   generateGLVoucherFilters,
   extractFiltersForInput,
   extractGstinNodeIds,
