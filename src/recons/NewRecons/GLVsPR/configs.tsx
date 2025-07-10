@@ -295,7 +295,7 @@ export const resultViewConfigs = (
     },
     document_gl_view: {
       label: 'GL Document View',
-      key: 'document-gl-view',
+      key: 'document_gl_view',
       useDataBrowser: true,
       dataBrowserConfig: {
         downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
