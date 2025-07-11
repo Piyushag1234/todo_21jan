@@ -2,7 +2,7 @@ import React from 'react';
 
 // components
 import { Heading, Stack, StackDirection, Text } from '@cleartax/mint';
-import { ArrowLeftIcon, StarClearIntelligenceIcon } from '@cleartax/icons';
+import { ArrowLeftIcon } from '@cleartax/icons';
 
 // types
 import { GLReconConfigHeaderProps } from '@/components/GLReconConfig/types';
@@ -24,7 +24,7 @@ const GLReconConfigHeader: React.FC<GLReconConfigHeaderProps> = ({ onBack }) => 
     </Text>
     <Stack direction={StackDirection.LeftToRight} className={Styles['status']}>
       <div className={Styles['status-indicator']}>
-        <StarClearIntelligenceIcon width={20} height={20} />
+        {/* <StarClearIntelligenceIcon width={20} height={20} /> */}
         <Text bold='semibold' colorClass='text-gray-800' size='small'>
           This configuration is auto-generated using Clear Intelligence AI. To update it, download, edit, and re-upload
           using Import Configuration.
