@@ -2,7 +2,7 @@ import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 import ExpGLvsPRRecon from './ExpenseVsGLRecon';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { ItcActionsProvider } from 'ct-recon-framework-remote/reconFrameworkServices';
-import { getUIEnv } from 'ct-recon-framework-remote/utils/env';
+import { getUIEnv } from '@/components/Shell/utils';
 import { UI } from '@cleartax/ui-repo';
 
 const NewRecons: React.FC = () => {
