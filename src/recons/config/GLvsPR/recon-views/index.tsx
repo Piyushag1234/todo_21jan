@@ -63,7 +63,7 @@ export const GlVsPrReconStatusList: ReconStatus[] = [
   },
   {
     status: 'Missing in PR',
-    variant: 'critical',
+    variant: 'destructive',
     description: 'Transactions that are present in the General Ledger (GL) but not in Purchase Register (PR)',
     subStatus: [
       {

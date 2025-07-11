@@ -95,6 +95,7 @@ module.exports = merge(
           './one-integration': './src/one-integration/Shell',
           './OneIntegrationSideBar': './src/one-integration/components/OneIntegrationSidebar',
           './ConnectionSettings': './src/one-integration/ui-components/ConnectionSettings',
+          './NewRecons': './src/recons/NewRecons',
         },
         remotes: {
           ...remotes,
