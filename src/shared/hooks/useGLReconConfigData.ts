@@ -67,7 +67,7 @@ const useGLReconConfigData = () => {
       return ClearDataBrowserUtils?.getSelectQueryStatement({
         tableId: reconSettingsConfigData?.data?.id,
         templateType: reconSettingsConfigData?.data?.templateType,
-        fields: getQueryFieldsFromTableConfig(reconSettingsConfigData?.data?.columnConfigs),
+        fields: getQueryFieldsFromTableConfig(reconSettingsConfigData?.data?.columnConfigs ?? []),
         sorting: [],
         filterState: null,
         baseFilters: [],
