@@ -9,7 +9,7 @@ import {
 } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { ExpGLvsPRReconViewCustomRenderers } from './customRenderer';
-import { ExpGLvsPRReconViewColumnsMap } from './constans';
+import { ExpGLvsPRReconViewColumnsMap } from './constants';
 
 export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
   onStart: {
@@ -212,6 +212,11 @@ export const resultViewConfigs = (
         downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
+          customRenderers: getCustomColumnOrchestrator(
+            ExpGLvsPRReconViewCustomRenderers.summary,
+            ExpGLvsPRReconViewColumnsMap.summary,
+            handleRowLevelActions,
+          ),
           showNativeFilters: false,
           showFilters: false,
           actionConfig: {
@@ -224,11 +229,7 @@ export const resultViewConfigs = (
             },
           },
         },
-        customRenderers: getCustomColumnOrchestrator(
-          ExpGLvsPRReconViewCustomRenderers.summary,
-          ExpGLvsPRReconViewColumnsMap.summary,
-          handleRowLevelActions,
-        ),
+
         idempotentKey: 'SUMMARY',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
@@ -251,6 +252,11 @@ export const resultViewConfigs = (
         downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
+          customRenderers: getCustomColumnOrchestrator(
+            ExpGLvsPRReconViewCustomRenderers.document,
+            ExpGLvsPRReconViewColumnsMap.document,
+            handleRowLevelActions,
+          ),
           showNativeFilters: true,
           showFilters: true,
           showActionDropdown: true,
@@ -270,11 +276,6 @@ export const resultViewConfigs = (
             downloadActionHeading: 'Table Actions',
             showTableActions: true,
           },
-          customRenderers: getCustomColumnOrchestrator(
-            ExpGLvsPRReconViewCustomRenderers.document,
-            ExpGLvsPRReconViewColumnsMap.document,
-            handleRowLevelActions,
-          ),
         },
         idempotentKey: 'DOCUMENT',
         product: 'GL_STREAM',

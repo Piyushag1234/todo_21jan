@@ -60,9 +60,11 @@ export const ExpGLvsPRReconViewCustomRenderers: {
       [DocumentStyles['underline']]: ['document_number_GL', 'document_number_PR'].includes(columnId) && !!cellValue,
       [SummaryStyles['numeric']]: isValueNumeric,
     });
+
     const handleCellClick = () => {
       cb && cb(info, '');
     };
+
     return (
       <div onClick={handleCellClick} className={CELL_CLASSES}>
         {displayValue || '-'}
@@ -81,7 +83,7 @@ export const ExpGLvsPRReconViewCustomRenderers: {
     const isMismatched = matchingStatusCellValue === 'Mismatch';
     const isMissing = `${matchingStatusCellValue}`?.includes('Missing in');
     const isTotal = matchingStatusCellValue === 'Total';
-
+    console.log('came here');
     const totalCellPRorGL = columnId === 'no_of_docs_gl' || columnId === 'no_of_docs_pr';
 
     const glDocs = get(info, 'row.original.no_of_docs_gl') || 0;
@@ -104,9 +106,11 @@ export const ExpGLvsPRReconViewCustomRenderers: {
       [SummaryStyles['action-cell']]: isActionColumn,
     });
 
-    const handleActionClick = () => {
+    const handleActionClick = (actionType: string) => {
       if (noDocsPresent) return;
-      cb && cb(info, '', true, false);
+      return () => {
+        cb && cb(info, actionType, false, true);
+      };
     };
 
     const handleCellClick = () => {
@@ -123,7 +127,7 @@ export const ExpGLvsPRReconViewCustomRenderers: {
               disabled={noDocsPresent}
               hierarchy='text-primary'
               className={SummaryStyles['view-button']}
-              onClick={handleActionClick}
+              onClick={handleActionClick('ROUTE_TO_DOCUMENT_VIEW')}
             >
               View
             </Button>

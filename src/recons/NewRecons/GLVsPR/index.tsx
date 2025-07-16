@@ -32,10 +32,12 @@ import { getViewDetailsNativeFiltes } from '../constants';
 
 interface GLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
+  hideTriggerReconDrawer?: boolean;
+  hideBreadCrumb?: boolean;
 }
 
 const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
-  const { reconType } = props;
+  const { reconType, hideBreadCrumb = false } = props;
   const [openTotalDoc, setOpenTotalDoc] = useState<unknown>();
   const [documentData, setDocumentData] = useState<unknown>();
   const [tabIndex, setTabIndex] = useState<number>(0);
@@ -161,6 +163,7 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
           businessHierarchy={['PAN', 'GSTIN']}
           businessFilterKey='rhsDocumentFilter-gstinNodeId'
           showAppHeaderOptions={false}
+          showBreadCrumb={!hideBreadCrumb}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}

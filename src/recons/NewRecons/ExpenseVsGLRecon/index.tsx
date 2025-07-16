@@ -25,13 +25,17 @@ import {
 import { FEATURE_FLAGS } from '@/shared/constants/featureFlags';
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
+import { CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS } from '../types';
+import { getViewDetailsNativeFiltes } from '../constants';
 
 interface ExpGLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
+  hideTriggerReconDrawer?: boolean;
+  hideBreadCrumb?: boolean;
 }
 
 const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
-  const { reconType } = props;
+  const { reconType, hideBreadCrumb = false } = props;
 
   // Store
   const { showExpenseGLVsPRTriggerReconDrawer, setShowExpenseGLVsPRTriggerReconDrawer } = useExpenseGLVsPRReconStore();
@@ -46,13 +50,22 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { currentMatchingData } = useCurrentMatchingStore();
 
   const handleRowLevelActions = (
-    info: unknown,
+    info: any,
     actionType: ActionProcessPayloadActionTypeEnum | string,
     isAction?: boolean,
     isCell?: boolean,
   ) => {
-    if (Object.values(ActionProcessPayloadActionTypeEnum).includes(actionType as ActionProcessPayloadActionTypeEnum)) {
-      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, isAction, isCell);
+    const matchType = info?.row?.original?.matching_status;
+    const isCustomAction = Object.values(CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS).includes(
+      actionType as CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS,
+    );
+    const isDefaultLevelActions = Object.values(ActionProcessPayloadActionTypeEnum).includes(
+      actionType as ActionProcessPayloadActionTypeEnum,
+    );
+    if (isCustomAction || isDefaultLevelActions) {
+      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
+        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, ''),
+      });
     } else {
       handleDocCellClick(info);
     }
@@ -66,11 +79,11 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const handleDocCellClick = useCallback((info: any) => {
     if (get(info, 'getValue')() === null) return;
     const columnId = get(info, 'column.id');
-    if (columnId === 'document_number_GL' || columnId === 'document_number_SR') {
+    if (columnId === 'document_number_GL' || columnId === 'document_number_PR') {
       setDocumentData(get(info, 'row.original'));
     }
     if (columnId === 'document_number_GL') setTabIndex(1);
-    if (columnId === 'document_number_SR') setTabIndex(0);
+    if (columnId === 'document_number_PR') setTabIndex(0);
   }, []);
 
   const handleCloseTotalDoc = useCallback(() => {
@@ -148,9 +161,8 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showExpenseGLVsPRTriggerReconDrawer}
           businessHierarchy={['PAN', 'GSTIN']}
           businessFilterKey='rhsDocumentFilter-gstinNodeId'
-          // uamConfig={{
-          //   nodeIdsAcessLicenseResource: [],
-          // }}
+          showBreadCrumb={!hideBreadCrumb}
+          showAppHeaderOptions={false}
         />
       </Suspense>
       <DocumentViewModal

@@ -9,7 +9,7 @@ export enum MatchStatusEnum {
 }
 
 export const getViewDetailsNativeFiltes = (matchKey: string, parentKey: string) => {
-  if (parentKey?.length) {
+  if (parentKey?.length && matchKey?.length) {
     return {
       matching_status: {
         values: [parentKey],
