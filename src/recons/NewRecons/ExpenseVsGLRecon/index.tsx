@@ -31,11 +31,11 @@ import { getViewDetailsNativeFiltes } from '../constants';
 interface ExpGLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
   hideTriggerReconDrawer?: boolean;
-  hideBreadCrumb?: boolean;
+  showBreadCrumb?: boolean;
 }
 
 const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
-  const { reconType, hideBreadCrumb = false } = props;
+  const { reconType, showBreadCrumb = true } = props;
 
   // Store
   const { showExpenseGLVsPRTriggerReconDrawer, setShowExpenseGLVsPRTriggerReconDrawer } = useExpenseGLVsPRReconStore();
@@ -161,7 +161,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showExpenseGLVsPRTriggerReconDrawer}
           businessHierarchy={['PAN', 'GSTIN']}
           businessFilterKey='rhsDocumentFilter-gstinNodeId'
-          showBreadCrumb={!hideBreadCrumb}
+          showBreadCrumb={showBreadCrumb}
           showAppHeaderOptions={false}
         />
       </Suspense>

@@ -9,11 +9,7 @@ const NewRecons: React.FC = () => {
   return (
     <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
       <ItcActionsProvider>
-        <ExpGLvsPRRecon
-          reconType={'IND_EXP_GL_VS_PR' as ReconRequestDtoMatchTypeEnum}
-          hideBreadCrumb
-          hideTriggerReconDrawer
-        />
+        <ExpGLvsPRRecon reconType={'IND_EXP_GL_VS_PR' as ReconRequestDtoMatchTypeEnum} showBreadCrumb={false} />
       </ItcActionsProvider>
     </UI>
   );
