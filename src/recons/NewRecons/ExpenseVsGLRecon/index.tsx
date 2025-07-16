@@ -161,7 +161,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showExpenseGLVsPRTriggerReconDrawer}
           businessHierarchy={['PAN', 'GSTIN']}
           businessFilterKey='rhsDocumentFilter-gstinNodeId'
-          showBreadCrumb={showBreadCrumb}
+          showBreadcrumb={showBreadCrumb}
           showAppHeaderOptions={false}
         />
       </Suspense>
