@@ -26,6 +26,10 @@ export const GL_DATA_BROWSER_TRINO_DATATYPE = {
   [DataViewerViews.SALES_REGISTER]: 'SALES_LINE_TRINO',
 };
 
+export const GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE = {
+  [DataViewerViews.SALES_REGISTER]: 'SALES_LINE_TRINO_ICEBERG',
+};
+
 // Original static config
 export const GL_STREAM_DOWNLOAD_CONFIG = {
   onStart: {

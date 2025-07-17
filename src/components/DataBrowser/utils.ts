@@ -6,6 +6,7 @@ const BaseFilterIds = {
   gstinNodeId: 'gstin_node_id',
   returnPeriod: 'returnPeriod',
   returnFilingMonth: 'returnFilingMonth',
+  invoicemetadata__returnperiod: 'invoicemetadata__returnperiod',
 };
 export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | undefined => {
   if (pullStatusData?.pullRequestInfo) {
@@ -30,12 +31,16 @@ export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | u
   return;
 };
 
-export const getBaseFilter = (returnPeriods: [string, string], viewName: DataViewerViews): any[] | undefined => {
+export const getBaseFilter = (
+  returnPeriods: [string, string],
+  viewName: DataViewerViews,
+  isGlSalesTrinoIcebergViewEnabled?: boolean,
+): any[] | undefined => {
   if (!isValidReturnPeriods(returnPeriods)) {
     return undefined;
   }
 
-  const baseFilterId = getBaseFilterId(viewName);
+  const baseFilterId = getBaseFilterId(viewName, isGlSalesTrinoIcebergViewEnabled);
 
   if (!baseFilterId) {
     return undefined;
@@ -57,9 +62,12 @@ const isValidReturnPeriods = (returnPeriods: [string, string] | undefined): bool
   return Array.isArray(returnPeriods) && returnPeriods.length === 2;
 };
 
-const getBaseFilterId = (viewName: DataViewerViews): string | undefined => {
+const getBaseFilterId = (viewName: DataViewerViews, isGlSalesTrinoIcebergViewEnabled?: boolean): string | undefined => {
   switch (viewName) {
     case DataViewerViews.SALES_REGISTER:
+      if (isGlSalesTrinoIcebergViewEnabled) {
+        return BaseFilterIds.invoicemetadata__returnperiod;
+      }
       return BaseFilterIds.returnPeriod;
 
     case DataViewerViews.PURCHASE_REGISTER:

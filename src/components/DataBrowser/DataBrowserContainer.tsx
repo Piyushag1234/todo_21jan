@@ -4,7 +4,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import * as Sentry from '@sentry/react';
 
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
-import { ClearDataBrowserConfig, GL_DATA_BROWSER_TRINO_DATATYPE } from './constant';
+import {
+  ClearDataBrowserConfig,
+  GL_DATA_BROWSER_TRINO_DATATYPE,
+  GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
+} from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
@@ -16,6 +20,7 @@ import {
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
+  GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 
@@ -43,6 +48,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   } = useFeatureFlags({
     featureIds: [
       GL_SALES_TRINO_ENABLED,
+      GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
       GL_PURCHASE_TRINO_ENABLED,
       HIDE_ONBOARDING_MODAL,
       GL_STREAM_INGESTION_LICENSE_ENABLED,
@@ -55,6 +61,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
 
   const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
   const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
+  const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
 
   useEffect(() => {
     if (refreshData) {
@@ -66,11 +73,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     // different feature flags for different tables as Both tables are not migrated currently but will be
     if (isGlPurchaseTrinoEnabled && viewName === DataViewerViews.PURCHASE_REGISTER) {
       config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
-    } else if (isGlSalesTrinoEnabled && viewName === DataViewerViews.SALES_REGISTER) {
-      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
+    } else if (viewName === DataViewerViews.SALES_REGISTER) {
+      if (isGlSalesTrinoEnabled) {
+        config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
+      } else if (isGlSalesTrinoIcebergViewEnabled) {
+        config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
+      }
     }
     return config;
-  }, [isGlPurchaseTrinoEnabled, isGlSalesTrinoEnabled, viewName]);
+  }, [isGlPurchaseTrinoEnabled, isGlSalesTrinoEnabled, isGlSalesTrinoIcebergViewEnabled, viewName]);
 
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),

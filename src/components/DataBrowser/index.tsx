@@ -10,15 +10,28 @@ import { getDataPullTenantForDataBrowserView } from 'components/BusinessSelectio
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import { useGetPullStatus } from 'queries/dataPullController';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
-import { GL_STREAM_BUSINESS_SELECTION, useIsFeatureFlagEnabled } from 'utils/featureFlags';
+import {
+  GL_STREAM_BUSINESS_SELECTION,
+  GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
+  useIsFeatureFlagEnabled,
+} from 'utils/featureFlags';
 import { ClearDataBrowserConfig } from './constant';
 import DataBrowserContainer from './DataBrowserContainer';
 import { DataViewerViews } from './types';
 import { getDataFromLocalStorage } from 'utils/localStorageUtil';
 import { getBaseFilter } from './utils';
+
+// feature flags
+import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+
 const DataBrowser = () => {
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
+  const {
+    actions: { getFeatureFlagsResponse },
+  } = useFeatureFlags({
+    featureIds: [GL_SALES_TRINO_ICEBERG_VIEW_ENABLED],
+  });
 
   // Get business data from localStorage using the key only
   const businessData = useMemo(() => {
@@ -50,11 +63,17 @@ const DataBrowser = () => {
   const { gstinNodeIds, panNodeIds, returnPeriod } = businessData ?? {};
 
   const [refreshData, setRefreshData] = useState(false);
+  const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
+
   useEffect(() => {
     if (refreshData) {
       setRefreshData(false);
     }
   }, [refreshData]);
+
+  useEffect(() => {
+    getFeatureFlagsResponse?.();
+  }, []);
 
   const dataBrowserConfig = useMemo(() => {
     return ClearDataBrowserConfig[viewName];
@@ -85,7 +104,7 @@ const DataBrowser = () => {
           gstinNodeIds={gstinNodeIds}
           panNodeIds={panNodeIds}
           returnPeriod={returnPeriod}
-          baseFilter={getBaseFilter(returnPeriod, viewName)}
+          baseFilter={getBaseFilter(returnPeriod, viewName, isGlSalesTrinoIcebergViewEnabled)}
         />
       </div>
     </div>
