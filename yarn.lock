@@ -1154,10 +1154,10 @@
     "@babel/preset-typescript" "^7.26.0"
     tslib "^2.4.0"
 
-"@cleartax/icons@^2.5.0":
-  version "2.5.0"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/icons/2.5.0/a9c2516d5f33d644c5b0c8a400329fca6d615d99#a9c2516d5f33d644c5b0c8a400329fca6d615d99"
-  integrity sha512-dHg4+zISJJcFCIxXPIVvOqO1mnsN8gq3vdGptiDej3PRPgA0X/g3QGK2/YVkHuULZ3rBQcolnTYMZKt2NwVC7w==
+"@cleartax/icons@^2.5.1":
+  version "2.5.1"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/icons/2.5.1/f6034aeb2976edffae70fa771fdfc7bf80619f2d#f6034aeb2976edffae70fa771fdfc7bf80619f2d"
+  integrity sha512-kaXBhxR3g3YVP8xq0CfjLj/ygFUC9EbfRqT8i4NjWSO1q7WjeLgruyVbSjvKRinj83Jouo4syncGvgAjZVZGpQ==
   dependencies:
     "@babel/preset-typescript" "^7.26.0"
     tslib "^2.4.0"

@@ -43,7 +43,7 @@
     "@cleartax/clear-recon-ui-core": "^1.2.3",
     "@cleartax/ct-icons": "^1.5.7",
     "@cleartax/enterprise-shell-configs": "^3.4.2",
-    "@cleartax/icons": "^2.5.0",
+    "@cleartax/icons": "^2.5.1",
     "@cleartax/mint": "^3.0.3",
     "@cleartax/mtsg-ui": "^2.0.4",
     "@cleartax/ui-repo": "^3.6.1",
