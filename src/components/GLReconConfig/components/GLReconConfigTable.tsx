@@ -86,6 +86,7 @@ const GLReconConfigTable: React.FC = (): React.ReactElement => {
         },
       },
       customRenderers: getCustomRenderer(glReconConfigCustomRenderer.document, GL_RECON_CONFIG_COLUMNS),
+      columnResizeMode: 'onChange',
       rowSelectionConfig: {
         showRowSelection: true,
         showSelectAll: true,
