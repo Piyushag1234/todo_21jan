@@ -13,10 +13,7 @@ import Header from 'components/Header/Header';
 import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
-import { useFeatureFlags, useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
-import { isFeatureAllowed as isFeatureAllowedUtil } from 'enterprise-shell-remote/FeatureFlagUtil';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { ItcActionsProvider } from 'ct-recon-framework-remote/reconFrameworkServices';
 
 import {
   GL_PURCHASE_TRINO_ENABLED,
@@ -26,15 +23,6 @@ import {
   HIDE_ONBOARDING_MODAL,
   ENABLE_NEW_GL_RECON_UI,
 } from '@/utils/featureFlags';
-import { useLocationQuery } from '@cleartax/ui-repo';
-import { useAuth } from 'enterprise-shell-remote/AuthService';
-import {
-  businessHierarchyTransformer,
-  getCustomUpdateFilterValue,
-  getNodeFromFilterBasedOnReconType,
-  getUIEnv,
-} from './utils';
-
 import {
   CurrentMatchingInfoMatchTypeEnum,
   ReconModeEnum,
@@ -44,7 +32,7 @@ import {
 
 // New GL Recons
 import NewGLvsPR from '@/recons/NewRecons/GLVsPR';
-import ExpenseVsGLRecon from '@/recons/NewRecons/ExpenseVsGLRecon';
+import NewExpenseVsGLRecon from '@/recons/NewRecons/ExpenseVsGLRecon';
 import NewGLvsSR from '@/recons/NewRecons/GLvsSR';
 import NewGLvsTDP from '@/recons/NewRecons/GLvsTDP';
 import NewRevGLvsSR from '@/recons/NewRecons/RevGLVsSR';
@@ -56,10 +44,14 @@ import GLvsPR from '@/recons/GLvsPR';
 import GLvsTDP from '@/recons/GLvsTDP';
 import RevGLvsSR from '@/recons/RevGLvsSR';
 import { useTriggerMatchingFailure } from '@/recons/notification/matchingFailureNotification';
+
 // lazy import components
 const ClearDataBrowserProviderWrapper = React.lazy(
   () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
 );
+
+// styles
+import * as Styles from 'components/Launchpad/styles.module.scss';
 
 // sentry
 import * as Sentry from '@sentry/react';
@@ -67,6 +59,19 @@ import { beforeCapture, Fallback } from '@/shared/sentry';
 
 // hooks
 import useGLReconConfigData from '@/shared/hooks/useGLReconConfigData';
+import { useFeatureFlags, useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
+import { ItcActionsProvider as ReconActionProvider } from 'ct-recon-framework-remote/reconFrameworkServices';
+import { useLocationQuery } from '@cleartax/ui-repo';
+import { useAuth } from 'enterprise-shell-remote/AuthService';
+
+// utils
+import { isFeatureAllowed as isFeatureAllowedUtil } from 'enterprise-shell-remote/FeatureFlagUtil';
+import {
+  businessHierarchyTransformer,
+  getCustomUpdateFilterValue,
+  getNodeFromFilterBasedOnReconType,
+  getUIEnv,
+} from './utils';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -110,7 +115,7 @@ const NewReconRoutes: React.FC = () => {
   const getReconRoute = (reconType: ReconRequestDtoMatchTypeEnum) => {
     switch (reconType) {
       case 'IND_EXP_GL_VS_PR':
-        return <ExpenseVsGLRecon reconType={reconType} />;
+        return <NewExpenseVsGLRecon reconType={reconType} />;
       case 'IND_GL_VS_PR':
         return <NewGLvsPR reconType={reconType} />;
       case 'IND_GL_VS_SR':
@@ -125,7 +130,7 @@ const NewReconRoutes: React.FC = () => {
   };
   return (
     <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
-      <ItcActionsProvider>{getReconRoute(query.reconType as ReconRequestDtoMatchTypeEnum)}</ItcActionsProvider>
+      <ReconActionProvider>{getReconRoute(query.reconType as ReconRequestDtoMatchTypeEnum)}</ReconActionProvider>
     </UI>
   );
 };
@@ -201,11 +206,18 @@ const Shell: React.FC = () => {
             <Route path='/gl-stream/reconciliation' exact={true}>
               <LicensedRoutes>
                 <>
-                  <If condition={isNewReconUIEnabled}>
-                    <NewReconRoutes />
+                  <If condition={isGetFeatureFlagsLoading}>
+                    <div className={Styles['loading-container']}>
+                      <FullPageLoader />
+                    </div>
                   </If>
-                  <Unless condition={isNewReconUIEnabled}>
-                    <GLReconRoutes />
+                  <Unless condition={isGetFeatureFlagsLoading}>
+                    <If condition={isNewReconUIEnabled}>
+                      <NewReconRoutes />
+                    </If>
+                    <Unless condition={isNewReconUIEnabled}>
+                      <GLReconRoutes />
+                    </Unless>{' '}
                   </Unless>
                 </>
               </LicensedRoutes>

@@ -4,6 +4,7 @@ import React, { useCallback, useMemo, useState, useEffect, lazy, Suspense } from
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 import GLReconConfigMissing from '@/recons/components/GLReconConfigMissing';
+import Loader from '@/shared/components/Loader';
 
 // styles
 import * as Styles from '../../GlStreamStyles/Recon.module.scss';
@@ -26,12 +27,12 @@ import {
   PreSelectedFilter,
   ReconLoader,
   ReconProps,
+  ReconStatusDefinition,
   useQueryManager,
   useReconViewsProps,
   ReconRequestDtoMatchTypeEnum,
   useGenerateRlsTokenWrapper,
 } from '@cleartax/clear-recon-ui-core';
-const ReconStatusDefinition = lazy(() => import('ct-recon-framework-remote/ReconStatusDefinition'));
 
 import {
   getDocumentViewModalProps,
@@ -417,9 +418,7 @@ export const Views: React.FC<ReconProps & { reconViewsConfigs: useReconViewsProp
                           filterText={GLvsPRFilterText}
                           renderValue={renderFilters}
                         />
-                        <Suspense fallback={<div>Loading...</div>}>
-                          <ReconStatusDefinition reconStatusList={GlVsPrReconStatusList} />
-                        </Suspense>
+                        <ReconStatusDefinition reconStatusList={GlVsPrReconStatusList} />
                       </If>
                       <DataViewer {...dataViewerProps} rls={rlsData?.data?.data} />
                     </If>

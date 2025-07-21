@@ -22,6 +22,8 @@ import { getDocumentViewModalProps } from './documentGlView';
 import { useQuery } from 'one-integration/hooks/useQuery';
 import { get } from 'lodash';
 import { ActionProcessPayloadActionTypeEnum } from '@/clients/recon-ultimatum';
+import { Tenant } from '@/queries/types';
+import { NodeType, rhsBusinessFilterKey } from '../constants';
 
 interface ExpGLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
@@ -102,15 +104,15 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
             isOpen={showRevGlVsSrTriggerReconDrawer}
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
-            product={'GL_STREAM'}
+            product={Tenant.GL_STREAM}
             header={`Run Expense GL vs PR Recon`}
             closeDrawer={() => setShowRevGlVsSrTriggerReconDrawer(false)}
-            reconMode={'GL_STREAM'}
+            reconMode={Tenant.GL_STREAM}
             selectedBusiness={selectedBusiness}
             selectedMonthRange={selectedMonthRange}
             showTriggerReconChecklist={false}
-            businessHierarchy={['PAN', 'GSTIN']}
-            businessFilterKey='rhsDocumentFilter-gstinNodeId'
+            businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
+            businessFilterKey={rhsBusinessFilterKey}
           />
         </Suspense>
       </If>
@@ -131,13 +133,13 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           )}
           defaultView={'summary'}
           reconType={reconType as unknown as any}
-          reconMode={'GL_STREAM'}
-          product={'GL_STREAM'}
+          reconMode={Tenant.GL_STREAM}
+          product={Tenant.GL_STREAM}
           pageId={''}
           toggleRunReconDrawer={(val: boolean) => setShowRevGlVsSrTriggerReconDrawer(val)}
           isRunReconDrawerOpen={showRevGlVsSrTriggerReconDrawer}
-          businessHierarchy={['PAN', 'GSTIN']}
-          businessFilterKey='rhsDocumentFilter-gstinNodeId'
+          businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
+          businessFilterKey={rhsBusinessFilterKey}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}

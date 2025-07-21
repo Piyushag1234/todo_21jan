@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { FullPageLoader } from '@cleartax/mint';
 import { If } from '@cleartax/mtsg-ui';
+import { get } from 'lodash';
+import { useQuery } from 'one-integration/hooks/useQuery';
 
 // Constants, configs, & types
 import { basicStepsConfig, resultViewConfigs } from './configs';
@@ -15,8 +17,7 @@ const ReconResultsView = lazy(() => import('ct-recon-framework-remote/ReconResul
 import { CurrentMatchingInfoMatchTypeEnum, DocumentViewModal } from '@cleartax/clear-recon-ui-core';
 import { ActionProcessPayloadActionTypeEnum, ReconRequestDtoMatchTypeEnum } from '@/clients/recon-ultimatum';
 import { getDocumentViewModalProps } from './documentGLview';
-import { get } from 'lodash';
-import { useQuery } from 'one-integration/hooks/useQuery';
+
 import {
   useItcActionsWithProvider,
   useReconResultViewStore,
@@ -26,7 +27,8 @@ import { FEATURE_FLAGS } from '@/shared/constants/featureFlags';
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';
 import { CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS } from '../types';
-import { getViewDetailsNativeFiltes } from '../constants';
+import { getViewDetailsNativeFiltes, NodeType, rhsBusinessFilterKey } from '../constants';
+import { Tenant } from '@/queries/types';
 
 interface ExpGLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
@@ -125,15 +127,15 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
             isOpen={showExpenseGLVsPRTriggerReconDrawer}
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
-            product={'GL_STREAM'}
+            product={Tenant.GL_STREAM}
             header={`Run Expense GL vs PR Recon`}
             closeDrawer={() => setShowExpenseGLVsPRTriggerReconDrawer(false)}
-            reconMode={'GL_STREAM'}
+            reconMode={Tenant.GL_STREAM}
             selectedBusiness={selectedBusiness}
             selectedMonthRange={selectedMonthRange}
             showTriggerReconChecklist={false}
-            businessHierarchy={['PAN', 'GSTIN']}
-            businessFilterKey='rhsDocumentFilter-gstinNodeId'
+            businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
+            businessFilterKey={rhsBusinessFilterKey}
           />
         </Suspense>
       </If>
@@ -154,13 +156,13 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           )}
           defaultView={'summary'}
           reconType={reconType as unknown as any}
-          reconMode={'GL_STREAM'}
-          product={'GL_STREAM'}
+          reconMode={Tenant.GL_STREAM}
+          product={Tenant.GL_STREAM}
           pageId={''}
           toggleRunReconDrawer={(val: boolean) => setShowExpenseGLVsPRTriggerReconDrawer(val)}
           isRunReconDrawerOpen={showExpenseGLVsPRTriggerReconDrawer}
-          businessHierarchy={['PAN', 'GSTIN']}
-          businessFilterKey='rhsDocumentFilter-gstinNodeId'
+          businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
+          businessFilterKey={rhsBusinessFilterKey}
           showBreadcrumb={showBreadCrumb}
           showAppHeaderOptions={false}
         />

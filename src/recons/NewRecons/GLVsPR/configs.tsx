@@ -10,6 +10,7 @@ import {
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { GLvsPRCustomRenderer } from './customRenderer';
 import { GLvsPRReconViewsColumns } from './constanst';
+import { Tenant } from '@/queries/types';
 
 export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
   onStart: {
@@ -232,15 +233,15 @@ export const resultViewConfigs = (
         },
 
         idempotentKey: 'SUMMARY',
-        product: 'GL_STREAM',
-        tenant: 'GL_STREAM',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
         dataType: 'GL_VS_PR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'GL_VS_PR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'SUMMARY',
-          product: 'GL_STREAM',
+          product: Tenant.GL_STREAM,
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,
@@ -280,15 +281,15 @@ export const resultViewConfigs = (
         },
 
         idempotentKey: 'DOCUMENT',
-        product: 'GL_STREAM',
-        tenant: 'GL_STREAM',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
         dataType: 'GL_VS_PR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'GL_VS_PR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'DOCUMENT',
-          product: 'GL_STREAM',
+          product: Tenant.GL_STREAM,
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,
@@ -327,15 +328,15 @@ export const resultViewConfigs = (
           ),
         },
         idempotentKey: 'DOCUMENT_GLC',
-        product: 'GL_STREAM',
-        tenant: 'GL_STREAM',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
         dataType: 'GL_VS_PR_MATCHING_GLC',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'GL_VS_PR_MATCHING_GLC',
-          dataBrowserTenant: 'GL_STREAM',
+          dataBrowserTenant: Tenant.GL_STREAM,
           dataBrowserIdempotentKey: 'DOCUMENT_GLC',
-          product: 'GL_STREAM',
+          product: Tenant.GL_STREAM,
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,

@@ -29,3 +29,10 @@ export const getViewDetailsNativeFiltes = (matchKey: string, parentKey: string) 
     };
   }
 };
+
+export enum NodeType {
+  PAN = 'PAN',
+  GSTIN = 'GSTIN',
+}
+
+export const rhsBusinessFilterKey = 'rhsDocumentFilter-gstinNodeId';
