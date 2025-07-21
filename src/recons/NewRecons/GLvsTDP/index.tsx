@@ -26,12 +26,14 @@ import { get } from 'lodash';
 import { useQuery } from 'one-integration/hooks/useQuery';
 import { ActionProcessPayloadActionTypeEnum } from '@/clients/recon-ultimatum';
 import { Tenant } from '@/queries/types';
-import { NodeType, rhsBusinessFilterKey } from '../constants';
-interface ExpGLvsPRReconProps {
+import { getViewDetailsNativeFiltes, NodeType, rhsBusinessFilterKey } from '../constants';
+import { CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS } from '../types';
+
+interface GLVsTDPReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
 }
 
-const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
+const GlVsTDPRecon: React.FC<GLVsTDPReconProps> = (props) => {
   const { reconType } = props;
   const [documentData, setDocumentData] = useState<any>(null);
   const [openTotalDoc, setOpenTotalDoc] = useState<any>(null);
@@ -44,6 +46,29 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { selectedBusiness, selectedMonthRange } = useReconResultViewStore();
 
   const { handleRowLevelActionClick } = useItcActionsWithProvider();
+
+  const handleRowLevelActions = (
+    info: any,
+    actionType: ActionProcessPayloadActionTypeEnum | string,
+    isAction?: boolean,
+    isCell?: boolean,
+  ) => {
+    const matchType = info?.row?.original?.matching_status;
+    const parentKey = info?.row?.original?._parent;
+    const isCustomAction = Object.values(CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS).includes(
+      actionType as CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS,
+    );
+    const isDefaultLevelActions = Object.values(ActionProcessPayloadActionTypeEnum).includes(
+      actionType as ActionProcessPayloadActionTypeEnum,
+    );
+    if (isCustomAction || isDefaultLevelActions) {
+      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
+        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
+      });
+    } else {
+      handleDocCellClick(info);
+    }
+  };
 
   const {
     featureFlagsState: { featureFlags },
@@ -59,19 +84,6 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
     if (columnId === 'document_number_GL') setTabIndex(1);
     if (columnId === 'document_number_SR') setTabIndex(0);
   }, []);
-
-  const handleRowLevelActions = (
-    info: unknown,
-    actionType: ActionProcessPayloadActionTypeEnum | string,
-    isAction?: boolean,
-    isCell?: boolean,
-  ) => {
-    if (Object.values(ActionProcessPayloadActionTypeEnum).includes(actionType as ActionProcessPayloadActionTypeEnum)) {
-      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, isAction, isCell);
-    } else {
-      handleDocCellClick(info);
-    }
-  };
 
   const handleCloseTotalDoc = useCallback(() => {
     setOpenTotalDoc(null);
@@ -149,6 +161,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showGLvsTDPTriggerReconDrawer}
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
+          showAppHeaderOptions={false}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}
@@ -166,4 +179,4 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   );
 };
 
-export default ExpGLvsPRRecon;
+export default GlVsTDPRecon;

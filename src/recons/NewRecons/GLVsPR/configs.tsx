@@ -1,16 +1,25 @@
 import React from 'react';
 import { RefreshBlackIcon } from '@cleartax/icons';
 
-// Constants & config
+// components
+import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
+import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
 
+// Constants & config
+import { GLvsPRFilterText, GlVsPrReconStatusList } from '@/recons/config/GLvsPR';
+import { GLvsPRReconViewsColumns } from './constants';
+import { Tenant } from '@/queries/types';
+
+// types
 import {
   ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfo,
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+
+// utils
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { GLvsPRCustomRenderer } from './customRenderer';
-import { GLvsPRReconViewsColumns } from './constanst';
-import { Tenant } from '@/queries/types';
 
 export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
   onStart: {
@@ -208,6 +217,18 @@ export const resultViewConfigs = (
     summary: {
       label: 'Summary',
       key: 'summary',
+      renderSectionHeader: (props: { currentMatchingData: CurrentMatchingInfo }) => {
+        return (
+          <>
+            <PreSelectedFilter
+              currentMatchingResponse={{ payload: props.currentMatchingData }}
+              filterText={GLvsPRFilterText}
+              renderValue={renderFilters}
+            />
+            <ReconStatusDefinition reconStatusList={GlVsPrReconStatusList} />
+          </>
+        );
+      },
       useDataBrowser: true,
       dataBrowserConfig: {
         downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,

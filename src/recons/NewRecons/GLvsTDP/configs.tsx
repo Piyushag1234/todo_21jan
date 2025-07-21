@@ -1,15 +1,24 @@
 import React from 'react';
 import { RefreshBlackIcon } from '@cleartax/icons';
 
-// Constants & config
+// components
+import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
+import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
 
+// types
 import {
   ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfo,
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+
+// utils
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { GLvsTDPCustomRenderer } from './customRenderer';
-import { GLvsTDPReconViewsColumns } from './constans';
+
+// constants & config
+import { GLvsTDPFilterText, GlVsTdpReconStatusList } from '@/recons/config/GLvsTDP';
+import { GLvsTDPReconViewsColumns } from './constants';
 
 export const GLvsTDP_SUMMARY_DOWNLOAD_CONFIG = {
   onStart: {
@@ -208,6 +217,18 @@ export const resultViewConfigs = (
       label: 'Summary',
       key: 'summary',
       useDataBrowser: true,
+      renderSectionHeader: (props: { currentMatchingData: CurrentMatchingInfo }) => {
+        return (
+          <>
+            <PreSelectedFilter
+              currentMatchingResponse={{ payload: props.currentMatchingData }}
+              filterText={GLvsTDPFilterText}
+              renderValue={renderFilters}
+            />
+            <ReconStatusDefinition reconStatusList={GlVsTdpReconStatusList} />
+          </>
+        );
+      },
       dataBrowserConfig: {
         downloadConfig: GLvsTDP_SUMMARY_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',

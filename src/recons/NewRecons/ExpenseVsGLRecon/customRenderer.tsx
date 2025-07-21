@@ -83,7 +83,7 @@ export const ExpGLvsPRReconViewCustomRenderers: {
     const isMismatched = matchingStatusCellValue === 'Mismatch';
     const isMissing = `${matchingStatusCellValue}`?.includes('Missing in');
     const isTotal = matchingStatusCellValue === 'Total';
-    console.log('came here');
+
     const totalCellPRorGL = columnId === 'no_of_docs_gl' || columnId === 'no_of_docs_pr';
 
     const glDocs = get(info, 'row.original.no_of_docs_gl') || 0;
