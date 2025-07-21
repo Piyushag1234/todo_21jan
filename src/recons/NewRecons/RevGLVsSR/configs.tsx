@@ -1,9 +1,19 @@
 import React from 'react';
 import { RefreshBlackIcon } from '@cleartax/icons';
 
-// Constants & config
+// components
+import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
+
+// utils
+import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
+
+// constants & config
+import { GLvsSRFilterText, GlVsSrReconStatusList } from '@/recons/config/GLvsSR';
+
+// types
 import {
   ActionProcessPayloadActionTypeEnum,
+  CurrentMatchingInfo,
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 
@@ -204,6 +214,18 @@ export const resultViewConfigs = (
       label: 'Summary',
       key: 'summary',
       useDataBrowser: true,
+      renderSectionHeader: (props: { currentMatchingData: CurrentMatchingInfo }) => {
+        return (
+          <>
+            <PreSelectedFilter
+              currentMatchingResponse={{ payload: props.currentMatchingData }}
+              filterText={GLvsSRFilterText}
+              renderValue={renderFilters}
+            />
+            <ReconStatusDefinition reconStatusList={GlVsSrReconStatusList} />
+          </>
+        );
+      },
       dataBrowserConfig: {
         downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',

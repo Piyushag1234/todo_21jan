@@ -33,7 +33,7 @@ interface ExpGLvsPRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
 }
 
-const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
+const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { reconType } = props;
 
   // Store
@@ -54,8 +54,9 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
     isAction?: boolean,
     isCell?: boolean,
   ) => {
-    const matchType = info?.row?.matching_status;
-    const subBucket = info?.row?.original?.sub_bucket;
+    const matchType = info?.row?.original?.matching_status;
+    const parentKey = info?.row?.original?._parent;
+
     const isCustomAction = Object.values(CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS).includes(
       actionType as CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS,
     );
@@ -64,7 +65,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
     );
     if (isCustomAction || isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
-        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, subBucket),
+        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
       });
     } else {
       handleDocCellClick(info);
@@ -162,6 +163,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showGLvsSRTriggerReconDrawer}
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
+          showAppHeaderOptions={false}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}
@@ -179,4 +181,4 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   );
 };
 
-export default ExpGLvsPRRecon;
+export default GLVsSRRecon;

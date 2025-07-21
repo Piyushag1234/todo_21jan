@@ -14,9 +14,7 @@ const TriggerReconDrawer = lazy(() => import('ct-recon-framework-remote/TriggerR
 const ReconResultsView = lazy(() => import('ct-recon-framework-remote/ReconResultsView'));
 import { CurrentMatchingInfoMatchTypeEnum, DocumentViewModal } from '@cleartax/clear-recon-ui-core';
 import { ActionProcessPayloadActionTypeEnum, ReconRequestDtoMatchTypeEnum } from '@/clients/recon-ultimatum';
-import { Product } from '@/components/DataBrowser/types';
 import { getDocumentViewModalProps } from './documentGlView';
-import { EventPrimaryDetailsFieldName, GLReconEventNames } from '@/recons/funnelMetrics/eventNames';
 import { get } from 'lodash';
 import { useQuery } from 'one-integration/hooks/useQuery';
 import {
