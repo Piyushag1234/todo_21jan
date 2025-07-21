@@ -6,7 +6,7 @@ import { Spinner } from '@cleartax/mint';
 const Loader: FC = () => {
   return (
     <Stack direction={StackDirection.TopDown} className={Styles['loader']}>
-      <Spinner/>
+      <Spinner />
       <Text>Loading...</Text>
     </Stack>
   );

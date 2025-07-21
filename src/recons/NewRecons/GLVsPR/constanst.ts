@@ -1,0 +1,43 @@
+export const GLvsPRReconViewsColumns: {
+  document: string[];
+  summary: string[];
+} = {
+  document: [
+    'document_number_GL',
+    'document_number_PR',
+    'matching_status',
+    'sub_bucket',
+    'document_date_GL',
+    'document_date_PR',
+    'total_tax_amount_GL',
+    'total_tax_amount_PR',
+    'diff_total_tax_amount_(GL-PR)',
+    'IGST_amount_GL',
+    'IGST_amount_PR',
+    'diff_IGST_amount_(GL-PR)',
+    'CGST_amount_GL',
+    'CGST_amount_PR',
+    'diff_CGST_amount_(GL-PR)',
+    'SGST_amount_GL',
+    'SGST_amount_PR',
+    'diff_SGST_amount_(GL-PR)',
+    'CESS_amount_GL',
+    'CESS_amount_PR',
+    'diff_CESS_amount_(GL-PR)',
+    'fiscal_year_GL',
+    'fiscal_year_PR',
+    'gl_code',
+    'gl_code_description',
+    'amount_in_doc_currency',
+    'included_in_recon',
+  ],
+  summary: [
+    'matching_status',
+    'no_of_docs_gl',
+    'tax_value_gl',
+    'no_of_docs_pr',
+    'tax_value_pr',
+    'tax_value_diff',
+    'action',
+  ],
+};

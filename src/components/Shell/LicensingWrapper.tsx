@@ -9,11 +9,7 @@ import {
 } from '../Launchpad/Launchpad1Cards/utils';
 import { GL_RECON_TYPES } from '../Launchpad/Launchpad1Cards/constant';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
-import {
-  GL_STREAM_INGESTION_LICENSE_ENABLED,
-  HIDE_ONBOARDING_MODAL,
-  useIsFeatureFlagEnabled,
-} from '@/utils/featureFlags';
+import { GL_STREAM_INGESTION_LICENSE_ENABLED, HIDE_ONBOARDING_MODAL } from '@/utils/featureFlags';
 import { getCountry } from '@/utils/common';
 import { Country } from '@cleartax/ui-repo';
 import { getLaunchPad1CardsBasedOnCountry } from '../Launchpad/Launchpad1Cards/adaptor';
@@ -25,7 +21,6 @@ export const LicensedRoutes: React.FC<{ children: React.ReactElement }> = ({ chi
   const { query } = useQuery();
   const {
     actions: { getFeatureFlagsResponse },
-    models: { isGetFeatureFlagsLoading },
   } = useFeatureFlags({
     featureIds: [HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
   });

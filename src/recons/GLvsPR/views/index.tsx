@@ -1,9 +1,10 @@
 import get from 'lodash/get';
-import React, { useCallback, useMemo, useState, useEffect } from 'react';
+import React, { useCallback, useMemo, useState, useEffect, lazy, Suspense } from 'react';
 
 // components
 import { Button, FullPageLoader, If, TabPane, Tabs, Text, Unless } from '@cleartax/mint';
 import GLReconConfigMissing from '@/recons/components/GLReconConfigMissing';
+import Loader from '@/shared/components/Loader';
 
 // styles
 import * as Styles from '../../GlStreamStyles/Recon.module.scss';
@@ -32,6 +33,7 @@ import {
   ReconRequestDtoMatchTypeEnum,
   useGenerateRlsTokenWrapper,
 } from '@cleartax/clear-recon-ui-core';
+
 import {
   getDocumentViewModalProps,
   GL_VS_PR_RECON_DOWNLOAD_CONFIG,

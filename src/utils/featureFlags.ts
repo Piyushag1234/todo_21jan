@@ -11,6 +11,7 @@ export const GL_STREAM_LICENSING_ENABLED = true;
 
 export const HIDE_ONBOARDING_MODAL = 'HIDE_ONBOARDING_MODAL';
 export const GL_STREAM_INGESTION_LICENSE_ENABLED = 'GL_STREAM_INGESTION_LICENSE_ENABLED';
+export const ENABLE_NEW_GL_RECON_UI = 'ENABLE_NEW_GL_RECON_UI';
 
 export const useIsFeatureFlagEnabled = (featureFlag: string): boolean => {
   const {

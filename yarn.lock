@@ -1133,10 +1133,10 @@
     react-tooltip "^5.13.1"
     style-inject "^0.3.0"
 
-"@cleartax/enterprise-shell-configs@^3.2.3":
-  version "3.2.3"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/enterprise-shell-configs/3.2.3/6103bf6a00e23c507a0fd51edd51ac8d1e914561#6103bf6a00e23c507a0fd51edd51ac8d1e914561"
-  integrity sha512-m9zzy36ys8pJu2qOKmq6H00+VWEA70cc/+AVwxzPxJWpcyekFcwG2deO/MC4ccNs+mJwbotMUcz7Qp8p+da/rQ==
+"@cleartax/enterprise-shell-configs@^3.4.2":
+  version "3.4.2"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/enterprise-shell-configs/3.4.2/d7a5b84d621f7b00b9690e95b1de8275b873db95#d7a5b84d621f7b00b9690e95b1de8275b873db95"
+  integrity sha512-kU4jtkoXcHse77ZYf9f3aRW38Tn4KZjEOsAkUf2GWLSwGPn93rOOxGlTupHJ8NUR4Gvxt9fMWFi5RuqSdkjE4A==
   dependencies:
     "@sentry/react" "^8.55.0"
     axios "0.26.1"
@@ -1154,10 +1154,10 @@
     "@babel/preset-typescript" "^7.26.0"
     tslib "^2.4.0"
 
-"@cleartax/icons@^2.5.0":
-  version "2.5.0"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/icons/2.5.0/a9c2516d5f33d644c5b0c8a400329fca6d615d99#a9c2516d5f33d644c5b0c8a400329fca6d615d99"
-  integrity sha512-dHg4+zISJJcFCIxXPIVvOqO1mnsN8gq3vdGptiDej3PRPgA0X/g3QGK2/YVkHuULZ3rBQcolnTYMZKt2NwVC7w==
+"@cleartax/icons@^2.5.1":
+  version "2.5.1"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/icons/2.5.1/f6034aeb2976edffae70fa771fdfc7bf80619f2d#f6034aeb2976edffae70fa771fdfc7bf80619f2d"
+  integrity sha512-kaXBhxR3g3YVP8xq0CfjLj/ygFUC9EbfRqT8i4NjWSO1q7WjeLgruyVbSjvKRinj83Jouo4syncGvgAjZVZGpQ==
   dependencies:
     "@babel/preset-typescript" "^7.26.0"
     tslib "^2.4.0"

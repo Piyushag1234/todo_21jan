@@ -4,6 +4,7 @@ import { BusinessHierarchy, Gstin, GstinMap, Pan, PanMap, TaxPayerType } from '.
 import { UserGstinDtoTaxPayerTypeEnum } from '@/clients/ct-orchestrator-api';
 import { ConfigState, FilterMetaData, ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
 import { dropdownOptionType } from '@cleartax/mint';
+import { ENVS } from '@cleartax/ui-repo';
 
 // Helper function to transform a single GSTIN object
 const transformGstin = (gstinObj: Gstin): GstinMap[string] => {
@@ -250,4 +251,21 @@ export const getGstinNodeIds = (
   }
 
   return [activePan];
+};
+
+export const getUIEnv = (): ENVS => {
+  switch (process.env.APP_ENV) {
+    case 'development':
+    case 'dev':
+    case 'local':
+      return ENVS.development;
+    case 'qa':
+      return ENVS.qa;
+    case 'sandbox':
+      return ENVS.sandbox;
+    case 'production':
+      return ENVS.production;
+    default:
+      return ENVS.development;
+  }
 };

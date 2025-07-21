@@ -63,7 +63,7 @@ export const GlVsPrReconStatusList: ReconStatus[] = [
   },
   {
     status: 'Missing in PR',
-    variant: 'critical',
+    variant: 'warning',
     description: 'Transactions that are present in the General Ledger (GL) but not in Purchase Register (PR)',
     subStatus: [
       {
@@ -182,7 +182,7 @@ export const getDocumentViewModalProps = ({
   const multiIdempotentKeys = ownerId ? [ownerId, DocumentLevelKeys.PURCHASE_LINE] : [DocumentLevelKeys.PURCHASE_LINE];
 
   const purchasePreFilter =
-    (typedSection === SectionType.document || typedSection === SectionType.document_gl_view)
+    typedSection === SectionType.document || typedSection === SectionType.document_gl_view
       ? generateDocumentFilters(
           documentData,
           typedReconType || ReconRequestDtoMatchTypeEnum.IndGlVsPr,
@@ -191,7 +191,7 @@ export const getDocumentViewModalProps = ({
       : extractFiltersForSummaryView(reconViewsConfigs?.getCurrentMatchingResponse());
 
   const glPreFilter =
-    (typedSection === SectionType.document || typedSection === SectionType.document_gl_view)
+    typedSection === SectionType.document || typedSection === SectionType.document_gl_view
       ? generateGLVoucherFilters(documentData, reconViewsConfigs?.getCurrentMatchingResponse()?.payload)
       : extractFiltersForInput(
           reconViewsConfigs?.getCurrentMatchingResponse()?.payload?.lhsDocumentFilter?.filters ?? [],

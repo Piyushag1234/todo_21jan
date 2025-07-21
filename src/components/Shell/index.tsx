@@ -1,30 +1,41 @@
-import { FullPageLoader } from '@cleartax/mint';
+import { FullPageLoader, If, Unless } from '@cleartax/mint';
+import { UI } from '@cleartax/ui-repo';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import DataBrowser from 'components/DataBrowser';
 import GLReconConfig from '@/components/GLReconConfig';
 import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar/constant';
 import ImportHistoryTable from 'components/ImportHistoryTable';
 import Launchpad from 'components/Launchpad';
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { Route, Switch } from 'react-router-dom';
 import { Actions as HeaderActions, useHeaderContext } from 'enterprise-shell-remote/HeaderContext';
 import Header from 'components/Header/Header';
 import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
-import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
+import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+
 import {
   GL_PURCHASE_TRINO_ENABLED,
   GL_SALES_TRINO_ENABLED,
   GL_STREAM_CONFIG_SETTINGS_ENABLED,
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
+  ENABLE_NEW_GL_RECON_UI,
 } from '@/utils/featureFlags';
-import { useLocationQuery } from '@cleartax/ui-repo';
-import { useAuth } from 'enterprise-shell-remote/AuthService';
-import { businessHierarchyTransformer, getCustomUpdateFilterValue, getNodeFromFilterBasedOnReconType } from './utils';
-import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { CurrentMatchingInfoMatchTypeEnum, ReconModeEnum, ReconProps } from '@cleartax/clear-recon-ui-core';
+import {
+  CurrentMatchingInfoMatchTypeEnum,
+  ReconModeEnum,
+  ReconProps,
+  ReconRequestDtoMatchTypeEnum,
+} from '@cleartax/clear-recon-ui-core';
+
+// New GL Recons
+import NewGLvsPR from '@/recons/NewRecons/GLVsPR';
+import NewExpenseVsGLRecon from '@/recons/NewRecons/ExpenseVsGLRecon';
+import NewGLvsSR from '@/recons/NewRecons/GLvsSR';
+import NewGLvsTDP from '@/recons/NewRecons/GLvsTDP';
+import NewRevGLvsSR from '@/recons/NewRecons/RevGLVsSR';
 
 // GL Recons
 import GLvsSR from '@/recons/GLvsSR';
@@ -39,12 +50,28 @@ const ClearDataBrowserProviderWrapper = React.lazy(
   () => import('clear-data-viewer-remote/ClearDataBrowserProviderWrapper'),
 );
 
+// styles
+import * as Styles from 'components/Launchpad/styles.module.scss';
+
 // sentry
 import * as Sentry from '@sentry/react';
 import { beforeCapture, Fallback } from '@/shared/sentry';
 
 // hooks
 import useGLReconConfigData from '@/shared/hooks/useGLReconConfigData';
+import { useFeatureFlags, useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
+import { ItcActionsProvider as ReconActionProvider } from 'ct-recon-framework-remote/reconFrameworkServices';
+import { useLocationQuery } from '@cleartax/ui-repo';
+import { useAuth } from 'enterprise-shell-remote/AuthService';
+
+// utils
+import { isFeatureAllowed as isFeatureAllowedUtil } from 'enterprise-shell-remote/FeatureFlagUtil';
+import {
+  businessHierarchyTransformer,
+  getCustomUpdateFilterValue,
+  getNodeFromFilterBasedOnReconType,
+  getUIEnv,
+} from './utils';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -83,6 +110,31 @@ const GLReconRoutes: React.FC = () => {
   }
 };
 
+const NewReconRoutes: React.FC = () => {
+  const { query } = useLocationQuery();
+  const getReconRoute = (reconType: ReconRequestDtoMatchTypeEnum) => {
+    switch (reconType) {
+      case 'IND_EXP_GL_VS_PR':
+        return <NewExpenseVsGLRecon reconType={reconType} />;
+      case 'IND_GL_VS_PR':
+        return <NewGLvsPR reconType={reconType} />;
+      case 'IND_GL_VS_SR':
+        return <NewGLvsSR reconType={reconType} />;
+      case 'IND_GL_VS_TDP':
+        return <NewGLvsTDP reconType={reconType} />;
+      case 'IND_REV_GL_VS_SR':
+        return <NewRevGLvsSR reconType={reconType} />;
+      default:
+        return null;
+    }
+  };
+  return (
+    <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
+      <ReconActionProvider>{getReconRoute(query.reconType as ReconRequestDtoMatchTypeEnum)}</ReconActionProvider>
+    </UI>
+  );
+};
+
 const GLReconLaunchpad: React.FC = () => {
   useGLReconConfigData();
   return <Launchpad />;
@@ -98,6 +150,7 @@ const Shell: React.FC = () => {
       headerComponents: <Header />,
     });
   }, []);
+
   const {
     actions: { getFeatureFlagsResponse },
     models: { isGetFeatureFlagsLoading },
@@ -108,8 +161,17 @@ const Shell: React.FC = () => {
       GL_SALES_TRINO_ENABLED,
       GL_PURCHASE_TRINO_ENABLED,
       GL_STREAM_CONFIG_SETTINGS_ENABLED,
+      ENABLE_NEW_GL_RECON_UI,
     ],
   });
+
+  const {
+    featureFlagsState: { featureFlags },
+  } = useFeatureFlagsState();
+
+  const isNewReconUIEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_GL_RECON_UI);
+  }, [featureFlags]);
 
   useEffect(() => {
     getFeatureFlagsResponse?.();
@@ -143,7 +205,21 @@ const Shell: React.FC = () => {
             </Route>
             <Route path='/gl-stream/reconciliation' exact={true}>
               <LicensedRoutes>
-                <GLReconRoutes />
+                <>
+                  <If condition={isGetFeatureFlagsLoading}>
+                    <div className={Styles['loading-container']}>
+                      <FullPageLoader />
+                    </div>
+                  </If>
+                  <Unless condition={isGetFeatureFlagsLoading}>
+                    <If condition={isNewReconUIEnabled}>
+                      <NewReconRoutes />
+                    </If>
+                    <Unless condition={isNewReconUIEnabled}>
+                      <GLReconRoutes />
+                    </Unless>{' '}
+                  </Unless>
+                </>
               </LicensedRoutes>
             </Route>
           </ClearDataBrowserProviderWrapper>
