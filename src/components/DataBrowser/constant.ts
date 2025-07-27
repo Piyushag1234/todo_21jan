@@ -12,6 +12,7 @@ const CommonDataBrowserTableConfig: Record<string, any> = {
   showAggregateTable: true,
   showFilters: true,
   showAppliedFilters: true,
+  enableSavedViews: true,
 };
 
 export const GL_STREAM_DOWNLOAD_EXPORT_NAMES = {
