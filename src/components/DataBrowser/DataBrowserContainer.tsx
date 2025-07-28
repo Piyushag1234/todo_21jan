@@ -21,6 +21,7 @@ import {
   HIDE_ONBOARDING_MODAL,
   useIsFeatureFlagEnabled,
   GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
+  DATA_BROWSER_SAVED_VIEWS_ENABLED,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 
@@ -62,6 +63,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
   const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
+  const isDataBrowserSavedViewsEnabled = useIsFeatureFlagEnabled(DATA_BROWSER_SAVED_VIEWS_ENABLED);
 
   useEffect(() => {
     if (refreshData) {
@@ -80,8 +82,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
       }
     }
+    config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
     return config;
-  }, [isGlPurchaseTrinoEnabled, isGlSalesTrinoEnabled, isGlSalesTrinoIcebergViewEnabled, viewName]);
+  }, [
+    isDataBrowserSavedViewsEnabled,
+    isGlPurchaseTrinoEnabled,
+    isGlSalesTrinoEnabled,
+    isGlSalesTrinoIcebergViewEnabled,
+    viewName,
+  ]);
 
   const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
     getOrgIdFromStorage(),
