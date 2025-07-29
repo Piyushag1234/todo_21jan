@@ -7,7 +7,7 @@ import MultiSelectDropdown from '@/components/ActivityLogs/components/CreateActi
 import SingleSelectDropdown from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/SingleSelectDropdown';
 import RadioGroupVertical from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/RadioGroupVertical';
 import NumberInput from '@/components/ActivityLogs/components/CreateActivityLogsModal/components/NumberInput';
-import { Button, DateRangePickerV2, If, Overlay, Stack, StackDirection, Text } from '@cleartax/mint';
+import { Button, DateRangePickerV2, If, Overlay, Stack, StackDirection, Text, Checkbox } from '@cleartax/mint';
 
 // hooks
 import { useActivityLogsForm } from '@/components/ActivityLogs/components/CreateActivityLogsModal/hooks/useActivityLogsForm';
@@ -27,6 +27,7 @@ import { useQuery } from '@/shared/hooks/useQuery';
 
 // types
 import { CreateActivityLogsModalProps } from '@/components/ActivityLogs/components/CreateActivityLogsModal/types';
+import { BackFillDataRequestPreferredExtractionDateTypeEnum } from '@/clients/one-integration-api';
 
 // styles
 import * as Styles from '@/components/ActivityLogs/components/CreateActivityLogsModal/CreateActivityLogsModal.module.scss';
@@ -46,6 +47,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
     handleOffsetUnitChange,
     handleTransformationChange,
     handleAssetTypeChange,
+    handleDataOverwriteConsentChange,
     isSubmitEnabled,
     disableDatesForCreateActivityLogsModal,
   } = useActivityLogsForm();
@@ -97,6 +99,10 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
             onChange={handleDatePreferenceChange}
           />
           <div className={Styles['date-picker']}>
+            <div className={Styles['date-labels']}>
+              <Text className={Styles['date-label']}>From</Text>
+              <Text className={`${Styles['date-label']} ${Styles['date-label-to']}`}>To (Exclusive)</Text>
+            </div>
             <DateRangePickerV2
               isAdvancePicker={true}
               value={[activityLogsFormState.fromDateTime, activityLogsFormState.toDateTime]}
@@ -108,13 +114,28 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
               disableDates={disableDatesForCreateActivityLogsModal}
               handleChange={handleDateChange}
             />
+            <If
+              condition={
+                Boolean(activityLogsFormState.fromDateTime) &&
+                Boolean(activityLogsFormState.toDateTime) &&
+                activityLogsFormState.fromDateTime === activityLogsFormState.toDateTime
+              }
+            >
+              <Text className={Styles['warning-text-message']} colorClass='text-red-700' size='xsmall'>
+                Warning: From and To date cannot be same. Please select a different date range.
+              </Text>
+            </If>
           </div>
           <div className={Styles['separator-space']}></div>
           <Text className={Styles['headers']}>Define Offset</Text>
           <Stack direction={StackDirection.LeftToRight}>
             <NumberInput value={activityLogsFormState.offsetValue} onChange={handleOffsetValueChange} />
             <SingleSelectDropdown
-              options={['Minutes', 'Hours', 'Days']}
+              options={
+                activityLogsFormState.datePreference === BackFillDataRequestPreferredExtractionDateTypeEnum.CreatedAt
+                  ? ['Minutes', 'Hours', 'Days']
+                  : ['Days']
+              }
               defaultOption={activityLogsFormState.offsetUnit}
               placeholder='Select Offset'
               onChange={handleOffsetUnitChange}
@@ -127,6 +148,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
             options={['Yes', 'No']}
             defaultValue={activityLogsFormState.isTransformationSelected ? 'Yes' : 'No'}
             onChange={handleTransformationChange}
+            className={Styles['radio-group-custom-width']}
           />
           <div className={Styles['separator-space']}></div>
           <If condition={activityLogsFormState.isTransformationSelected}>
@@ -142,6 +164,18 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
             </div>
           </If>
         </div>
+        <div className={Styles['separator']}></div>
+        <Checkbox
+          checked={activityLogsFormState.dataOverwriteConsent}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleDataOverwriteConsentChange(e.target.checked)}
+          className={Styles['consent-checkbox']}
+          label={
+            <Text size='xsmall' className={Styles['consent-text']}>
+              Fetching data for a historical period will overwrite any existing records from that timeframe for the
+              artefacts chosen. Once overwritten, previous data cannot be recovered. Proceed with caution
+            </Text>
+          }
+        />
         <div className={Styles['error-header']}>
           <Text size='xsmall' className={Styles['sub-heading']}>
             {'Warning: if data is refetched, past data will be overwritten'}

@@ -25,14 +25,8 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
     offsetUnit: 'Days',
     isTransformationSelected: false,
     assetType2: undefined,
+    dataOverwriteConsent: false,
   });
-
-  const handleDatePreferenceChange = useCallback((val: string) => {
-    setActivityLogsFormState((prev) => ({
-      ...prev,
-      datePreference: DatePreferenceMap[val],
-    }));
-  }, []);
 
   const handleDateChange = useCallback((val: [string, string]) => {
     setActivityLogsFormState((prev) => ({
@@ -56,6 +50,17 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
     }));
   }, []);
 
+  const handleDatePreferenceChange = useCallback((val: string) => {
+    const newDatePreference = DatePreferenceMap[val];
+
+    setActivityLogsFormState((prev) => ({
+      ...prev,
+      datePreference: newDatePreference,
+      offsetUnit:
+        newDatePreference === BackFillDataRequestPreferredExtractionDateTypeEnum.PostingDate ? 'Days' : prev.offsetUnit,
+    }));
+  }, []);
+
   const handleTransformationChange = useCallback((val: string) => {
     setActivityLogsFormState((prev) => ({
       ...prev,
@@ -73,12 +78,21 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
     }));
   }, []);
 
+  const handleDataOverwriteConsentChange = useCallback((val: boolean) => {
+    setActivityLogsFormState((prev) => ({
+      ...prev,
+      dataOverwriteConsent: val,
+    }));
+  }, []);
+
   const isSubmitEnabled = useMemo(() => {
     return (
       Boolean(activityLogsFormState.fromDateTime) &&
       Boolean(activityLogsFormState.toDateTime) &&
+      activityLogsFormState.fromDateTime !== activityLogsFormState.toDateTime &&
       activityLogsFormState.offsetValue.trim() !== '' &&
       Boolean(activityLogsFormState.offsetUnit) &&
+      activityLogsFormState.dataOverwriteConsent &&
       (!activityLogsFormState.isTransformationSelected ||
         (Array.isArray(activityLogsFormState.assetType2) && activityLogsFormState.assetType2.length > 0))
     );
@@ -99,6 +113,7 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
     handleOffsetUnitChange,
     handleTransformationChange,
     handleAssetTypeChange,
+    handleDataOverwriteConsentChange,
     isSubmitEnabled,
     disableDatesForCreateActivityLogsModal,
   };

@@ -49,11 +49,18 @@
 }
 
 .headers {
+  color: var(--mint-ref-color-neutral-800) !important;
   font-size: .875rem !important;
 }
 
+.warning-text-message {
+  border-radius: 0.25rem;
+  padding: 0.25rem;
+  margin: 0.25rem 0.25rem 0 0.25rem;
+}
+
 .date-picker {
-  padding-top: 1rem;
+  padding-top: 0.25rem;
 }
 
 .info-text {
@@ -67,10 +74,13 @@
 }
 
 .vertical-radio-group {
-  width:60px;
   display: flex;
   flex-direction: column;
   gap: 0;
+}
+
+.radio-group-custom-width {
+  width: 60px;
 }
 
 .radio-options {
@@ -87,6 +97,7 @@
 }
 .org-dropdown {
   width: 250px;
+  margin-left: 0.5rem;
   & > div {
     position: static;
     & > div {
@@ -151,4 +162,20 @@
 .asset-dropdown-option {
   padding: 0.5rem 1rem;
   cursor: pointer;
+}
+
+.date-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0.25rem 0 0.25rem;
+}
+
+.date-label {
+  font-size: 0.875rem !important;
+  color: var(--mint-ref-color-neutral-800) !important;
+  margin: 0;
+}
+
+.date-label-to {
+  margin-right: 4.2rem;
 }

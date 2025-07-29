@@ -1,7 +1,7 @@
 import React from 'react';
 
 // components
-import { Stack, StackDirection, Button, Text } from '@cleartax/mint';
+import { Stack, StackDirection, Button, Text, Heading } from '@cleartax/mint';
 import { ArrowLeftIcon, PlusCircleDuotoneIcon } from '@cleartax/icons';
 
 // types
@@ -15,11 +15,11 @@ const ActivityLogsTableHeader: React.FC<ActivityLogsTableHeaderProps> = ({ onBac
     <Stack direction={StackDirection.TopDown}>
       <Stack direction={StackDirection.LeftToRight} className={Styles['header-back-button']} onClick={onBack}>
         <ArrowLeftIcon width={18} height={18} />
-        <Text size='small' colorClass='text-gray-700' className={Styles['header-back-button-text']}>
+        <Text size='small' className={Styles['header-back-button-text']}>
           Back to connections
         </Text>
       </Stack>
-      <Text size='large'>Activity Log</Text>
+      <Heading size='h4' className={Styles['activity-logs-table-header-title']} text='Activity Log' />
     </Stack>
     <Button hierarchy='filled-primary' size='md' iconLeft={<PlusCircleDuotoneIcon />} onClick={onCreateActivity}>
       Create new activity

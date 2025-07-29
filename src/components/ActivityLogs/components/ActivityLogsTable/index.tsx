@@ -35,8 +35,8 @@ import {
 // styles
 import * as Styles from '@/components/ActivityLogs/components/ActivityLogsTable/ActivityLogsTable.module.scss';
 
-const ActivityLogsTable: React.FC= ()=> {
-  const { remountActivityLogsTable, isCreateActivityModalOpen ,ingestionTemplates } = useActivityLogsStore();
+const ActivityLogsTable: React.FC = () => {
+  const { remountActivityLogsTable, isCreateActivityModalOpen, ingestionTemplates } = useActivityLogsStore();
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
   const {
@@ -120,7 +120,11 @@ const ActivityLogsTable: React.FC= ()=> {
             />
           </div>
           <If condition={isCreateActivityModalOpen}>
-            <CreateActivityLogsModal ingestionTemplates={ingestionTemplates} onClose={handleCloseCreateActivityModal} createNewActivity={createNewActivity} />
+            <CreateActivityLogsModal
+              ingestionTemplates={ingestionTemplates}
+              onClose={handleCloseCreateActivityModal}
+              createNewActivity={createNewActivity}
+            />
           </If>
         </Stack>
       </div>

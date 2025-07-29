@@ -9,7 +9,7 @@ import { RadioGroupVerticalProps } from '@/components/ActivityLogs/types';
 // styles
 import * as Styles from '@/components/ActivityLogs/components/CreateActivityLogsModal/CreateActivityLogsModal.module.scss';
 
-const RadioGroupVertical = ({ options, defaultValue, onChange }: RadioGroupVerticalProps): JSX.Element => {
+const RadioGroupVertical = ({ options, defaultValue, onChange, className }: RadioGroupVerticalProps): JSX.Element => {
   const [selectedValue, setSelectedValue] = useState(defaultValue);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -18,7 +18,7 @@ const RadioGroupVertical = ({ options, defaultValue, onChange }: RadioGroupVerti
   };
 
   return (
-    <div className={Styles['vertical-radio-group']}>
+    <div className={`${Styles['vertical-radio-group']} ${className}`}>
       {options.map((opt) => (
         <Radio
           key={opt}

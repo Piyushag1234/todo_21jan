@@ -18,7 +18,6 @@ export const handleCustomRowCheckboxRender = (
         disabled={false}
         indeterminate={info.getIsSomeSelected()}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleCustomRowCheckboxClickCallback(e, info)}
-        className={'custom-row-checkbox'}
       />
     </div>
   ) : (

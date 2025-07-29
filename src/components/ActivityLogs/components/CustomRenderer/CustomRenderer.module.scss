@@ -9,12 +9,6 @@
   }
 }
 
-td:has([data-id='custom-row-checkbox']) {
-  border-bottom: 0px !important;
-}
-
 td:has(.custom-cell-no-checkbox) {
-  border-top: none !important;
-  border-bottom: none !important;
   min-width: 55px;
 }

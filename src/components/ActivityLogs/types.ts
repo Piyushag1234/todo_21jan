@@ -66,6 +66,7 @@ export interface RadioGroupVerticalProps {
   options: string[];
   defaultValue: string;
   onChange: (val: string) => void;
+  className?: string;
 }
 
 export interface SingleSelectDropdownProps {

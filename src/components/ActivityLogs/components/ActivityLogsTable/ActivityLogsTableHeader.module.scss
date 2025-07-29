@@ -9,8 +9,14 @@
   cursor: pointer;
   display: flex;
   align-items: center;
+  color: var(--mint-ref-color-neutral-400) !important;
 }
 
 .header-back-button-text {
   margin-left: 0.25rem;
+  color: var(--mint-ref-color-neutral-400) !important;
+}
+
+.activity-logs-table-header-title {
+  color: var(--mint-ref-color-neutral-base-800) !important;
 }

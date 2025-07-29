@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 // components
 import { DropdownSelect } from '@cleartax/mint';
@@ -16,6 +16,10 @@ const SingleSelectDropdown = ({
   onChange,
 }: SingleSelectDropdownProps): JSX.Element => {
   const [selectedOption, setSelectedOption] = useState(defaultOption);
+
+  useEffect(() => {
+    setSelectedOption(defaultOption);
+  }, [defaultOption]);
 
   return (
     <DropdownSelect

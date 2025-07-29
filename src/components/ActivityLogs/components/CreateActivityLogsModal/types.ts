@@ -31,6 +31,7 @@ export interface ActivityLogsFormState {
   offsetUnit: 'Days' | 'Hours' | 'Minutes';
   isTransformationSelected: boolean;
   assetType2?: Array<BackFillDataRequestIngestionTemplatesEnum>;
+  dataOverwriteConsent: boolean;
 }
 
 export interface UseActivityLogsFormResponse {
@@ -41,6 +42,7 @@ export interface UseActivityLogsFormResponse {
   handleOffsetUnitChange: (val: 'Days' | 'Hours' | 'Minutes') => void;
   handleTransformationChange: (val: string) => void;
   handleAssetTypeChange: (val: Array<string>) => void;
+  handleDataOverwriteConsentChange: (val: boolean) => void;
   isSubmitEnabled: boolean;
   disableDatesForCreateActivityLogsModal: [string, string];
 }
