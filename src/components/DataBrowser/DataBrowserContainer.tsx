@@ -53,6 +53,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       GL_PURCHASE_TRINO_ENABLED,
       HIDE_ONBOARDING_MODAL,
       GL_STREAM_INGESTION_LICENSE_ENABLED,
+      DATA_BROWSER_SAVED_VIEWS_ENABLED,
     ],
   });
 
