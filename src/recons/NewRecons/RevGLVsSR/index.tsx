@@ -105,7 +105,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
             product={Tenant.GL_STREAM}
-            header={`Run Expense GL vs PR Recon`}
+            header={`Run Revenue GL vs SR Recon`}
             closeDrawer={() => setShowRevGlVsSrTriggerReconDrawer(false)}
             reconMode={Tenant.GL_STREAM}
             selectedBusiness={selectedBusiness}
@@ -118,10 +118,8 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
       </If>
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
-          pageHeading={'Expense GL vs PR Reconciliation'}
-          pageDescription={
-            'Reconcile your Expense GL with Purchase Register data to identify mismatches and discrepancies.'
-          }
+          pageHeading={'Revenue GL vs Sales Register'}
+          pageDescription={''}
           homePath={'/gl-stream/reconciliation'}
           banners={[]}
           viewConfigs={resultViewConfigs(
@@ -140,6 +138,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showRevGlVsSrTriggerReconDrawer}
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
+          showAppHeaderOptions={false}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}
