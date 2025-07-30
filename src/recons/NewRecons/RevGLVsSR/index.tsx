@@ -1,9 +1,9 @@
 import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react';
+import { get } from 'lodash';
+
+// components
 import { FullPageLoader } from '@cleartax/mint';
 import { If } from '@cleartax/mtsg-ui';
-
-// Constants, configs, & types
-import { basicStepsConfig, resultViewConfigs } from './configs';
 
 // Store
 import { useRevGlVsSrReconStore } from './store';
@@ -16,20 +16,25 @@ import {
   useItcActionsWithProvider,
   useReconResultViewStore,
 } from 'ct-recon-framework-remote/reconFrameworkServices';
+
+// hooks
+import { useQuery } from 'one-integration/hooks/useQuery';
+
+// Constants, configs, & types
+import { basicStepsConfig, resultViewConfigs } from './configs';
+import { getViewDetailsNativeFiltes, NodeType, rhsBusinessFilterKey } from '../constants';
+import { Tenant } from '@/queries/types';
+import { CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS } from '../types';
+import { ActionProcessPayloadActionTypeEnum } from '@/clients/recon-ultimatum';
 import { CurrentMatchingInfoMatchTypeEnum, DocumentViewModal } from '@cleartax/clear-recon-ui-core';
 import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { getDocumentViewModalProps } from './documentGlView';
-import { useQuery } from 'one-integration/hooks/useQuery';
-import { get } from 'lodash';
-import { ActionProcessPayloadActionTypeEnum } from '@/clients/recon-ultimatum';
-import { Tenant } from '@/queries/types';
-import { NodeType, rhsBusinessFilterKey } from '../constants';
 
-interface ExpGLvsPRReconProps {
+interface RevGLvsSRReconProps {
   reconType: ReconRequestDtoMatchTypeEnum;
 }
 
-const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
+const RevGLvsSRRecon: React.FC<RevGLvsSRReconProps> = (props) => {
   const { reconType } = props;
   const { query } = useQuery();
   const { currentMatchingData } = useCurrentMatchingStore();
@@ -44,13 +49,24 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { selectedBusiness, selectedMonthRange } = useReconResultViewStore();
 
   const handleRowLevelActions = (
-    info: unknown,
+    info: any,
     actionType: ActionProcessPayloadActionTypeEnum | string,
     isAction?: boolean,
     isCell?: boolean,
   ) => {
-    if (Object.values(ActionProcessPayloadActionTypeEnum).includes(actionType as ActionProcessPayloadActionTypeEnum)) {
-      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, isAction, isCell);
+    const matchType = info?.row?.original?.matching_status;
+    const parentKey = info?.row?.original?._parent;
+
+    const isCustomAction = Object.values(CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS).includes(
+      actionType as CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS,
+    );
+    const isDefaultLevelActions = Object.values(ActionProcessPayloadActionTypeEnum).includes(
+      actionType as ActionProcessPayloadActionTypeEnum,
+    );
+    if (isCustomAction || isDefaultLevelActions) {
+      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
+        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
+      });
     } else {
       handleDocCellClick(info);
     }
@@ -156,4 +172,4 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   );
 };
 
-export default ExpGLvsPRRecon;
+export default RevGLvsSRRecon;
