@@ -90,6 +90,7 @@ const GLReconConfigTable: React.FC = (): React.ReactElement => {
       rowSelectionConfig: {
         showRowSelection: true,
         showSelectAll: true,
+        isCheckboxToggleEnabledWhenAllRowsSelected: true,
         uniqueColumnKey: 'unique_id',
       },
     }),
