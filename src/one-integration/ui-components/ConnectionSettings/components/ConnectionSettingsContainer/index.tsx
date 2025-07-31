@@ -20,6 +20,8 @@ import { FullPageDisplay, UIContext } from '@cleartax/ui-repo';
 import { useConnectionSettingsContext } from '../../states';
 // config
 import { getConnectionsTableConfig } from './columnConfig';
+// hooks
+import { useAuth } from 'enterprise-shell-remote/AuthService';
 // services
 import { OneIntegrationService } from '../../OneIntegrationService';
 // types
@@ -37,6 +39,7 @@ import { getWorkspaceIdFromStorage } from '@/utils/common';
 
 const ConnectionSettingsContainer: React.FC = () => {
   const { direction, axiosInstance } = useContext(UIContext);
+  const state = useAuth();
   const { handleViewConnection, onError, handleCreateConnection, t, handleViewLogs, isSuperAdmin } =
     useConnectionSettingsContext();
 
@@ -47,6 +50,10 @@ const ConnectionSettingsContainer: React.FC = () => {
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
 
   const workspaceId = getWorkspaceIdFromStorage();
+
+  const isGlStreamAdmin =
+    state?.authState?.userRole?.product === 'GL_STREAM' &&
+    (state?.authState?.userRole?.name === 'Guest Admin' || state?.authState?.userRole?.name === 'Admin');
 
   const oneIntegrationService = useMemo(
     () =>
@@ -127,7 +134,7 @@ const ConnectionSettingsContainer: React.FC = () => {
     getAllConnections();
   }, []);
 
-  if (!isSuperAdmin) {
+  if (!isSuperAdmin && !isGlStreamAdmin) {
     return (
       <div className={Styles['no-data-wrapper']}>
         <FullPageDisplay
