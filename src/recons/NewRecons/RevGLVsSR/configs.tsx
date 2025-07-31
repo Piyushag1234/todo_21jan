@@ -16,12 +16,15 @@ import {
   CurrentMatchingInfo,
   CurrentMatchingInfoMatchTypeEnum,
 } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
+import { RevGLvsSRCustomRenderer, RevGLvsSRReconViewsColumns } from './customRenderer';
+import { Tenant } from '@/queries/types';
 
-export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
+export const REV_GLVS_SR_SUMMARY_DOWNLOAD_CONFIG = {
   onStart: {
     callbackType: 'KRAMER',
     metadata: {
-      notificationType: 'IND_EXP_GLVSPR_SUMMARY',
+      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
       product: 'GL_STREAM',
       tenant: 'IDT',
       orgId: sessionStorage.getItem('orgId'),
@@ -31,7 +34,7 @@ export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
   onFinish: {
     callbackType: 'KRAMER',
     metadata: {
-      notificationType: 'IND_EXP_GLVSPR_SUMMARY',
+      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
       product: 'GL_STREAM',
       tenant: 'IDT',
       orgId: sessionStorage.getItem('orgId'),
@@ -39,15 +42,15 @@ export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
     },
   },
   downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_EXP_GLVSPR_SUMMARY',
+  exportName: 'DATA_BROWSER_GL_DOWNLOAD',
   showDownloadAction: true,
 };
 
-export const EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG = {
+export const REV_GLVS_SR_DOCUMENTS_DOWNLOAD_CONFIG = {
   onStart: {
     callbackType: 'KRAMER',
     metadata: {
-      notificationType: 'IND_EXP_GLVSPR_DOCUMENTS',
+      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
       product: 'GL_STREAM',
       tenant: 'IDT',
       orgId: sessionStorage.getItem('orgId'),
@@ -57,7 +60,7 @@ export const EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG = {
   onFinish: {
     callbackType: 'KRAMER',
     metadata: {
-      notificationType: 'IND_EXP_GLVSPR_DOCUMENTS',
+      notificationType: 'DATA_BROWSER_GL_DOWNLOAD',
       product: 'GL_STREAM',
       tenant: 'IDT',
       orgId: sessionStorage.getItem('orgId'),
@@ -65,7 +68,7 @@ export const EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG = {
     },
   },
   downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_EXP_GLVSPR_DOCUMENTS',
+  exportName: 'DATA_BROWSER_GL_DOWNLOAD',
   showDownloadAction: true,
 };
 
@@ -84,7 +87,7 @@ const RerunReconDataBrowserAction = (
           {
             icon: <RefreshBlackIcon />,
             label: 'Run Recon',
-            id: 'IND_EXP_GLVSPR_RUN_RECON',
+            id: 'IND_REV_GLVSSR_RUN_RECON',
             onActionClick: (id: string, toggleDropdown: () => void) => {
               setShowDrawer(!showDrawer);
               if (toggleDropdown) {
@@ -227,9 +230,14 @@ export const resultViewConfigs = (
         );
       },
       dataBrowserConfig: {
-        downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,
+        downloadConfig: REV_GLVS_SR_SUMMARY_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
+          customRenderers: getCustomColumnOrchestrator(
+            RevGLvsSRCustomRenderer.summary,
+            RevGLvsSRReconViewsColumns.summary,
+            handleRowLevelActions,
+          ),
           showNativeFilters: false,
           showFilters: false,
           actionConfig: {
@@ -261,9 +269,14 @@ export const resultViewConfigs = (
       key: 'document',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
+        downloadConfig: REV_GLVS_SR_DOCUMENTS_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
+          customRenderers: getCustomColumnOrchestrator(
+            RevGLvsSRCustomRenderer.document,
+            RevGLvsSRReconViewsColumns.document,
+            handleRowLevelActions,
+          ),
           showNativeFilters: true,
           showFilters: true,
           showActionDropdown: true,
@@ -287,13 +300,60 @@ export const resultViewConfigs = (
         idempotentKey: 'DOCUMENT',
         product: 'GL_STREAM',
         tenant: 'GL_STREAM',
-        dataType: 'EXP_GL_VS_PR_MATCHING',
+        dataType: 'REV_GL_VS_SR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'REV_GL_VS_SR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'DOCUMENT',
           product: 'GL_STREAM',
+        },
+      },
+      setShowTriggerReconDrawer: setShowDrawer,
+    },
+    document_gl_view: {
+      label: 'GL Document View',
+      key: 'document_gl_view',
+      useDataBrowser: true,
+      dataBrowserConfig: {
+        downloadConfig: REV_GLVS_SR_DOCUMENTS_DOWNLOAD_CONFIG,
+        tableVariant: 'VIRTUALIZED',
+        tableConfig: {
+          showNativeFilters: false,
+          showFilters: true,
+          showActionDropdown: true,
+          rowSelectionConfig: {
+            showSelectAll: true,
+            showRowSelection: true,
+            uniqueColumnKey: 'match_key',
+          },
+          actionConfig: {
+            customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
+            tableActions: {
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
+            },
+            downloadActionHeading: 'Table Actions',
+            showTableActions: true,
+          },
+          customRenderers: getCustomColumnOrchestrator(
+            RevGLvsSRCustomRenderer.document,
+            RevGLvsSRReconViewsColumns.document,
+            handleRowLevelActions,
+          ),
+        },
+        idempotentKey: 'DOCUMENT_GLC',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
+        dataType: 'REV_GL_VS_SR_MATCHING_GLC',
+        sortable: true,
+        dataBrowserClientProperties: {
+          dataBrowserDataType: 'REV_GL_VS_SR_MATCHING_GLC',
+          dataBrowserTenant: Tenant.GL_STREAM,
+          dataBrowserIdempotentKey: 'DOCUMENT_GLC',
+          product: Tenant.GL_STREAM,
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,
