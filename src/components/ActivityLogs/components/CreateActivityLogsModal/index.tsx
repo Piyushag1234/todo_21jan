@@ -171,8 +171,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
           className={Styles['consent-checkbox']}
           label={
             <Text size='xsmall' className={Styles['consent-text']}>
-              Fetching data for a historical period will overwrite any existing records from that timeframe for the
-              artefacts chosen. Once overwritten, previous data cannot be recovered. Proceed with caution
+              I understand importing historical data will permanently overwrite existing records and cannot be undone.
             </Text>
           }
         />
