@@ -8,6 +8,7 @@ import {
   ClearDataBrowserConfig,
   GL_DATA_BROWSER_TRINO_DATATYPE,
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
+  GL_SALES_ICEBERG_IDEMPOTENT_KEY,
 } from './constant';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
@@ -81,6 +82,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
+        config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
