@@ -165,16 +165,18 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
           </If>
         </div>
         <div className={Styles['separator']}></div>
-        <Checkbox
-          checked={activityLogsFormState.dataOverwriteConsent}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleDataOverwriteConsentChange(e.target.checked)}
-          className={Styles['consent-checkbox']}
-          label={
-            <Text size='xsmall' className={Styles['consent-text']}>
-              I understand importing historical data will permanently overwrite existing records and cannot be undone.
-            </Text>
-          }
-        />
+        <If condition={activityLogsFormState.isTransformationSelected}>
+          <Checkbox
+            checked={activityLogsFormState.dataOverwriteConsent}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleDataOverwriteConsentChange(e.target.checked)}
+            className={Styles['consent-checkbox']}
+            label={
+              <Text size='xsmall' className={Styles['consent-text']}>
+                I understand importing historical data will permanently overwrite existing records and cannot be undone.
+              </Text>
+            }
+          />
+        </If>
         <div className={Styles['error-header']}>
           <Text size='xsmall' className={Styles['sub-heading']}>
             {'Warning: if data is refetched, past data will be overwritten'}
