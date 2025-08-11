@@ -86,16 +86,23 @@ export const useActivityLogsForm = (): UseActivityLogsFormResponse => {
   }, []);
 
   const isSubmitEnabled = useMemo(() => {
-    return (
+    const baseConditions =
       Boolean(activityLogsFormState.fromDateTime) &&
       Boolean(activityLogsFormState.toDateTime) &&
       activityLogsFormState.fromDateTime !== activityLogsFormState.toDateTime &&
       activityLogsFormState.offsetValue.trim() !== '' &&
-      Boolean(activityLogsFormState.offsetUnit) &&
-      activityLogsFormState.dataOverwriteConsent &&
-      (!activityLogsFormState.isTransformationSelected ||
-        (Array.isArray(activityLogsFormState.assetType2) && activityLogsFormState.assetType2.length > 0))
-    );
+      Boolean(activityLogsFormState.offsetUnit);
+
+    if (activityLogsFormState.isTransformationSelected) {
+      return (
+        baseConditions &&
+        activityLogsFormState.dataOverwriteConsent &&
+        Array.isArray(activityLogsFormState.assetType2) &&
+        activityLogsFormState.assetType2.length > 0
+      );
+    } else {
+      return baseConditions;
+    }
   }, [activityLogsFormState]);
 
   const disableDatesForCreateActivityLogsModal: [string, string] = useMemo(() => {
