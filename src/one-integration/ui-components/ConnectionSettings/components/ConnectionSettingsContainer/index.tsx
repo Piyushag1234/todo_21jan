@@ -28,12 +28,14 @@ import { ConnectionsRowData } from '../../types';
 import * as Styles from './ConnectionSettingsContainer.module.scss';
 // store
 import useActivityLogsStore from '@/components/ActivityLogs/store';
+// hooks
+import { usePagePermissions } from '../../hooks/usePagePermissions';
 
 // constants
 import { LEARN_MORE_URL, NO_ACCESS_ICON } from '../../constants';
 
 // utils
-import { getWorkspaceIdFromStorage } from '@/utils/common';
+import { getWorkspaceIdFromStorage, getOrgIdFromStorage } from '@/utils/common';
 
 const ConnectionSettingsContainer: React.FC = () => {
   const { direction, axiosInstance } = useContext(UIContext);
@@ -47,6 +49,15 @@ const ConnectionSettingsContainer: React.FC = () => {
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
 
   const workspaceId = getWorkspaceIdFromStorage();
+  const organisationId = getOrgIdFromStorage();
+
+  const { hasPermission, isLoading: isLoadingPermission } = usePagePermissions({
+    axiosInstance,
+    workspaceId,
+    organisationId,
+    pageId: 'one_integration_connection_settings',
+    isSuperAdmin,
+  });
 
   const oneIntegrationService = useMemo(
     () =>
@@ -124,10 +135,16 @@ const ConnectionSettingsContainer: React.FC = () => {
   };
 
   useEffect(() => {
-    getAllConnections();
-  }, []);
+    if (hasPermission) {
+      getAllConnections();
+    }
+  }, [hasPermission]);
 
-  if (!isSuperAdmin) {
+  if (isLoadingPermission) {
+    return <TableSkeleton rowCount={2} columnCount={5} />;
+  }
+
+  if (!hasPermission) {
     return (
       <div className={Styles['no-data-wrapper']}>
         <FullPageDisplay
