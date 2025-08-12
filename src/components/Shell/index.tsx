@@ -305,7 +305,7 @@ const Shell: React.FC = () => {
                   <Unless condition={isGetFeatureFlagsLoading}>
                     <ReconRoutes
                       isNewReconGlVsPrEnabled={isNewReconGlVsPrEnabled}
-                      isNewReconGlVsSrEnabled={isNewReconGlVsPrEnabled}
+                      isNewReconGlVsSrEnabled={isNewReconGlVsSrEnabled}
                       isNewReconExpGlVsPrEnabled={isNewReconExpGlVsPrEnabled}
                       isNewReconRevGlVsSrEnabled={isNewReconRevGlVsSrEnabled}
                       isNewReconGlVsTdpEnabled={isNewReconGlVsTdpEnabled}
