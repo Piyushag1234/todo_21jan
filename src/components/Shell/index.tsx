@@ -14,6 +14,7 @@ import { LicensedRoutes } from './LicensingWrapper';
 import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+import { ReconRoutesProps } from './types';
 
 import {
   GL_PURCHASE_TRINO_ENABLED,
@@ -22,6 +23,11 @@ import {
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
   ENABLE_NEW_GL_RECON_UI,
+  ENABLE_NEW_GL_VS_PR_UI,
+  ENABLE_NEW_GL_VS_SR_UI,
+  ENABLE_NEW_EXP_GL_VS_PR_UI,
+  ENABLE_NEW_REV_GL_VS_SR_UI,
+  ENABLE_NEW_GL_VS_TDP_UI,
 } from '@/utils/featureFlags';
 import {
   CurrentMatchingInfoMatchTypeEnum,
@@ -135,6 +141,66 @@ const NewReconRoutes: React.FC = () => {
   );
 };
 
+const ReconRoutes: React.FC<ReconRoutesProps> = ({
+  isNewReconGlVsPrEnabled,
+  isNewReconGlVsSrEnabled,
+  isNewReconExpGlVsPrEnabled,
+  isNewReconRevGlVsSrEnabled,
+  isNewReconGlVsTdpEnabled,
+}) => {
+  const { query } = useLocationQuery();
+  const state = useAuth();
+  const businessDetails = businessHierarchyTransformer(state.authState?.businessHierarchy);
+  useGLReconConfigData();
+
+  const commonReconProps = {
+    reconMode: 'GL_STREAM' as ReconModeEnum,
+    product: 'GL_STREAM',
+    allBusinesses: businessDetails as any,
+    workspaceId: sessionStorage.getItem('workspaceId') ?? '',
+    orgId: sessionStorage.getItem('orgId') ?? '',
+    homeRoute: '/gl-stream',
+    matchType: query.reconType as CurrentMatchingInfoMatchTypeEnum,
+    axiosInstance: AxiosInstance,
+    onMatchingTriggerSuccess: useTriggerMatchingFailure(),
+    utilCallbacks: {
+      getNodeFromFilterBasedOnReconType: getNodeFromFilterBasedOnReconType,
+      getCustomUpdatedFiltersForTriggerReconPayload: getCustomUpdateFilterValue,
+    },
+  } as ReconProps;
+
+  const getReconRoute = (reconType: ReconRequestDtoMatchTypeEnum) => {
+    switch (reconType) {
+      case 'IND_GL_VS_PR':
+        return isNewReconGlVsPrEnabled ? <NewGLvsPR reconType={reconType} /> : <GLvsPR {...commonReconProps} />;
+      case 'IND_GL_VS_SR':
+        return isNewReconGlVsSrEnabled ? <NewGLvsSR reconType={reconType} /> : <GLvsSR {...commonReconProps} />;
+      case 'IND_EXP_GL_VS_PR':
+        return isNewReconExpGlVsPrEnabled ? (
+          <NewExpenseVsGLRecon reconType={reconType} />
+        ) : (
+          <ExpGLvsPR {...commonReconProps} />
+        );
+      case 'IND_REV_GL_VS_SR':
+        return isNewReconRevGlVsSrEnabled ? (
+          <NewRevGLvsSR reconType={reconType} />
+        ) : (
+          <RevGLvsSR {...commonReconProps} />
+        );
+      case 'IND_GL_VS_TDP':
+        return isNewReconGlVsTdpEnabled ? <NewGLvsTDP reconType={reconType} /> : <GLvsTDP {...commonReconProps} />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <UI axiosInstance={AxiosInstance} baseUrl={process.env.ORCHESTRATOR} env={getUIEnv()}>
+      <ReconActionProvider>{getReconRoute(query.reconType as ReconRequestDtoMatchTypeEnum)}</ReconActionProvider>
+    </UI>
+  );
+};
+
 const GLReconLaunchpad: React.FC = () => {
   useGLReconConfigData();
   return <Launchpad />;
@@ -162,6 +228,11 @@ const Shell: React.FC = () => {
       GL_PURCHASE_TRINO_ENABLED,
       GL_STREAM_CONFIG_SETTINGS_ENABLED,
       ENABLE_NEW_GL_RECON_UI,
+      ENABLE_NEW_GL_VS_PR_UI,
+      ENABLE_NEW_GL_VS_SR_UI,
+      ENABLE_NEW_EXP_GL_VS_PR_UI,
+      ENABLE_NEW_REV_GL_VS_SR_UI,
+      ENABLE_NEW_GL_VS_TDP_UI,
     ],
   });
 
@@ -171,6 +242,26 @@ const Shell: React.FC = () => {
 
   const isNewReconUIEnabled = useMemo(() => {
     return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_GL_RECON_UI);
+  }, [featureFlags]);
+
+  const isNewReconGlVsPrEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_GL_VS_PR_UI);
+  }, [featureFlags]);
+
+  const isNewReconGlVsSrEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_GL_VS_SR_UI);
+  }, [featureFlags]);
+
+  const isNewReconExpGlVsPrEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_EXP_GL_VS_PR_UI);
+  }, [featureFlags]);
+
+  const isNewReconRevGlVsSrEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_REV_GL_VS_SR_UI);
+  }, [featureFlags]);
+
+  const isNewReconGlVsTdpEnabled = useMemo(() => {
+    return isFeatureAllowedUtil(featureFlags, ENABLE_NEW_GL_VS_TDP_UI);
   }, [featureFlags]);
 
   useEffect(() => {
@@ -212,12 +303,13 @@ const Shell: React.FC = () => {
                     </div>
                   </If>
                   <Unless condition={isGetFeatureFlagsLoading}>
-                    <If condition={isNewReconUIEnabled}>
-                      <NewReconRoutes />
-                    </If>
-                    <Unless condition={isNewReconUIEnabled}>
-                      <GLReconRoutes />
-                    </Unless>{' '}
+                    <ReconRoutes
+                      isNewReconGlVsPrEnabled={isNewReconGlVsPrEnabled}
+                      isNewReconGlVsSrEnabled={isNewReconGlVsPrEnabled}
+                      isNewReconExpGlVsPrEnabled={isNewReconExpGlVsPrEnabled}
+                      isNewReconRevGlVsSrEnabled={isNewReconRevGlVsSrEnabled}
+                      isNewReconGlVsTdpEnabled={isNewReconGlVsTdpEnabled}
+                    />
                   </Unless>
                 </>
               </LicensedRoutes>
