@@ -16,10 +16,12 @@ import { TableSkeleton } from './TableSkeleton';
 import ConnectionsCard from '../ConnectionsCard';
 import ConnectionsFooterCard from '../ConnectionsFooterCard';
 // context
-import { FullPageDisplay, UIContext } from '@cleartax/ui-repo';
+import { FullPageDisplay, UIContext, usePagePermissionConfigs } from '@cleartax/ui-repo';
 import { useConnectionSettingsContext } from '../../states';
 // config
 import { getConnectionsTableConfig } from './columnConfig';
+// API and models
+import { PagePermissionConfigs } from '@/clients/ct-orchestrator-api/models/page-permission-configs';
 // services
 import { OneIntegrationService } from '../../OneIntegrationService';
 // types
@@ -28,8 +30,6 @@ import { ConnectionsRowData } from '../../types';
 import * as Styles from './ConnectionSettingsContainer.module.scss';
 // store
 import useActivityLogsStore from '@/components/ActivityLogs/store';
-// hooks
-import { usePagePermissions } from '../../hooks/usePagePermissions';
 
 // constants
 import { LEARN_MORE_URL, NO_ACCESS_ICON } from '../../constants';
@@ -51,13 +51,31 @@ const ConnectionSettingsContainer: React.FC = () => {
   const workspaceId = getWorkspaceIdFromStorage();
   const organisationId = getOrgIdFromStorage();
 
-  const { hasPermission, isLoading: isLoadingPermission } = usePagePermissions({
-    axiosInstance,
-    workspaceId,
-    organisationId,
+  const [pagePermissions, setPagePermissions] = useState<PagePermissionConfigs | null>(null);
+  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
+
+  const onSuccessCallback = useCallback((response: PagePermissionConfigs) => {
+    setPagePermissions(response);
+  }, []);
+
+  const { status } = usePagePermissionConfigs<PagePermissionConfigs>({
     pageId: 'one_integration_connection_settings',
-    isSuperAdmin,
+    orgId: organisationId,
+    workspaceId: workspaceId,
+    userExternalId: localStorage.getItem('userExternalId') || '',
+    onSuccess: onSuccessCallback,
   });
+
+  useEffect(() => {
+    setHasAccess(
+      pagePermissions?.uam
+        ? pagePermissions.uam['page_access']?.some((permission) => permission.allowed) || false
+        : null,
+    );
+  }, [pagePermissions]);
+
+  const isLoadingPermission = status === 'FETCHING' || hasAccess === null;
+  const hasPermission = hasAccess || isSuperAdmin;
 
   const oneIntegrationService = useMemo(
     () =>
