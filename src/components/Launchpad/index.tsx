@@ -12,6 +12,7 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
 import {
   GL_STREAM_BUSINESS_SELECTION,
+  GL_STREAM_CONFIG_BANNER_ENABLED,
   GL_STREAM_CONFIG_SETTINGS_ENABLED,
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
@@ -60,6 +61,7 @@ const HomePage = () => {
   }, []);
 
   const isGLStreamConfigSettingsEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_SETTINGS_ENABLED);
+  const isGLStreamConfigBannerEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_BANNER_ENABLED);
   const isReconConfigSettingsAvailable = useMemo(
     () =>
       !!reconSettingsData &&
@@ -129,7 +131,9 @@ const HomePage = () => {
           onContinue={handleBusinessSelection}
         />
       </If>
-      <GLReconConfigBanner />
+      <If condition={isGLStreamConfigBannerEnabled}>
+        <GLReconConfigBanner />
+      </If>
       <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
       <div className={Styles['grid']}>
         <div>
