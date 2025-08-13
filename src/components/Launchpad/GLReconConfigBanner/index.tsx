@@ -28,7 +28,7 @@ const GLReconConfigBanner: React.FC = () => {
           and confirm the settings are correct.
         </Text>
       </Stack>
-      <Button hierarchy='filled-primary' size='lg' iconRight={<ArrowRightIcon />} onClick={onCheckNow}>
+      <Button hierarchy='outlined-secondary' size='lg' iconRight={<ArrowRightIcon />} onClick={onCheckNow}>
         Check Now
       </Button>
     </Stack>
