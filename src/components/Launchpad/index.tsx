@@ -29,6 +29,7 @@ import {
 
 // components
 import GLReconSetupBanner from '@/components/Launchpad/GLReconSetupBanner';
+import GLReconConfigBanner from '@/components/Launchpad/GLReconConfigBanner';
 
 // store
 import useShellStore from '@/components/Shell/store';
@@ -128,7 +129,7 @@ const HomePage = () => {
           onContinue={handleBusinessSelection}
         />
       </If>
-
+      <GLReconConfigBanner />
       <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
       <div className={Styles['grid']}>
         <div>
@@ -143,6 +144,7 @@ const HomePage = () => {
           <If condition={isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable}>
             <GLReconSetupBanner />
           </If>
+
           <Unless condition={isGetFeatureFlagsLoading}>
             <Launchpad1Cards
               layoutHeading='Data Browser'
