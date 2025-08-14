@@ -79,3 +79,10 @@ export enum TaxPayerType {
   UnitedNationBody = 'UNITED_NATION_BODY',
   Cancelled = 'CANCELLED',
 }
+export interface ReconRoutesProps {
+  isNewReconGlVsPrEnabled?: boolean;
+  isNewReconGlVsSrEnabled?: boolean;
+  isNewReconExpGlVsPrEnabled?: boolean;
+  isNewReconRevGlVsSrEnabled?: boolean;
+  isNewReconGlVsTdpEnabled?: boolean;
+}
