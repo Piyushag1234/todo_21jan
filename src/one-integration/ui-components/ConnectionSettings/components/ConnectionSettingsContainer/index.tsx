@@ -59,7 +59,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   }, []);
 
   const { status } = usePagePermissionConfigs<PagePermissionConfigs>({
-    pageId: 'one_integration_connection_settings',
+    pageId: 'ACTIVITY_LOGS',
     orgId: organisationId,
     workspaceId: workspaceId,
     userExternalId: localStorage.getItem('userExternalId') || '',
