@@ -62,7 +62,6 @@ const ConnectionSettingsContainer: React.FC = () => {
     pageId: 'ACTIVITY_LOGS',
     orgId: organisationId,
     workspaceId: workspaceId,
-    userExternalId: localStorage.getItem('userExternalId') || '',
     onSuccess: onSuccessCallback,
   });
 
