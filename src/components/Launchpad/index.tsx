@@ -12,6 +12,7 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
 import {
   GL_STREAM_BUSINESS_SELECTION,
+  GL_STREAM_CONFIG_BANNER_ENABLED,
   GL_STREAM_CONFIG_SETTINGS_ENABLED,
   GL_STREAM_INGESTION_LICENSE_ENABLED,
   HIDE_ONBOARDING_MODAL,
@@ -29,6 +30,7 @@ import {
 
 // components
 import GLReconSetupBanner from '@/components/Launchpad/GLReconSetupBanner';
+import GLReconConfigBanner from '@/components/Launchpad/GLReconConfigBanner';
 
 // store
 import useShellStore from '@/components/Shell/store';
@@ -52,13 +54,19 @@ const HomePage = () => {
     models: { isGetFeatureFlagsLoading },
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
+    featureIds: [
+      GL_STREAM_BUSINESS_SELECTION,
+      HIDE_ONBOARDING_MODAL,
+      GL_STREAM_INGESTION_LICENSE_ENABLED,
+      GL_STREAM_CONFIG_BANNER_ENABLED,
+    ],
   });
   useEffect(() => {
     getFeatureFlagsResponse?.();
   }, []);
 
   const isGLStreamConfigSettingsEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_SETTINGS_ENABLED);
+  const isGLStreamConfigBannerEnabled = useIsFeatureFlagEnabled(GL_STREAM_CONFIG_BANNER_ENABLED);
   const isReconConfigSettingsAvailable = useMemo(
     () =>
       !!reconSettingsData &&
@@ -128,7 +136,9 @@ const HomePage = () => {
           onContinue={handleBusinessSelection}
         />
       </If>
-
+      <If condition={isGLStreamConfigBannerEnabled}>
+        <GLReconConfigBanner />
+      </If>
       <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
       <div className={Styles['grid']}>
         <div>
@@ -143,6 +153,7 @@ const HomePage = () => {
           <If condition={isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable}>
             <GLReconSetupBanner />
           </If>
+
           <Unless condition={isGetFeatureFlagsLoading}>
             <Launchpad1Cards
               layoutHeading='Data Browser'
