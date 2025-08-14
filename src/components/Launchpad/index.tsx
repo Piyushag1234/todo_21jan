@@ -54,7 +54,12 @@ const HomePage = () => {
     models: { isGetFeatureFlagsLoading },
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_STREAM_BUSINESS_SELECTION, HIDE_ONBOARDING_MODAL, GL_STREAM_INGESTION_LICENSE_ENABLED],
+    featureIds: [
+      GL_STREAM_BUSINESS_SELECTION,
+      HIDE_ONBOARDING_MODAL,
+      GL_STREAM_INGESTION_LICENSE_ENABLED,
+      GL_STREAM_CONFIG_BANNER_ENABLED,
+    ],
   });
   useEffect(() => {
     getFeatureFlagsResponse?.();
