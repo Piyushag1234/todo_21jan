@@ -8,7 +8,9 @@ import {
   ClearDataBrowserConfig,
   GL_DATA_BROWSER_TRINO_DATATYPE,
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
+  GL_SALES_ICEBERG_IDEMPOTENT_KEY,
 } from './constant';
+import { createMultiIdempotentKeys } from './utils';
 import { DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
@@ -81,6 +83,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
+        config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
@@ -103,8 +106,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     gstinNodeIds?.join(','),
   );
   const multiIdempotentKeys = useMemo(() => {
-    return [panNodeIds?.join(','), dataBrowserConfig.idempotentKey];
-  }, [dataBrowserConfig.idempotentKey, panNodeIds]);
+    return createMultiIdempotentKeys(viewName, panNodeIds, dataBrowserConfig.idempotentKey);
+  }, [viewName, panNodeIds, dataBrowserConfig.idempotentKey]);
 
   const browserProps = useMemo(() => {
     const baseProps = {
@@ -125,11 +128,11 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
 
     return {
       ...baseProps,
-      ...((viewName === DataViewerViews.PURCHASE_REGISTER || viewName === DataViewerViews.SALES_REGISTER) && {
+      ...(multiIdempotentKeys && {
         multiIdempotentKeys,
       }),
     };
-  }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys, viewName]);
+  }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys]);
 
   if (isFetchingRlsToken) {
     return null;
