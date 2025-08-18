@@ -136,10 +136,10 @@ const HomePage = () => {
           onContinue={handleBusinessSelection}
         />
       </If>
+      <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
       <If condition={isGLStreamConfigBannerEnabled}>
         <GLReconConfigBanner />
       </If>
-      <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
       <div className={Styles['grid']}>
         <div>
           <div>
