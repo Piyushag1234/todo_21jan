@@ -2,6 +2,7 @@ import React from 'react';
 
 // components
 import ActivityLogsTable from './components/ActivityLogsTable';
+import { Product } from '../DataBrowser/types';
 
 // lazy import components
 const ClearDataBrowserProviderWrapper = React.lazy(
@@ -10,7 +11,7 @@ const ClearDataBrowserProviderWrapper = React.lazy(
 
 export const ActivityLogsWrapper: React.FC = () => {
   return (
-    <ClearDataBrowserProviderWrapper>
+    <ClearDataBrowserProviderWrapper product={Product.GL_STREAM}>
       <ActivityLogs />
     </ClearDataBrowserProviderWrapper>
   );
