@@ -59,7 +59,7 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
     );
     if (isCustomAction || isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
-        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
+        routingPreFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
       });
     } else {
       handleDocCellClick(info);
@@ -142,7 +142,7 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
         <ReconResultsView
           pageHeading={'GL vs PR Reconciliation'}
           pageDescription={'Input/Receivable GL vs Purchase Register'}
-          homePath={'/gl-stream/reconciliation'}
+          homePath={'/gl-stream'}
           banners={[]}
           viewConfigs={resultViewConfigs(
             reconType as unknown as CurrentMatchingInfoMatchTypeEnum,

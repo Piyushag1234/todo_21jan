@@ -63,7 +63,7 @@ const GlVsTDPRecon: React.FC<GLVsTDPReconProps> = (props) => {
     );
     if (isCustomAction || isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
-        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
+        routingPreFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
       });
     } else {
       handleDocCellClick(info);
@@ -143,7 +143,7 @@ const GlVsTDPRecon: React.FC<GLVsTDPReconProps> = (props) => {
           pageDescription={
             'Reconcile your Expense GL with Purchase Register data to identify mismatches and discrepancies.'
           }
-          homePath={'/gl-stream/reconciliation'}
+          homePath={'/gl-stream'}
           banners={[]}
           viewConfigs={resultViewConfigs(
             reconType as unknown as CurrentMatchingInfoMatchTypeEnum,
