@@ -7,6 +7,8 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import {
   ClearDataBrowserConfig,
   GL_DATA_BROWSER_TRINO_DATATYPE,
+  GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY,
+  GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_SALES_ICEBERG_IDEMPOTENT_KEY,
 } from './constant';
@@ -24,6 +26,7 @@ import {
   useIsFeatureFlagEnabled,
   GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
   DATA_BROWSER_SAVED_VIEWS_ENABLED,
+  GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 
@@ -66,6 +69,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
   const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
+  const isGlPurchaseIceberbViewEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED);
   const isDataBrowserSavedViewsEnabled = useIsFeatureFlagEnabled(DATA_BROWSER_SAVED_VIEWS_ENABLED);
 
   useEffect(() => {
@@ -84,12 +88,16 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
         config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
+      } else if (isGlPurchaseIceberbViewEnabled) {
+        config.datatype = GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+        config.idempotentKey = GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY;
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
     return config;
   }, [
     isDataBrowserSavedViewsEnabled,
+    isGlPurchaseIceberbViewEnabled,
     isGlPurchaseTrinoEnabled,
     isGlSalesTrinoEnabled,
     isGlSalesTrinoIcebergViewEnabled,
