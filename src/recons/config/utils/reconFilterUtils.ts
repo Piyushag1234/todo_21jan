@@ -18,9 +18,9 @@ const FilterKeys = {
 };
 
 const CompositeKeys = {
-  KEY_GL: 'composite_keys_GL',
-  KEY_SR: 'composite_keys_SR',
-  KEY_PR: 'composite_keys_PR',
+  KEY_GL: 'composite_key_GL',
+  KEY_SR: 'document_number_SR',
+  KEY_PR: 'document_number_PR',
 };
 
 const getCompositeKeyByReconType = (reconType: ReconRequestDtoMatchTypeEnum): string => {
@@ -153,7 +153,7 @@ const generateSummaryFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo
 };
 
 const generateVoucherKeyFilter = (compositeKeyValue: string): any[] => {
-  return [createFilter('compositeKey', 'STRING', 'IN', compositeKeyValue)];
+  return [createFilter('voucherNumber', 'STRING', 'IN', compositeKeyValue)];
 };
 
 const generateDocumentNumberFilter = (rowData: any, reconType: ReconRequestDtoMatchTypeEnum) => {
