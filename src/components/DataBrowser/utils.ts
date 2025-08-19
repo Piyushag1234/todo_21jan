@@ -1,6 +1,7 @@
 import { PullStatusResponse } from '@/clients/clear-pull-orchestrator-api';
 import { generateMonthRange } from '@cleartax/clear-fe-util';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
+import { getOrgIdFromStorage } from 'utils/common';
 import { DataViewerViews } from './types';
 const BaseFilterIds = {
   gstinNodeId: 'gstin_node_id',
@@ -75,5 +76,23 @@ const getBaseFilterId = (viewName: DataViewerViews, isGlSalesTrinoIcebergViewEna
 
     default:
       return undefined;
+  }
+};
+
+export const createMultiIdempotentKeys = (
+  viewName: DataViewerViews,
+  panNodeIds: string[] | undefined,
+  idempotentKey: string,
+): string[] | null => {
+  switch (viewName) {
+    case DataViewerViews.GENERAL_LEDGER:
+      return [getOrgIdFromStorage(), idempotentKey];
+
+    case DataViewerViews.SALES_REGISTER:
+    case DataViewerViews.PURCHASE_REGISTER:
+      return [panNodeIds?.join(',') || '', idempotentKey];
+
+    default:
+      return null;
   }
 };
