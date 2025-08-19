@@ -1,14 +1,10 @@
 .gl-recon-config-banner {
   display: flex;
-  max-width: 100%;
-  align-items: center;
+  width: calc(14 / 15 * 100%);
   justify-content: space-between;
-  background: #fff url('https://assets.clear.in/cleartax/images/1749621984_reconsetupbannerbackground.svg') left center
-    no-repeat;
-  box-shadow: 0 1px 4px rgba(16, 30, 54, 0.04);
+  background-color: #FFF9E6;
   padding: 12px;
-  border: 1px solid #f2f4f7;
-  right: 0;
-  left: 0;
- 
+  border: 1px solid #F0D06F;
+  border-radius: 4px;
+  margin: 16px auto 0px auto;
 }

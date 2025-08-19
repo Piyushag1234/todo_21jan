@@ -66,7 +66,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
     );
     if (isCustomAction || isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
-        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, ''),
+        routingPreFilterData: getViewDetailsNativeFiltes(matchType, ''),
       });
     } else {
       handleDocCellClick(info);
@@ -145,7 +145,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           pageDescription={
             'Reconcile your Expense GL with Purchase Register data to identify mismatches and discrepancies.'
           }
-          homePath={'/gl-stream/reconciliation'}
+          homePath={'/gl-stream'}
           banners={[]}
           viewConfigs={resultViewConfigs(
             reconType as unknown as CurrentMatchingInfoMatchTypeEnum,

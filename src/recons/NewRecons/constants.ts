@@ -1,3 +1,5 @@
+import { getDataViewPreFilters } from '../data-viewer/utils';
+
 export enum MatchStatusEnum {
   Exact = 'exact',
   Suggested = 'suggested',
@@ -10,23 +12,26 @@ export enum MatchStatusEnum {
 
 export const getViewDetailsNativeFiltes = (matchKey: string, parentKey: string) => {
   if (parentKey?.length && matchKey?.length) {
-    return {
-      matching_status: {
-        values: [parentKey],
-        filterType: 'checkbox',
+    return getDataViewPreFilters([
+      {
+        key: 'matching_status',
+        type: 'STRING',
+        op: 'EQ',
+        value: parentKey as string,
+        logicalOp: 'AND',
       },
-      sub_bucket: {
-        values: [matchKey],
-        filterType: 'checkbox',
-      },
-    };
+      { key: 'sub_bucket', type: 'STRING', op: 'EQ', value: matchKey, logicalOp: 'AND' },
+    ]);
   } else {
-    return {
-      matching_status: {
-        values: [matchKey],
-        filterType: 'checkbox',
+    return getDataViewPreFilters([
+      {
+        key: 'matching_status',
+        type: 'STRING',
+        op: 'EQ',
+        value: matchKey,
+        logicalOp: 'AND',
       },
-    };
+    ]);
   }
 };
 
