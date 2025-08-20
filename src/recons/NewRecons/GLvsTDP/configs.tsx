@@ -19,58 +19,7 @@ import { GLvsTDPCustomRenderer } from './customRenderer';
 // constants & config
 import { GLvsTDPFilterText, GlVsTdpReconStatusList } from '@/recons/config/GLvsTDP';
 import { GLvsTDPReconViewsColumns } from './constants';
-
-export const GLvsTDP_SUMMARY_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_TDP_SUMMARY',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_TDP_SUMMARY',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_GL_VS_TDP_SUMMARY',
-  showDownloadAction: true,
-};
-
-export const GLvsTDP_DOCUMENTS_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_TDP_DOCUMENTS',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_TDP_DOCUMENTS',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_GL_VS_TDP_DOCUMENTS',
-  showDownloadAction: true,
-};
+import { GL_STREAM_DOWNLOAD_CONFIG } from '@/components/DataBrowser/constant';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
@@ -230,7 +179,8 @@ export const resultViewConfigs = (
         );
       },
       dataBrowserConfig: {
-        downloadConfig: GLvsTDP_SUMMARY_DOWNLOAD_CONFIG,
+        preFilter: [],
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
           showNativeFilters: false,
@@ -269,7 +219,7 @@ export const resultViewConfigs = (
       key: 'document',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: GLvsTDP_DOCUMENTS_DOWNLOAD_CONFIG,
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
           showNativeFilters: true,
