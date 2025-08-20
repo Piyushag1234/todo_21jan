@@ -20,58 +20,7 @@ import { GLvsSRCustomRenderer } from './customRenderer';
 import { GLvsSRReconViewsColumns } from './constanst';
 import { GLvsSRFilterText, GlVsSrReconStatusList } from '@/recons/config/GLvsSR';
 import { Tenant } from '@/queries/types';
-
-export const GLvsSR_SUMMARY_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_SR_SUMMARY',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_SR_SUMMARY',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_GL_VS_SR_SUMMARY',
-  showDownloadAction: true,
-};
-
-export const GLvsSR_DOCUMENTS_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_SR_DOCUMENTS',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_GL_VS_SR_DOCUMENTS',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_GL_VS_SR_DOCUMENTS',
-  showDownloadAction: true,
-};
+import { GL_STREAM_DOWNLOAD_CONFIG } from '@/components/DataBrowser/constant';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
@@ -231,7 +180,8 @@ export const resultViewConfigs = (
       },
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: GLvsSR_SUMMARY_DOWNLOAD_CONFIG,
+        preFilter: [],
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
           customRenderers: getCustomColumnOrchestrator(
@@ -271,7 +221,7 @@ export const resultViewConfigs = (
       key: 'document',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: GLvsSR_DOCUMENTS_DOWNLOAD_CONFIG,
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
           customRenderers: getCustomColumnOrchestrator(
@@ -314,11 +264,12 @@ export const resultViewConfigs = (
       setShowTriggerReconDrawer: setShowDrawer,
     },
     document_gl_view: {
+      preFilter: [],
       label: 'GL Document View',
       key: 'document_gl_view',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: GLvsSR_DOCUMENTS_DOWNLOAD_CONFIG,
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
           showNativeFilters: false,

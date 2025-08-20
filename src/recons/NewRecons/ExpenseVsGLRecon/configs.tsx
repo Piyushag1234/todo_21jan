@@ -10,58 +10,7 @@ import {
 import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator';
 import { ExpGLvsPRReconViewCustomRenderers } from './customRenderer';
 import { ExpGLvsPRReconViewColumnsMap } from './constants';
-
-export const EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_EXP_GLVSPR_SUMMARY',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_EXP_GLVSPR_SUMMARY',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_EXP_GLVSPR_SUMMARY',
-  showDownloadAction: true,
-};
-
-export const EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG = {
-  onStart: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_EXP_GLVSPR_DOCUMENTS',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  onFinish: {
-    callbackType: 'KRAMER',
-    metadata: {
-      notificationType: 'IND_EXP_GLVSPR_DOCUMENTS',
-      product: 'GL_STREAM',
-      tenant: 'IDT',
-      orgId: sessionStorage.getItem('orgId'),
-      workspaceId: sessionStorage.getItem('workspaceId'),
-    },
-  },
-  downloadActionBtnText: 'Download Excel',
-  exportName: 'IND_EXP_GLVSPR_DOCUMENTS',
-  showDownloadAction: true,
-};
+import { GL_STREAM_DOWNLOAD_CONFIG } from '@/components/DataBrowser/constant';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
@@ -209,8 +158,9 @@ export const resultViewConfigs = (
       key: 'summary',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: EXP_GLVSPR_SUMMARY_DOWNLOAD_CONFIG,
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
+        preFilter: [],
         tableConfig: {
           customRenderers: getCustomColumnOrchestrator(
             ExpGLvsPRReconViewCustomRenderers.summary,
@@ -249,7 +199,7 @@ export const resultViewConfigs = (
       key: 'document',
       useDataBrowser: true,
       dataBrowserConfig: {
-        downloadConfig: EXP_GLVSPR_DOCUMENTS_DOWNLOAD_CONFIG,
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
           customRenderers: getCustomColumnOrchestrator(
