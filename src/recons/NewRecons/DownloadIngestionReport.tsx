@@ -1,9 +1,5 @@
 // types
-import {
-  ActionProcessPayloadActionTypeEnum,
-  CurrentMatchingInfo,
-  CurrentMatchingInfoMatchTypeEnum,
-} from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
+import { CurrentMatchingInfo } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { useGenerateRlsTokenWrapper } from '@cleartax/clear-recon-ui-core';
 
