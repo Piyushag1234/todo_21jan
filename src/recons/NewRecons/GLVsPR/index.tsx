@@ -1,7 +1,6 @@
-import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { FullPageLoader } from '@cleartax/mint';
 import { If } from '@cleartax/mtsg-ui';
-import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 
 // Constants, configs, & types
 import { basicStepsConfig, resultViewConfigs } from './configs';
@@ -42,6 +41,13 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
   const { query } = useQuery();
   const { handleRowLevelActionClick } = useItcActionsWithProvider();
   const { currentMatchingData } = useCurrentMatchingStore();
+  // Store
+  const {
+    showGLVsPRTriggerReconDrawer,
+    setShowGLVsPRTriggerReconDrawer,
+    setEnableIngestionErrorReport,
+    enableIngestionErrorReport,
+  } = useGLVsPRReconStore();
 
   const handleRowLevelActions = (
     info: any,
@@ -57,6 +63,11 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
     const isDefaultLevelActions = Object.values(ActionProcessPayloadActionTypeEnum).includes(
       actionType as ActionProcessPayloadActionTypeEnum,
     );
+
+    if (matchType === 'Ingestion Error') {
+      setEnableIngestionErrorReport(true);
+    }
+
     if (isCustomAction || isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
         routingPreFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
@@ -65,9 +76,6 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
       handleDocCellClick(info);
     }
   };
-
-  // Store
-  const { showGLVsPRTriggerReconDrawer, setShowGLVsPRTriggerReconDrawer } = useGLVsPRReconStore();
 
   const {
     featureFlagsState: { featureFlags },
@@ -150,6 +158,7 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
             showGLVsPRTriggerReconDrawer,
             false,
             handleRowLevelActions,
+            enableIngestionErrorReport,
           )}
           defaultView={'summary'}
           reconType={reconType as unknown as any}
