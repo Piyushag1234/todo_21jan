@@ -4,6 +4,8 @@ import { RefreshBlackIcon } from '@cleartax/icons';
 // components
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
+import { DownloadIngestionReport } from '../DownloadIngestionReport';
+import { If } from '@cleartax/mint';
 
 // Constants & config
 import { GLvsPRFilterText, GlVsPrReconStatusList } from '@/recons/config/GLvsPR';
@@ -161,6 +163,7 @@ export const resultViewConfigs = (
     isAction?: boolean,
     isCell?: boolean,
   ) => void,
+  isIngestionErrorReportBannerVisible?: boolean,
 ): any => {
   return {
     summary: {
@@ -184,7 +187,7 @@ export const resultViewConfigs = (
         tableVariant: 'BASE',
         preFilter: [],
         tableConfig: {
-          tableHeight: '400px',
+          tableHeight: '350px',
           customRenderers: getCustomColumnOrchestrator(
             GLvsPRCustomRenderer.summary,
             GLvsPRReconViewsColumns.summary,
@@ -220,6 +223,15 @@ export const resultViewConfigs = (
     document: {
       label: 'Document View',
       key: 'document',
+      renderSectionHeader: (props: { currentMatchingData: CurrentMatchingInfo }) => (
+        <If condition={isIngestionErrorReportBannerVisible ?? false}>
+          <DownloadIngestionReport
+            currentMatchingData={props.currentMatchingData}
+            dataType={'GL_VS_PR_MATCHING'}
+            idempotentKey={'DOCUMENT'}
+          />
+        </If>
+      ),
       useDataBrowser: true,
       dataBrowserConfig: {
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
