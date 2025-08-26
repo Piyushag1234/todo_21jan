@@ -187,7 +187,7 @@ export const resultViewConfigs = (
         tableVariant: 'BASE',
         preFilter: [],
         tableConfig: {
-          tableHeight: '350px',
+          tableHeight: '300px',
           customRenderers: getCustomColumnOrchestrator(
             GLvsPRCustomRenderer.summary,
             GLvsPRReconViewsColumns.summary,
