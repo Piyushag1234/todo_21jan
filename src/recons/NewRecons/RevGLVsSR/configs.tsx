@@ -183,6 +183,7 @@ export const resultViewConfigs = (
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'BASE',
         tableConfig: {
+          tableHeight: '300px',
           customRenderers: getCustomColumnOrchestrator(
             RevGLvsSRCustomRenderer.summary,
             RevGLvsSRReconViewsColumns.summary,

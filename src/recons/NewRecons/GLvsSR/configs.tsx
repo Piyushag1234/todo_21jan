@@ -189,6 +189,7 @@ export const resultViewConfigs = (
             GLvsSRReconViewsColumns.summary,
             handleRowLevelActions,
           ),
+          tableHeight: '300px',
           showNativeFilters: false,
           showFilters: false,
           actionConfig: {
