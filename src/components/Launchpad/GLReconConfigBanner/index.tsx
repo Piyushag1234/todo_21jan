@@ -20,15 +20,15 @@ const GLReconConfigBanner: React.FC = () => {
   return (
     <Stack direction={StackDirection.LeftToRight} className={Styles['gl-recon-config-banner']}>
       <Stack direction={StackDirection.TopDown}>
-        <Text size='xlarge' bold='bold'>
-          Customize Your GL Stream Like Never Before
+        <Text size='medium' bold='semibold'>
+          Customize your GL Stream like never before
         </Text>
         <Text size='small' colorClass='text-gray-600'>
           Our AI has automatically set up your GL Types and Recons based on your data. Please take a moment to review
           and confirm the settings are correct.
         </Text>
       </Stack>
-      <Button hierarchy='filled-primary' size='lg' iconRight={<ArrowRightIcon />} onClick={onCheckNow}>
+      <Button hierarchy='outlined-secondary' size='lg' iconRight={<ArrowRightIcon />} onClick={onCheckNow}>
         Check Now
       </Button>
     </Stack>
