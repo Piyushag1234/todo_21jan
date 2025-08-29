@@ -1,9 +1,9 @@
 .gl-recon-config-banner {
   display: flex;
-  width: 100%;
+  width: calc(100% - 40px);
   justify-content: space-between;
   background-color: #FFF9E6;
   padding: 12px;
   border-radius: 4px;
-  margin: 16px auto 0px auto;
+  margin: 16px 20px 0px 20px;
 }
