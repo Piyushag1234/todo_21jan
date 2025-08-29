@@ -81,17 +81,18 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const dataBrowserConfig = useMemo(() => {
     const config = ClearDataBrowserConfig[viewName];
     // different feature flags for different tables as Both tables are not migrated currently but will be
-    if (isGlPurchaseTrinoEnabled && viewName === DataViewerViews.PURCHASE_REGISTER) {
-      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+    if (viewName === DataViewerViews.PURCHASE_REGISTER) {
+      if (isGlPurchaseTrinoEnabled) config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+      else if (isGlPurchaseIceberbViewEnabled) {
+        config.dataType = GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+        config.idempotentKey = GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY;
+      }
     } else if (viewName === DataViewerViews.SALES_REGISTER) {
       if (isGlSalesTrinoEnabled) {
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
         config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
-      } else if (isGlPurchaseIceberbViewEnabled) {
-        config.datatype = GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
-        config.idempotentKey = GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY;
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
