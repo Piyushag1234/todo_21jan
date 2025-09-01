@@ -87,6 +87,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
+    config.filterConfig.enableSavedFilter = !isDataBrowserSavedViewsEnabled;
     return config;
   }, [
     isDataBrowserSavedViewsEnabled,
