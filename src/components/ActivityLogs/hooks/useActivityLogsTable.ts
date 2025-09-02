@@ -146,7 +146,7 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
     xUserId: getUserIdFromStorage(),
     onSuccess: (data) => {
       if (data?.status === 200) {
-        if (data?.result?.status === 'NO_CONTENT') {
+        if (!data?.result) {
           Toast.add(getWarningToastConfig(GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE));
         } else if (typeof data.result === 'string') {
           window.open(data.result, '_blank');
