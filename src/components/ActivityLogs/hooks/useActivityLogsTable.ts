@@ -148,8 +148,8 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
       if (data?.status === 200) {
         if (!data?.result) {
           Toast.add(getWarningToastConfig(GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE));
-        } else if (typeof data.result === 'string') {
-          window.open(data.result, '_blank');
+        } else {
+          window.open(data?.result, '_blank');
         }
       }
     },
