@@ -51,30 +51,16 @@ const ConnectionSettingsContainer: React.FC = () => {
   const workspaceId = getWorkspaceIdFromStorage();
   const organisationId = getOrgIdFromStorage();
 
-  const [pagePermissions, setPagePermissions] = useState<PagePermissionConfigs | null>(null);
-  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
-
-  const onSuccessCallback = useCallback((response: PagePermissionConfigs) => {
-    setPagePermissions(response);
-  }, []);
-
   const { status } = usePagePermissionConfigs<PagePermissionConfigs>({
     pageId: 'ACTIVITY_LOGS',
     orgId: organisationId,
     workspaceId: workspaceId,
-    onSuccess: onSuccessCallback,
+    userExternalId: 'pagePermissionConfigs',
+    scopeType: 'PAN',
   });
 
-  useEffect(() => {
-    setHasAccess(
-      pagePermissions?.uam
-        ? pagePermissions.uam['page_access']?.some((permission) => permission.allowed) || false
-        : null,
-    );
-  }, [pagePermissions]);
-
-  const isLoadingPermission = status === 'FETCHING' || hasAccess === null;
-  const hasPermission = hasAccess || isSuperAdmin;
+  const isLoadingPermission = status === 'FETCHING';
+  const hasPermission = status === 'SUCCESS' || isSuperAdmin;
 
   const oneIntegrationService = useMemo(
     () =>
