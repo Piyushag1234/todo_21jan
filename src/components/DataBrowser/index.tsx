@@ -14,6 +14,7 @@ import {
   GL_STREAM_BUSINESS_SELECTION,
   GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
   useIsFeatureFlagEnabled,
+  GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
 } from 'utils/featureFlags';
 import { ClearDataBrowserConfig } from './constant';
 import DataBrowserContainer from './DataBrowserContainer';
@@ -30,7 +31,7 @@ const DataBrowser = () => {
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
-    featureIds: [GL_SALES_TRINO_ICEBERG_VIEW_ENABLED],
+    featureIds: [GL_SALES_TRINO_ICEBERG_VIEW_ENABLED, GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED],
   });
 
   // Get business data from localStorage using the key only
@@ -64,6 +65,7 @@ const DataBrowser = () => {
 
   const [refreshData, setRefreshData] = useState(false);
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
+  const isGlPurchaseIceberbViewEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED);
 
   useEffect(() => {
     if (refreshData) {
@@ -104,7 +106,12 @@ const DataBrowser = () => {
           gstinNodeIds={gstinNodeIds}
           panNodeIds={panNodeIds}
           returnPeriod={returnPeriod}
-          baseFilter={getBaseFilter(returnPeriod, viewName, isGlSalesTrinoIcebergViewEnabled)}
+          baseFilter={getBaseFilter(
+            returnPeriod,
+            viewName,
+            isGlSalesTrinoIcebergViewEnabled,
+            isGlPurchaseIceberbViewEnabled,
+          )}
         />
       </div>
     </div>

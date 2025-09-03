@@ -27,6 +27,7 @@ import {
   saveBusinessDataToStorage,
   buildDataBrowserUrl,
 } from 'utils/businessSelectionUtils';
+import { useReconResultViewStore } from 'ct-recon-framework-remote/reconFrameworkServices';
 
 // components
 import GLReconSetupBanner from '@/components/Launchpad/GLReconSetupBanner';
@@ -49,6 +50,7 @@ const HomePage = () => {
     DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER | false
   >(false);
   const { reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading } = useShellStore();
+  const resetReconState = useReconResultViewStore.use.reset();
 
   const {
     models: { isGetFeatureFlagsLoading },
@@ -83,9 +85,10 @@ const HomePage = () => {
       const redirectionUrl = `/gl-stream/reconciliation?reconType=${getReconTypeFromLaunchPadCardId(
         cardId,
       )}&section=summary`;
+      resetReconState();
       history.push(redirectionUrl);
     },
-    [history],
+    [history, resetReconState],
   );
   const onGlDataBrowserCardClick = useCallback(
     (cardId: string) => () => {
@@ -137,7 +140,11 @@ const HomePage = () => {
         />
       </If>
       <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
-      <If condition={isGLStreamConfigBannerEnabled}>
+      <If
+        condition={
+          isGLStreamConfigBannerEnabled && !(isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable)
+        }
+      >
         <GLReconConfigBanner />
       </If>
       <div className={Styles['grid']}>

@@ -65,7 +65,7 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
     );
     if (isCustomAction || isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
-        routingNativeFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
+        routingPreFilterData: getViewDetailsNativeFiltes(matchType, parentKey),
       });
     } else {
       handleDocCellClick(info);
@@ -130,7 +130,7 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
             product={Tenant.GL_STREAM}
-            header={`Run Expense GL vs PR Recon`}
+            header={`Run Expense GL vs SR Recon`}
             closeDrawer={() => setShowGLvsSRTriggerReconDrawer(false)}
             reconMode={Tenant.GL_STREAM}
             selectedBusiness={selectedBusiness}
@@ -145,7 +145,7 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
         <ReconResultsView
           pageHeading={'GL vs SR Reconciliation'}
           pageDescription={'Reconcile your GL with Sales Register data to identify mismatches and discrepancies.'}
-          homePath={'/gl-stream/reconciliation'}
+          homePath={'/gl-stream'}
           banners={[]}
           viewConfigs={resultViewConfigs(
             reconType as unknown as CurrentMatchingInfoMatchTypeEnum,

@@ -7,6 +7,8 @@ import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import {
   ClearDataBrowserConfig,
   GL_DATA_BROWSER_TRINO_DATATYPE,
+  GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY,
+  GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_SALES_ICEBERG_IDEMPOTENT_KEY,
 } from './constant';
@@ -24,6 +26,7 @@ import {
   useIsFeatureFlagEnabled,
   GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
   DATA_BROWSER_SAVED_VIEWS_ENABLED,
+  GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 
@@ -56,6 +59,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       HIDE_ONBOARDING_MODAL,
       GL_STREAM_INGESTION_LICENSE_ENABLED,
       DATA_BROWSER_SAVED_VIEWS_ENABLED,
+      GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
     ],
   });
 
@@ -66,6 +70,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const isGlSalesTrinoEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ENABLED);
   const isGlPurchaseTrinoEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ENABLED);
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
+  const isGlPurchaseIceberbViewEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED);
   const isDataBrowserSavedViewsEnabled = useIsFeatureFlagEnabled(DATA_BROWSER_SAVED_VIEWS_ENABLED);
 
   useEffect(() => {
@@ -76,8 +81,12 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const dataBrowserConfig = useMemo(() => {
     const config = ClearDataBrowserConfig[viewName];
     // different feature flags for different tables as Both tables are not migrated currently but will be
-    if (isGlPurchaseTrinoEnabled && viewName === DataViewerViews.PURCHASE_REGISTER) {
-      config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+    if (viewName === DataViewerViews.PURCHASE_REGISTER) {
+      if (isGlPurchaseTrinoEnabled) config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+      else if (isGlPurchaseIceberbViewEnabled) {
+        config.dataType = GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.PURCHASE_REGISTER];
+        config.idempotentKey = GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY;
+      }
     } else if (viewName === DataViewerViews.SALES_REGISTER) {
       if (isGlSalesTrinoEnabled) {
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
@@ -87,9 +96,11 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
+    config.filterConfig.enableSavedFilter = !isDataBrowserSavedViewsEnabled;
     return config;
   }, [
     isDataBrowserSavedViewsEnabled,
+    isGlPurchaseIceberbViewEnabled,
     isGlPurchaseTrinoEnabled,
     isGlSalesTrinoEnabled,
     isGlSalesTrinoIcebergViewEnabled,
