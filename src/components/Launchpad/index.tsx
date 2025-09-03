@@ -140,7 +140,11 @@ const HomePage = () => {
         />
       </If>
       <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
-      <If condition={isGLStreamConfigBannerEnabled}>
+      <If
+        condition={
+          isGLStreamConfigBannerEnabled && !(isGLStreamConfigSettingsEnabled && !isReconConfigSettingsAvailable)
+        }
+      >
         <GLReconConfigBanner />
       </If>
       <div className={Styles['grid']}>
