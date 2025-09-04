@@ -60,8 +60,7 @@ const ConnectionSettingsContainer: React.FC = () => {
     scopeIds: [organisationId],
   });
 
-  const isLoadingPermission = status === 'FETCHING';
-  const hasPermission = status === 'SUCCESS' || isSuperAdmin;
+  const hasPermission = useMemo(() => status === 'SUCCESS' || isSuperAdmin, [status, isSuperAdmin]);
 
   const oneIntegrationService = useMemo(
     () =>
@@ -144,7 +143,7 @@ const ConnectionSettingsContainer: React.FC = () => {
     }
   }, [hasPermission]);
 
-  if (isLoadingPermission) {
+  if (status === 'FETCHING') {
     return <TableSkeleton rowCount={2} columnCount={5} />;
   }
 
