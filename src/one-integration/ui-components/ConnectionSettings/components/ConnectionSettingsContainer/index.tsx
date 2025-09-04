@@ -16,12 +16,12 @@ import { TableSkeleton } from './TableSkeleton';
 import ConnectionsCard from '../ConnectionsCard';
 import ConnectionsFooterCard from '../ConnectionsFooterCard';
 // context
-import { FullPageDisplay, UIContext } from '@cleartax/ui-repo';
+import { FullPageDisplay, UIContext, usePagePermissionConfigs } from '@cleartax/ui-repo';
 import { useConnectionSettingsContext } from '../../states';
 // config
 import { getConnectionsTableConfig } from './columnConfig';
-// hooks
-import { useAuth } from 'enterprise-shell-remote/AuthService';
+// API and models
+import { PagePermissionConfigs } from '@/clients/ct-orchestrator-api/models/page-permission-configs';
 // services
 import { OneIntegrationService } from '../../OneIntegrationService';
 // types
@@ -35,11 +35,10 @@ import useActivityLogsStore from '@/components/ActivityLogs/store';
 import { LEARN_MORE_URL, NO_ACCESS_ICON } from '../../constants';
 
 // utils
-import { getWorkspaceIdFromStorage } from '@/utils/common';
+import { getWorkspaceIdFromStorage, getOrgIdFromStorage } from '@/utils/common';
 
 const ConnectionSettingsContainer: React.FC = () => {
   const { direction, axiosInstance } = useContext(UIContext);
-  const state = useAuth();
   const { handleViewConnection, onError, handleCreateConnection, t, handleViewLogs, isSuperAdmin } =
     useConnectionSettingsContext();
 
@@ -50,10 +49,18 @@ const ConnectionSettingsContainer: React.FC = () => {
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
 
   const workspaceId = getWorkspaceIdFromStorage();
+  const organisationId = getOrgIdFromStorage();
 
-  const isGlStreamAdmin =
-    state?.authState?.userRole?.product === 'GL_STREAM' &&
-    (state?.authState?.userRole?.name === 'Guest Admin' || state?.authState?.userRole?.name === 'Admin');
+  const { status } = usePagePermissionConfigs<PagePermissionConfigs>({
+    pageId: 'ACTIVITY_LOGS',
+    orgId: organisationId,
+    workspaceId: workspaceId,
+    userExternalId: 'pagePermissionConfigs',
+    scopeType: 'ORGANISATION',
+    scopeIds: [organisationId],
+  });
+
+  const hasPermission = useMemo(() => status === 'SUCCESS' || isSuperAdmin, [status, isSuperAdmin]);
 
   const oneIntegrationService = useMemo(
     () =>
@@ -131,10 +138,16 @@ const ConnectionSettingsContainer: React.FC = () => {
   };
 
   useEffect(() => {
-    getAllConnections();
-  }, []);
+    if (hasPermission) {
+      getAllConnections();
+    }
+  }, [hasPermission]);
 
-  if (!isSuperAdmin && !isGlStreamAdmin) {
+  if (status === 'FETCHING') {
+    return <TableSkeleton rowCount={2} columnCount={5} />;
+  }
+
+  if (!hasPermission) {
     return (
       <div className={Styles['no-data-wrapper']}>
         <FullPageDisplay
