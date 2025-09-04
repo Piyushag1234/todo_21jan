@@ -145,11 +145,12 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
     xWorkspaceId: getWorkspaceIdFromStorage(),
     xUserId: getUserIdFromStorage(),
     onSuccess: (data) => {
-      if (data?.status === 200 && data?.result?.status === 'NO_CONTENT') {
-        Toast.add(getWarningToastConfig(GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE));
-      }
-      if (data?.status === 200 && data?.result?.status === 'OK') {
-        window.open(data?.result?.payload, '_blank');
+      if (data?.status === 200) {
+        if (!data?.result) {
+          Toast.add(getWarningToastConfig(GET_DBT_LOGS_BY_COMMAND_NO_CONTENT_NOTIFICATION_MESSAGE));
+        } else {
+          window.open(data?.result, '_blank');
+        }
       }
     },
     onError: () => {
@@ -192,7 +193,8 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
       if (actionType === ActivityLogsTableActionTypes.GET_DBT_LOGS_BY_COMMAND) {
         getDbtLogsByCommand({
           xErpInstanceId: erpInstanceId,
-          commandId: String(info?.row?.original?.id),
+          commandId:
+            info?.row?.subRows?.length === 0 ? String(info?.row?.original?.childId) : String(info?.row?.original?.id),
         });
       }
     },
