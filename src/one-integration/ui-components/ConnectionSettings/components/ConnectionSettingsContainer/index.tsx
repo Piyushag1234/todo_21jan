@@ -56,7 +56,8 @@ const ConnectionSettingsContainer: React.FC = () => {
     orgId: organisationId,
     workspaceId: workspaceId,
     userExternalId: 'pagePermissionConfigs',
-    scopeType: 'PAN',
+    scopeType: 'ORGANISATION',
+    scopeIds: [organisationId],
   });
 
   const isLoadingPermission = status === 'FETCHING';
