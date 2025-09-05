@@ -174,7 +174,7 @@ const generateDocumentNumberFilter = (rowData: any, reconType: ReconRequestDtoMa
     .map((item: string) => item.trim())
     .filter(Boolean);
 
-  return filterValues?.length ? [createFilter('documentNumber', 'STRING', 'IN', filterValues)] : [];
+  return [createFilter('documentNumber', 'STRING', 'IN', filterValues)];
 };
 
 const getCompositeKeyValue = (rowData: any, compositeKey: string): string => {
