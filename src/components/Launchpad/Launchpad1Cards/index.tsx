@@ -7,7 +7,7 @@ import { getCardConfigFromCardResponse, filterCardsUponFeatureFlag } from './uti
 import { Country } from '@cleartax/ui-repo';
 import { getCountry } from '@/utils/common';
 import { useIsFeatureFlagEnabled } from '@/utils/featureFlags';
-import { GL_RECON_IND_EXP_GL_VS_PR } from '@/utils/featureFlags';
+import { ENABLE_NEW_EXP_GL_VS_PR_UI } from '@/utils/featureFlags';
 
 const Launchpad1Cards: React.FC<{
   layoutHeading: string;
@@ -16,7 +16,7 @@ const Launchpad1Cards: React.FC<{
   onCardClick: (cardId: string) => void;
 }> = ({ layoutHeading, layoutSubHeading, cardCategory, onCardClick }) => {
   const { trackEventV2 } = useTrackAnalyticsEvent();
-  const isGlReconIndExpGlVsPrEnabled = useIsFeatureFlagEnabled(GL_RECON_IND_EXP_GL_VS_PR);
+  const isGlReconIndExpGlVsPrEnabled = useIsFeatureFlagEnabled(ENABLE_NEW_EXP_GL_VS_PR_UI);
 
   const envCountry = getCountry();
   const { data: launchpadCards } = useGetLaunchPad1Cards(envCountry === Country.in ? cardCategory : undefined);

@@ -11,7 +11,6 @@ import OnboardingModal from 'components/Onboarding/OnboardingModal';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
 import {
-  GL_RECON_IND_EXP_GL_VS_PR,
   GL_STREAM_BUSINESS_SELECTION,
   GL_STREAM_CONFIG_BANNER_ENABLED,
   GL_STREAM_CONFIG_SETTINGS_ENABLED,
@@ -62,7 +61,6 @@ const HomePage = () => {
       HIDE_ONBOARDING_MODAL,
       GL_STREAM_INGESTION_LICENSE_ENABLED,
       GL_STREAM_CONFIG_BANNER_ENABLED,
-      GL_RECON_IND_EXP_GL_VS_PR,
     ],
   });
   useEffect(() => {
