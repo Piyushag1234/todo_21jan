@@ -69,3 +69,14 @@ export const getGlDataBrowserViewFromLaunchPadCardId = (cardId: string): DataVie
 export const getLaunchPadCardIdFromGlDataBrowserView = (viewName: DataViewerViews): string => {
   return GL_DATA_BROWSER_VIEW_TO_CARD_ID[viewName];
 };
+
+export const filterCardsUponFeatureFlag = (
+  cardResponse: LaunchPadCardResponse,
+  isGlReconIndExpGlVsPrEnabled: boolean,
+): boolean => {
+  if (cardResponse.cardId === LAUNCHPAD_CARD_IDS.GL_RECON_IND_EXP_GL_VS_PR) {
+    return isGlReconIndExpGlVsPrEnabled;
+  }
+
+  return true;
+};
