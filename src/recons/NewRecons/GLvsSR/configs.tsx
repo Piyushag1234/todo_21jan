@@ -266,7 +266,7 @@ export const resultViewConfigs = (
     },
     document_gl_view: {
       preFilter: [],
-      label: 'GL Document View',
+      label: 'Document GL view',
       key: 'document_gl_view',
       useDataBrowser: true,
       dataBrowserConfig: {

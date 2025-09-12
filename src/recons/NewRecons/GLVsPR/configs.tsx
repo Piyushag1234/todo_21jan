@@ -278,7 +278,7 @@ export const resultViewConfigs = (
       setShowTriggerReconDrawer: setShowDrawer,
     },
     document_gl_view: {
-      label: 'GL Document View',
+      label: 'Document GL view',
       key: 'document_gl_view',
       useDataBrowser: true,
       dataBrowserConfig: {
