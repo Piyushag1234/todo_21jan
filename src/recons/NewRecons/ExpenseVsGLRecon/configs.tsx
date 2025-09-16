@@ -12,10 +12,9 @@ import { getCustomColumnOrchestrator } from '@/utils/getCustomColumnOrchestrator
 import { ExpGLvsPRReconViewCustomRenderers } from './customRenderer';
 import { ExpGLvsPRReconViewColumnsMap } from './constants';
 import { GL_STREAM_DOWNLOAD_CONFIG } from '@/components/DataBrowser/constant';
-import { ReconStatusDefinition } from '@cleartax/clear-recon-ui-core/dist/framework/components/ReconStatusDefinition';
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
-import { ExpGlVsPrReconStatusList } from '@/recons/config/ExpGLvsPR/recon-views';
-import { PreSelectedFilter } from '@cleartax/clear-recon-ui-core/dist/framework/components/PreSelectedFilter';
+import { ExpGLvsPRFilterText, ExpGlVsPrReconStatusList } from '@/recons/config/ExpGLvsPR/recon-views';
+import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
