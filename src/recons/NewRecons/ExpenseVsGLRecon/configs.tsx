@@ -15,6 +15,7 @@ import { GL_STREAM_DOWNLOAD_CONFIG } from '@/components/DataBrowser/constant';
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 import { ExpGLvsPRFilterText, ExpGlVsPrReconStatusList } from '@/recons/config/ExpGLvsPR/recon-views';
 import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
+import { Tenant } from '@/queries/types';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
@@ -197,15 +198,15 @@ export const resultViewConfigs = (
         },
 
         idempotentKey: 'SUMMARY',
-        product: 'GL_STREAM',
-        tenant: 'GL_STREAM',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
         dataType: 'EXP_GL_VS_PR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'SUMMARY',
-          product: 'GL_STREAM',
+          product: Tenant.GL_STREAM,
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,
@@ -223,7 +224,7 @@ export const resultViewConfigs = (
             ExpGLvsPRReconViewColumnsMap.document,
             handleRowLevelActions,
           ),
-          showNativeFilters: true,
+          showNativeFilters: false,
           showFilters: true,
           showActionDropdown: true,
           rowSelectionConfig: {
@@ -244,15 +245,15 @@ export const resultViewConfigs = (
           },
         },
         idempotentKey: 'DOCUMENT',
-        product: 'GL_STREAM',
-        tenant: 'GL_STREAM',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
         dataType: 'EXP_GL_VS_PR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'DOCUMENT',
-          product: 'GL_STREAM',
+          product: Tenant.GL_STREAM,
         },
       },
       setShowTriggerReconDrawer: setShowDrawer,
