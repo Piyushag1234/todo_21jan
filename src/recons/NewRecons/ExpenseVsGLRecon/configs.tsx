@@ -200,7 +200,7 @@ export const resultViewConfigs = (
         idempotentKey: 'SUMMARY',
         product: Tenant.GL_STREAM,
         tenant: Tenant.GL_STREAM,
-        dataType: 'GL_VS_PR_MATCHING',
+        dataType: 'EXP_GL_VS_PR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
           dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
@@ -247,10 +247,10 @@ export const resultViewConfigs = (
         idempotentKey: 'DOCUMENT',
         product: Tenant.GL_STREAM,
         tenant: Tenant.GL_STREAM,
-        dataType: 'GL_VS_PR_MATCHING',
+        dataType: 'EXP_GL_VS_PR_MATCHING',
         sortable: true,
         dataBrowserClientProperties: {
-          dataBrowserDataType: 'GL_VS_PR_MATCHING',
+          dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'DOCUMENT',
           product: Tenant.GL_STREAM,
