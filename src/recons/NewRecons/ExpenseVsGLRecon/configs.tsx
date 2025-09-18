@@ -16,6 +16,8 @@ import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 import { ExpGLvsPRFilterText, ExpGlVsPrReconStatusList } from '@/recons/config/ExpGLvsPR/recon-views';
 import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
 import { Tenant } from '@/queries/types';
+import { GLvsPRCustomRenderer } from '@/recons/GLvsPR/views/custom-renderer';
+import { GLvsPRReconViewsColumns } from '../GLVsPR/constants';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
@@ -253,6 +255,54 @@ export const resultViewConfigs = (
           dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
           dataBrowserTenant: 'GL_STREAM',
           dataBrowserIdempotentKey: 'DOCUMENT',
+          product: Tenant.GL_STREAM,
+        },
+      },
+      setShowTriggerReconDrawer: setShowDrawer,
+    },
+    document_gl_view: {
+      label: 'Document GL view',
+      key: 'document_gl_view',
+      useDataBrowser: true,
+      dataBrowserConfig: {
+        preFilter: [],
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
+        tableVariant: 'VIRTUALIZED',
+        tableConfig: {
+          showNativeFilters: false,
+          showFilters: true,
+          showActionDropdown: true,
+          rowSelectionConfig: {
+            showSelectAll: true,
+            showRowSelection: true,
+            uniqueColumnKey: 'match_key',
+          },
+          actionConfig: {
+            customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
+            tableActions: {
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
+            },
+            downloadActionHeading: 'Table Actions',
+            showTableActions: true,
+          },
+          customRenderers: getCustomColumnOrchestrator(
+            GLvsPRCustomRenderer.document,
+            GLvsPRReconViewsColumns.document,
+            handleRowLevelActions,
+          ),
+        },
+        idempotentKey: 'DOCUMENT_GLC',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
+        dataType: 'GL_VS_PR_MATCHING_GLC',
+        sortable: true,
+        dataBrowserClientProperties: {
+          dataBrowserDataType: 'GL_VS_PR_MATCHING_GLC',
+          dataBrowserTenant: Tenant.GL_STREAM,
+          dataBrowserIdempotentKey: 'DOCUMENT_GLC',
           product: Tenant.GL_STREAM,
         },
       },
