@@ -8,7 +8,7 @@ import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-
 import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 
 // constants & config
-import { GLvsSRFilterText, GlVsSrReconStatusList } from '@/recons/config/GLvsSR';
+import { RevGLvsSRFilterText, RevGlVsSrReconStatusList } from '@/recons/config/RevGLvsSR';
 
 // types
 import {
@@ -171,10 +171,10 @@ export const resultViewConfigs = (
           <>
             <PreSelectedFilter
               currentMatchingResponse={{ payload: props.currentMatchingData }}
-              filterText={GLvsSRFilterText}
+              filterText={RevGLvsSRFilterText}
               renderValue={renderFilters}
             />
-            <ReconStatusDefinition reconStatusList={GlVsSrReconStatusList} />
+            <ReconStatusDefinition reconStatusList={RevGlVsSrReconStatusList} />
           </>
         );
       },
@@ -239,10 +239,10 @@ export const resultViewConfigs = (
           actionConfig: {
             customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
             tableActions: {
-              showPivotAction: false,
-              showAggregateAction: false,
-              showReorderColumnAction: false,
-              showSortAction: false,
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
             },
             downloadActionHeading: 'Table Actions',
             showTableActions: true,

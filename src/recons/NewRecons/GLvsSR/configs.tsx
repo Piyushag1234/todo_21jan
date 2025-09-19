@@ -241,10 +241,10 @@ export const resultViewConfigs = (
           actionConfig: {
             customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
             tableActions: {
-              showPivotAction: false,
-              showAggregateAction: false,
-              showReorderColumnAction: false,
-              showSortAction: false,
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
             },
             downloadActionHeading: 'Table Actions',
             showTableActions: true,
