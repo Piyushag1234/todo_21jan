@@ -258,5 +258,53 @@ export const resultViewConfigs = (
       },
       setShowTriggerReconDrawer: setShowDrawer,
     },
+    document_gl_view: {
+      label: 'Document GL view',
+      key: 'document_gl_view',
+      useDataBrowser: true,
+      dataBrowserConfig: {
+        preFilter: [],
+        downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
+        tableVariant: 'VIRTUALIZED',
+        tableConfig: {
+          showNativeFilters: false,
+          showFilters: true,
+          showActionDropdown: true,
+          rowSelectionConfig: {
+            showSelectAll: true,
+            showRowSelection: true,
+            uniqueColumnKey: 'match_key',
+          },
+          actionConfig: {
+            customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
+            tableActions: {
+              showPivotAction: true,
+              showAggregateAction: true,
+              showReorderColumnAction: true,
+              showSortAction: true,
+            },
+            downloadActionHeading: 'Table Actions',
+            showTableActions: true,
+          },
+          customRenderers: getCustomColumnOrchestrator(
+            ExpGLvsPRReconViewCustomRenderers.document,
+            ExpGLvsPRReconViewColumnsMap.document,
+            handleRowLevelActions,
+          ),
+        },
+        idempotentKey: 'DOCUMENT_VIEW_EXP',
+        product: Tenant.GL_STREAM,
+        tenant: Tenant.GL_STREAM,
+        dataType: 'EXP_GL_VS_PR_MATCHING',
+        sortable: true,
+        dataBrowserClientProperties: {
+          dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
+          dataBrowserTenant: Tenant.GL_STREAM,
+          dataBrowserIdempotentKey: 'DOCUMENT_VIEW_EXP',
+          product: Tenant.GL_STREAM,
+        },
+      },
+      setShowTriggerReconDrawer: setShowDrawer,
+    },
   };
 };
