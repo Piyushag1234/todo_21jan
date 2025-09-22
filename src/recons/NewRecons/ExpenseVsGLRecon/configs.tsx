@@ -16,8 +16,6 @@ import { renderFilters } from '@/recons/config/utils/renderFilterUtil';
 import { ExpGLvsPRFilterText, ExpGlVsPrReconStatusList } from '@/recons/config/ExpGLvsPR/recon-views';
 import { PreSelectedFilter, ReconStatusDefinition } from '@cleartax/clear-recon-ui-core';
 import { Tenant } from '@/queries/types';
-import { GLvsPRCustomRenderer } from '@/recons/GLvsPR/views/custom-renderer';
-import { GLvsPRReconViewsColumns } from '../GLVsPR/constants';
 
 // Define actions component
 const RerunReconDataBrowserAction = (
