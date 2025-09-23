@@ -117,15 +117,15 @@ export const activityLogsCustomRenderer: {
         actions: [
           ...(info?.row?.subRows?.length === 0
             ? [
-                {
-                  icon: <CaretCircleDoubleRightDuotoneIcon fill='var(--mint-black-700)' />,
-                  id: ActivityLogsTableActionTypes.TRIGGER_MANUAL_RUN,
-                  label: `Trigger Now`,
-                  onActionClick: (actionType: string, toggleDropDown?: () => void) => {
-                    cb?.(actionType, info);
-                    toggleDropDown?.();
-                  },
-                },
+                // {
+                //   icon: <CaretCircleDoubleRightDuotoneIcon fill='var(--mint-black-700)' />,
+                //   id: ActivityLogsTableActionTypes.TRIGGER_MANUAL_RUN,
+                //   label: `Trigger Now`,
+                //   onActionClick: (actionType: string, toggleDropDown?: () => void) => {
+                //     cb?.(actionType, info);
+                //     toggleDropDown?.();
+                //   },
+                // },
               ]
             : [
                 {
