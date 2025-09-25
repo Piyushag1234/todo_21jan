@@ -129,14 +129,29 @@ export const getDocumentViewModalProps = ({
     },
   ];
 
+  let subTitle = '';
+  if (typedSection !== SectionType.summary && documentData) {
+    if (documentData.clickedColumnId) {
+      switch (documentData.clickedColumnId) {
+        case 'document_number_ad_GL':
+          subTitle = get(documentData, 'document_number_ad_GL') || '';
+          break;
+        case 'document_number_mad_GL':
+          subTitle = get(documentData, 'document_number_mad_GL') || '';
+          break;
+        default:
+          subTitle =
+            get(documentData, 'document_number_GL') ||
+            get(documentData, 'document_number_PR') ||
+            get(documentData, 'document_number_SR') ||
+            '';
+      }
+    }
+  }
+
   return {
     title: typedSection === SectionType.summary ? 'Documents' : 'Voucher Number',
-    subTitle:
-      typedSection === SectionType.summary
-        ? ''
-        : get(documentData, 'document_number_GL') ||
-          get(documentData, 'document_number_PR') ||
-          get(documentData, 'document_number_SR'),
+    subTitle,
     isOpen: typedSection === SectionType.summary ? !!openTotalDoc : !!documentData,
     onClose: typedSection === SectionType.summary ? handleCloseTotalDoc : handleCloseDocData,
     tabConfig,

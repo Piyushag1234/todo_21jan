@@ -21,6 +21,8 @@ const CompositeKeys = {
   KEY_GL: 'composite_key_GL',
   KEY_SR: 'document_number_SR',
   KEY_PR: 'document_number_PR',
+  KEY_AD: 'document_number_ad_GL',
+  KEY_MAD: 'document_number_mad_GL',
 };
 
 const getCompositeKeyByReconType = (reconType: ReconRequestDtoMatchTypeEnum): string => {
@@ -123,12 +125,24 @@ export const generateDocumentFilters = (
   reconType: ReconRequestDtoMatchTypeEnum,
   matchingInfo?: CurrentMatchingInfo,
 ): any[] => {
-  const compositeKey = getCompositeKeyByReconType(reconType);
-  return [
+  let compositeKey = getCompositeKeyByReconType(reconType);
+  if (rowData?.clickedColumnId) {
+    if (rowData.clickedColumnId === 'document_number_ad_GL') {
+      compositeKey = CompositeKeys.KEY_AD;
+    } else if (rowData.clickedColumnId === 'document_number_mad_GL') {
+      compositeKey = CompositeKeys.KEY_MAD;
+    }
+  }
+
+  const filters = [
     ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
     ...generateSummaryFilters(rowData, matchingInfo),
-    ...generateDocumentNumberFilter(rowData, reconType),
   ];
+  if (!rowData?.document_number_ad_GL && !rowData?.document_number_mad_GL) {
+    filters.push(...generateDocumentNumberFilter(rowData, reconType));
+  }
+
+  return filters;
 };
 
 export const generateStatusCancelledFilters = () => {
@@ -184,15 +198,53 @@ const getCompositeKeyValue = (rowData: any, compositeKey: string): string => {
 export const generateGLVoucherFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
   const { documentNumber, fiscalYear, companyCodes } = extractVoucherAttributes(rowData, matchingInfo);
 
-  return [
+  const filters = [
     createFilter('accountingdocumentnumber', 'STRING', 'IN', documentNumber),
     createFilter('companycode', 'STRING', 'IN', companyCodes),
-    createFilter('fiscalyear', 'STRING', 'EQ', fiscalYear),
   ];
+  if (!rowData?.document_number_ad_GL && !rowData?.document_number_mad_GL) {
+    filters.push(createFilter('fiscalyear', 'STRING', 'EQ', fiscalYear));
+  }
+
+  return filters;
 };
 
 const extractVoucherAttributes = (rowData: any, matchingInfo?: CurrentMatchingInfo) => {
-  const documentNumber = rowData?.document_number_GL || rowData?.document_number_PR || rowData?.document_number_SR;
+  let documentNumber;
+  if (rowData?.clickedColumnId) {
+    switch (rowData.clickedColumnId) {
+      case 'document_number_ad_GL':
+        documentNumber = rowData?.document_number_ad_GL;
+        break;
+      case 'document_number_mad_GL':
+        documentNumber = rowData?.document_number_mad_GL;
+        break;
+      case 'document_number_GL':
+        documentNumber = rowData?.document_number_GL;
+        break;
+      case 'document_number_PR':
+        documentNumber = rowData?.document_number_PR;
+        break;
+      case 'document_number_SR':
+        documentNumber = rowData?.document_number_SR;
+        break;
+      default:
+        documentNumber =
+          rowData?.document_number_GL ||
+          rowData?.document_number_PR ||
+          rowData?.document_number_SR ||
+          rowData?.document_number_ad_GL ||
+          rowData?.document_number_mad_GL;
+    }
+  } else {
+    documentNumber =
+      rowData?.document_number_GL ||
+      rowData?.document_number_PR ||
+      rowData?.document_number_SR ||
+      rowData?.document_number_ad_GL ||
+      rowData?.document_number_mad_GL;
+  }
+
   const fiscalYear = rowData?.fiscal_year_GL || rowData?.fiscal_year_PR || rowData?.fiscal_year_SR;
   const companyCodes =
     matchingInfo?.lhsDocumentFilter?.filters?.find((filter) => filter.filterKey === 'companycode')?.filterValues ?? [];

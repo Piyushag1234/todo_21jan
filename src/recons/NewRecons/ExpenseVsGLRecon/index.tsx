@@ -87,7 +87,11 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
       columnId === 'document_number_ad_GL' ||
       columnId === 'document_number_mad_GL'
     ) {
-      setDocumentData(get(info, 'row.original'));
+      const rowData = get(info, 'row.original');
+      setDocumentData({
+        ...rowData,
+        clickedColumnId: columnId,
+      });
     }
     if (
       columnId === 'document_number_GL' ||
