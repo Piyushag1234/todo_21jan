@@ -236,15 +236,6 @@ const extractVoucherAttributes = (rowData: any, matchingInfo?: CurrentMatchingIn
       case 'document_number_mad_GL':
         documentNumber = rowData?.document_number_mad_GL;
         break;
-      case 'document_number_GL':
-        documentNumber = rowData?.document_number_GL;
-        break;
-      case 'document_number_PR':
-        documentNumber = rowData?.document_number_PR;
-        break;
-      case 'document_number_SR':
-        documentNumber = rowData?.document_number_SR;
-        break;
       default:
         documentNumber =
           rowData?.document_number_GL ||
