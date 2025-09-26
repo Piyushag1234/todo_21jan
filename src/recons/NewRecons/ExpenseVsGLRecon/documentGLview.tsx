@@ -20,6 +20,8 @@ import {
   generateGLVoucherFilters,
   extractGstinNodeIds,
   extractFiltersForSummaryViewInNewRecons,
+  getExpenseGLCompositeKey,
+  generateExpGLVoucherFilters,
 } from '@/recons/config/utils/reconFilterUtils';
 import { ReconRequestDtoMatchTypeEnum, ModalProps } from '@cleartax/clear-recon-ui-core';
 
@@ -86,7 +88,7 @@ export const getDocumentViewModalProps = ({
 
   const purchasePreFilter =
     typedSection === SectionType.document
-      ? generateDocumentFilters(
+      ? getExpenseGLCompositeKey(
           documentData,
           typedReconType || ReconRequestDtoMatchTypeEnum.IndExpGlVsPr,
           currentMatchingInfo,
@@ -95,7 +97,7 @@ export const getDocumentViewModalProps = ({
 
   const glPreFilter =
     typedSection === SectionType.document
-      ? generateGLVoucherFilters(documentData, currentMatchingInfo)
+      ? generateExpGLVoucherFilters(documentData, currentMatchingInfo)
       : extractFiltersForInput(currentMatchingInfo?.lhsDocumentFilter?.filters ?? []);
 
   const purchaseDataType = isPurchaseTrinoEnabled

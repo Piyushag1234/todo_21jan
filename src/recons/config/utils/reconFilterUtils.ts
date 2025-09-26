@@ -8,6 +8,7 @@ import { dropdownOptionType } from '@cleartax/mint';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 import moment from 'moment';
 import { getPanDetailsForGstinNodeIds } from './business';
+import { RETURN_PERIOD_FORMAT } from '@cleartax/clear-fe-util';
 
 const DATE_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
 const FilterKeys = {
@@ -37,6 +38,26 @@ const getCompositeKeyByReconType = (reconType: ReconRequestDtoMatchTypeEnum): st
       console.error(`Composite key not configured for recon Type: ${reconType}`);
       return '';
   }
+};
+
+export const getExpenseGLCompositeKey = (
+  rowData: any,
+  reconType: ReconRequestDtoMatchTypeEnum,
+  matchingInfo?: CurrentMatchingInfo,
+): any[] => {
+  let compositeKey = getCompositeKeyByReconType(reconType);
+  if (rowData?.clickedColumnId) {
+    if (rowData.clickedColumnId === 'document_number_ad_GL') {
+      compositeKey = CompositeKeys.KEY_AD;
+    } else if (rowData.clickedColumnId === 'document_number_mad_GL') {
+      compositeKey = CompositeKeys.KEY_MAD;
+    }
+  }
+
+  return [
+    ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
+    ...generateSummaryFilters(rowData, matchingInfo),
+  ];
 };
 
 const getMonthAndYearFromReturnPeriod = (period: string): { month: number; year: number } => {
@@ -125,24 +146,13 @@ export const generateDocumentFilters = (
   reconType: ReconRequestDtoMatchTypeEnum,
   matchingInfo?: CurrentMatchingInfo,
 ): any[] => {
-  let compositeKey = getCompositeKeyByReconType(reconType);
-  if (rowData?.clickedColumnId) {
-    if (rowData.clickedColumnId === 'document_number_ad_GL') {
-      compositeKey = CompositeKeys.KEY_AD;
-    } else if (rowData.clickedColumnId === 'document_number_mad_GL') {
-      compositeKey = CompositeKeys.KEY_MAD;
-    }
-  }
+  const compositeKey = getCompositeKeyByReconType(reconType);
 
-  const filters = [
+  return [
     ...generateVoucherKeyFilter(getCompositeKeyValue(rowData, compositeKey)),
     ...generateSummaryFilters(rowData, matchingInfo),
+    ...generateDocumentNumberFilter(rowData, reconType),
   ];
-  if (!rowData?.document_number_ad_GL && !rowData?.document_number_mad_GL) {
-    filters.push(...generateDocumentNumberFilter(rowData, reconType));
-  }
-
-  return filters;
 };
 
 export const generateStatusCancelledFilters = () => {
@@ -198,13 +208,20 @@ const getCompositeKeyValue = (rowData: any, compositeKey: string): string => {
 export const generateGLVoucherFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
   const { documentNumber, fiscalYear, companyCodes } = extractVoucherAttributes(rowData, matchingInfo);
 
+  return [
+    createFilter('accountingdocumentnumber', 'STRING', 'IN', documentNumber),
+    createFilter('companycode', 'STRING', 'IN', companyCodes),
+    createFilter('fiscalyear', 'STRING', 'EQ', fiscalYear),
+  ];
+};
+
+export const generateExpGLVoucherFilters = (rowData: any, matchingInfo?: CurrentMatchingInfo): any[] => {
+  const { documentNumber, companyCodes } = extractVoucherAttributes(rowData, matchingInfo);
+
   const filters = [
     createFilter('accountingdocumentnumber', 'STRING', 'IN', documentNumber),
     createFilter('companycode', 'STRING', 'IN', companyCodes),
   ];
-  if (!rowData?.document_number_ad_GL && !rowData?.document_number_mad_GL) {
-    filters.push(createFilter('fiscalyear', 'STRING', 'EQ', fiscalYear));
-  }
 
   return filters;
 };
