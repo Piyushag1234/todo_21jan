@@ -230,7 +230,7 @@ export const resultViewConfigs = (
             GLvsSRReconViewsColumns.document,
             handleRowLevelActions,
           ),
-          showNativeFilters: true,
+          showNativeFilters: false,
           showFilters: true,
           showActionDropdown: true,
           rowSelectionConfig: {

@@ -143,8 +143,10 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
       </If>
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
-          pageHeading={'GL vs SR Reconciliation'}
-          pageDescription={'Reconcile your GL with Sales Register data to identify mismatches and discrepancies.'}
+          pageHeading={'Output Tax GL vs Sales Register'}
+          pageDescription={
+            'Reconcile your Output Tax GL with the Sales Register to ensure accurate tax liability reporting.'
+          }
           homePath={'/gl-stream'}
           banners={[]}
           viewConfigs={resultViewConfigs(
