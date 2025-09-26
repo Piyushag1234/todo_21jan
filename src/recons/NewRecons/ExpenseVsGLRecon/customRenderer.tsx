@@ -56,8 +56,14 @@ export const ExpGLvsPRReconViewCustomRenderers: {
       [DocumentStyles['numeric']]: isValueNumeric,
       [DocumentStyles['gl-col']]: columnId === 'document_number_GL',
       [DocumentStyles['pr-col']]: columnId === 'document_number_PR',
-      [DocumentStyles['pointer']]: ['document_number_GL', 'document_number_PR'].includes(columnId) && !!cellValue,
-      [DocumentStyles['underline']]: ['document_number_GL', 'document_number_PR'].includes(columnId) && !!cellValue,
+      [DocumentStyles['pointer']]:
+        ['document_number_GL', 'document_number_PR', 'document_number_ad_GL', 'document_number_mad_GL'].includes(
+          columnId,
+        ) && !!cellValue,
+      [DocumentStyles['underline']]:
+        ['document_number_GL', 'document_number_PR', 'document_number_ad_GL', 'document_number_mad_GL'].includes(
+          columnId,
+        ) && !!cellValue,
       [SummaryStyles['numeric']]: isValueNumeric,
     });
 

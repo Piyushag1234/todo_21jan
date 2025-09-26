@@ -20,6 +20,8 @@ import {
   generateGLVoucherFilters,
   extractGstinNodeIds,
   extractFiltersForSummaryViewInNewRecons,
+  getExpenseGLCompositeKey,
+  generateExpGLVoucherFilters,
 } from '@/recons/config/utils/reconFilterUtils';
 import { ReconRequestDtoMatchTypeEnum, ModalProps } from '@cleartax/clear-recon-ui-core';
 
@@ -86,7 +88,7 @@ export const getDocumentViewModalProps = ({
 
   const purchasePreFilter =
     typedSection === SectionType.document
-      ? generateDocumentFilters(
+      ? getExpenseGLCompositeKey(
           documentData,
           typedReconType || ReconRequestDtoMatchTypeEnum.IndExpGlVsPr,
           currentMatchingInfo,
@@ -95,7 +97,7 @@ export const getDocumentViewModalProps = ({
 
   const glPreFilter =
     typedSection === SectionType.document
-      ? generateGLVoucherFilters(documentData, currentMatchingInfo)
+      ? generateExpGLVoucherFilters(documentData, currentMatchingInfo)
       : extractFiltersForInput(currentMatchingInfo?.lhsDocumentFilter?.filters ?? []);
 
   const purchaseDataType = isPurchaseTrinoEnabled
@@ -129,14 +131,29 @@ export const getDocumentViewModalProps = ({
     },
   ];
 
+  let subTitle = '';
+  if (typedSection !== SectionType.summary && documentData) {
+    if (documentData.clickedColumnId) {
+      switch (documentData.clickedColumnId) {
+        case 'document_number_ad_GL':
+          subTitle = get(documentData, 'document_number_ad_GL') || '';
+          break;
+        case 'document_number_mad_GL':
+          subTitle = get(documentData, 'document_number_mad_GL') || '';
+          break;
+        default:
+          subTitle =
+            get(documentData, 'document_number_GL') ||
+            get(documentData, 'document_number_PR') ||
+            get(documentData, 'document_number_SR') ||
+            '';
+      }
+    }
+  }
+
   return {
     title: typedSection === SectionType.summary ? 'Documents' : 'Voucher Number',
-    subTitle:
-      typedSection === SectionType.summary
-        ? ''
-        : get(documentData, 'document_number_GL') ||
-          get(documentData, 'document_number_PR') ||
-          get(documentData, 'document_number_SR'),
+    subTitle,
     isOpen: typedSection === SectionType.summary ? !!openTotalDoc : !!documentData,
     onClose: typedSection === SectionType.summary ? handleCloseTotalDoc : handleCloseDocData,
     tabConfig,

@@ -11,6 +11,8 @@ export const ExpGLvsPRReconViewColumnsMap = {
   document: [
     'document_number_GL',
     'document_number_PR',
+    'document_number_ad_GL',
+    'document_number_mad_GL',
     'matching_status',
     'sub_bucket',
     'document_date_GL',

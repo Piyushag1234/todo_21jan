@@ -81,10 +81,24 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const handleDocCellClick = useCallback((info: any) => {
     if (get(info, 'getValue')() === null) return;
     const columnId = get(info, 'column.id');
-    if (columnId === 'document_number_GL' || columnId === 'document_number_PR') {
-      setDocumentData(get(info, 'row.original'));
+    if (
+      columnId === 'document_number_GL' ||
+      columnId === 'document_number_PR' ||
+      columnId === 'document_number_ad_GL' ||
+      columnId === 'document_number_mad_GL'
+    ) {
+      const rowData = get(info, 'row.original');
+      setDocumentData({
+        ...rowData,
+        clickedColumnId: columnId,
+      });
     }
-    if (columnId === 'document_number_GL') setTabIndex(1);
+    if (
+      columnId === 'document_number_GL' ||
+      columnId === 'document_number_ad_GL' ||
+      columnId === 'document_number_mad_GL'
+    )
+      setTabIndex(1);
     if (columnId === 'document_number_PR') setTabIndex(0);
   }, []);
 
