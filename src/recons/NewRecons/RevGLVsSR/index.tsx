@@ -135,7 +135,9 @@ const RevGLvsSRRecon: React.FC<RevGLvsSRReconProps> = (props) => {
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
           pageHeading={'Revenue GL vs Sales Register'}
-          pageDescription={''}
+          pageDescription={
+            'Compare your Revenue General Ledger with the Sales Register to ensure all sales transactions are accurately recognized as revenue.'
+          }
           homePath={'/gl-stream'}
           banners={[]}
           viewConfigs={resultViewConfigs(
