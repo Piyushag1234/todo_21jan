@@ -359,6 +359,12 @@ export const GL_RECON_TYPE_MAPPER = {
   UNTAGGED: {
     value: 'Untagged',
   },
+  HOLDING_GL: {
+    value: 'Holding GL',
+  },
+  ECL_GL: {
+    value: 'ECL GL',
+  },
 };
 
 export const GL_RECON_APPLICABLE_RECONS_MAPPER = {
