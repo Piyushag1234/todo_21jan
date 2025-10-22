@@ -232,6 +232,7 @@ export const resultViewConfigs = (
             showRowSelection: true,
             uniqueColumnKey: 'match_key',
           },
+          showAggregateTable: false,
           actionConfig: {
             customTableActions: RerunReconDataBrowserAction(setShowDrawer, showDrawer, isReconAllowed).document,
             tableActions: {
