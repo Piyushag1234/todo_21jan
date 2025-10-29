@@ -226,6 +226,7 @@ export const resultViewConfigs = (
           ),
           showNativeFilters: false,
           showFilters: true,
+          enableSavedViews: true,
           showActionDropdown: true,
           rowSelectionConfig: {
             showSelectAll: true,
@@ -270,6 +271,7 @@ export const resultViewConfigs = (
         tableConfig: {
           showNativeFilters: false,
           showFilters: true,
+          enableSavedViews: true,
           showActionDropdown: true,
           rowSelectionConfig: {
             showSelectAll: true,
