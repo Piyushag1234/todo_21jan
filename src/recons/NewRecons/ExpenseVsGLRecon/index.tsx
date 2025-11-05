@@ -155,9 +155,9 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
       </If>
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
-          pageHeading={'Expense GL vs Purchase Register'}
+          pageHeading={'Expenditure GL vs PR Recon'}
           pageDescription={
-            'Compare your Expense General Ledger with the Purchase Register to ensure all purchases are accurately recorded and categorized.'
+            'Match taxable values in the Purchase Register with corresponding entries in Capital and P&L expense GLs to ensure accurate expense recognition.'
           }
           homePath={'/gl-stream'}
           banners={[]}
