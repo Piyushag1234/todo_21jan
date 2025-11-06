@@ -155,7 +155,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
       </If>
       <Suspense fallback={<FullPageLoader />}>
         <ReconResultsView
-          pageHeading={'Expenditure GL vs PR Recon'}
+          pageHeading={'Expense GL vs PR Recon'}
           pageDescription={
             'Match taxable values in the Purchase Register with corresponding entries in Capital and P&L expense GLs to ensure accurate expense recognition.'
           }
