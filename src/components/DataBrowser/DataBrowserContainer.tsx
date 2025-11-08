@@ -57,7 +57,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const { search } = useLocation();
   const parsedQuery = useMemo(() => qs.parse(search, { ignoreQueryPrefix: true }), [search]);
   const activeIndex = useMemo(
-    () => GL_SALES_REGISTER_TABS.findIndex((item) => item?.key === parsedQuery?.section) ?? 0,
+    () => GL_SALES_REGISTER_TABS.findIndex((item) => item?.key === parsedQuery?.section) || 0,
     [parsedQuery?.section],
   );
   const {
@@ -84,8 +84,9 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
   const isGlPurchaseIceberbViewEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED);
   const isDataBrowserSavedViewsEnabled = useIsFeatureFlagEnabled(DATA_BROWSER_SAVED_VIEWS_ENABLED);
-  const isShowTabViewSalesRegisterDataBrowserEnabled =
-    useIsFeatureFlagEnabled(SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER) || true;
+  const isShowTabViewSalesRegisterDataBrowserEnabled = useIsFeatureFlagEnabled(
+    SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
+  );
 
   useEffect(() => {
     if (refreshData) {
@@ -169,8 +170,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys]);
 
   const showTabsView = useMemo(() => {
-    return viewName === DataViewerViews.SALES_REGISTER;
-  }, [viewName]);
+    return isShowTabViewSalesRegisterDataBrowserEnabled && viewName === DataViewerViews.SALES_REGISTER;
+  }, [isShowTabViewSalesRegisterDataBrowserEnabled, viewName]);
 
   const handleTabChange = useCallback(
     (
