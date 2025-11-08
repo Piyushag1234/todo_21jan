@@ -121,3 +121,8 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     },
   },
 };
+
+export const GL_SALES_REGISTER_TABS = [
+  { key: 'LINE_LEVEL', tabName: 'Line Level Details' },
+  { key: 'DOC_LEVEL', tabName: 'Doc Level Details' },
+];

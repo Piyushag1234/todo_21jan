@@ -1,6 +1,6 @@
 // import ClearDataBrowser from '@/containers/ClearDataBrowser';
-import { FullPageLoader } from '@cleartax/mint';
-import React, { useEffect, useMemo, useState } from 'react';
+import { FullPageLoader, If, TabPane, Tabs, Unless } from '@cleartax/mint';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import * as Sentry from '@sentry/react';
 
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
@@ -11,6 +11,7 @@ import {
   GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_SALES_ICEBERG_IDEMPOTENT_KEY,
+  GL_SALES_REGISTER_TABS,
 } from './constant';
 import { createMultiIdempotentKeys } from './utils';
 import { DataViewerViews, Product } from './types';
@@ -27,8 +28,11 @@ import {
   GL_SALES_TRINO_ICEBERG_VIEW_ENABLED,
   DATA_BROWSER_SAVED_VIEWS_ENABLED,
   GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
+  SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
+import qs from 'qs';
+import { useHistory, useLocation } from 'react-router-dom';
 
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
@@ -49,6 +53,11 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   returnPeriod,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const history = useHistory();
+  const { search } = useLocation();
+  const parsedQuery = useMemo(() => qs.parse(search, { ignoreQueryPrefix: true }), [search]);
+
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
@@ -60,6 +69,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       GL_STREAM_INGESTION_LICENSE_ENABLED,
       DATA_BROWSER_SAVED_VIEWS_ENABLED,
       GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
+      SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
     ],
   });
 
@@ -72,6 +82,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
   const isGlPurchaseIceberbViewEnabled = useIsFeatureFlagEnabled(GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED);
   const isDataBrowserSavedViewsEnabled = useIsFeatureFlagEnabled(DATA_BROWSER_SAVED_VIEWS_ENABLED);
+  const isShowTabViewSalesRegisterDataBrowserEnabled =
+    useIsFeatureFlagEnabled(SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER) || true;
 
   useEffect(() => {
     if (refreshData) {
@@ -89,10 +101,14 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       }
     } else if (viewName === DataViewerViews.SALES_REGISTER) {
       if (isGlSalesTrinoEnabled) {
-        config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
+        config.dataType = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
         config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
+        if (isShowTabViewSalesRegisterDataBrowserEnabled && parsedQuery?.section === 'DOC_LEVEL') {
+          config.dataType = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
+          config.idempotentKey = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
+        }
       }
     }
     config.tableConfig.enableSavedViews = isDataBrowserSavedViewsEnabled;
@@ -104,6 +120,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     isGlPurchaseTrinoEnabled,
     isGlSalesTrinoEnabled,
     isGlSalesTrinoIcebergViewEnabled,
+    isShowTabViewSalesRegisterDataBrowserEnabled,
     viewName,
   ]);
 
@@ -116,6 +133,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     'GSTIN',
     gstinNodeIds?.join(','),
   );
+
   const multiIdempotentKeys = useMemo(() => {
     return createMultiIdempotentKeys(viewName, panNodeIds, dataBrowserConfig.idempotentKey);
   }, [viewName, panNodeIds, dataBrowserConfig.idempotentKey]);
@@ -145,15 +163,49 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     };
   }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys]);
 
+  const showTabsView = useMemo(() => {
+    return viewName === DataViewerViews.SALES_REGISTER;
+  }, [viewName]);
+
+  const handleTabChange = useCallback(
+    (
+      _: React.TouchEvent<Element> | null | KeyboardEvent | React.MouseEvent<HTMLDivElement, MouseEvent>,
+      tabIndex: number,
+    ) => {
+      history.push({
+        search: qs.stringify({
+          ...parsedQuery,
+          section: GL_SALES_REGISTER_TABS[tabIndex].key,
+        }),
+      });
+    },
+    [history, parsedQuery],
+  );
+
   if (isFetchingRlsToken) {
     return null;
   }
 
   return (
     <>
-      <React.Suspense fallback={<FullPageLoader />}>
-        <ClearDataBrowser {...browserProps} />
-      </React.Suspense>
+      <If condition={showTabsView}>
+        <Tabs defaultTab={activeIndex ?? 0} variant='boxed' onTabChange={handleTabChange} key={activeIndex}>
+          {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
+            return (
+              <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
+                <React.Suspense fallback={<FullPageLoader />}>
+                  <ClearDataBrowser {...browserProps} />
+                </React.Suspense>
+              </TabPane>
+            );
+          })}
+        </Tabs>
+      </If>
+      <Unless condition={showTabsView}>
+        <React.Suspense fallback={<FullPageLoader />}>
+          <ClearDataBrowser {...browserProps} />
+        </React.Suspense>
+      </Unless>
     </>
   );
 };
