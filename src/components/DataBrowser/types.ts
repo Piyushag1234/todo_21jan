@@ -3,6 +3,7 @@ export enum DataViewerViews {
   'GENERAL_LEDGER' = 'generalLedger',
   'PURCHASE_REGISTER' = 'purchaseRegister',
   'SALES_REGISTER' = 'salesRegister',
+  'SALES_REGISTER_DOC_LEVEL' = 'salesRegisterDocLevel',
 }
 export enum DATA_BROWSER_DATA_TYPES {
   'GL' = 'GL',

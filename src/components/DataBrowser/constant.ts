@@ -28,6 +28,7 @@ export const GL_DATA_BROWSER_TRINO_DATATYPE = {
 
 export const GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE = {
   [DataViewerViews.SALES_REGISTER]: 'SALES_LINE_TRINO_ICEBERG',
+  [DataViewerViews.SALES_REGISTER_DOC_LEVEL]: 'SALES_DOC_LEVEL_TRINO_ICEBERG',
 };
 
 export const GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE = {
@@ -94,6 +95,22 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     },
     idempotentKey: UITableConfigDataTypeEnum.SalesLine,
     dataType: UITableConfigDataTypeEnum.SalesLine,
+    tenant: Tenant.GL_STREAM,
+    headerLabel: 'Sales Register View',
+    filterConfig: {
+      enableSavedFilter: true,
+    },
+    downloadConfig: {
+      ...GL_STREAM_DOWNLOAD_CONFIG,
+      exportName: GL_STREAM_DOWNLOAD_EXPORT_NAMES[DataViewerViews.SALES_REGISTER],
+    },
+  },
+  [DataViewerViews.SALES_REGISTER_DOC_LEVEL]: {
+    tableConfig: {
+      ...CommonDataBrowserTableConfig,
+    },
+    idempotentKey: 'SALES_DOC_LEVEL_TRINO_ICEBERG',
+    dataType: 'SALES_DOC_LEVEL_TRINO_ICEBERG',
     tenant: Tenant.GL_STREAM,
     headerLabel: 'Sales Register View',
     filterConfig: {
