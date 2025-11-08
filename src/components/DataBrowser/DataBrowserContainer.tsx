@@ -53,11 +53,13 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   returnPeriod,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
   const history = useHistory();
   const { search } = useLocation();
   const parsedQuery = useMemo(() => qs.parse(search, { ignoreQueryPrefix: true }), [search]);
-
+  const activeIndex = useMemo(
+    () => GL_SALES_REGISTER_TABS.findIndex((item) => item?.key === parsedQuery?.section) ?? 0,
+    [parsedQuery?.section],
+  );
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
@@ -105,7 +107,9 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
         config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
+        console.log('came here 1');
         if (isShowTabViewSalesRegisterDataBrowserEnabled && parsedQuery?.section === 'DOC_LEVEL') {
+          console.log('came here 2');
           config.dataType = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
           config.idempotentKey = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
         }
@@ -121,6 +125,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     isGlSalesTrinoEnabled,
     isGlSalesTrinoIcebergViewEnabled,
     isShowTabViewSalesRegisterDataBrowserEnabled,
+    parsedQuery?.section,
     viewName,
   ]);
 
