@@ -106,11 +106,12 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       if (isGlSalesTrinoEnabled) {
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
       } else if (isGlSalesTrinoIcebergViewEnabled) {
-        config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
-        config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
         if (isShowTabViewSalesRegisterDataBrowserEnabled && parsedQuery?.section === 'DOC_LEVEL') {
           config.dataType = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
           config.idempotentKey = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
+        } else {
+          config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
+          config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;
         }
       }
     }
