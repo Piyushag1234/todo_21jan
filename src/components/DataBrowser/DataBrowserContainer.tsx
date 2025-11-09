@@ -14,7 +14,7 @@ import {
   GL_SALES_REGISTER_TABS,
 } from './constant';
 import { createMultiIdempotentKeys } from './utils';
-import { DataViewerViews, Product } from './types';
+import { DATA_BROWSER_DATA_TYPES, DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
@@ -107,8 +107,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         if (isShowTabViewSalesRegisterDataBrowserEnabled && parsedQuery?.section === 'DOC_LEVEL') {
-          config.dataType = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
-          config.idempotentKey = 'SALES_DOC_LEVEL_TRINO_ICEBERG';
+          config.dataType = DATA_BROWSER_DATA_TYPES.SALES_DOC_LEVEL_TRINO_ICEBERG;
+          config.idempotentKey = DATA_BROWSER_DATA_TYPES.SALES_DOC_LEVEL_TRINO_ICEBERG;
         } else {
           config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
           config.idempotentKey = GL_SALES_ICEBERG_IDEMPOTENT_KEY;

@@ -3,8 +3,8 @@ export enum DataViewerViews {
   'GENERAL_LEDGER' = 'generalLedger',
   'PURCHASE_REGISTER' = 'purchaseRegister',
   'SALES_REGISTER' = 'salesRegister',
-  'SALES_REGISTER_DOC_LEVEL' = 'salesRegisterDocLevel',
 }
+
 export enum DATA_BROWSER_DATA_TYPES {
   'GL' = 'GL',
   'GL_VS_PR_MATCHING_DOCUMENT' = 'GL_VS_PR_MATCHING_DOCUMENT',
@@ -13,6 +13,7 @@ export enum DATA_BROWSER_DATA_TYPES {
   'GL_VS_SR_MATCHING_SUMMARY' = 'GL_VS_SR_MATCHING_SUMMARY',
   'SALES_LINE' = 'SALES_LINE',
   'PURCHASE_LINE' = 'PURCHASE_LINE',
+  'SALES_DOC_LEVEL_TRINO_ICEBERG' = 'SALES_DOC_LEVEL_TRINO_ICEBERG',
 }
 
 export enum DATA_BROWSER_VIEW_TYPES {
