@@ -21,6 +21,8 @@ export const ENABLE_NEW_REV_GL_VS_SR_UI = 'ENABLE_NEW_REV_GL_VS_SR_UI';
 export const ENABLE_NEW_GL_VS_TDP_UI = 'ENABLE_NEW_GL_VS_TDP_UI';
 export const DATA_BROWSER_SAVED_VIEWS_ENABLED = 'ENABLE_DATA_BROWSER_SAVED_VIEWS';
 
+export const SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER = 'SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER';
+
 export const useIsFeatureFlagEnabled = (featureFlag: string): boolean => {
   const {
     featureFlagsState: { featureFlags },
