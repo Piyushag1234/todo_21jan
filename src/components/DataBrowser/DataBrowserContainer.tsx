@@ -56,10 +56,10 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const history = useHistory();
   const { search } = useLocation();
   const parsedQuery = useMemo(() => qs.parse(search, { ignoreQueryPrefix: true }), [search]);
-  const activeIndex = useMemo(
-    () => GL_SALES_REGISTER_TABS.findIndex((item) => item?.key === parsedQuery?.section) || 0,
-    [parsedQuery?.section],
-  );
+  const activeIndex = useMemo(() => {
+    const index = GL_SALES_REGISTER_TABS.findIndex((item) => item?.key === parsedQuery?.section);
+    return index === -1 ? 0 : index;
+  }, [parsedQuery?.section]);
   const {
     actions: { getFeatureFlagsResponse },
   } = useFeatureFlags({
@@ -180,7 +180,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       history.push({
         search: qs.stringify({
           ...parsedQuery,
-          section: GL_SALES_REGISTER_TABS[tabIndex].key,
+          section: GL_SALES_REGISTER_TABS[tabIndex]?.key,
         }),
       });
     },
