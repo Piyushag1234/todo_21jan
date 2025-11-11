@@ -129,7 +129,7 @@ export const GL_SALES_REGISTER_TABS = [
 ];
 
 export const SYNC_MESSAGE_MAPS = {
-  [S3TableSyncResponseSyncStateEnum.NotInSync]: 'Something went wrong. Please try again after sometime',
-  [S3TableSyncResponseSyncStateEnum.SyncTriggered]: 'Syncing is in progress. Please wait',
-  [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait',
+  [S3TableSyncResponseSyncStateEnum.NotInSync]: 'Something went wrong. Please try again after sometime...',
+  [S3TableSyncResponseSyncStateEnum.SyncTriggered]: 'Syncing is in progress. Please wait...',
+  [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait...',
 };

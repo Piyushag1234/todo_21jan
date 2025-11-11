@@ -41,6 +41,9 @@ import { useGetPublicS3TableSync } from '@/queries/IngestionController';
 import useInterval from '@/shared/hooks/useInterval';
 import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
 
+// styles
+import * as DataBrowserStyles from './DataBrowser.module.scss';
+
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
   baseFilter?: any[];
@@ -244,7 +247,9 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
           </Tabs>
         </If>
         <Unless condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
-          {SYNC_MESSAGE_MAPS[syncStatus as keyof typeof SYNC_MESSAGE_MAPS]}
+          <div className={DataBrowserStyles['data-browser-header']}>
+            {SYNC_MESSAGE_MAPS[syncStatus as keyof typeof SYNC_MESSAGE_MAPS]}
+          </div>
         </Unless>
       </If>
       <Unless condition={showTabsView}>
