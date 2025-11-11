@@ -36,7 +36,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
-import { useGetInternalS3TableSync } from '@/queries/IngestionController';
+import { useGetPublicS3TableSync } from '@/queries/IngestionController';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -140,7 +140,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     gstinNodeIds?.join(','),
   );
 
-  const { data: internalS3TableSyncData, isFetching: isFetchingInternalS3TableSync } = useGetInternalS3TableSync(
+  const { data: internalS3TableSyncData, isFetching: isFetchingInternalS3TableSync } = useGetPublicS3TableSync(
     getOrgIdFromStorage(),
     dataBrowserConfig.templateType,
   );
