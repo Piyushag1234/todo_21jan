@@ -147,6 +147,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     );
   }, [viewName, panNodeIds, dataBrowserConfig.idempotentKey, parsedQuery?.section]);
 
+  console.log('multiIdempotentKeys', multiIdempotentKeys);
+
   const browserProps = useMemo(() => {
     const baseProps = {
       ...dataBrowserConfig,
@@ -171,6 +173,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       }),
     };
   }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys]);
+
+  console.log('browserProps', browserProps);
 
   const showTabsView = useMemo(() => {
     return isShowTabViewSalesRegisterDataBrowserEnabled && viewName === DataViewerViews.SALES_REGISTER;
