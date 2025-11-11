@@ -36,6 +36,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
+import { useGetInternalS3TableSync } from '@/queries/IngestionController';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -107,6 +108,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         config.dataType = GL_DATA_BROWSER_TRINO_DATATYPE[DataViewerViews.SALES_REGISTER];
       } else if (isGlSalesTrinoIcebergViewEnabled) {
         config.dataType = GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE[DataViewerViews.SALES_REGISTER];
+        config.templateType = 'SALES';
         if (isShowTabViewSalesRegisterDataBrowserEnabled && parsedQuery?.section === 'DOC_LEVEL') {
           config.idempotentKey = DATA_BROWSER_DATA_TYPES.SALES_DOC_LEVEL_TRINO_ICEBERG;
         } else {
@@ -137,6 +139,13 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     'GSTIN',
     gstinNodeIds?.join(','),
   );
+
+  const { data: internalS3TableSyncData, isFetching: isFetchingInternalS3TableSync } = useGetInternalS3TableSync(
+    getOrgIdFromStorage(),
+    dataBrowserConfig.templateType,
+  );
+
+  console.log('internalS3TableSyncData', internalS3TableSyncData);
 
   const multiIdempotentKeys = useMemo(() => {
     return createMultiIdempotentKeys(
