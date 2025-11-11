@@ -12,6 +12,7 @@ import {
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_SALES_ICEBERG_IDEMPOTENT_KEY,
   GL_SALES_REGISTER_TABS,
+  SYNC_MESSAGE_MAPS,
 } from './constant';
 import { createMultiIdempotentKeys } from './utils';
 import { DATA_BROWSER_DATA_TYPES, DataViewerViews, Product } from './types';
@@ -37,6 +38,8 @@ import { useHistory, useLocation } from 'react-router-dom';
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
 import { useGetPublicS3TableSync } from '@/queries/IngestionController';
+import useInterval from '@/shared/hooks/useInterval';
+import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -54,6 +57,10 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   returnPeriod,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
+  const [isSyncFailed, setIsSyncFailed] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<S3TableSyncResponseSyncStateEnum>(
+    S3TableSyncResponseSyncStateEnum.InProgress,
+  );
   const history = useHistory();
   const { search } = useLocation();
   const parsedQuery = useMemo(() => qs.parse(search, { ignoreQueryPrefix: true }), [search]);
@@ -140,12 +147,28 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     gstinNodeIds?.join(','),
   );
 
-  const { data: internalS3TableSyncData, isFetching: isFetchingInternalS3TableSync } = useGetPublicS3TableSync(
-    getOrgIdFromStorage(),
-    dataBrowserConfig.templateType,
-  );
+  const {
+    data: syncTableData,
+    refetch: refetchS3SyncData,
+    isError: isInternalS3TableSyncError,
+  } = useGetPublicS3TableSync(getOrgIdFromStorage(), dataBrowserConfig.templateType);
 
-  console.log('internalS3TableSyncData', internalS3TableSyncData);
+  console.log('internalS3TableSyncData', syncTableData);
+
+  const pollingDelay = useMemo<number | null>(() => {
+    const state = syncTableData?.data?.syncState;
+    setSyncStatus(state ?? S3TableSyncResponseSyncStateEnum.InProgress);
+    if (isInternalS3TableSyncError || isSyncFailed || state === S3TableSyncResponseSyncStateEnum.NotInSync) {
+      setIsSyncFailed(true);
+      return null;
+    }
+    if (state === 'IN_SYNC') return null;
+    return 5000; // poll every 5s until IN_SYNC
+  }, [syncTableData?.data?.syncState, isInternalS3TableSyncError, isSyncFailed]);
+
+  useInterval(() => {
+    refetchS3SyncData();
+  }, pollingDelay);
 
   const multiIdempotentKeys = useMemo(() => {
     return createMultiIdempotentKeys(
@@ -207,17 +230,22 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   return (
     <>
       <If condition={showTabsView}>
-        <Tabs defaultTab={activeIndex ?? 0} variant='boxed' onTabChange={handleTabChange} key={activeIndex}>
-          {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
-            return (
-              <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
-                <React.Suspense fallback={<FullPageLoader />}>
-                  <ClearDataBrowser {...browserProps} />
-                </React.Suspense>
-              </TabPane>
-            );
-          })}
-        </Tabs>
+        <If condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
+          <Tabs defaultTab={activeIndex ?? 0} variant='boxed' onTabChange={handleTabChange} key={activeIndex}>
+            {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
+              return (
+                <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
+                  <React.Suspense fallback={<FullPageLoader />}>
+                    <ClearDataBrowser {...browserProps} />
+                  </React.Suspense>
+                </TabPane>
+              );
+            })}
+          </Tabs>
+        </If>
+        <Unless condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
+          {SYNC_MESSAGE_MAPS[syncStatus as keyof typeof SYNC_MESSAGE_MAPS]}
+        </Unless>
       </If>
       <Unless condition={showTabsView}>
         <React.Suspense fallback={<FullPageLoader />}>
