@@ -52,6 +52,18 @@ module.exports = merge(
             }
           },
         },
+        {
+          context: ['/api/ingestion/config'],
+          target: 'https://ingestionv2-dev-http.internal.cleartax.co',
+          changeOrigin: true,
+          secure: false,
+          bypass: function (req, res, proxyOptions) {
+            if (req.headers.accept && req.headers.accept?.indexOf('html') !== -1) {
+              console.log('Skipping proxy for browser request.');
+              return '/index.html';
+            }
+          },
+        },
       ],
     },
     plugins: [
