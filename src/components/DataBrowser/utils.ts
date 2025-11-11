@@ -100,7 +100,7 @@ export const createMultiIdempotentKeys = (
 
     case DataViewerViews.SALES_REGISTER:
       if (section === 'DOC_LEVEL') {
-        return ['document_' + panNodeIds?.[0]];
+        return ['document_' + panNodeIds?.[0], idempotentKey];
       } else {
         return [panNodeIds?.join(',') || '', idempotentKey];
       }
