@@ -139,8 +139,13 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   );
 
   const multiIdempotentKeys = useMemo(() => {
-    return createMultiIdempotentKeys(viewName, panNodeIds, dataBrowserConfig.idempotentKey);
-  }, [viewName, panNodeIds, dataBrowserConfig.idempotentKey]);
+    return createMultiIdempotentKeys(
+      viewName,
+      panNodeIds,
+      dataBrowserConfig.idempotentKey,
+      parsedQuery?.section as string,
+    );
+  }, [viewName, panNodeIds, dataBrowserConfig.idempotentKey, parsedQuery?.section]);
 
   const browserProps = useMemo(() => {
     const baseProps = {
