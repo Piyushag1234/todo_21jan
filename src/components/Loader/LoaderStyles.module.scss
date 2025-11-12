@@ -1,0 +1,34 @@
+
+
+.reports-loader-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 3rem;
+  height: 70vh;
+}
+
+h5 {
+  padding: 0.125rem;
+}
+
+.progress-bar-contianer {
+  width: 33.333333%;
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+
+  .loader-text-container {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.empty-container {
+  height: 70vh;
+}
+
+.icon {
+  height: 12rem;
+  width: 18rem;
+}

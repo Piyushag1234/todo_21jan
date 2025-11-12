@@ -41,6 +41,18 @@ module.exports = merge(
       hot: true,
       proxy: [
         {
+          context: ['/api/ingestion/config'],
+          target: 'https://ingestionv2-dev-http.internal.cleartax.co',
+          changeOrigin: true,
+          secure: false,
+          bypass: function (req, res, proxyOptions) {
+            if (req.headers.accept && req.headers.accept?.indexOf('html') !== -1) {
+              console.log('Skipping proxy for browser request.');
+              return '/index.html';
+            }
+          },
+        },
+        {
           context: ['/ingestion/latest', '/api'],
           target: 'https://app-dev-http.clear.in',
           changeOrigin: true,

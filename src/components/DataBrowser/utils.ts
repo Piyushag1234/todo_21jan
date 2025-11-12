@@ -92,12 +92,18 @@ export const createMultiIdempotentKeys = (
   viewName: DataViewerViews,
   panNodeIds: string[] | undefined,
   idempotentKey: string,
+  section: string | undefined,
 ): string[] | null => {
   switch (viewName) {
     case DataViewerViews.GENERAL_LEDGER:
       return [getOrgIdFromStorage(), idempotentKey];
 
     case DataViewerViews.SALES_REGISTER:
+      if (section === 'DOC_LEVEL') {
+        return ['document_' + panNodeIds?.[0], idempotentKey];
+      } else {
+        return [panNodeIds?.join(',') || '', idempotentKey];
+      }
     case DataViewerViews.PURCHASE_REGISTER:
       return [panNodeIds?.join(',') || '', idempotentKey];
 

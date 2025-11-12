@@ -2,6 +2,7 @@ import { UITableConfigDataTypeEnum } from 'clients/data-browser-api';
 
 import { DataViewerViews } from './types';
 import { Tenant } from '@/queries/types';
+import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
 
 const CommonDataBrowserTableConfig: Record<string, any> = {
   columnResizeMode: 'onChange',
@@ -126,3 +127,9 @@ export const GL_SALES_REGISTER_TABS = [
   { key: 'LINE_LEVEL', tabName: 'Line Level Details' },
   { key: 'DOC_LEVEL', tabName: 'Doc Level Details' },
 ];
+
+export const SYNC_MESSAGE_MAPS = {
+  [S3TableSyncResponseSyncStateEnum.NotInSync]: 'Something went wrong. Please try again after sometime...',
+  [S3TableSyncResponseSyncStateEnum.SyncTriggered]: 'Syncing is in progress. Please wait...',
+  [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait...',
+};

@@ -8,3 +8,4 @@ API_METRICS_TABLE_ID = 29c14916-fd12-4b51-86d5-7349caf95c5c
 API_METRICS_URL = /api/analytics/events
 INGESTION_GL_ICEBERG_API = /api/ingestion
 ONE_INTEGRATION_API = /api/one-integration
+INGESTION_API= /api/ingestion/config

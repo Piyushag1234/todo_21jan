@@ -34,6 +34,7 @@
     "generate-ct-orchestrator-api-client": "openapi-generator-cli generate -i https://enterprise-orchestrator-dev-http.internal.cleartax.co/api/enterprise-orchestrator/api-docs -g typescript-axios -o src/clients/ct-orchestrator-api --config config/api.json",
     "generate-pulls-api-client": "openapi-generator-cli generate -i https://data-pull-orchestrator-dev-http.internal.cleartax.co/data-pull/v3/api-docs -g typescript-axios -o src/clients/clear-pull-orchestrator-api --config config/swagger-api.json",
     "generate-ingestion-iceberg-api-client": "openapi-generator-cli generate -i https://ingestionv2-dev-http.internal.cleartax.co/api/ingestion/gl-iceberg/api-docs -g typescript-axios -o src/clients/ingestion-iceberg-api --config config/swagger-api.json --skip-validate-spec",
+    "generate-ingestion-api-client": "openapi-generator-cli generate -i https://ingestionv2-dev-http.internal.cleartax.co/api/ingestion/config/api-docs -g typescript-axios -o src/clients/ingestion-api --config config/swagger-api.json --skip-validate-spec",
     "generate-one-integration-api-client": "openapi-generator-cli generate -i https://one-integration-dev-http-server.internal.cleartax.co/api/one-integration/v3/api-docs -g typescript-axios -o src/clients/one-integration-api --config config/swagger-api.json",
     "generate-recon-ultimatum-client": "openapi-generator-cli generate -i https://recon-platform-ultimatum-dev-http.internal.cleartax.co/api/recon/ultimatum/v3/api-docs -g typescript-axios -o src/clients/recon-ultimatum --config config/api.json"
   },
