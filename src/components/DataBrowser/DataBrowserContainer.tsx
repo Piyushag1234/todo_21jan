@@ -232,7 +232,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   return (
     <>
       <If condition={showTabsView}>
-        <If condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
+        <If condition={true}>
           <Tabs defaultTab={activeIndex ?? 0} variant='boxed' onTabChange={handleTabChange} key={activeIndex}>
             {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
               return (
@@ -245,7 +245,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
             })}
           </Tabs>
         </If>
-        <Unless condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
+        <Unless condition={true}>
           <SyncLoader downloadStatus={syncStatus} isApiFailed={isSyncFailed} />
         </Unless>
       </If>
