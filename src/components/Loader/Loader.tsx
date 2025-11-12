@@ -1,7 +1,7 @@
 import React from 'react';
 
 // components
-import { Heading, Stack, StackDirection, If, Unless, Image, Spinner } from '@cleartax/mtsg-ui';
+import { Stack, StackDirection, If, Unless, Image, Spinner, Text } from '@cleartax/mtsg-ui';
 
 // style
 import * as LoaderStyles from './LoaderStyles.module.scss';
@@ -27,13 +27,13 @@ const SyncLoader: React.FC<{
       </If>
       <Unless condition={!downloadStatus}>
         <If condition={isApiFailed || downloadStatus === S3TableSyncResponseSyncStateEnum.NotInSync}>
-          <Image className={'h-40'} imgSrc={NO_DATA_ICON} />
+          <Image className={LoaderStyles['icon']} imgSrc={NO_DATA_ICON} />
           <Stack direction={StackDirection.LeftToRight}>
-            <Heading size='h5' weight='thin' text={LOADER_TEXTS.API_FAILED} />
+            <Text size='medium'>{LOADER_TEXTS.API_FAILED}</Text>
           </Stack>
         </If>
         <If condition={downloadStatus === S3TableSyncResponseSyncStateEnum.InProgress}>
-          <Heading size='h5' weight='thin' text={LOADER_TEXTS.WAITING_FOR_DATA} />
+          <Text size='medium'>{LOADER_TEXTS.WAITING_FOR_DATA} </Text>
         </If>
       </Unless>
     </Stack>
