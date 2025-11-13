@@ -155,8 +155,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     isError: isInternalS3TableSyncError,
   } = useGetPublicS3TableSync(getOrgIdFromStorage(), dataBrowserConfig.templateType);
 
-  console.log('internalS3TableSyncData', syncTableData);
-
   const pollingDelay = useMemo<number | null>(() => {
     const state = syncTableData?.data?.syncState;
     setSyncStatus(state ?? S3TableSyncResponseSyncStateEnum.InProgress);
