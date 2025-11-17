@@ -298,10 +298,10 @@ export const resultViewConfigs = (
         idempotentKey: 'DOCUMENT_VIEW_EXP',
         product: Tenant.GL_STREAM,
         tenant: Tenant.GL_STREAM,
-        dataType: 'EXP_GL_VS_PR_MATCHING',
+        dataType: 'EXP_GL_VS_PR_MATCHING_GLC',
         sortable: true,
         dataBrowserClientProperties: {
-          dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING',
+          dataBrowserDataType: 'EXP_GL_VS_PR_MATCHING_GLC',
           dataBrowserTenant: Tenant.GL_STREAM,
           dataBrowserIdempotentKey: 'DOCUMENT_VIEW_EXP',
           product: Tenant.GL_STREAM,
