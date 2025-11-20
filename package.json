@@ -137,7 +137,8 @@
     "glob-parent": "^5.1.2",
     "lodash": "^4.17.21",
     "@types/react": "^18.3.13",
-    "@types/react-dom": "^18.0.3"
+    "@types/react-dom": "^18.0.3",
+    "dompurify": "^3.2.4"
   },
   "husky": {
     "hooks": {
