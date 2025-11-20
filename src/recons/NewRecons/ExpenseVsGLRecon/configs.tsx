@@ -156,6 +156,7 @@ export const resultViewConfigs = (
     isAction?: boolean,
     isCell?: boolean,
   ) => void,
+  isSavedViewsEnabled: boolean,
 ): any => {
   return {
     summary: {
@@ -226,7 +227,7 @@ export const resultViewConfigs = (
           ),
           showNativeFilters: false,
           showFilters: true,
-          enableSavedViews: true,
+          enableSavedViews: isSavedViewsEnabled,
           showActionDropdown: true,
           rowSelectionConfig: {
             showSelectAll: true,
@@ -271,7 +272,7 @@ export const resultViewConfigs = (
         tableConfig: {
           showNativeFilters: false,
           showFilters: true,
-          enableSavedViews: true,
+          enableSavedViews: isSavedViewsEnabled,
           showActionDropdown: true,
           rowSelectionConfig: {
             showSelectAll: true,
