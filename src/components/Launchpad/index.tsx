@@ -133,7 +133,7 @@ const HomePage = () => {
     <div>
       <If condition={Boolean(showDataPullSidebar)}>
         <BusinessSelectionDrawerV2
-          product={PRODUCT_NAME.GL_STREAM}
+          product={showDataPullSidebar === DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
           isOpen={Boolean(showDataPullSidebar)}
           onClose={() => setShowDataPullSidebar(false)}
           onContinue={handleBusinessSelection}
