@@ -236,9 +236,11 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
             {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
               return (
                 <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
-                  <React.Suspense fallback={<FullPageLoader />}>
-                    <ClearDataBrowser {...browserProps} />
-                  </React.Suspense>
+                  <div style={{ height: '100%' }}>
+                    <React.Suspense fallback={<FullPageLoader />}>
+                      <ClearDataBrowser {...browserProps} />
+                    </React.Suspense>
+                  </div>
                 </TabPane>
               );
             })}
