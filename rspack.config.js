@@ -106,6 +106,8 @@ module.exports = merge(
           './GlStreamSidebar': './src/components/DataBrowserSidebar',
           './DataBrowser': './src/components/DataBrowser',
           './DataBrowserWithQueryClient': './src/components/DataBrowserWithQueryClient',
+          './BusinessSelectionDrawerV2': './src/components/BusinessSelectionV2',
+          './BusinessSelectionUtils': './src/utils/businessSelectionUtils',
           './one-integration': './src/one-integration/Shell',
           './OneIntegrationSideBar': './src/one-integration/components/OneIntegrationSidebar',
           './ConnectionSettings': './src/one-integration/ui-components/ConnectionSettings',
