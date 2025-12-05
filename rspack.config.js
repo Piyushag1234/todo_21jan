@@ -104,6 +104,7 @@ module.exports = merge(
           './App': './src/components/Shell',
           './GlStreamNotificationConfig': './src/notification',
           './GlStreamSidebar': './src/components/DataBrowserSidebar',
+          './DataBrowser': './src/components/DataBrowser',
           './one-integration': './src/one-integration/Shell',
           './OneIntegrationSideBar': './src/one-integration/components/OneIntegrationSidebar',
           './ConnectionSettings': './src/one-integration/ui-components/ConnectionSettings',
