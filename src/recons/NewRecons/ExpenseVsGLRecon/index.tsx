@@ -78,6 +78,10 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   } = useFeatureFlagsState();
   const isPurchaseTrinoEnabled = !!isFeatureAllowed(featureFlags, FEATURE_FLAGS.GL_PURCHASE_TRINO_ENABLED);
 
+  const isSavedViewsEnabled = useMemo(() => {
+    return isFeatureAllowed(featureFlags, FEATURE_FLAGS.ENABLE_NEW_RECON_SAVED_VIEWS);
+  }, [featureFlags]);
+
   const handleDocCellClick = useCallback((info: any) => {
     if (get(info, 'getValue')() === null) return;
     const columnId = get(info, 'column.id');
@@ -167,6 +171,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
             showExpenseGLVsPRTriggerReconDrawer,
             false,
             handleRowLevelActions,
+            isSavedViewsEnabled,
           )}
           defaultView={'summary'}
           reconType={reconType as unknown as any}

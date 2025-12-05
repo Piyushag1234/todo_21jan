@@ -28,6 +28,7 @@ import {
   ENABLE_NEW_EXP_GL_VS_PR_UI,
   ENABLE_NEW_REV_GL_VS_SR_UI,
   ENABLE_NEW_GL_VS_TDP_UI,
+  ENABLE_NEW_RECON_SAVED_VIEWS,
 } from '@/utils/featureFlags';
 import {
   CurrentMatchingInfoMatchTypeEnum,
@@ -233,6 +234,7 @@ const Shell: React.FC = () => {
       ENABLE_NEW_EXP_GL_VS_PR_UI,
       ENABLE_NEW_REV_GL_VS_SR_UI,
       ENABLE_NEW_GL_VS_TDP_UI,
+      ENABLE_NEW_RECON_SAVED_VIEWS,
     ],
   });
 

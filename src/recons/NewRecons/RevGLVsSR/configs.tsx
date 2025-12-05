@@ -228,7 +228,7 @@ export const resultViewConfigs = (
             RevGLvsSRReconViewsColumns.document,
             handleRowLevelActions,
           ),
-          showNativeFilters: false,
+          showNativeFilters: true,
           showFilters: true,
           showActionDropdown: true,
           rowSelectionConfig: {
@@ -271,7 +271,7 @@ export const resultViewConfigs = (
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
-          showNativeFilters: false,
+          showNativeFilters: true,
           showFilters: true,
           showActionDropdown: true,
           rowSelectionConfig: {
