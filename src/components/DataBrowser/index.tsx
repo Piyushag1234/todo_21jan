@@ -91,7 +91,7 @@ const DataBrowser = () => {
         <If condition={true}>
           <div>
             <BusinessSelectionWithHeaderV2
-              product={PRODUCT_NAME.GL_STREAM}
+              product={DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
               defaultSelectedValues={defaultSelectedValues}
               onContinue={(selectedData) => {
                 //window.location.reload();
