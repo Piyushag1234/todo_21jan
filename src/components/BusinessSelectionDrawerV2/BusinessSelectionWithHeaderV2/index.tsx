@@ -47,7 +47,7 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
     setOpen((prevOpen) => !prevOpen);
   }, []);
 
-  useBusinessSelectionHeaderV2(product, toggleDrawer);
+  useBusinessSelectionHeaderV2(product, toggleDrawer, pageId);
 
   const updateUrl = useCallback(
     (storageKey: string) => {

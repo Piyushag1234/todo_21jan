@@ -7,9 +7,7 @@ import { useQuery } from 'shared/hooks/useQuery';
 import BusinessSelectionHeader from 'components/BusinessSelectionDrawer/BusinessSelectionHeader/BusinessSelectionHeader';
 import { getDataFromLocalStorage } from 'utils/localStorageUtil';
 import { getBusinessInfoFromData, BusinessData } from 'utils/businessUtils';
-import { GL_STREAM_LP } from '@/constants/pageIds';
-
-export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () => void) => {
+export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () => void, pageId?: string) => {
   const { dispatch } = useHeaderContext();
   const { localStorageKey } = useQuery();
 
@@ -18,7 +16,7 @@ export const useBusinessSelectionHeaderV2 = (product: string, toggleDrawer: () =
     product,
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
-    GL_STREAM_LP,
+    pageId,
   );
 
   // Get business data from localStorage using useMemo to avoid recalculation
