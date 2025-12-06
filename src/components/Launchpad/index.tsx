@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BusinessSelectionDrawerV2 } from 'components/BusinessSelectionV2';
 import { BUSINESS_SELECTION_ENABLED_VIEWS } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
+import { GL_STREAM_LP } from '@/constants/pageIds';
 import OnboardingModal from 'components/Onboarding/OnboardingModal';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 import { useHistory } from 'react-router-dom';
@@ -134,6 +135,7 @@ const HomePage = () => {
       <If condition={Boolean(showDataPullSidebar)}>
         <BusinessSelectionDrawerV2
           product={showDataPullSidebar === DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
+          pageId={GL_STREAM_LP}
           isOpen={Boolean(showDataPullSidebar)}
           onClose={() => setShowDataPullSidebar(false)}
           onContinue={handleBusinessSelection}

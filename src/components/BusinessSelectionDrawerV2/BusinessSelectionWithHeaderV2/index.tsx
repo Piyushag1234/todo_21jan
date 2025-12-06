@@ -24,6 +24,7 @@ import * as BusinessSelectionWithHeaderV2Styles from './BusinessSelectionWithHea
 
 export interface BusinessSelectionWithHeaderV2Props {
   product: string;
+  pageId?: string;
   defaultSelectedValues?: {
     gstinNodeIds?: string[];
     panNodeIds?: string[];
@@ -34,6 +35,7 @@ export interface BusinessSelectionWithHeaderV2Props {
 
 export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeaderV2Props> = ({
   product,
+  pageId,
   defaultSelectedValues,
   onContinue,
 }) => {
@@ -81,6 +83,7 @@ export const BusinessSelectionWithHeaderV2: React.FC<BusinessSelectionWithHeader
       <If condition={open}>
         <BusinessSelectionDrawerV2
           product={product}
+          pageId={pageId}
           isOpen={open}
           onClose={toggleDrawer}
           defaultSelectedValues={defaultSelectedValues}

@@ -17,6 +17,7 @@ interface BusinessSelectionState {
 
 interface UseBusinessSelectionV2Props {
   product: string;
+  pageId?: string;
   defaultSelectedValues?: {
     returnPeriod?: [string, string];
     gstinNodeIds?: string[];
@@ -33,6 +34,7 @@ interface UseBusinessSelectionV2Return extends BusinessSelectionState {
 
 export const useBusinessSelectionV2 = ({
   product,
+  pageId,
   defaultSelectedValues,
 }: UseBusinessSelectionV2Props): UseBusinessSelectionV2Return => {
   const [state, setState] = useState<BusinessSelectionState>({
@@ -43,12 +45,12 @@ export const useBusinessSelectionV2 = ({
     selectedReturnPeriod: defaultSelectedValues?.returnPeriod ?? ['', ''],
   });
 
-  // Fetch user GSTINs
+  // Fetch user GSTINs - only pass pageId if it's provided
   const { data: userGstinsData, isLoading } = useGetUserGstins(
     product,
     getOrgIdFromStorage(),
     getWorkspaceIdFromStorage(),
-    GL_STREAM_LP,
+    pageId || undefined,
   );
 
   // Handle business selection change

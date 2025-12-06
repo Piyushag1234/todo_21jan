@@ -8,6 +8,7 @@ import * as DataBrowserStyles from './DataBrowser.module.scss';
 import { BusinessSelectionWithHeaderV2 } from 'components/BusinessSelectionV2';
 import { getDataPullTenantForDataBrowserView } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
+import { GL_STREAM_LP } from '@/constants/pageIds';
 import { useGetPullStatus } from 'queries/dataPullController';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import {
@@ -92,6 +93,7 @@ const DataBrowser = () => {
           <div>
             <BusinessSelectionWithHeaderV2
               product={DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
+              pageId={GL_STREAM_LP}
               defaultSelectedValues={defaultSelectedValues}
               onContinue={(selectedData) => {
                 //window.location.reload();
