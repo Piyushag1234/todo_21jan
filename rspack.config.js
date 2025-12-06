@@ -107,6 +107,7 @@ module.exports = merge(
           './DataBrowser': './src/components/DataBrowser',
           './DataBrowserWithQueryClient': './src/components/DataBrowserWithQueryClient',
           './BusinessSelectionDrawerV2': './src/components/BusinessSelectionV2',
+          './BusinessSelectionDrawerV2WithQueryClient': './src/components/BusinessSelectionDrawerV2WithQueryClient',
           './GlStreamQueryClientProvider': './src/components/GlStreamQueryClientProvider',
           './BusinessSelectionUtils': './src/utils/businessSelectionUtils',
           './one-integration': './src/one-integration/Shell',
