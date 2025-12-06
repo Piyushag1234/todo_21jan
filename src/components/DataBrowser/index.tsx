@@ -8,7 +8,6 @@ import * as DataBrowserStyles from './DataBrowser.module.scss';
 import { BusinessSelectionWithHeaderV2 } from 'components/BusinessSelectionV2';
 import { getDataPullTenantForDataBrowserView } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
-import { GL_STREAM_LP } from '@/constants/pageIds';
 import { useGetPullStatus } from 'queries/dataPullController';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import {
@@ -26,7 +25,11 @@ import { getBaseFilter } from './utils';
 // feature flags
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 
-const DataBrowser = () => {
+interface DataBrowserProps {
+  pageId?: string;
+}
+
+const DataBrowser: React.FC<DataBrowserProps> = ({ pageId }) => {
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
   const {
@@ -93,7 +96,7 @@ const DataBrowser = () => {
           <div>
             <BusinessSelectionWithHeaderV2
               product={DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
-              pageId={GL_STREAM_LP}
+              pageId={pageId}
               defaultSelectedValues={defaultSelectedValues}
               onContinue={(selectedData) => {
                 //window.location.reload();
