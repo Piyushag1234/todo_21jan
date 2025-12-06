@@ -118,9 +118,9 @@ const HomePage = () => {
       let url;
       if (nodeId) {
         const storageKey = saveBusinessDataToStorage(selectedData, nodeId, PRODUCT_NAME.GL_STREAM);
-        url = buildDataBrowserUrl(view, storageKey);
+        url = buildDataBrowserUrl(view, '/gl-stream/data-browser?', storageKey);
       } else {
-        url = buildDataBrowserUrl(view);
+        url = buildDataBrowserUrl(view, '/gl-stream/data-browser?');
       }
 
       // Close sidebar and navigate

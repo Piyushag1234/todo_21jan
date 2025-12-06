@@ -76,13 +76,15 @@ export const buildUpdatedUrlParams = (
 /**
  * Builds a URL for data browser with appropriate params
  */
-export const buildDataBrowserUrl = (view: string, storageKey?: string): string => {
+export const buildDataBrowserUrl = (view: string, basePath?: string, storageKey?: string): string => {
   const params = new URLSearchParams();
   params.append('view', view);
 
   if (storageKey) {
     params.append('key', storageKey);
   }
+
+  return `${basePath}${params.toString()}`;
 
   return `/gl-stream/data-browser?${params.toString()}`;
 };
