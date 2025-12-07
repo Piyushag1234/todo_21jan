@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import * as Sentry from '@sentry/react';
 
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
+import * as DataBrowserStyles from './DataBrowser.module.scss';
 import {
   ClearDataBrowserConfig,
   GL_DATA_BROWSER_TRINO_DATATYPE,
@@ -232,7 +233,13 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     <>
       <If condition={showTabsView}>
         <If condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
-          <Tabs defaultTab={activeIndex ?? 0} variant='boxed' onTabChange={handleTabChange} key={activeIndex}>
+          <Tabs
+            defaultTab={activeIndex ?? 0}
+            variant='boxed'
+            onTabChange={handleTabChange}
+            key={activeIndex}
+            containerClassName={DataBrowserStyles['tabs-full-height']}
+          >
             {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
               return (
                 <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
