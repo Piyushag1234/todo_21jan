@@ -9,8 +9,6 @@ interface DataBrowserWithQueryClientProps {
 const DataBrowserWithQueryClient: React.FC<DataBrowserWithQueryClientProps> = ({ pageId }) => {
   const queryClient = new QueryClient();
 
-  console.log('page id in wrapper', pageId);
-
   return (
     <QueryClientProvider client={queryClient}>
       <DataBrowser pageId={pageId} />

@@ -30,7 +30,6 @@ interface DataBrowserProps {
 }
 
 const DataBrowser: React.FC<DataBrowserProps> = ({ pageId }) => {
-  console.log('pageId', pageId);
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
   const {
