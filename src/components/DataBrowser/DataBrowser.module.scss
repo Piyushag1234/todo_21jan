@@ -15,9 +15,14 @@
   }
   .data-browser-container {
     height: 100%;
+    display: flex;
   }
 }
  
 .sync-message {
   padding: 16px;
+}
+
+.tabs-full-height {
+  height: 100%;
 }

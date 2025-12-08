@@ -7,6 +7,7 @@ export interface BusinessSelectionDrawerV2Props {
   isOpen: boolean;
   onClose: () => void;
   product: string;
+  pageId?: string;
   defaultSelectedValues?: {
     returnPeriod?: [string, string];
     gstinNodeIds?: string[];
@@ -24,6 +25,7 @@ export const BusinessSelectionDrawerV2: React.FC<BusinessSelectionDrawerV2Props>
   isOpen,
   onClose,
   product,
+  pageId,
   defaultSelectedValues,
   onContinue,
 }) => (
@@ -37,7 +39,12 @@ export const BusinessSelectionDrawerV2: React.FC<BusinessSelectionDrawerV2Props>
     >
       <div className={styles['drawer-content-wrapper']}>
         <DrawerHeader onClose={onClose} />
-        <DrawerContent product={product} defaultSelectedValues={defaultSelectedValues} onContinue={onContinue} />
+        <DrawerContent
+          product={product}
+          pageId={pageId}
+          defaultSelectedValues={defaultSelectedValues}
+          onContinue={onContinue}
+        />
       </div>
     </Drawer>
   </Overlay>
@@ -53,6 +60,7 @@ const DrawerHeader: React.FC<{ onClose: () => void }> = ({ onClose }) => (
 
 const DrawerContent: React.FC<{
   product: string;
+  pageId?: string;
   defaultSelectedValues?: {
     returnPeriod?: [string, string];
     gstinNodeIds?: string[];
@@ -64,8 +72,13 @@ const DrawerContent: React.FC<{
     nodeType: string;
     returnPeriod: [string, string];
   }) => void;
-}> = ({ product, defaultSelectedValues, onContinue }) => (
+}> = ({ product, pageId, defaultSelectedValues, onContinue }) => (
   <div className={styles['drawer-content']}>
-    <BusinessSelectorV2 product={product} defaultSelectedValues={defaultSelectedValues} onContinue={onContinue} />
+    <BusinessSelectorV2
+      product={product}
+      pageId={pageId}
+      defaultSelectedValues={defaultSelectedValues}
+      onContinue={onContinue}
+    />
   </div>
 );

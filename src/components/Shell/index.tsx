@@ -15,6 +15,7 @@ import { setHeader } from 'enterprise-shell-remote/AxiosInstance';
 import { Product } from '../DataBrowser/types';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { ReconRoutesProps } from './types';
+import { GL_STREAM_LP } from '@/constants/pageIds';
 
 import {
   GL_PURCHASE_TRINO_ENABLED,
@@ -280,7 +281,7 @@ const Shell: React.FC = () => {
         <Switch>
           <Route path='/gl-stream/data-browser' exact={true}>
             <LicensedRoutes>
-              <DataBrowser />
+              <DataBrowser pageId={GL_STREAM_LP} />
             </LicensedRoutes>
           </Route>
           <Route path={SideBarRoutes[SideBarOptionsEnum.ReconConfig]} exact={true}>

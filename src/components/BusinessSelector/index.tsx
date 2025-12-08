@@ -13,6 +13,7 @@ import { RETURN_PERIOD_FORMAT, RETURN_PERIOD_SHORTHAND_DISPLAY_FORMAT } from '@c
 
 export interface BusinessSelectorV2Props {
   product: string;
+  pageId?: string;
   defaultSelectedValues?: {
     returnPeriod?: [string, string];
     gstinNodeIds?: string[];
@@ -28,6 +29,7 @@ export interface BusinessSelectorV2Props {
 
 export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
   product,
+  pageId,
   defaultSelectedValues,
   onContinue,
 }) => {
@@ -43,6 +45,7 @@ export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
     isActionDisabled,
   } = useBusinessSelectionV2({
     product,
+    pageId,
     defaultSelectedValues,
   });
 

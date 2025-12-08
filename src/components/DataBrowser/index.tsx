@@ -25,7 +25,11 @@ import { getBaseFilter } from './utils';
 // feature flags
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 
-const DataBrowser = () => {
+interface DataBrowserProps {
+  pageId?: string;
+}
+
+const DataBrowser: React.FC<DataBrowserProps> = ({ pageId }) => {
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
   const {
@@ -91,7 +95,8 @@ const DataBrowser = () => {
         <If condition={true}>
           <div>
             <BusinessSelectionWithHeaderV2
-              product={PRODUCT_NAME.GL_STREAM}
+              product={DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
+              pageId={pageId}
               defaultSelectedValues={defaultSelectedValues}
               onContinue={(selectedData) => {
                 //window.location.reload();
