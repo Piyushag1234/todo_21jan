@@ -134,7 +134,7 @@ const HomePage = () => {
     <div>
       <If condition={Boolean(showDataPullSidebar)}>
         <BusinessSelectionDrawerV2
-          product={showDataPullSidebar === DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
+          product={PRODUCT_NAME.GL_STREAM}
           pageId={GL_STREAM_LP}
           isOpen={Boolean(showDataPullSidebar)}
           onClose={() => setShowDataPullSidebar(false)}
