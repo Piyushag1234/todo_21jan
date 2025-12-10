@@ -148,7 +148,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
     'GSTIN',
     gstinNodeIds?.join(','),
-    viewName === DataViewerViews.SALES_REGISTER ? 'GST' : 'GL_STREAM',
   );
 
   const {

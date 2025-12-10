@@ -17,16 +17,9 @@ export const useGetPublicRlsToken = (
   xCleartaxProduct?: string,
 ) => {
   return useQuery({
-    queryKey: ['PublicRlsControllerApi', 'fetchRlsToken', tableType, xClearNodeType, xClearNodeId, xCleartaxProduct],
-    queryFn: () => {
-      const options = xCleartaxProduct
-        ? {
-            headers: {
-              'x-cleartax-product': xCleartaxProduct,
-            },
-          }
-        : {};
-      return PublicRlsControllerApiService.fetchRlsToken(
+    queryKey: ['PublicRlsControllerApi', 'fetchRlsToken', tableType, xClearNodeType, xClearNodeId],
+    queryFn: () =>
+      PublicRlsControllerApiService.fetchRlsToken(
         'gl-iceberg',
         xWorkspaceId,
         xOrganisationId,
@@ -35,9 +28,7 @@ export const useGetPublicRlsToken = (
         tableType,
         xClearNodeType,
         xClearNodeId,
-        options,
-      );
-    },
+      ),
     refetchOnWindowFocus: false,
     enabled,
   });
