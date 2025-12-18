@@ -257,9 +257,11 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         </Unless>
       </If>
       <Unless condition={showTabsView}>
-        <React.Suspense fallback={<FullPageLoader />}>
-          <ClearDataBrowser {...browserProps} />
-        </React.Suspense>
+        <div className={DataBrowserStyles['data-browser-wrapper']}>
+          <React.Suspense fallback={<FullPageLoader />}>
+            <ClearDataBrowser {...browserProps} />
+          </React.Suspense>
+        </div>
       </Unless>
     </>
   );
