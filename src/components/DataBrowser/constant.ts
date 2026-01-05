@@ -3,6 +3,7 @@ import { UITableConfigDataTypeEnum } from 'clients/data-browser-api';
 import { DataViewerViews } from './types';
 import { Tenant } from '@/queries/types';
 import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
+import { GL_SALES_NEW_INGESTION_UI } from '@/utils/featureFlags';
 
 const CommonDataBrowserTableConfig: Record<string, any> = {
   columnResizeMode: 'onChange',
@@ -132,4 +133,16 @@ export const SYNC_MESSAGE_MAPS = {
   [S3TableSyncResponseSyncStateEnum.NotInSync]: 'Something went wrong. Please try again after sometime...',
   [S3TableSyncResponseSyncStateEnum.SyncTriggered]: 'Syncing is in progress. Please wait...',
   [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait...',
+};
+
+export const getClearIngestionConfig = (viewName: DataViewerViews): { tenant: string; featureFlag: string } => {
+  switch (viewName) {
+    case DataViewerViews.SALES_REGISTER:
+      return {
+        tenant: 'GL_SALES',
+        featureFlag: GL_SALES_NEW_INGESTION_UI,
+      };
+    default:
+      return { tenant: '', featureFlag: '' };
+  }
 };

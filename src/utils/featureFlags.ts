@@ -23,6 +23,7 @@ export const DATA_BROWSER_SAVED_VIEWS_ENABLED = 'ENABLE_DATA_BROWSER_SAVED_VIEWS
 export const ENABLE_NEW_RECON_SAVED_VIEWS = 'ENABLE_NEW_RECON_SAVED_VIEWS';
 
 export const SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER = 'SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER';
+export const GL_SALES_NEW_INGESTION_UI = 'GL_SALES_NEW_INGESTION_UI';
 
 export const useIsFeatureFlagEnabled = (featureFlag: string): boolean => {
   const {
@@ -32,4 +33,9 @@ export const useIsFeatureFlagEnabled = (featureFlag: string): boolean => {
     return Boolean(isFeatureAllowed(featureFlags, featureFlag));
   }, [featureFlags, featureFlag]);
   return isFeatureFlagEnabled;
+};
+
+export const areAllFeaturesPresent = (featureFlagStateData: any, featuresToCheck: string[]): boolean => {
+  const featureSet = new Set(featureFlagStateData.map((item: any) => item?.feature));
+  return featuresToCheck.every((feature) => featureSet.has(feature));
 };

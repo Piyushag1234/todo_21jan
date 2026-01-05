@@ -1,19 +1,22 @@
 // import ClearDataBrowser from '@/containers/ClearDataBrowser';
 import { FullPageLoader, If, TabPane, Tabs, Unless } from '@cleartax/mint';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, lazy } from 'react';
+import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import * as Sentry from '@sentry/react';
-
+const InteractiveDataBrowser = lazy(() => import('clear-ingestion-remote/InteractiveDataBrowserWrapper'));
+import { useQuery } from 'shared/hooks/useQuery';
+import { getDataFromLocalStorage } from 'utils/localStorageUtil';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from 'utils/common';
 import * as DataBrowserStyles from './DataBrowser.module.scss';
 import {
   ClearDataBrowserConfig,
+  getClearIngestionConfig,
   GL_DATA_BROWSER_TRINO_DATATYPE,
   GL_PURCHASE_ICEBERG_IDEMPOTENT_KEY,
   GL_RECON_PURCHASE_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_SALES_ICEBERG_IDEMPOTENT_KEY,
   GL_SALES_REGISTER_TABS,
-  SYNC_MESSAGE_MAPS,
 } from './constant';
 import { createMultiIdempotentKeys } from './utils';
 import { DATA_BROWSER_DATA_TYPES, DataViewerViews, Product } from './types';
@@ -31,6 +34,8 @@ import {
   DATA_BROWSER_SAVED_VIEWS_ENABLED,
   GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
   SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
+  GL_SALES_NEW_INGESTION_UI,
+  areAllFeaturesPresent,
 } from '@/utils/featureFlags';
 const ClearDataBrowser = React.lazy(() => import('clear-data-viewer-remote/ClearDataBrowser'));
 import qs from 'qs';
@@ -57,7 +62,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   baseFilter,
   gstinNodeIds,
   panNodeIds,
-  returnPeriod,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
   const [isSyncFailed, setIsSyncFailed] = useState(false);
@@ -66,6 +70,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   );
   const history = useHistory();
   const { search } = useLocation();
+  const { localStorageKey } = useQuery();
+  const storedData = getDataFromLocalStorage(localStorageKey);
   const parsedQuery = useMemo(() => qs.parse(search, { ignoreQueryPrefix: true }), [search]);
   const activeIndex = useMemo(() => {
     const index = GL_SALES_REGISTER_TABS.findIndex((item) => item?.key === parsedQuery?.section);
@@ -83,8 +89,13 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       DATA_BROWSER_SAVED_VIEWS_ENABLED,
       GL_PURCHASE_TRINO_ICEBERG_VIEW_ENABLED,
       SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
+      GL_SALES_NEW_INGESTION_UI,
     ],
   });
+
+  const {
+    featureFlagsState: { featureFlags },
+  } = useFeatureFlagsState();
 
   useEffect(() => {
     getFeatureFlagsResponse?.();
@@ -98,6 +109,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const isShowTabViewSalesRegisterDataBrowserEnabled = useIsFeatureFlagEnabled(
     SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
   );
+  const clearIngestionConfigData = useMemo(() => {
+    return getClearIngestionConfig(viewName);
+  }, [viewName]);
+
+  const isClearIngestionFlagEnabled = useIsFeatureFlagEnabled(clearIngestionConfigData.featureFlag);
+
+  const clearIngestionViewEnabled = useMemo(() => {
+    return !!clearIngestionConfigData?.tenant && isClearIngestionFlagEnabled;
+  }, [clearIngestionConfigData, isClearIngestionFlagEnabled]);
 
   useEffect(() => {
     if (refreshData) {
@@ -229,7 +249,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   }
 
   return (
-    <>
+    <If condition={areAllFeaturesPresent(featureFlags, [GL_SALES_NEW_INGESTION_UI])}>
       <If condition={showTabsView}>
         <If condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
           <Tabs
@@ -244,7 +264,27 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
                 <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
                   <div style={{ height: '100%' }}>
                     <React.Suspense fallback={<FullPageLoader />}>
-                      <ClearDataBrowser {...browserProps} />
+                      <If condition={!clearIngestionViewEnabled}>
+                        <ClearDataBrowser {...browserProps} />
+                      </If>
+                      <If condition={clearIngestionViewEnabled}>
+                        <InteractiveDataBrowser
+                          {...{
+                            tenantConfigKey: clearIngestionConfigData?.tenant,
+                            workspaceId: getWorkspaceIdFromStorage(),
+                            orgId: getOrgIdFromStorage(),
+                            authMetaData: {
+                              nodeId: storedData?.nodeId,
+                              nodeType: storedData?.nodeType,
+                              tableType: new Set([dataBrowserConfig.dataType]),
+                              tenantName: dataBrowserConfig.tenant,
+                            },
+                            configOverrides: {
+                              baseFilters: baseFilter,
+                            },
+                          }}
+                        />
+                      </If>
                     </React.Suspense>
                   </div>
                 </TabPane>
@@ -263,7 +303,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
           </React.Suspense>
         </div>
       </Unless>
-    </>
+    </If>
   );
 };
 
