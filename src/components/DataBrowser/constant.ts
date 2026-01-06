@@ -135,11 +135,20 @@ export const SYNC_MESSAGE_MAPS = {
   [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait...',
 };
 
-export const getClearIngestionConfig = (viewName: DataViewerViews): { tenant: string; featureFlag: string } => {
+export const getClearIngestionConfig = (
+  viewName: DataViewerViews,
+  section?: string,
+): { tenant: string; featureFlag: string } => {
   switch (viewName) {
     case DataViewerViews.SALES_REGISTER:
+      if (section === 'DOC_LEVEL') {
+        return {
+          tenant: 'GL_SALES_DOCUMENT_LEVEL',
+          featureFlag: GL_SALES_NEW_INGESTION_UI,
+        };
+      }
       return {
-        tenant: 'GL_SALES',
+        tenant: 'GL_SALES_LINE_LEVEL',
         featureFlag: GL_SALES_NEW_INGESTION_UI,
       };
     default:

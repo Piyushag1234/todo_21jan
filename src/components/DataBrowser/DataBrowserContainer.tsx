@@ -110,8 +110,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     SHOW_TAB_VIEW_SALES_REGISTER_DATA_BROWSER,
   );
   const clearIngestionConfigData = useMemo(() => {
-    return getClearIngestionConfig(viewName);
-  }, [viewName]);
+    return getClearIngestionConfig(viewName, parsedQuery?.section as string);
+  }, [parsedQuery?.section, viewName]);
 
   const isClearIngestionFlagEnabled = useIsFeatureFlagEnabled(clearIngestionConfigData.featureFlag);
 
@@ -281,6 +281,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
                             },
                             configOverrides: {
                               baseFilters: baseFilter,
+                              product: 'GL_STREAM',
+                              multiIdempotentKeys: multiIdempotentKeys,
                             },
                           }}
                         />
