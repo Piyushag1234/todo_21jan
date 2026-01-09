@@ -278,6 +278,8 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
                               nodeType: storedData?.nodeType,
                               tableType: new Set([dataBrowserConfig.dataType]),
                               tenantName: dataBrowserConfig.tenant,
+                              rlsTokenNodeType: 'GSTIN',
+                              rlsTokenNodeId: gstinNodeIds?.join(','),
                             },
                             configOverrides: {
                               baseFilters: baseFilter,
