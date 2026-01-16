@@ -174,7 +174,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     data: syncTableData,
     refetch: refetchS3SyncData,
     isError: isInternalS3TableSyncError,
-  } = useGetPublicS3TableSync(getOrgIdFromStorage(), dataBrowserConfig.templateType);
+  } = useGetPublicS3TableSync(getOrgIdFromStorage(), dataBrowserConfig.templateType, gstinNodeIds);
 
   const pollingDelay = useMemo<number | null>(() => {
     const state = syncTableData?.data?.syncState;
