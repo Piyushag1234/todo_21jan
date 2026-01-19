@@ -10,10 +10,15 @@ export const PublicS3TableSyncControllerApiService = new PublicS3TableSyncContro
   AxiosInstance,
 );
 
-export const useGetPublicS3TableSync = (xOrganisationId: string, templateType: TemplateType) => {
+export const useGetPublicS3TableSync = (
+  xOrganisationId: string,
+  templateType: TemplateType,
+  gstinNodeIds?: string[],
+) => {
   return useQuery({
     queryKey: ['PublicS3TableSyncControllerApi', 'getPublicS3TableSync', xOrganisationId, templateType],
-    queryFn: () => PublicS3TableSyncControllerApiService.getSyncCheckStatus(xOrganisationId, templateType),
+    queryFn: () =>
+      PublicS3TableSyncControllerApiService.getSyncCheckStatus(xOrganisationId, templateType, gstinNodeIds),
     enabled: true,
   });
 };
