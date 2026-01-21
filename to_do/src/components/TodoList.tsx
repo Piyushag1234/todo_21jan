@@ -1,77 +1,101 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { memo } from 'react';
 import { Link } from 'react-router-dom';
+import { List } from 'react-window';
 import { Eye, CheckCircle2, Circle, Search } from 'lucide-react';
 import Pagination from './Pagination';
+import { useTodoData, useFilter, usePagination, type Todo } from '../hooks';
 
-interface Todo {
-    id: number;
-    todo: string;
-    completed: boolean;
-    userId: number;
+// Memoized row component for virtualization
+interface TodoRowExtraProps {
+    todos: Todo[];
+    toggleStatus: (id: number) => void;
 }
 
+interface TodoRowProps extends TodoRowExtraProps {
+    index: number;
+    style: React.CSSProperties;
+    ariaAttributes?: any;
+}
+
+const TodoRow = memo(({ index, style, todos, toggleStatus, ariaAttributes }: TodoRowProps): React.ReactElement | null => {
+    const todo = todos[index];
+
+    return (
+        <div style={style} {...ariaAttributes}>
+            <div
+                style={{
+                    display: 'grid',
+                    gridTemplateColumns: '60px 1fr 150px 200px',
+                    gap: '1rem',
+                    alignItems: 'center',
+                    padding: '1rem',
+                    borderBottom: '1px solid var(--glass-border)',
+                    background: index % 2 === 0 ? 'rgba(255, 255, 255, 0.02)' : 'transparent',
+                }}
+            >
+                <div style={{ color: 'var(--text-secondary)' }}>#{todo.id}</div>
+                <div style={{ fontWeight: '500' }}>{todo.todo}</div>
+                <div>
+                    <span className={`badge ${todo.completed ? 'badge-success' : 'badge-pending'}`}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                            {todo.completed ? <CheckCircle2 size={14} /> : <Circle size={14} />}
+                            {todo.completed ? 'Completed' : 'Pending'}
+                        </span>
+                    </span>
+                </div>
+                <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
+                    <button
+                        onClick={() => toggleStatus(todo.id)}
+                        className={`btn ${todo.completed ? 'badge-pending' : 'btn-primary'}`}
+                        style={{ padding: '0.5rem 1rem', fontSize: '0.875rem', minWidth: '120px' }}
+                    >
+                        {todo.completed ? 'Mark Pending' : 'Mark Done'}
+                    </button>
+                    <Link
+                        to={`/todo/${todo.id}`}
+                        className="btn"
+                        style={{
+                            padding: '0.5rem 1rem',
+                            fontSize: '0.875rem',
+                            border: '1px solid var(--glass-border)',
+                        }}
+                    >
+                        <Eye size={16} />
+                        View
+                    </Link>
+                </div>
+            </div>
+        </div>
+    );
+});
+
+// TodoRow.displayName = 'TodoRow';
+
 const TodoList: React.FC = () => {
-    const [allTodos, setAllTodos] = useState<Todo[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [searchTerm, setSearchTerm] = useState('');
-    const [statusFilter, setStatusFilter] = useState<'all' | 'completed' | 'pending'>('all');
-    const limit = 10;
-
-    useEffect(() => {
-        fetchAllTodos();
-    }, []);
-
-    const fetchAllTodos = async () => {
-        setLoading(true);
-        try {
-            // Using limit=0 to get all todos from DummyJSON for client-side filtering
-            const response = await fetch(`https://dummyjson.com/todos?limit=0`);
-            const data = await response.json();
-            setAllTodos(data.todos);
-        } catch (error) {
-            console.error('Error fetching todos:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const toggleStatus = (id: number) => {
-        setAllTodos(prev => prev.map(todo =>
-            todo.id === id ? { ...todo, completed: !todo.completed } : todo
-        ));
-    };
-
-    const filteredTodos = useMemo(() => {
-        return allTodos.filter(todo => {
-            const matchesSearch = todo.todo.toLowerCase().includes(searchTerm.toLowerCase());
-            const matchesStatus =
-                statusFilter === 'all' ||
-                (statusFilter === 'completed' && todo.completed) ||
-                (statusFilter === 'pending' && !todo.completed);
-
-            return matchesSearch && matchesStatus;
-        });
-    }, [allTodos, searchTerm, statusFilter]);
-
-    const totalPages = Math.ceil(filteredTodos.length / limit);
-    const paginatedTodos = useMemo(() => {
-        const skip = (currentPage - 1) * limit;
-        return filteredTodos.slice(skip, skip + limit);
-    }, [filteredTodos, currentPage]);
-
-    // Reset to first page when filters change
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [searchTerm, statusFilter]);
+    // Use custom hooks
+    const { todos, loading, toggleStatus } = useTodoData();
+    const { searchTerm, setSearchTerm, statusFilter, setStatusFilter, filteredData } = useFilter(
+        todos,
+        () => { } // onFilterChange callback for pagination reset
+    );
+    const { currentPage, totalPages, paginatedData, goToPage } = usePagination(filteredData, 10);
 
     return (
         <div className="glass-card">
             <div style={{ marginBottom: '2rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginBottom: '1.5rem',
+                        flexWrap: 'wrap',
+                        gap: '1rem',
+                    }}
+                >
                     <h1 style={{ fontSize: '1.875rem', fontWeight: '700' }}>Tasks Overview</h1>
                     <div style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-                        Showing {paginatedTodos.length} of {filteredTodos.length} items
+                        Showing {paginatedData.length} of {filteredData.length} items
                     </div>
                 </div>
 
@@ -115,65 +139,50 @@ const TodoList: React.FC = () => {
                     <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)' }}>
                         Loading your tasks...
                     </div>
-                ) : filteredTodos.length === 0 ? (
+                ) : filteredData.length === 0 ? (
                     <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)' }}>
                         No tasks found matching your criteria.
                     </div>
                 ) : (
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Task Description</th>
-                                <th>Status</th>
-                                <th style={{ textAlign: 'right' }}>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {paginatedTodos.map(todo => (
-                                <tr key={todo.id}>
-                                    <td style={{ color: 'var(--text-secondary)', width: '60px' }}>#{todo.id}</td>
-                                    <td style={{ fontWeight: '500' }}>{todo.todo}</td>
-                                    <td>
-                                        <span className={`badge ${todo.completed ? 'badge-success' : 'badge-pending'}`}>
-                                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                                                {todo.completed ? <CheckCircle2 size={14} /> : <Circle size={14} />}
-                                                {todo.completed ? 'Completed' : 'Pending'}
-                                            </span>
-                                        </span>
-                                    </td>
-                                    <td style={{ textAlign: 'right' }}>
-                                        <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'flex-end' }}>
-                                            <button
-                                                onClick={() => toggleStatus(todo.id)}
-                                                className={`btn ${todo.completed ? 'badge-pending' : 'btn-primary'}`}
-                                                style={{ padding: '0.5rem 1rem', fontSize: '0.875rem', minWidth: '150px' }}
-                                            >
-                                                {todo.completed ? 'Mark Pending' : 'Mark Completed'}
-                                            </button>
-                                            <Link to={`/todo/${todo.id}`} className="btn" style={{ padding: '0.5rem 1rem', fontSize: '0.875rem', border: '1px solid var(--glass-border)' }}>
-                                                <Eye size={16} />
-                                                View
-                                            </Link>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                    <>
+                        {/* Table Header */}
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: '60px 1fr 150px 200px',
+                                gap: '1rem',
+                                padding: '1rem',
+                                background: 'rgba(255, 255, 255, 0.05)',
+                                borderBottom: '2px solid var(--glass-border)',
+                                fontWeight: '600',
+                                fontSize: '0.875rem',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.05em',
+                                color: 'var(--text-secondary)',
+                            }}
+                        >
+                            <div>ID</div>
+                            <div>Task Description</div>
+                            <div>Status</div>
+                            <div style={{ textAlign: 'right' }}>Actions</div>
+                        </div>
+
+                        {/* Virtualized List */}
+                        <List<TodoRowExtraProps>
+                            rowCount={paginatedData.length}
+                            rowHeight={70}
+                            style={{ height: 600, width: '100%' }}
+                            rowComponent={(props) => <TodoRow {...props} />}
+                            rowProps={{ todos: paginatedData, toggleStatus }}
+                        />
+                    </>
                 )}
             </div>
 
-            {
-                !loading && totalPages > 1 && (
-                    <Pagination
-                        currentPage={currentPage}
-                        totalPages={totalPages}
-                        onPageChange={setCurrentPage}
-                    />
-                )
-            }
-        </div >
+            {!loading && totalPages > 1 && (
+                <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} />
+            )}
+        </div>
     );
 };
 

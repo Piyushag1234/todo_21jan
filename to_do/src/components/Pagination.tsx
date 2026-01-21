@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface PaginationProps {
@@ -7,7 +7,7 @@ interface PaginationProps {
     onPageChange: (page: number) => void;
 }
 
-const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPageChange }) => {
+const Pagination: React.FC<PaginationProps> = memo(({ currentPage, totalPages, onPageChange }) => {
     const [inputPage, setInputPage] = React.useState(currentPage.toString());
 
     React.useEffect(() => {
@@ -61,7 +61,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
                     <ChevronLeft size={20} />
                 </button>
 
-                {getPageNumbers().map(page => (
+                {getPageNumbers().map((page) => (
                     <button
                         key={page}
                         className={`page-btn ${currentPage === page ? 'active' : ''}`}
@@ -80,7 +80,17 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
                 </button>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(255, 255, 255, 0.05)', padding: '0.4rem 1rem', borderRadius: '0.75rem', border: '1px solid var(--glass-border)' }}>
+            <div
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.75rem',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    padding: '0.4rem 1rem',
+                    borderRadius: '0.75rem',
+                    border: '1px solid var(--glass-border)',
+                }}
+            >
                 <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Go to Page:</span>
                 <input
                     type="text"
@@ -88,12 +98,25 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPage
                     onChange={handleInputChange}
                     onBlur={handleInputBlur}
                     onKeyDown={handleKeyPress}
-                    style={{ width: '45px', background: 'transparent', border: 'none', color: 'var(--text-primary)', textAlign: 'center', fontWeight: 'bold', outline: 'none', borderBottom: '1px solid var(--primary)' }}
+                    style={{
+                        width: '45px',
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--text-primary)',
+                        textAlign: 'center',
+                        fontWeight: 'bold',
+                        outline: 'none',
+                        borderBottom: '1px solid var(--primary)',
+                    }}
                 />
-                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>of {totalPages}</span>
+                <span style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
+                    of {totalPages}
+                </span>
             </div>
         </div>
     );
-};
+});
+
+Pagination.displayName = 'Pagination';
 
 export default Pagination;
