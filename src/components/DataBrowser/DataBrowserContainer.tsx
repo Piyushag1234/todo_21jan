@@ -48,6 +48,7 @@ import useInterval from '@/shared/hooks/useInterval';
 import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
 
 import SyncLoader from '../Loader/Loader';
+import { PRODUCT_NAME } from '../ImportFileDrawer/contants';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -63,7 +64,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   baseFilter,
   gstinNodeIds,
   panNodeIds,
-  product,
+  product = PRODUCT_NAME.GL_STREAM,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
   const [isSyncFailed, setIsSyncFailed] = useState(false);
