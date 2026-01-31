@@ -48,6 +48,7 @@ import useInterval from '@/shared/hooks/useInterval';
 import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
 
 import SyncLoader from '../Loader/Loader';
+import { PRODUCT_NAME } from '../ImportFileDrawer/contants';
 
 interface DataBrowserContainerProps {
   viewName: DataViewerViews;
@@ -55,6 +56,7 @@ interface DataBrowserContainerProps {
   gstinNodeIds?: string[];
   panNodeIds?: string[];
   returnPeriod?: [string, string];
+  product?: string;
 }
 
 const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
@@ -62,6 +64,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   baseFilter,
   gstinNodeIds,
   panNodeIds,
+  product = PRODUCT_NAME.GL_STREAM,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
   const [isSyncFailed, setIsSyncFailed] = useState(false);
@@ -211,7 +214,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
           }}
         />
       ),
-      product: Product.GL_STREAM,
+      product: product,
       baseFilters: baseFilter,
       reloadData: refreshData,
       rls: rlsTokenData?.data,
@@ -223,7 +226,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         multiIdempotentKeys,
       }),
     };
-  }, [dataBrowserConfig, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys]);
+  }, [dataBrowserConfig, product, baseFilter, refreshData, rlsTokenData?.data, multiIdempotentKeys]);
 
   const showTabsView = useMemo(() => {
     return isShowTabViewSalesRegisterDataBrowserEnabled && viewName === DataViewerViews.SALES_REGISTER;
