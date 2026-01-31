@@ -80,6 +80,7 @@ import {
   getNodeFromFilterBasedOnReconType,
   getUIEnv,
 } from './utils';
+import { PRODUCT_NAME } from '../ImportFileDrawer/contants';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -281,7 +282,7 @@ const Shell: React.FC = () => {
         <Switch>
           <Route path='/gl-stream/data-browser' exact={true}>
             <LicensedRoutes>
-              <DataBrowser pageId={GL_STREAM_LP} />
+              <DataBrowser pageId={GL_STREAM_LP} product={PRODUCT_NAME.GL_STREAM} />
             </LicensedRoutes>
           </Route>
           <Route path={SideBarRoutes[SideBarOptionsEnum.ReconConfig]} exact={true}>

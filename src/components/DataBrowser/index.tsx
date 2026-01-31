@@ -27,9 +27,10 @@ import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 
 interface DataBrowserProps {
   pageId?: string;
+  product: string;
 }
 
-const DataBrowser: React.FC<DataBrowserProps> = ({ pageId }) => {
+const DataBrowser: React.FC<DataBrowserProps> = ({ pageId, product }) => {
   const { query, localStorageKey } = useQuery();
   const viewName = (query?.view as DataViewerViews) ?? DataViewerViews.TRIAL_BALANCE;
   const {
@@ -95,7 +96,7 @@ const DataBrowser: React.FC<DataBrowserProps> = ({ pageId }) => {
         <If condition={true}>
           <div>
             <BusinessSelectionWithHeaderV2
-              product={DataViewerViews.SALES_REGISTER ? PRODUCT_NAME.GST : PRODUCT_NAME.GL_STREAM}
+              product={product}
               pageId={pageId}
               defaultSelectedValues={defaultSelectedValues}
               onContinue={(selectedData) => {
@@ -117,6 +118,7 @@ const DataBrowser: React.FC<DataBrowserProps> = ({ pageId }) => {
             isGlSalesTrinoIcebergViewEnabled,
             isGlPurchaseIceberbViewEnabled,
           )}
+          product={product}
         />
       </div>
     </div>
