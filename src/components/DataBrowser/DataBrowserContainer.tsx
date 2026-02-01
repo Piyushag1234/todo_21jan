@@ -286,7 +286,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
                             },
                             configOverrides: {
                               baseFilters: baseFilter,
-                              product: 'GL_STREAM',
+                              product: product,
                               multiIdempotentKeys: multiIdempotentKeys,
                             },
                           }}
