@@ -13,8 +13,6 @@
  */
 
 
-import { FilterColumn } from './filter-column';
-import { TableColumnConfig } from './table-column-config';
 
 /**
  * 
@@ -28,36 +26,6 @@ export interface RegisterSchemaWithDataBrowserRequest {
      * @memberof RegisterSchemaWithDataBrowserRequest
      */
     schemaDetailsId: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof RegisterSchemaWithDataBrowserRequest
-     */
-    tenant: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof RegisterSchemaWithDataBrowserRequest
-     */
-    connectorType: string;
-    /**
-     * 
-     * @type {{ [key: string]: TableColumnConfig; }}
-     * @memberof RegisterSchemaWithDataBrowserRequest
-     */
-    columnConfig?: { [key: string]: TableColumnConfig; };
-    /**
-     * 
-     * @type {number}
-     * @memberof RegisterSchemaWithDataBrowserRequest
-     */
-    rowLimit?: number;
-    /**
-     * 
-     * @type {Array<FilterColumn>}
-     * @memberof RegisterSchemaWithDataBrowserRequest
-     */
-    filters?: Array<FilterColumn>;
 }
 
 

@@ -25,7 +25,19 @@ export interface CustomFieldInfo {
      * @type {string}
      * @memberof CustomFieldInfo
      */
+    id?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomFieldInfo
+     */
     label?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomFieldInfo
+     */
+    columnKey?: string;
     /**
      * 
      * @type {string}
@@ -38,6 +50,34 @@ export interface CustomFieldInfo {
      * @memberof CustomFieldInfo
      */
     transformFunction?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomFieldInfo
+     */
+    dataType?: CustomFieldInfoDataTypeEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomFieldInfo
+     */
+    sanitizedLabel?: string;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum CustomFieldInfoDataTypeEnum {
+    String = 'STRING',
+    Integer = 'INTEGER',
+    Decimal = 'DECIMAL',
+    Date = 'DATE',
+    Datetime = 'DATETIME',
+    Boolean = 'BOOLEAN',
+    Long = 'LONG',
+    Double = 'DOUBLE'
+}
+
 
 

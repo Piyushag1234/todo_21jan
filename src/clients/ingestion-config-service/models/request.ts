@@ -80,6 +80,12 @@ export interface Request {
      * @type {string}
      * @memberof Request
      */
+    businessHierarchyWorkspaceId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof Request
+     */
     businessHierarchyNodeType?: string;
     /**
      * 
@@ -129,6 +135,12 @@ export interface Request {
      * @memberof Request
      */
     activeRequestIds?: Array<string>;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof Request
+     */
+    sendNotification?: boolean;
 }
 
 /**
@@ -141,7 +153,8 @@ export enum RequestTypeEnum {
     Delete = 'DELETE',
     LinkAmendments = 'LINK_AMENDMENTS',
     ActivityForErp = 'ACTIVITY_FOR_ERP',
-    RecoverDoc = 'RECOVER_DOC'
+    RecoverDoc = 'RECOVER_DOC',
+    S3SyncTrigger = 'S3_SYNC_TRIGGER'
 }
 /**
     * @export
