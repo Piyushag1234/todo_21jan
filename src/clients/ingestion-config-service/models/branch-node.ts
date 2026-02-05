@@ -161,16 +161,23 @@ export enum BranchNodeNodeTypeEnum {
     Organisation = 'ORGANISATION',
     Pan = 'PAN',
     Tin = 'TIN',
+    VatL1 = 'VAT_L1',
     Gstin = 'GSTIN',
-    Vat = 'VAT',
-    Branch = 'BRANCH',
-    Tan = 'TAN',
-    BranchL2 = 'BRANCH_L2',
     Urp = 'URP',
+    Tan = 'TAN',
+    Vat = 'VAT',
+    BranchL2 = 'BRANCH_L2',
+    Branch = 'BRANCH',
+    L4HierarchyNode = 'L4_HIERARCHY_NODE',
+    L5HierarchyNode = 'L5_HIERARCHY_NODE',
     Party = 'PARTY',
     Contact = 'CONTACT',
     EmailTemplate = 'EMAIL_TEMPLATE',
-    Image = 'IMAGE'
+    Image = 'IMAGE',
+    CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
+    PaymentDetail = 'PAYMENT_DETAIL',
+    Country = 'COUNTRY',
+    Trn = 'TRN'
 }
 
 
