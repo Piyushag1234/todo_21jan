@@ -6,6 +6,7 @@ import { useQuery } from 'shared/hooks/useQuery';
 import * as DataBrowserStyles from './DataBrowser.module.scss';
 
 import { BusinessSelectionWithHeaderV2 } from 'components/BusinessSelectionV2';
+import { VoucherDateWithHeader } from 'components/VoucherDateDrawer/VoucherDateWithHeader';
 import { getDataPullTenantForDataBrowserView } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import { useGetPullStatus } from 'queries/dataPullController';
@@ -66,7 +67,9 @@ const DataBrowser: React.FC<DataBrowserProps> = ({ pageId, product }) => {
     return values;
   }, [businessData]);
 
-  const { gstinNodeIds, panNodeIds, returnPeriod } = businessData ?? {};
+  const { gstinNodeIds, panNodeIds, returnPeriod, postingDate } = businessData ?? {};
+
+  const isVoucherDateView = viewName === DataViewerViews.GENERAL_LEDGER || viewName === DataViewerViews.TRIAL_BALANCE;
 
   const [refreshData, setRefreshData] = useState(false);
   const isGlSalesTrinoIcebergViewEnabled = useIsFeatureFlagEnabled(GL_SALES_TRINO_ICEBERG_VIEW_ENABLED);
@@ -93,7 +96,12 @@ const DataBrowser: React.FC<DataBrowserProps> = ({ pageId, product }) => {
         <Text className={DataBrowserStyles['header-text']} align='center' bold='semibold'>
           {dataBrowserConfig?.headerLabel ?? 'Data Browser'}
         </Text>
-        <If condition={true}>
+        <If condition={isVoucherDateView}>
+          <div>
+            <VoucherDateWithHeader product={product} defaultPostingDate={businessData?.postingDate} />
+          </div>
+        </If>
+        <If condition={!isVoucherDateView}>
           <div>
             <BusinessSelectionWithHeaderV2
               product={product}
@@ -113,7 +121,7 @@ const DataBrowser: React.FC<DataBrowserProps> = ({ pageId, product }) => {
           panNodeIds={panNodeIds}
           returnPeriod={returnPeriod}
           baseFilter={getBaseFilter(
-            returnPeriod,
+            isVoucherDateView ? postingDate : returnPeriod,
             viewName,
             isGlSalesTrinoIcebergViewEnabled,
             isGlPurchaseIceberbViewEnabled,

@@ -1,14 +1,16 @@
 import { PullStatusResponse } from '@/clients/clear-pull-orchestrator-api';
-import { generateMonthRange } from '@cleartax/clear-fe-util';
+import { generateMonthRange, RETURN_PERIOD_FORMAT } from '@cleartax/clear-fe-util';
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 import { getOrgIdFromStorage } from 'utils/common';
 import { DataViewerViews } from './types';
+import moment from 'moment';
 const BaseFilterIds = {
   gstinNodeId: 'gstin_node_id',
   returnPeriod: 'returnPeriod',
   returnFilingMonth: 'returnFilingMonth',
   invoicemetadata__returnperiod: 'invoicemetadata__returnperiod',
   monthlyreturnperiod: 'monthlyreturnperiod',
+  postingDate: 'postingdate',
 };
 export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | undefined => {
   if (pullStatusData?.pullRequestInfo) {
@@ -33,6 +35,8 @@ export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | u
   return;
 };
 
+const DATE_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
+
 export const getBaseFilter = (
   returnPeriods: [string, string],
   viewName: DataViewerViews,
@@ -47,6 +51,17 @@ export const getBaseFilter = (
 
   if (!baseFilterId) {
     return undefined;
+  }
+
+  if (viewName === DataViewerViews.GENERAL_LEDGER || viewName === DataViewerViews.TRIAL_BALANCE) {
+    const startDate = moment(returnPeriods[0], RETURN_PERIOD_FORMAT).startOf('month').format(DATE_FORMAT);
+    const endDate = moment(returnPeriods[1], RETURN_PERIOD_FORMAT).endOf('month').format(DATE_FORMAT);
+
+    return [
+      ClearDataBrowserUtils.createFilterConfig(baseFilterId, 'DATE', 'BETWEEN', [startDate, endDate], 'AND', {
+        isMatchingCase: true,
+      }),
+    ];
   }
 
   return [
@@ -82,6 +97,10 @@ const getBaseFilterId = (
         return BaseFilterIds.monthlyreturnperiod;
       }
       return BaseFilterIds.returnPeriod;
+
+    case DataViewerViews.GENERAL_LEDGER:
+    case DataViewerViews.TRIAL_BALANCE:
+      return BaseFilterIds.postingDate;
 
     default:
       return undefined;

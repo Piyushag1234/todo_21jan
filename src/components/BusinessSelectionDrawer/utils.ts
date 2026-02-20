@@ -6,6 +6,8 @@ import moment from 'moment';
 
 export const BUSINESS_SELECTION_ENABLED_VIEWS = [DataViewerViews.PURCHASE_REGISTER, DataViewerViews.SALES_REGISTER];
 
+export const VOUCHER_DATE_ENABLED_VIEWS = [DataViewerViews.GENERAL_LEDGER, DataViewerViews.TRIAL_BALANCE];
+
 export const getDataPullTenantForDataBrowserView = (viewType: DataViewerViews): DATA_PULL_ORCHESTRATOR_TENANT => {
   if (viewType === DataViewerViews.PURCHASE_REGISTER) {
     return DATA_PULL_ORCHESTRATOR_TENANT.PURCHASE_OVERVIEW;
