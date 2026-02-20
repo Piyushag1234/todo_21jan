@@ -3,9 +3,7 @@ import React, { useEffect, useMemo } from 'react';
 import Header from 'components/Header/Header';
 import { useQuery } from 'shared/hooks/useQuery';
 import { getDataFromLocalStorage } from 'utils/localStorageUtil';
-import { getReturnPeriodInDisplayFormat } from 'components/BusinessSelectionDrawer/utils';
-import { Button, If, Stack, Text } from '@cleartax/mtsg-ui';
-import { CalendarBlankDuotoneIcon, ChevronDownIcon } from '@cleartax/icons';
+import BusinessSelectionHeader from 'components/BusinessSelectionDrawer/BusinessSelectionHeader/BusinessSelectionHeader';
 
 export const useVoucherDateHeader = (toggleDrawer: () => void) => {
   const { dispatch } = useHeaderContext();
@@ -28,26 +26,10 @@ export const useVoucherDateHeader = (toggleDrawer: () => void) => {
         type: HeaderActions.UPDATE_HEADER,
         configuredHeader: true,
         headerComponents: (
-          <Header
-            customComponent={
-              <Stack>
-                <If condition={!!postingDate && postingDate.length > 0}>
-                  <Button
-                    variant={'text'}
-                    color={'default'}
-                    iconLeft={<CalendarBlankDuotoneIcon />}
-                    iconRight={<ChevronDownIcon />}
-                    onClick={toggleDrawer}
-                  >
-                    <Text size='small'>
-                      {`${getReturnPeriodInDisplayFormat(postingDate?.[0])} -> ${getReturnPeriodInDisplayFormat(
-                        postingDate?.[1],
-                      )}`}
-                    </Text>
-                  </Button>
-                </If>
-              </Stack>
-            }
+          <BusinessSelectionHeader
+            panOrGstin={[]}
+            openBusinessDrawer={toggleDrawer}
+            monthRange={postingDate}
           />
         ),
       });
