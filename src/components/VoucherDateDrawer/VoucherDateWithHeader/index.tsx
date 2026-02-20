@@ -1,9 +1,9 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 
 import { useHistory } from 'react-router-dom';
 import qs from 'qs';
 import { buildUpdatedUrlParams } from 'utils/businessSelectionUtils';
-import { generateKeyAndSaveDataToStorage, getDataFromLocalStorage } from 'utils/localStorageUtil';
+import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
 import { getOrgIdFromStorage } from 'utils/common';
 
 import { useQuery } from 'shared/hooks/useQuery';
