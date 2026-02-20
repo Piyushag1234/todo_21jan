@@ -10,7 +10,7 @@ const BaseFilterIds = {
   returnFilingMonth: 'returnFilingMonth',
   invoicemetadata__returnperiod: 'invoicemetadata__returnperiod',
   monthlyreturnperiod: 'monthlyreturnperiod',
-  postingDate: 'postingDate',
+  postingDate: 'postingdate',
 };
 export const createBaseFilter = (pullStatusData?: PullStatusResponse): any[] | undefined => {
   if (pullStatusData?.pullRequestInfo) {
