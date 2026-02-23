@@ -1,4 +1,4 @@
-import { PublicS3TableSyncControllerApi } from '@/clients/ingestion-api';
+import { PublicS3TableSyncControllerApi } from '@/clients/ingestion-config-service';
 import { useQuery } from '@tanstack/react-query';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { TemplateType } from './types';
