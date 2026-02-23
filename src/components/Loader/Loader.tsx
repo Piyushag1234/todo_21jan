@@ -8,7 +8,7 @@ import * as LoaderStyles from './LoaderStyles.module.scss';
 
 // constants
 import { NO_DATA_ICON, LOADER_TEXTS } from './constants';
-import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
+import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-config-service';
 
 const SyncLoader: React.FC<{
   isApiFailed?: boolean;

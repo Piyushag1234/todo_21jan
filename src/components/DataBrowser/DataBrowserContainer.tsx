@@ -1,5 +1,7 @@
 // import ClearDataBrowser from '@/containers/ClearDataBrowser';
 import { FullPageLoader, If, TabPane, Tabs, Unless } from '@cleartax/mint';
+import { Stack, StackDirection, Text } from '@cleartax/mtsg-ui';
+import { WarningCircleIcon } from '@cleartax/icons';
 import React, { useCallback, useEffect, useMemo, useState, lazy } from 'react';
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import * as Sentry from '@sentry/react';
@@ -17,6 +19,7 @@ import {
   GL_RECON_SALES_REGISTER_ICEBERG_VIEW_DATATYPE,
   GL_SALES_ICEBERG_IDEMPOTENT_KEY,
   GL_SALES_REGISTER_TABS,
+  PENDING_UPDATES_BANNER_TEXT,
 } from './constant';
 import { createMultiIdempotentKeys } from './utils';
 import { DATA_BROWSER_DATA_TYPES, DataViewerViews, Product } from './types';
@@ -43,9 +46,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 
 // sentry
 import { beforeCapture, Fallback } from '@/shared/sentry';
-import { useGetPublicS3TableSync } from '@/queries/IngestionController';
-import useInterval from '@/shared/hooks/useInterval';
-import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
+import { useSyncStatus } from '@/shared/hooks/useSyncStatus';
 
 import SyncLoader from '../Loader/Loader';
 import { PRODUCT_NAME } from '../ImportFileDrawer/contants';
@@ -67,10 +68,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   product = PRODUCT_NAME.GL_STREAM,
 }) => {
   const [refreshData, setRefreshData] = useState(false);
-  const [isSyncFailed, setIsSyncFailed] = useState(false);
-  const [syncStatus, setSyncStatus] = useState<S3TableSyncResponseSyncStateEnum>(
-    S3TableSyncResponseSyncStateEnum.InProgress,
-  );
   const history = useHistory();
   const { search } = useLocation();
   const { localStorageKey } = useQuery();
@@ -173,26 +170,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     gstinNodeIds?.join(','),
   );
 
-  const {
-    data: syncTableData,
-    refetch: refetchS3SyncData,
-    isError: isInternalS3TableSyncError,
-  } = useGetPublicS3TableSync(getOrgIdFromStorage(), dataBrowserConfig.templateType, gstinNodeIds);
+  const { syncStatus, isSyncFailed, hasPendingUpdates, isDataViewable, shouldReloadData, clearReloadFlag } =
+    useSyncStatus({ templateType: dataBrowserConfig.templateType, gstinNodeIds });
 
-  const pollingDelay = useMemo<number | null>(() => {
-    const state = syncTableData?.data?.syncState;
-    setSyncStatus(state ?? S3TableSyncResponseSyncStateEnum.InProgress);
-    if (isInternalS3TableSyncError || isSyncFailed || state === S3TableSyncResponseSyncStateEnum.NotInSync) {
-      setIsSyncFailed(true);
-      return null;
+  useEffect(() => {
+    if (shouldReloadData) {
+      setRefreshData(true);
+      clearReloadFlag();
     }
-    if (state === 'IN_SYNC') return null;
-    return 5000; // poll every 5s until IN_SYNC
-  }, [syncTableData?.data?.syncState, isInternalS3TableSyncError, isSyncFailed]);
-
-  useInterval(() => {
-    refetchS3SyncData();
-  }, pollingDelay);
+  }, [shouldReloadData, clearReloadFlag]);
 
   const multiIdempotentKeys = useMemo(() => {
     return createMultiIdempotentKeys(
@@ -254,7 +240,13 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   return (
     <If condition={areAllFeaturesPresent(featureFlags, [GL_SALES_NEW_INGESTION_UI])}>
       <If condition={showTabsView}>
-        <If condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
+        <If condition={isDataViewable}>
+          <If condition={hasPendingUpdates}>
+            <Stack direction={StackDirection.LeftToRight} className={DataBrowserStyles['sync-banner']}>
+              <WarningCircleIcon width={16} height={16} />
+              <Text size='small'>{PENDING_UPDATES_BANNER_TEXT}</Text>
+            </Stack>
+          </If>
           <Tabs
             defaultTab={activeIndex ?? 0}
             variant='boxed'
@@ -299,11 +291,16 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
             })}
           </Tabs>
         </If>
-        <Unless condition={syncStatus === S3TableSyncResponseSyncStateEnum.InSync}>
+        <Unless condition={isDataViewable}>
           <SyncLoader downloadStatus={syncStatus} isApiFailed={isSyncFailed} />
         </Unless>
       </If>
       <Unless condition={showTabsView}>
+        <If condition={hasPendingUpdates}>
+          <div className={DataBrowserStyles['sync-banner']}>
+            <Text size='small'>Data is temporarily out of sync. There are pending updates being applied.</Text>
+          </div>
+        </If>
         <div className={DataBrowserStyles['data-browser-wrapper']}>
           <React.Suspense fallback={<FullPageLoader />}>
             <ClearDataBrowser {...browserProps} />

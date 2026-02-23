@@ -135,6 +135,8 @@ export const SYNC_MESSAGE_MAPS = {
   [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait...',
 };
 
+export const PENDING_UPDATES_BANNER_TEXT = 'Data is temporarily out of sync. There are pending updates being applied.';
+
 export const getClearIngestionConfig = (
   viewName: DataViewerViews,
   section?: string,
