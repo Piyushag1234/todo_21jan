@@ -124,6 +124,24 @@ export interface SheetMetaItem {
     sinkTableConfig?: SinkTableConfig;
     /**
      * 
+     * @type {string}
+     * @memberof SheetMetaItem
+     */
+    myGstinFieldName?: string;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SheetMetaItem
+     */
+    multiGstinUpload?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof SheetMetaItem
+     */
+    branchNameUserField?: string;
+    /**
+     * 
      * @type {{ [key: string]: string; }}
      * @memberof SheetMetaItem
      */
@@ -135,24 +153,6 @@ export interface SheetMetaItem {
      * @deprecated
      */
     multiGSTINApplicable?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof SheetMetaItem
-     */
-    branchNameUserField?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SheetMetaItem
-     */
-    myGstinFieldName?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof SheetMetaItem
-     */
-    multiGstinUpload?: boolean;
 }
 
 

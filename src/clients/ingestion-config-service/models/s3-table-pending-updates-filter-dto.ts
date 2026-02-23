@@ -71,7 +71,6 @@ export interface S3TablePendingUpdatesFilterDTO {
 export enum S3TablePendingUpdatesFilterDTOTemplateTypeEnum {
     Purchase = 'PURCHASE',
     Sales = 'SALES',
-    SalesG1A = 'SALES_G1A',
     SalesInvoicing = 'SALES_INVOICING',
     Tds = 'TDS',
     Vendor = 'VENDOR',

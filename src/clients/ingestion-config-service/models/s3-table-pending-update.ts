@@ -66,15 +66,8 @@ export interface S3TablePendingUpdate {
      * 
      * @type {string}
      * @memberof S3TablePendingUpdate
-     * @deprecated
      */
     gstinId?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof S3TablePendingUpdate
-     */
-    gstinIds: Array<string>;
     /**
      * 
      * @type {string}
@@ -87,12 +80,6 @@ export interface S3TablePendingUpdate {
      * @memberof S3TablePendingUpdate
      */
     activityId?: string;
-    /**
-     * 
-     * @type {number}
-     * @memberof S3TablePendingUpdate
-     */
-    expectedDocumentCount: number;
 }
 
 /**
@@ -102,7 +89,6 @@ export interface S3TablePendingUpdate {
 export enum S3TablePendingUpdateTemplateTypeEnum {
     Purchase = 'PURCHASE',
     Sales = 'SALES',
-    SalesG1A = 'SALES_G1A',
     SalesInvoicing = 'SALES_INVOICING',
     Tds = 'TDS',
     Vendor = 'VENDOR',
