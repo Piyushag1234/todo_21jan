@@ -296,11 +296,6 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
         </Unless>
       </If>
       <Unless condition={showTabsView}>
-        <If condition={hasPendingUpdates}>
-          <div className={DataBrowserStyles['sync-banner']}>
-            <Text size='small'>Data is temporarily out of sync. There are pending updates being applied.</Text>
-          </div>
-        </If>
         <div className={DataBrowserStyles['data-browser-wrapper']}>
           <React.Suspense fallback={<FullPageLoader />}>
             <ClearDataBrowser {...browserProps} />

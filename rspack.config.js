@@ -114,6 +114,8 @@ module.exports = merge(
           './OneIntegrationSideBar': './src/one-integration/components/OneIntegrationSidebar',
           './ConnectionSettings': './src/one-integration/ui-components/ConnectionSettings',
           './NewRecons': './src/recons/NewRecons',
+          './useSyncStatus': './src/shared/hooks/useSyncStatus',
+          './IngestionController': './src/queries/IngestionController',
         },
         remotes: {
           ...remotes,
