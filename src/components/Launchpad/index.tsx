@@ -5,7 +5,6 @@ import * as Styles from './styles.module.scss';
 import { LaunchPadCardsCategory } from '@/queries/launchPadController';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BusinessSelectionDrawerV2 } from 'components/BusinessSelectionV2';
-import { VoucherDateDrawer } from 'components/VoucherDateDrawer';
 import { BUSINESS_SELECTION_ENABLED_VIEWS, VOUCHER_DATE_ENABLED_VIEWS } from 'components/BusinessSelectionDrawer/utils';
 import { PRODUCT_NAME } from 'components/ImportFileDrawer/contants';
 import { GL_STREAM_LP } from '@/constants/pageIds';
@@ -31,6 +30,8 @@ import {
 } from 'utils/businessSelectionUtils';
 import { generateKeyAndSaveDataToStorage } from 'utils/localStorageUtil';
 import { getOrgIdFromStorage } from 'utils/common';
+import moment from 'moment';
+import { RETURN_PERIOD_FORMAT } from '@cleartax/clear-fe-util';
 import { useReconResultViewStore } from 'ct-recon-framework-remote/reconFrameworkServices';
 
 // components
@@ -52,9 +53,6 @@ export default function Launchpad(): React.JSX.Element {
 const HomePage = () => {
   const [showDataPullSidebar, setShowDataPullSidebar] = useState<
     DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER | false
-  >(false);
-  const [showVoucherDateSidebar, setShowVoucherDateSidebar] = useState<
-    DataViewerViews.GENERAL_LEDGER | DataViewerViews.TRIAL_BALANCE | false
   >(false);
   const { reconSettingsData, isReconSettingsDataLoading, isReconSettingsConfigLoading } = useShellStore();
   const resetReconState = useReconResultViewStore.use.reset();
@@ -106,9 +104,22 @@ const HomePage = () => {
           dataBrowserViewName as DataViewerViews.PURCHASE_REGISTER | DataViewerViews.SALES_REGISTER,
         );
       } else if (VOUCHER_DATE_ENABLED_VIEWS.includes(dataBrowserViewName)) {
-        setShowVoucherDateSidebar(
-          dataBrowserViewName as DataViewerViews.GENERAL_LEDGER | DataViewerViews.TRIAL_BALANCE,
-        );
+        const currentMonth = moment().format(RETURN_PERIOD_FORMAT);
+        const postingDate: [string, string] = [currentMonth, currentMonth];
+        const nodeId = getOrgIdFromStorage();
+
+        let url;
+        if (nodeId) {
+          const storageKey = generateKeyAndSaveDataToStorage({
+            nodeId,
+            pageContext: PRODUCT_NAME.GL_STREAM,
+            data: { postingDate },
+          });
+          url = buildDataBrowserUrl(dataBrowserViewName, '/gl-stream/data-browser?', storageKey);
+        } else {
+          url = buildDataBrowserUrl(dataBrowserViewName, '/gl-stream/data-browser?');
+        }
+        history.push(url);
       } else {
         history.push(`/gl-stream/data-browser?view=${dataBrowserViewName}`);
       }
@@ -140,31 +151,6 @@ const HomePage = () => {
     [showDataPullSidebar, history],
   );
 
-  const handleVoucherDateSelection = useCallback(
-    (postingDate: [string, string]) => {
-      if (!showVoucherDateSidebar) return;
-
-      const view = showVoucherDateSidebar;
-      const nodeId = getOrgIdFromStorage();
-
-      let url;
-      if (nodeId) {
-        const storageKey = generateKeyAndSaveDataToStorage({
-          nodeId,
-          pageContext: PRODUCT_NAME.GL_STREAM,
-          data: { postingDate },
-        });
-        url = buildDataBrowserUrl(view, '/gl-stream/data-browser?', storageKey);
-      } else {
-        url = buildDataBrowserUrl(view, '/gl-stream/data-browser?');
-      }
-
-      setShowVoucherDateSidebar(false);
-      history.push(url);
-    },
-    [showVoucherDateSidebar, history],
-  );
-
   return (
     <div>
       <If condition={Boolean(showDataPullSidebar)}>
@@ -174,13 +160,6 @@ const HomePage = () => {
           isOpen={Boolean(showDataPullSidebar)}
           onClose={() => setShowDataPullSidebar(false)}
           onContinue={handleBusinessSelection}
-        />
-      </If>
-      <If condition={Boolean(showVoucherDateSidebar)}>
-        <VoucherDateDrawer
-          isOpen={Boolean(showVoucherDateSidebar)}
-          onClose={() => setShowVoucherDateSidebar(false)}
-          onContinue={handleVoucherDateSelection}
         />
       </If>
       <img src='https://assets.clear.in/cleartax/images/1721584020_bannerlp01.jpg' />
