@@ -73,10 +73,7 @@ export enum SystemFeedbackSubTypeEnum {
     InvalidTemplate = 'INVALID_TEMPLATE',
     IncorrectSheetName = 'INCORRECT_SHEET_NAME',
     FileColumnExceedLimit = 'FILE_COLUMN_EXCEED_LIMIT',
-    EmptyRowsExceedLimit = 'EMPTY_ROWS_EXCEED_LIMIT',
-    ConsolidatorError = 'CONSOLIDATOR_ERROR',
-    UnableToMapTanToPan = 'UNABLE_TO_MAP_TAN_TO_PAN',
-    TransformationValidationFailed = 'TRANSFORMATION_VALIDATION_FAILED'
+    EmptyRowsExceedLimit = 'EMPTY_ROWS_EXCEED_LIMIT'
 }
 
 

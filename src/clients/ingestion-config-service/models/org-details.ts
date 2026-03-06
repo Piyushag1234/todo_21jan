@@ -25,25 +25,13 @@ export interface OrgDetails {
      * @type {string}
      * @memberof OrgDetails
      */
-    businessHierarchyOrgId?: string;
+    businessHierarchyOrgId: string;
     /**
      * 
      * @type {string}
      * @memberof OrgDetails
      */
-    workspaceId?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrgDetails
-     */
-    panId?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof OrgDetails
-     */
-    gstinId?: string;
+    workspaceId: string;
 }
 
 

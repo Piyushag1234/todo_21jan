@@ -25,15 +25,8 @@ export interface SchemaCustomFieldInfo {
      * 
      * @type {string}
      * @memberof SchemaCustomFieldInfo
-     * @deprecated
      */
-    customFieldKeyName?: string;
-    /**
-     * 
-     * @type {Array<string>}
-     * @memberof SchemaCustomFieldInfo
-     */
-    customFieldSources?: Array<string>;
+    customFieldKeyName: string;
     /**
      * 
      * @type {Array<CustomFieldInfo>}

@@ -75,9 +75,7 @@ export enum FilterConfigDtoFilterTypeEnum {
     RegistrationType = 'REGISTRATION_TYPE',
     NotEqual = 'NOT_EQUAL',
     ExactMatch = 'EXACT_MATCH',
-    Regex = 'REGEX',
-    Exist = 'EXIST',
-    Radio = 'RADIO'
+    Regex = 'REGEX'
 }
 
 

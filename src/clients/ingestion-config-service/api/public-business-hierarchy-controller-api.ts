@@ -35,12 +35,12 @@ export const PublicBusinessHierarchyControllerApiAxiosParamCreator = function (c
         /**
          * 
          * @param {string} xCleartaxOrgunit 
-         * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN'} businessHierarchyNodeType 
+         * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE'} businessHierarchyNodeType 
          * @param {string} businessHierarchyNodeId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getBusinessHierarchy: async (xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN', businessHierarchyNodeId: string, options: any = {}): Promise<RequestArgs> => {
+        getBusinessHierarchy: async (xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE', businessHierarchyNodeId: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCleartaxOrgunit' is not null or undefined
             assertParamExists('getBusinessHierarchy', 'xCleartaxOrgunit', xCleartaxOrgunit)
             // verify required parameter 'businessHierarchyNodeType' is not null or undefined
@@ -95,12 +95,12 @@ export const PublicBusinessHierarchyControllerApiFp = function(configuration?: C
         /**
          * 
          * @param {string} xCleartaxOrgunit 
-         * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN'} businessHierarchyNodeType 
+         * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE'} businessHierarchyNodeType 
          * @param {string} businessHierarchyNodeId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN', businessHierarchyNodeId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseBusinessHierarchyResponse>> {
+        async getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE', businessHierarchyNodeId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseBusinessHierarchyResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getBusinessHierarchy(xCleartaxOrgunit, businessHierarchyNodeType, businessHierarchyNodeId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -117,12 +117,12 @@ export const PublicBusinessHierarchyControllerApiFactory = function (configurati
         /**
          * 
          * @param {string} xCleartaxOrgunit 
-         * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN'} businessHierarchyNodeType 
+         * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE'} businessHierarchyNodeType 
          * @param {string} businessHierarchyNodeId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN', businessHierarchyNodeId: string, options?: any): AxiosPromise<ResponseBusinessHierarchyResponse> {
+        getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE', businessHierarchyNodeId: string, options?: any): AxiosPromise<ResponseBusinessHierarchyResponse> {
             return localVarFp.getBusinessHierarchy(xCleartaxOrgunit, businessHierarchyNodeType, businessHierarchyNodeId, options).then((request) => request(axios, basePath));
         },
     };
@@ -137,13 +137,13 @@ export interface PublicBusinessHierarchyControllerApiInterface {
     /**
      * 
      * @param {string} xCleartaxOrgunit 
-     * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN'} businessHierarchyNodeType 
+     * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE'} businessHierarchyNodeType 
      * @param {string} businessHierarchyNodeId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicBusinessHierarchyControllerApiInterface
      */
-    getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN', businessHierarchyNodeId: string, options?: any): AxiosPromise<ResponseBusinessHierarchyResponse>;
+    getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE', businessHierarchyNodeId: string, options?: any): AxiosPromise<ResponseBusinessHierarchyResponse>;
 
 }
 
@@ -157,13 +157,13 @@ export class PublicBusinessHierarchyControllerApi extends BaseAPI implements Pub
     /**
      * 
      * @param {string} xCleartaxOrgunit 
-     * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN'} businessHierarchyNodeType 
+     * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE'} businessHierarchyNodeType 
      * @param {string} businessHierarchyNodeId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicBusinessHierarchyControllerApi
      */
-    public getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'VAT_L1' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH_L2' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'COUNTRY' | 'TRN', businessHierarchyNodeId: string, options?: any) {
+    public getBusinessHierarchy(xCleartaxOrgunit: string, businessHierarchyNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'VAT' | 'BRANCH' | 'TAN' | 'BRANCH_L2' | 'URP' | 'PARTY' | 'CONTACT' | 'EMAIL_TEMPLATE' | 'IMAGE', businessHierarchyNodeId: string, options?: any) {
         return PublicBusinessHierarchyControllerApiFp(this.configuration).getBusinessHierarchy(xCleartaxOrgunit, businessHierarchyNodeType, businessHierarchyNodeId, options).then((request) => request(this.axios, this.basePath));
     }
 }

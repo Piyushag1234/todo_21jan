@@ -107,9 +107,7 @@ export enum ImportHistoryFilterDtoIngestionChannelsEnum {
     Migrated = 'MIGRATED',
     Edit = 'EDIT',
     Internal = 'INTERNAL',
-    JsonApi = 'JSON_API',
-    EinvoiceSalesSync = 'EINVOICE_SALES_SYNC',
-    G1SalesSync = 'G1_SALES_SYNC'
+    JsonApi = 'JSON_API'
 }
 
 

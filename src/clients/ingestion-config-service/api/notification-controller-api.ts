@@ -39,12 +39,11 @@ export const NotificationControllerApiAxiosParamCreator = function (configuratio
          * @param {number} expiryValueInHours 
          * @param {string} activityId 
          * @param {'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO'} status 
-         * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
-         * @param {string} [workspaceId] 
+         * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        pushNotification: async (key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', workspaceId?: string, options: any = {}): Promise<RequestArgs> => {
+        pushNotification: async (key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'key' is not null or undefined
             assertParamExists('pushNotification', 'key', key)
             // verify required parameter 'toChannel' is not null or undefined
@@ -105,10 +104,6 @@ export const NotificationControllerApiAxiosParamCreator = function (configuratio
                 localVarQueryParameter['notificationActivityType'] = notificationActivityType;
             }
 
-            if (workspaceId !== undefined) {
-                localVarQueryParameter['workspaceId'] = workspaceId;
-            }
-
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
@@ -139,13 +134,12 @@ export const NotificationControllerApiFp = function(configuration?: Configuratio
          * @param {number} expiryValueInHours 
          * @param {string} activityId 
          * @param {'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO'} status 
-         * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
-         * @param {string} [workspaceId] 
+         * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', workspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.pushNotification(key, toChannel, fileName, gstin, expiryValueInHours, activityId, status, notificationActivityType, workspaceId, options);
+        async pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.pushNotification(key, toChannel, fileName, gstin, expiryValueInHours, activityId, status, notificationActivityType, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
     }
@@ -167,13 +161,12 @@ export const NotificationControllerApiFactory = function (configuration?: Config
          * @param {number} expiryValueInHours 
          * @param {string} activityId 
          * @param {'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO'} status 
-         * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
-         * @param {string} [workspaceId] 
+         * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', workspaceId?: string, options?: any): AxiosPromise<string> {
-            return localVarFp.pushNotification(key, toChannel, fileName, gstin, expiryValueInHours, activityId, status, notificationActivityType, workspaceId, options).then((request) => request(axios, basePath));
+        pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', options?: any): AxiosPromise<object> {
+            return localVarFp.pushNotification(key, toChannel, fileName, gstin, expiryValueInHours, activityId, status, notificationActivityType, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -193,13 +186,12 @@ export interface NotificationControllerApiInterface {
      * @param {number} expiryValueInHours 
      * @param {string} activityId 
      * @param {'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO'} status 
-     * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
-     * @param {string} [workspaceId] 
+     * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof NotificationControllerApiInterface
      */
-    pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', workspaceId?: string, options?: any): AxiosPromise<string>;
+    pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', options?: any): AxiosPromise<object>;
 
 }
 
@@ -219,13 +211,12 @@ export class NotificationControllerApi extends BaseAPI implements NotificationCo
      * @param {number} expiryValueInHours 
      * @param {string} activityId 
      * @param {'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO'} status 
-     * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
-     * @param {string} [workspaceId] 
+     * @param {'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED'} notificationActivityType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof NotificationControllerApi
      */
-    public pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'ACTIVITY_RESUBMITTED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', workspaceId?: string, options?: any) {
-        return NotificationControllerApiFp(this.configuration).pushNotification(key, toChannel, fileName, gstin, expiryValueInHours, activityId, status, notificationActivityType, workspaceId, options).then((request) => request(this.axios, this.basePath));
+    public pushNotification(key: string, toChannel: string, fileName: string, gstin: string, expiryValueInHours: number, activityId: string, status: 'SUCCESS' | 'IN_PROGRESS' | 'FAILURE' | 'INFO', notificationActivityType: 'ACTIVITY_CREATED' | 'ACTIVITY_COMPLETED' | 'ACTIVITY_ABORTED' | 'ACTIVITY_DISCARDED' | 'CUSTOM_TEMPLATE_CREATED' | 'ERROR_FILE_GENERATION' | 'DUPLICATES_FOUND' | 'DUPLICATES_MERGE_CONFLICTS' | 'DISCARD_RECORDS_COMPLETED' | 'DATA_OVERVIEW_REPORT_DOWNLOAD' | 'REPORT_DOWNLOAD' | 'RECOVER_DOCS_COMPLETED', options?: any) {
+        return NotificationControllerApiFp(this.configuration).pushNotification(key, toChannel, fileName, gstin, expiryValueInHours, activityId, status, notificationActivityType, options).then((request) => request(this.axios, this.basePath));
     }
 }

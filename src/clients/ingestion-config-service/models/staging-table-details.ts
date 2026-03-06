@@ -25,37 +25,31 @@ export interface StagingTableDetails {
      * @type {string}
      * @memberof StagingTableDetails
      */
-    databaseName?: string;
+    databaseName: string;
     /**
      * 
      * @type {string}
      * @memberof StagingTableDetails
      */
-    tableName?: string;
+    tableName: string;
     /**
      * 
      * @type {string}
      * @memberof StagingTableDetails
      */
-    bucketName?: string;
+    bucketName: string;
     /**
      * 
      * @type {string}
      * @memberof StagingTableDetails
      */
-    tablePath?: string;
+    tablePath: string;
     /**
      * 
      * @type {Array<string>}
      * @memberof StagingTableDetails
      */
-    partitionKeys?: Array<string>;
-    /**
-     * 
-     * @type {string}
-     * @memberof StagingTableDetails
-     */
-    catalogName?: string;
+    partitionKeys: Array<string>;
 }
 
 

@@ -23,35 +23,19 @@ import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } fr
 // @ts-ignore
 import { CreateDefaultSchemaForOrgRequest } from '../models';
 // @ts-ignore
-import { CreateGenericTableRequest } from '../models';
-// @ts-ignore
-import { CreateGenericTableResponse } from '../models';
-// @ts-ignore
 import { CreateSchemaForOrgRequest } from '../models';
 // @ts-ignore
 import { CreateSchemaForOrgRequestV1 } from '../models';
 // @ts-ignore
 import { CreateTableRequestDto } from '../models';
 // @ts-ignore
+import { GenerateAvroSchemaRequestDto } from '../models';
+// @ts-ignore
 import { RegisterSchemaWithDataBrowserRequest } from '../models';
 // @ts-ignore
 import { ResponseListString } from '../models';
 // @ts-ignore
 import { ResponseObject } from '../models';
-// @ts-ignore
-import { SchemaCheckResponse } from '../models';
-// @ts-ignore
-import { SchemaDetail } from '../models';
-// @ts-ignore
-import { SchemaDiffResponse } from '../models';
-// @ts-ignore
-import { TableField } from '../models';
-// @ts-ignore
-import { TableOnboardFromTemplateResponse } from '../models';
-// @ts-ignore
-import { UpdateTableRequest } from '../models';
-// @ts-ignore
-import { UpdateTableResponse } from '../models';
 /**
  * SchemaDetailsControllerApi - axios parameter creator
  * @export
@@ -62,11 +46,11 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
          * 
          * @param {string} xWorkspaceId 
          * @param {string} xOrganisationId 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED'} templateType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        checkSchemaCreated: async (xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options: any = {}): Promise<RequestArgs> => {
+        checkSchemaCreated: async (xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xWorkspaceId' is not null or undefined
             assertParamExists('checkSchemaCreated', 'xWorkspaceId', xWorkspaceId)
             // verify required parameter 'xOrganisationId' is not null or undefined
@@ -151,41 +135,6 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(createDefaultSchemaForOrgRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {CreateGenericTableRequest} createGenericTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createGenericTable: async (createGenericTableRequest: CreateGenericTableRequest, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'createGenericTableRequest' is not null or undefined
-            assertParamExists('createGenericTable', 'createGenericTableRequest', createGenericTableRequest)
-            const localVarPath = `/schema-details/create-generic-table`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(createGenericTableRequest, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -301,11 +250,10 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
          * 
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} [templateType] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteSchemaDetail: async (xWorkspaceId?: string, xOrganisationId?: string, templateType?: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options: any = {}): Promise<RequestArgs> => {
+        deleteSchemaDetail: async (xWorkspaceId?: string, xOrganisationId?: string, options: any = {}): Promise<RequestArgs> => {
             const localVarPath = `/schemaDetails`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -318,10 +266,6 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            if (templateType !== undefined) {
-                localVarQueryParameter['templateType'] = templateType;
-            }
-
             if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
                 localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
             }
@@ -343,20 +287,14 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
         },
         /**
          * 
-         * @param {string} xWorkspaceId 
-         * @param {string} xOrganisationId 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+         * @param {GenerateAvroSchemaRequestDto} generateAvroSchemaRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSchemaDetails: async (xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'xWorkspaceId' is not null or undefined
-            assertParamExists('getSchemaDetails', 'xWorkspaceId', xWorkspaceId)
-            // verify required parameter 'xOrganisationId' is not null or undefined
-            assertParamExists('getSchemaDetails', 'xOrganisationId', xOrganisationId)
-            // verify required parameter 'templateType' is not null or undefined
-            assertParamExists('getSchemaDetails', 'templateType', templateType)
-            const localVarPath = `/schemaDetails`;
+        generateAvroSchema1: async (generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'generateAvroSchemaRequestDto' is not null or undefined
+            assertParamExists('generateAvroSchema1', 'generateAvroSchemaRequestDto', generateAvroSchemaRequestDto)
+            const localVarPath = `/schema-details/generate-avro-schema`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -364,60 +302,18 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
                 baseOptions = configuration.baseOptions;
             }
 
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            if (templateType !== undefined) {
-                localVarQueryParameter['templateType'] = templateType;
-            }
-
-            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
-                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
-            }
-
-            if (xOrganisationId !== undefined && xOrganisationId !== null) {
-                localVarHeaderParameter['x-organisation-id'] = String(xOrganisationId);
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {string} schemaId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getTableSchemaDiff: async (schemaId: string, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'schemaId' is not null or undefined
-            assertParamExists('getTableSchemaDiff', 'schemaId', schemaId)
-            const localVarPath = `/schema-details/{schemaId}/table-schema-diff`
-                .replace(`{${"schemaId"}}`, encodeURIComponent(String(schemaId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
 
     
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
             setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(generateAvroSchemaRequestDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -459,119 +355,6 @@ export const SchemaDetailsControllerApiAxiosParamCreator = function (configurati
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * 
-         * @param {string} schemaId 
-         * @param {Array<TableField>} [tableField] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        syncSchema: async (schemaId: string, tableField?: Array<TableField>, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'schemaId' is not null or undefined
-            assertParamExists('syncSchema', 'schemaId', schemaId)
-            const localVarPath = `/schema-details/{schemaId}/sync`
-                .replace(`{${"schemaId"}}`, encodeURIComponent(String(schemaId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(tableField, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {string} schemaDetailId 
-         * @param {boolean} [forceMaintenance] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        triggerS3TableMaintenance: async (schemaDetailId: string, forceMaintenance?: boolean, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'schemaDetailId' is not null or undefined
-            assertParamExists('triggerS3TableMaintenance', 'schemaDetailId', schemaDetailId)
-            const localVarPath = `/schemaDetails/s3-table-maintenance/trigger`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            if (schemaDetailId !== undefined) {
-                localVarQueryParameter['schemaDetailId'] = schemaDetailId;
-            }
-
-            if (forceMaintenance !== undefined) {
-                localVarQueryParameter['forceMaintenance'] = forceMaintenance;
-            }
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {UpdateTableRequest} updateTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updateTable: async (updateTableRequest: UpdateTableRequest, options: any = {}): Promise<RequestArgs> => {
-            // verify required parameter 'updateTableRequest' is not null or undefined
-            assertParamExists('updateTable', 'updateTableRequest', updateTableRequest)
-            const localVarPath = `/schema-details/update-table`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(updateTableRequest, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -586,11 +369,11 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * 
          * @param {string} xWorkspaceId 
          * @param {string} xOrganisationId 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED'} templateType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaCheckResponse>> {
+        async checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.checkSchemaCreated(xWorkspaceId, xOrganisationId, templateType, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -602,18 +385,8 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaDetail>> {
+        async createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createDefaultSchema(xWorkspaceId, xOrganisationId, createDefaultSchemaForOrgRequest, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {CreateGenericTableRequest} createGenericTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async createGenericTable(createGenericTableRequest: CreateGenericTableRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CreateGenericTableResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.createGenericTable(createGenericTableRequest, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -622,7 +395,7 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createSchemaDetails(createSchemaForOrgRequest: CreateSchemaForOrgRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaDetail>> {
+        async createSchemaDetails(createSchemaForOrgRequest: CreateSchemaForOrgRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createSchemaDetails(createSchemaForOrgRequest, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -632,7 +405,7 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createSchemaDetailsV1(createSchemaForOrgRequestV1: CreateSchemaForOrgRequestV1, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaDetail>> {
+        async createSchemaDetailsV1(createSchemaForOrgRequestV1: CreateSchemaForOrgRequestV1, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createSchemaDetailsV1(createSchemaForOrgRequestV1, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -642,7 +415,7 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async createTables(createTableRequestDto: CreateTableRequestDto, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaDetail>> {
+        async createTables(createTableRequestDto: CreateTableRequestDto, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.createTables(createTableRequestDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -650,34 +423,21 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * 
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} [templateType] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, templateType?: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteSchemaDetail(xWorkspaceId, xOrganisationId, templateType, options);
+        async deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.deleteSchemaDetail(xWorkspaceId, xOrganisationId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} xWorkspaceId 
-         * @param {string} xOrganisationId 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+         * @param {GenerateAvroSchemaRequestDto} generateAvroSchemaRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getSchemaDetails(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaDetail>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getSchemaDetails(xWorkspaceId, xOrganisationId, templateType, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {string} schemaId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getTableSchemaDiff(schemaId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchemaDiffResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getTableSchemaDiff(schemaId, options);
+        async generateAvroSchema1(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.generateAvroSchema1(generateAvroSchemaRequestDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -686,40 +446,8 @@ export const SchemaDetailsControllerApiFp = function(configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TableOnboardFromTemplateResponse>> {
+        async registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.registerDataBrowser(registerSchemaWithDataBrowserRequest, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {string} schemaId 
-         * @param {Array<TableField>} [tableField] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async syncSchema(schemaId: string, tableField?: Array<TableField>, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.syncSchema(schemaId, tableField, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {string} schemaDetailId 
-         * @param {boolean} [forceMaintenance] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async triggerS3TableMaintenance(schemaDetailId: string, forceMaintenance?: boolean, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.triggerS3TableMaintenance(schemaDetailId, forceMaintenance, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {UpdateTableRequest} updateTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async updateTable(updateTableRequest: UpdateTableRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UpdateTableResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.updateTable(updateTableRequest, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
     }
@@ -736,11 +464,11 @@ export const SchemaDetailsControllerApiFactory = function (configuration?: Confi
          * 
          * @param {string} xWorkspaceId 
          * @param {string} xOrganisationId 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED'} templateType 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): AxiosPromise<SchemaCheckResponse> {
+        checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED', options?: any): AxiosPromise<object> {
             return localVarFp.checkSchemaCreated(xWorkspaceId, xOrganisationId, templateType, options).then((request) => request(axios, basePath));
         },
         /**
@@ -751,17 +479,8 @@ export const SchemaDetailsControllerApiFactory = function (configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any): AxiosPromise<SchemaDetail> {
+        createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any): AxiosPromise<object> {
             return localVarFp.createDefaultSchema(xWorkspaceId, xOrganisationId, createDefaultSchemaForOrgRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {CreateGenericTableRequest} createGenericTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        createGenericTable(createGenericTableRequest: CreateGenericTableRequest, options?: any): AxiosPromise<CreateGenericTableResponse> {
-            return localVarFp.createGenericTable(createGenericTableRequest, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -769,7 +488,7 @@ export const SchemaDetailsControllerApiFactory = function (configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createSchemaDetails(createSchemaForOrgRequest: CreateSchemaForOrgRequest, options?: any): AxiosPromise<SchemaDetail> {
+        createSchemaDetails(createSchemaForOrgRequest: CreateSchemaForOrgRequest, options?: any): AxiosPromise<object> {
             return localVarFp.createSchemaDetails(createSchemaForOrgRequest, options).then((request) => request(axios, basePath));
         },
         /**
@@ -778,7 +497,7 @@ export const SchemaDetailsControllerApiFactory = function (configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createSchemaDetailsV1(createSchemaForOrgRequestV1: CreateSchemaForOrgRequestV1, options?: any): AxiosPromise<SchemaDetail> {
+        createSchemaDetailsV1(createSchemaForOrgRequestV1: CreateSchemaForOrgRequestV1, options?: any): AxiosPromise<object> {
             return localVarFp.createSchemaDetailsV1(createSchemaForOrgRequestV1, options).then((request) => request(axios, basePath));
         },
         /**
@@ -787,39 +506,27 @@ export const SchemaDetailsControllerApiFactory = function (configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        createTables(createTableRequestDto: CreateTableRequestDto, options?: any): AxiosPromise<SchemaDetail> {
+        createTables(createTableRequestDto: CreateTableRequestDto, options?: any): AxiosPromise<object> {
             return localVarFp.createTables(createTableRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} [templateType] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, templateType?: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): AxiosPromise<string> {
-            return localVarFp.deleteSchemaDetail(xWorkspaceId, xOrganisationId, templateType, options).then((request) => request(axios, basePath));
+        deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, options?: any): AxiosPromise<object> {
+            return localVarFp.deleteSchemaDetail(xWorkspaceId, xOrganisationId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} xWorkspaceId 
-         * @param {string} xOrganisationId 
-         * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+         * @param {GenerateAvroSchemaRequestDto} generateAvroSchemaRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getSchemaDetails(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): AxiosPromise<SchemaDetail> {
-            return localVarFp.getSchemaDetails(xWorkspaceId, xOrganisationId, templateType, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {string} schemaId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getTableSchemaDiff(schemaId: string, options?: any): AxiosPromise<SchemaDiffResponse> {
-            return localVarFp.getTableSchemaDiff(schemaId, options).then((request) => request(axios, basePath));
+        generateAvroSchema1(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): AxiosPromise<object> {
+            return localVarFp.generateAvroSchema1(generateAvroSchemaRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -827,37 +534,8 @@ export const SchemaDetailsControllerApiFactory = function (configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any): AxiosPromise<TableOnboardFromTemplateResponse> {
+        registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any): AxiosPromise<object> {
             return localVarFp.registerDataBrowser(registerSchemaWithDataBrowserRequest, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {string} schemaId 
-         * @param {Array<TableField>} [tableField] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        syncSchema(schemaId: string, tableField?: Array<TableField>, options?: any): AxiosPromise<void> {
-            return localVarFp.syncSchema(schemaId, tableField, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {string} schemaDetailId 
-         * @param {boolean} [forceMaintenance] 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        triggerS3TableMaintenance(schemaDetailId: string, forceMaintenance?: boolean, options?: any): AxiosPromise<string> {
-            return localVarFp.triggerS3TableMaintenance(schemaDetailId, forceMaintenance, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {UpdateTableRequest} updateTableRequest 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        updateTable(updateTableRequest: UpdateTableRequest, options?: any): AxiosPromise<UpdateTableResponse> {
-            return localVarFp.updateTable(updateTableRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -872,12 +550,12 @@ export interface SchemaDetailsControllerApiInterface {
      * 
      * @param {string} xWorkspaceId 
      * @param {string} xOrganisationId 
-     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED'} templateType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): AxiosPromise<SchemaCheckResponse>;
+    checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED', options?: any): AxiosPromise<object>;
 
     /**
      * 
@@ -888,16 +566,7 @@ export interface SchemaDetailsControllerApiInterface {
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any): AxiosPromise<SchemaDetail>;
-
-    /**
-     * 
-     * @param {CreateGenericTableRequest} createGenericTableRequest 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApiInterface
-     */
-    createGenericTable(createGenericTableRequest: CreateGenericTableRequest, options?: any): AxiosPromise<CreateGenericTableResponse>;
+    createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any): AxiosPromise<object>;
 
     /**
      * 
@@ -906,7 +575,7 @@ export interface SchemaDetailsControllerApiInterface {
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    createSchemaDetails(createSchemaForOrgRequest: CreateSchemaForOrgRequest, options?: any): AxiosPromise<SchemaDetail>;
+    createSchemaDetails(createSchemaForOrgRequest: CreateSchemaForOrgRequest, options?: any): AxiosPromise<object>;
 
     /**
      * 
@@ -915,7 +584,7 @@ export interface SchemaDetailsControllerApiInterface {
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    createSchemaDetailsV1(createSchemaForOrgRequestV1: CreateSchemaForOrgRequestV1, options?: any): AxiosPromise<SchemaDetail>;
+    createSchemaDetailsV1(createSchemaForOrgRequestV1: CreateSchemaForOrgRequestV1, options?: any): AxiosPromise<object>;
 
     /**
      * 
@@ -924,38 +593,26 @@ export interface SchemaDetailsControllerApiInterface {
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    createTables(createTableRequestDto: CreateTableRequestDto, options?: any): AxiosPromise<SchemaDetail>;
+    createTables(createTableRequestDto: CreateTableRequestDto, options?: any): AxiosPromise<object>;
 
     /**
      * 
      * @param {string} [xWorkspaceId] 
      * @param {string} [xOrganisationId] 
-     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} [templateType] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, templateType?: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): AxiosPromise<string>;
+    deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, options?: any): AxiosPromise<object>;
 
     /**
      * 
-     * @param {string} xWorkspaceId 
-     * @param {string} xOrganisationId 
-     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+     * @param {GenerateAvroSchemaRequestDto} generateAvroSchemaRequestDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    getSchemaDetails(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any): AxiosPromise<SchemaDetail>;
-
-    /**
-     * 
-     * @param {string} schemaId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApiInterface
-     */
-    getTableSchemaDiff(schemaId: string, options?: any): AxiosPromise<SchemaDiffResponse>;
+    generateAvroSchema1(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any): AxiosPromise<object>;
 
     /**
      * 
@@ -964,36 +621,7 @@ export interface SchemaDetailsControllerApiInterface {
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApiInterface
      */
-    registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any): AxiosPromise<TableOnboardFromTemplateResponse>;
-
-    /**
-     * 
-     * @param {string} schemaId 
-     * @param {Array<TableField>} [tableField] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApiInterface
-     */
-    syncSchema(schemaId: string, tableField?: Array<TableField>, options?: any): AxiosPromise<void>;
-
-    /**
-     * 
-     * @param {string} schemaDetailId 
-     * @param {boolean} [forceMaintenance] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApiInterface
-     */
-    triggerS3TableMaintenance(schemaDetailId: string, forceMaintenance?: boolean, options?: any): AxiosPromise<string>;
-
-    /**
-     * 
-     * @param {UpdateTableRequest} updateTableRequest 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApiInterface
-     */
-    updateTable(updateTableRequest: UpdateTableRequest, options?: any): AxiosPromise<UpdateTableResponse>;
+    registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any): AxiosPromise<object>;
 
 }
 
@@ -1008,12 +636,12 @@ export class SchemaDetailsControllerApi extends BaseAPI implements SchemaDetails
      * 
      * @param {string} xWorkspaceId 
      * @param {string} xOrganisationId 
-     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED'} templateType 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApi
      */
-    public checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any) {
+    public checkSchemaCreated(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED', options?: any) {
         return SchemaDetailsControllerApiFp(this.configuration).checkSchemaCreated(xWorkspaceId, xOrganisationId, templateType, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1028,17 +656,6 @@ export class SchemaDetailsControllerApi extends BaseAPI implements SchemaDetails
      */
     public createDefaultSchema(xWorkspaceId: string, xOrganisationId: string, createDefaultSchemaForOrgRequest: CreateDefaultSchemaForOrgRequest, options?: any) {
         return SchemaDetailsControllerApiFp(this.configuration).createDefaultSchema(xWorkspaceId, xOrganisationId, createDefaultSchemaForOrgRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {CreateGenericTableRequest} createGenericTableRequest 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApi
-     */
-    public createGenericTable(createGenericTableRequest: CreateGenericTableRequest, options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).createGenericTable(createGenericTableRequest, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1078,37 +695,23 @@ export class SchemaDetailsControllerApi extends BaseAPI implements SchemaDetails
      * 
      * @param {string} [xWorkspaceId] 
      * @param {string} [xOrganisationId] 
-     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} [templateType] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApi
      */
-    public deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, templateType?: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).deleteSchemaDetail(xWorkspaceId, xOrganisationId, templateType, options).then((request) => request(this.axios, this.basePath));
+    public deleteSchemaDetail(xWorkspaceId?: string, xOrganisationId?: string, options?: any) {
+        return SchemaDetailsControllerApiFp(this.configuration).deleteSchemaDetail(xWorkspaceId, xOrganisationId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} xWorkspaceId 
-     * @param {string} xOrganisationId 
-     * @param {'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE'} templateType 
+     * @param {GenerateAvroSchemaRequestDto} generateAvroSchemaRequestDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchemaDetailsControllerApi
      */
-    public getSchemaDetails(xWorkspaceId: string, xOrganisationId: string, templateType: 'PURCHASE' | 'SALES' | 'SALES_INVOICING' | 'TDS' | 'VENDOR' | 'VENDOR_V2' | 'EWAY_BILL' | 'E_INVOICE' | 'EINVOICE_GCC' | 'GSTR8' | 'GSTR7' | 'ITEM_MASTER' | 'TDS_LEDGER' | 'DEDUCTEE_26AS' | 'TAX_ENGINE' | 'CLEAR_ONE_ITEM' | 'ITEM' | 'CLEAR_ONE_ITEM_UPDATE' | 'CLEAR_ONE_CONTACT' | 'CONSO_DEDUCTOR' | 'GSTIN_VERIFICATION' | 'GST_VALIDATION' | 'GSTR3B_GOVT' | 'GSTR3B_CT' | 'TDSV2' | 'TDS_CERTIFICATE' | 'TDS_CUSTOM_PAN' | 'CLEAR_CAPTURE_SALES' | 'TDS_CHALLAN' | 'ITC_04_FLAT' | 'TDS_BULK_CONTACT_UPLOAD' | 'GSTR9_GOVT' | 'GSTR9_CT' | 'GSTR6_FLAT' | 'GSTR6_GOVT' | 'CLEAR_CAPTURE_PO' | 'TDSV2SALARY' | 'REVENUE_SALES_GL' | 'TAX_SALES_GL' | 'GSTR9C_GOVT' | 'GSTR9C_CT' | 'PURCHASE_VENDOR_PAYMENT' | 'TDSV2_CONSO_SALARY' | 'GSTIN_MASTER_VENDOR_PAYMENT' | 'ANNEXURES_16' | 'TDS_CERTIFICATE_ANNEXURE' | 'ITC_04_GOVT' | 'PURCHASE_RECON_ACTION' | 'AP_VENDOR_INVITE' | 'AP_VENDOR_MANAGEMENT' | 'EINVOICE' | 'EWAYBILL' | 'TDS_DRAFT_CHALLAN' | 'IRN_CANCELLATION' | 'BUSINESS_HIERARCHY' | 'SALES_GCC' | 'EINVOICE_MY_SALES' | 'EINVOICE_MY_PURCHASE' | 'AP_INDIA_WBS' | 'AP_INDIA_SES_DATA' | 'AP_INDIA_GRN_DATA' | 'AP_INDIA_ORG' | 'AP_INDIA_PURCHASE_ORDER' | 'AP_INDIA_TAX_CODE' | 'AP_INDIA_INTERNAL_ORDER' | 'AP_INDIA_BUSINESS_AREA' | 'AP_INDIA_GL_ACCOUNT' | 'AP_INDIA_COST_CENTER' | 'AP_INDIA_PROFIT_CENTER' | 'AP_INDIA_INVOICE_AGGREGATION' | 'GENERAL_LEDGER' | 'GSTR3B_CT_V2' | 'TDSV2_PAYABLE' | 'EINVOICE_MY_SALES_B2C' | 'EINVOICE_MY_SALES_CONSOLIDATED' | 'TDS_26AS' | 'AP_INDIA_TDS_EXEMPTION' | 'TDS_TRL' | 'EINVOICE_MY_PURCHASE_CONSOLIDATED' | 'SALES_MY' | 'PURCHASE_MY' | 'IMS_ACTION' | 'IMS_RECON_ACTION' | 'TDSV2_PR' | 'SALES_S3_TABLE' | 'EINVOICE_MY_TRANSACTIONAL_RECON' | 'AP_INDIA_PURCHASE_ORDER_V2' | 'GENERAL_LEDGER_KSA' | 'RECON_SETTINGS' | 'EINVOICE_BE_SALES' | 'EINVOICE_BE_PURCHASE' | 'PURCHASE_S3_TABLE' | 'TDSV2_TAN_PAN_MAPPING_V1' | 'EINVOICE_FR_SALES' | 'EINVOICE_FR_PURCHASE' | 'EINVOICE_AE_SALES' | 'EINVOICE_AE_PURCHASE' | 'EINVOICE_DE_SALES' | 'EINVOICE_DE_PURCHASE', options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).getSchemaDetails(xWorkspaceId, xOrganisationId, templateType, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {string} schemaId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApi
-     */
-    public getTableSchemaDiff(schemaId: string, options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).getTableSchemaDiff(schemaId, options).then((request) => request(this.axios, this.basePath));
+    public generateAvroSchema1(generateAvroSchemaRequestDto: GenerateAvroSchemaRequestDto, options?: any) {
+        return SchemaDetailsControllerApiFp(this.configuration).generateAvroSchema1(generateAvroSchemaRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1120,40 +723,5 @@ export class SchemaDetailsControllerApi extends BaseAPI implements SchemaDetails
      */
     public registerDataBrowser(registerSchemaWithDataBrowserRequest: RegisterSchemaWithDataBrowserRequest, options?: any) {
         return SchemaDetailsControllerApiFp(this.configuration).registerDataBrowser(registerSchemaWithDataBrowserRequest, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {string} schemaId 
-     * @param {Array<TableField>} [tableField] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApi
-     */
-    public syncSchema(schemaId: string, tableField?: Array<TableField>, options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).syncSchema(schemaId, tableField, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {string} schemaDetailId 
-     * @param {boolean} [forceMaintenance] 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApi
-     */
-    public triggerS3TableMaintenance(schemaDetailId: string, forceMaintenance?: boolean, options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).triggerS3TableMaintenance(schemaDetailId, forceMaintenance, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {UpdateTableRequest} updateTableRequest 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof SchemaDetailsControllerApi
-     */
-    public updateTable(updateTableRequest: UpdateTableRequest, options?: any) {
-        return SchemaDetailsControllerApiFp(this.configuration).updateTable(updateTableRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }
