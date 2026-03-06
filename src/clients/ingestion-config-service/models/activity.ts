@@ -127,12 +127,6 @@ export interface Activity {
     inputMeta?: ActivityInputMeta;
     /**
      * 
-     * @type {string}
-     * @memberof Activity
-     */
-    activityFirstCompletedSuccessfullyAt?: string;
-    /**
-     * 
      * @type {ActivityProcessingStats}
      * @memberof Activity
      */
@@ -143,18 +137,6 @@ export interface Activity {
      * @memberof Activity
      */
     templateSettings?: TemplateSettings;
-    /**
-     * 
-     * @type {string}
-     * @memberof Activity
-     */
-    countryNodeId?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Activity
-     */
-    countryCode?: string;
     /**
      * 
      * @type {string}
@@ -274,19 +256,7 @@ export interface Activity {
      * @type {string}
      * @memberof Activity
      */
-    erpInstanceId?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof Activity
-     */
     impersonationId?: string;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Activity
-     */
-    activityProcessorV2Enabled?: boolean;
     /**
      * 
      * @type {{ [key: string]: number; }}
@@ -299,18 +269,6 @@ export interface Activity {
      * @memberof Activity
      */
     retryCount?: number;
-    /**
-     * 
-     * @type {string}
-     * @memberof Activity
-     */
-    s3TableSyncState?: ActivityS3TableSyncStateEnum;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof Activity
-     */
-    callbackTriggered?: boolean;
     /**
      * 
      * @type {string}
@@ -340,23 +298,16 @@ export enum ActivitySourceBusinessHierarchyNodeTypeEnum {
     Organisation = 'ORGANISATION',
     Pan = 'PAN',
     Tin = 'TIN',
-    VatL1 = 'VAT_L1',
     Gstin = 'GSTIN',
-    Urp = 'URP',
-    Tan = 'TAN',
     Vat = 'VAT',
-    BranchL2 = 'BRANCH_L2',
     Branch = 'BRANCH',
-    L4HierarchyNode = 'L4_HIERARCHY_NODE',
-    L5HierarchyNode = 'L5_HIERARCHY_NODE',
+    Tan = 'TAN',
+    BranchL2 = 'BRANCH_L2',
+    Urp = 'URP',
     Party = 'PARTY',
     Contact = 'CONTACT',
     EmailTemplate = 'EMAIL_TEMPLATE',
-    Image = 'IMAGE',
-    CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
-    PaymentDetail = 'PAYMENT_DETAIL',
-    Country = 'COUNTRY',
-    Trn = 'TRN'
+    Image = 'IMAGE'
 }
 /**
     * @export
@@ -374,7 +325,6 @@ export enum ActivityTypeEnum {
 export enum ActivityStateEnum {
     RequestedPresignUrl = 'REQUESTED_PRESIGN_URL',
     ActivityCreated = 'ACTIVITY_CREATED',
-    WaitingState = 'WAITING_STATE',
     TransformationQueued = 'TRANSFORMATION_QUEUED',
     ActivityQueued = 'ACTIVITY_QUEUED',
     FileValidation = 'FILE_VALIDATION',
@@ -386,7 +336,6 @@ export enum ActivityStateEnum {
     DuplicateWarningState = 'DUPLICATE_WARNING_STATE',
     DuplicateActionInProgress = 'DUPLICATE_ACTION_IN_PROGRESS',
     DuplicateMergeConflicts = 'DUPLICATE_MERGE_CONFLICTS',
-    ErrorCorrectionUserAction = 'ERROR_CORRECTION_USER_ACTION',
     ActivityCompleted = 'ACTIVITY_COMPLETED',
     ActivityDiscarded = 'ACTIVITY_DISCARDED'
 }
@@ -415,19 +364,7 @@ export enum ActivityIngestionChannelEnum {
     Migrated = 'MIGRATED',
     Edit = 'EDIT',
     Internal = 'INTERNAL',
-    JsonApi = 'JSON_API',
-    EinvoiceSalesSync = 'EINVOICE_SALES_SYNC',
-    G1SalesSync = 'G1_SALES_SYNC'
-}
-/**
-    * @export
-    * @enum {string}
-    */
-export enum ActivityS3TableSyncStateEnum {
-    InSync = 'IN_SYNC',
-    SyncTriggered = 'SYNC_TRIGGERED',
-    InProgress = 'IN_PROGRESS',
-    NotInSync = 'NOT_IN_SYNC'
+    JsonApi = 'JSON_API'
 }
 /**
     * @export
@@ -438,23 +375,16 @@ export enum ActivityNodeTypeEnum {
     Organisation = 'ORGANISATION',
     Pan = 'PAN',
     Tin = 'TIN',
-    VatL1 = 'VAT_L1',
     Gstin = 'GSTIN',
-    Urp = 'URP',
-    Tan = 'TAN',
     Vat = 'VAT',
-    BranchL2 = 'BRANCH_L2',
     Branch = 'BRANCH',
-    L4HierarchyNode = 'L4_HIERARCHY_NODE',
-    L5HierarchyNode = 'L5_HIERARCHY_NODE',
+    Tan = 'TAN',
+    BranchL2 = 'BRANCH_L2',
+    Urp = 'URP',
     Party = 'PARTY',
     Contact = 'CONTACT',
     EmailTemplate = 'EMAIL_TEMPLATE',
-    Image = 'IMAGE',
-    CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
-    PaymentDetail = 'PAYMENT_DETAIL',
-    Country = 'COUNTRY',
-    Trn = 'TRN'
+    Image = 'IMAGE'
 }
 
 

@@ -13,7 +13,6 @@
  */
 
 
-import { FieldDataTypeInfo } from './field-data-type-info';
 
 /**
  * 
@@ -95,12 +94,6 @@ export interface CustomFieldsMeta {
     type?: CustomFieldsMetaTypeEnum;
     /**
      * 
-     * @type {FieldDataTypeInfo}
-     * @memberof CustomFieldsMeta
-     */
-    fieldDataTypeInfo?: FieldDataTypeInfo;
-    /**
-     * 
      * @type {string}
      * @memberof CustomFieldsMeta
      */
@@ -123,12 +116,6 @@ export interface CustomFieldsMeta {
      * @memberof CustomFieldsMeta
      */
     alias?: Array<string>;
-    /**
-     * 
-     * @type {string}
-     * @memberof CustomFieldsMeta
-     */
-    sanitizedLabel?: string;
 }
 
 /**
@@ -205,36 +192,14 @@ export enum CustomFieldsMetaTemplateTypeEnum {
     ApIndiaGlAccount = 'AP_INDIA_GL_ACCOUNT',
     ApIndiaCostCenter = 'AP_INDIA_COST_CENTER',
     ApIndiaProfitCenter = 'AP_INDIA_PROFIT_CENTER',
-    ApIndiaInvoiceAggregation = 'AP_INDIA_INVOICE_AGGREGATION',
     GeneralLedger = 'GENERAL_LEDGER',
     Gstr3BCtV2 = 'GSTR3B_CT_V2',
     Tdsv2Payable = 'TDSV2_PAYABLE',
     EinvoiceMySalesB2C = 'EINVOICE_MY_SALES_B2C',
     EinvoiceMySalesConsolidated = 'EINVOICE_MY_SALES_CONSOLIDATED',
     Tds26As = 'TDS_26AS',
-    ApIndiaTdsExemption = 'AP_INDIA_TDS_EXEMPTION',
     TdsTrl = 'TDS_TRL',
-    EinvoiceMyPurchaseConsolidated = 'EINVOICE_MY_PURCHASE_CONSOLIDATED',
-    SalesMy = 'SALES_MY',
-    PurchaseMy = 'PURCHASE_MY',
-    ImsAction = 'IMS_ACTION',
-    ImsReconAction = 'IMS_RECON_ACTION',
-    Tdsv2Pr = 'TDSV2_PR',
-    SalesS3Table = 'SALES_S3_TABLE',
-    EinvoiceMyTransactionalRecon = 'EINVOICE_MY_TRANSACTIONAL_RECON',
-    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2',
-    GeneralLedgerKsa = 'GENERAL_LEDGER_KSA',
-    ReconSettings = 'RECON_SETTINGS',
-    EinvoiceBeSales = 'EINVOICE_BE_SALES',
-    EinvoiceBePurchase = 'EINVOICE_BE_PURCHASE',
-    PurchaseS3Table = 'PURCHASE_S3_TABLE',
-    Tdsv2TanPanMappingV1 = 'TDSV2_TAN_PAN_MAPPING_V1',
-    EinvoiceFrSales = 'EINVOICE_FR_SALES',
-    EinvoiceFrPurchase = 'EINVOICE_FR_PURCHASE',
-    EinvoiceAeSales = 'EINVOICE_AE_SALES',
-    EinvoiceAePurchase = 'EINVOICE_AE_PURCHASE',
-    EinvoiceDeSales = 'EINVOICE_DE_SALES',
-    EinvoiceDePurchase = 'EINVOICE_DE_PURCHASE'
+    EinvoiceMyPurchaseConsolidated = 'EINVOICE_MY_PURCHASE_CONSOLIDATED'
 }
 /**
     * @export
@@ -253,23 +218,16 @@ export enum CustomFieldsMetaBusinessHierarchyNodeTypeEnum {
     Organisation = 'ORGANISATION',
     Pan = 'PAN',
     Tin = 'TIN',
-    VatL1 = 'VAT_L1',
     Gstin = 'GSTIN',
-    Urp = 'URP',
-    Tan = 'TAN',
     Vat = 'VAT',
-    BranchL2 = 'BRANCH_L2',
     Branch = 'BRANCH',
-    L4HierarchyNode = 'L4_HIERARCHY_NODE',
-    L5HierarchyNode = 'L5_HIERARCHY_NODE',
+    Tan = 'TAN',
+    BranchL2 = 'BRANCH_L2',
+    Urp = 'URP',
     Party = 'PARTY',
     Contact = 'CONTACT',
     EmailTemplate = 'EMAIL_TEMPLATE',
-    Image = 'IMAGE',
-    CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
-    PaymentDetail = 'PAYMENT_DETAIL',
-    Country = 'COUNTRY',
-    Trn = 'TRN'
+    Image = 'IMAGE'
 }
 
 

@@ -13,7 +13,6 @@
  */
 
 
-import { PartitionSpec } from './partition-spec';
 
 /**
  * 
@@ -26,13 +25,13 @@ export interface MainTableDetails {
      * @type {string}
      * @memberof MainTableDetails
      */
-    databaseName?: string;
+    databaseName: string;
     /**
      * 
      * @type {string}
      * @memberof MainTableDetails
      */
-    tableName?: string;
+    tableName: string;
     /**
      * 
      * @type {string}
@@ -41,51 +40,16 @@ export interface MainTableDetails {
     primaryKeyField?: string;
     /**
      * 
-     * @type {Array<string>}
+     * @type {string}
      * @memberof MainTableDetails
      */
-    partitionKeys?: Array<string>;
-    /**
-     * 
-     * @type {Array<PartitionSpec>}
-     * @memberof MainTableDetails
-     */
-    partitionSpecs?: Array<PartitionSpec>;
+    bucketName: string;
     /**
      * 
      * @type {string}
      * @memberof MainTableDetails
      */
-    bucketName?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof MainTableDetails
-     */
-    tablePath?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof MainTableDetails
-     */
-    catalogName?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof MainTableDetails
-     */
-    tableImplementationType?: MainTableDetailsTableImplementationTypeEnum;
+    tablePath: string;
 }
-
-/**
-    * @export
-    * @enum {string}
-    */
-export enum MainTableDetailsTableImplementationTypeEnum {
-    Iceberg = 'ICEBERG',
-    HivePartitioned = 'HIVE_PARTITIONED',
-    UnpartitionedParquet = 'UNPARTITIONED_PARQUET'
-}
-
 
 

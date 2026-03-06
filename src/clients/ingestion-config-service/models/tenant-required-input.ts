@@ -64,8 +64,7 @@ export enum TenantRequiredInputTypeEnum {
     FinancialYear = 'FINANCIAL_YEAR',
     Ap = 'AP',
     ApIndia = 'AP_INDIA',
-    Organisation = 'ORGANISATION',
-    ReturnType = 'RETURN_TYPE'
+    Organisation = 'ORGANISATION'
 }
 
 

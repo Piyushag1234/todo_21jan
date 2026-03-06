@@ -50,15 +50,15 @@ export const ImportHistoryControllerApiAxiosParamCreator = function (configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActivities2: async (xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options: any = {}): Promise<RequestArgs> => {
+        getActivities1: async (xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCleartaxOrgunit' is not null or undefined
-            assertParamExists('getActivities2', 'xCleartaxOrgunit', xCleartaxOrgunit)
+            assertParamExists('getActivities1', 'xCleartaxOrgunit', xCleartaxOrgunit)
             // verify required parameter 'xCleartaxUser' is not null or undefined
-            assertParamExists('getActivities2', 'xCleartaxUser', xCleartaxUser)
+            assertParamExists('getActivities1', 'xCleartaxUser', xCleartaxUser)
             // verify required parameter 'tenants' is not null or undefined
-            assertParamExists('getActivities2', 'tenants', tenants)
+            assertParamExists('getActivities1', 'tenants', tenants)
             // verify required parameter 'importHistoryFilterDto' is not null or undefined
-            assertParamExists('getActivities2', 'importHistoryFilterDto', importHistoryFilterDto)
+            assertParamExists('getActivities1', 'importHistoryFilterDto', importHistoryFilterDto)
             const localVarPath = `/importhistory/v1/uploadedActivities`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -248,8 +248,8 @@ export const ImportHistoryControllerApiFp = function(configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getActivities2(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListImportHistoryActivityResponseDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getActivities2(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, tz, options);
+        async getActivities1(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListImportHistoryActivityResponseDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getActivities1(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, tz, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -301,8 +301,8 @@ export const ImportHistoryControllerApiFactory = function (configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActivities2(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto> {
-            return localVarFp.getActivities2(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, tz, options).then((request) => request(axios, basePath));
+        getActivities1(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto> {
+            return localVarFp.getActivities1(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, tz, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -351,7 +351,7 @@ export interface ImportHistoryControllerApiInterface {
      * @throws {RequiredError}
      * @memberof ImportHistoryControllerApiInterface
      */
-    getActivities2(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto>;
+    getActivities1(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto>;
 
     /**
      * 
@@ -400,8 +400,8 @@ export class ImportHistoryControllerApi extends BaseAPI implements ImportHistory
      * @throws {RequiredError}
      * @memberof ImportHistoryControllerApi
      */
-    public getActivities2(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any) {
-        return ImportHistoryControllerApiFp(this.configuration).getActivities2(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, tz, options).then((request) => request(this.axios, this.basePath));
+    public getActivities1(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, tz?: string, options?: any) {
+        return ImportHistoryControllerApiFp(this.configuration).getActivities1(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, tz, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

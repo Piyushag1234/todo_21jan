@@ -25,13 +25,13 @@ export interface CompositeKeyField {
      * @type {string}
      * @memberof CompositeKeyField
      */
-    fieldName?: string;
+    fieldName: string;
     /**
      * 
      * @type {string}
      * @memberof CompositeKeyField
      */
-    fieldType?: CompositeKeyFieldFieldTypeEnum;
+    fieldType: CompositeKeyFieldFieldTypeEnum;
 }
 
 /**

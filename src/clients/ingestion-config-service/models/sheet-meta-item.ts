@@ -13,12 +13,10 @@
  */
 
 
-import { Action } from './action';
 import { ColumnHeaderMappingsItem } from './column-header-mappings-item';
 import { GenericFields } from './generic-fields';
 import { HeaderSuggestion } from './header-suggestion';
 import { Section } from './section';
-import { SinkTableConfig } from './sink-table-config';
 
 /**
  * 
@@ -112,29 +110,11 @@ export interface SheetMetaItem {
     sectionNameMapping?: { [key: string]: Section; };
     /**
      * 
-     * @type {Array<Action>}
-     * @memberof SheetMetaItem
-     */
-    actions?: Array<Action>;
-    /**
-     * 
-     * @type {SinkTableConfig}
-     * @memberof SheetMetaItem
-     */
-    sinkTableConfig?: SinkTableConfig;
-    /**
-     * 
      * @type {boolean}
      * @memberof SheetMetaItem
      * @deprecated
      */
     multiGSTINApplicable?: boolean;
-    /**
-     * 
-     * @type {{ [key: string]: string; }}
-     * @memberof SheetMetaItem
-     */
-    userFieldToCtFieldMap?: { [key: string]: string; };
     /**
      * 
      * @type {string}
@@ -143,16 +123,22 @@ export interface SheetMetaItem {
     myGstinFieldName?: string;
     /**
      * 
+     * @type {string}
+     * @memberof SheetMetaItem
+     */
+    branchNameUserField?: string;
+    /**
+     * 
      * @type {boolean}
      * @memberof SheetMetaItem
      */
     multiGstinUpload?: boolean;
     /**
      * 
-     * @type {string}
+     * @type {{ [key: string]: string; }}
      * @memberof SheetMetaItem
      */
-    branchNameUserField?: string;
+    userFieldToCtFieldMap?: { [key: string]: string; };
 }
 
 
