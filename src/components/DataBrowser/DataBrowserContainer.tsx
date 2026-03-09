@@ -1,7 +1,5 @@
 // import ClearDataBrowser from '@/containers/ClearDataBrowser';
-import { FullPageLoader, If, TabPane, Tabs, Unless } from '@cleartax/mint';
-import { Stack, StackDirection, Text } from '@cleartax/mtsg-ui';
-import { WarningCircleIcon } from '@cleartax/icons';
+import { FullPageLoader, If, TabPane, Tabs, Unless, Banner, BannerStatus } from '@cleartax/mint';
 import React, { useCallback, useEffect, useMemo, useState, lazy } from 'react';
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import * as Sentry from '@sentry/react';
@@ -242,10 +240,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       <If condition={showTabsView}>
         <If condition={isDataViewable}>
           <If condition={hasPendingUpdates}>
-            <Stack direction={StackDirection.LeftToRight} className={DataBrowserStyles['sync-banner']}>
-              <WarningCircleIcon width={16} height={16} />
-              <Text size='small'>{PENDING_UPDATES_BANNER_TEXT}</Text>
-            </Stack>
+            <Banner status={BannerStatus.Warning} text={PENDING_UPDATES_BANNER_TEXT} />
           </If>
           <Tabs
             defaultTab={activeIndex ?? 0}
