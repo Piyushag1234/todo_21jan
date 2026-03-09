@@ -124,12 +124,6 @@ export interface SheetMetaItem {
     sinkTableConfig?: SinkTableConfig;
     /**
      * 
-     * @type {{ [key: string]: string; }}
-     * @memberof SheetMetaItem
-     */
-    userFieldToCtFieldMap?: { [key: string]: string; };
-    /**
-     * 
      * @type {boolean}
      * @memberof SheetMetaItem
      * @deprecated
@@ -137,10 +131,10 @@ export interface SheetMetaItem {
     multiGSTINApplicable?: boolean;
     /**
      * 
-     * @type {string}
+     * @type {{ [key: string]: string; }}
      * @memberof SheetMetaItem
      */
-    branchNameUserField?: string;
+    userFieldToCtFieldMap?: { [key: string]: string; };
     /**
      * 
      * @type {string}
@@ -153,6 +147,12 @@ export interface SheetMetaItem {
      * @memberof SheetMetaItem
      */
     multiGstinUpload?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof SheetMetaItem
+     */
+    branchNameUserField?: string;
 }
 
 

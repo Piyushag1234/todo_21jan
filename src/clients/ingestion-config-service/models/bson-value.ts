@@ -25,6 +25,12 @@ export interface BsonValue {
      * @type {boolean}
      * @memberof BsonValue
      */
+    string?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BsonValue
+     */
     array?: boolean;
     /**
      * 
@@ -37,37 +43,13 @@ export interface BsonValue {
      * @type {boolean}
      * @memberof BsonValue
      */
-    binary?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof BsonValue
-     */
     _double?: boolean;
     /**
      * 
      * @type {boolean}
      * @memberof BsonValue
      */
-    number?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof BsonValue
-     */
-    _boolean?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof BsonValue
-     */
-    string?: boolean;
-    /**
-     * 
-     * @type {string}
-     * @memberof BsonValue
-     */
-    bsonType?: BsonValueBsonTypeEnum;
+    int64?: boolean;
     /**
      * 
      * @type {boolean}
@@ -103,18 +85,6 @@ export interface BsonValue {
      * @type {boolean}
      * @memberof BsonValue
      */
-    int32?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof BsonValue
-     */
-    int64?: boolean;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof BsonValue
-     */
     dateTime?: boolean;
     /**
      * 
@@ -140,6 +110,36 @@ export interface BsonValue {
      * @memberof BsonValue
      */
     javaScriptWithScope?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BsonValue
+     */
+    number?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BsonValue
+     */
+    int32?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof BsonValue
+     */
+    bsonType?: BsonValueBsonTypeEnum;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BsonValue
+     */
+    binary?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof BsonValue
+     */
+    _boolean?: boolean;
 }
 
 /**

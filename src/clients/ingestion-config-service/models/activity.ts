@@ -313,12 +313,6 @@ export interface Activity {
     callbackTriggered?: boolean;
     /**
      * 
-     * @type {string}
-     * @memberof Activity
-     */
-    nodeType?: ActivityNodeTypeEnum;
-    /**
-     * 
      * @type {Array<GSTINProcessingStat>}
      * @memberof Activity
      */
@@ -329,6 +323,12 @@ export interface Activity {
      * @memberof Activity
      */
     nodeIds?: Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof Activity
+     */
+    nodeType?: ActivityNodeTypeEnum;
 }
 
 /**
