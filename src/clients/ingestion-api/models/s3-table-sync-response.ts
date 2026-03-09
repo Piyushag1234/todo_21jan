@@ -21,7 +21,7 @@
  */
 export interface S3TableSyncResponse {
     /**
-     * 
+     *
      * @type {string}
      * @memberof S3TableSyncResponse
      */

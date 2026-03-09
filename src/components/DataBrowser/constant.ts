@@ -2,7 +2,7 @@ import { UITableConfigDataTypeEnum } from 'clients/data-browser-api';
 
 import { DataViewerViews } from './types';
 import { Tenant } from '@/queries/types';
-import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-api';
+import { S3TableSyncResponseSyncStateEnum } from '@/clients/ingestion-config-service';
 import { GL_SALES_NEW_INGESTION_UI } from '@/utils/featureFlags';
 
 const CommonDataBrowserTableConfig: Record<string, any> = {
@@ -134,6 +134,8 @@ export const SYNC_MESSAGE_MAPS = {
   [S3TableSyncResponseSyncStateEnum.SyncTriggered]: 'Syncing is in progress. Please wait...',
   [S3TableSyncResponseSyncStateEnum.InProgress]: 'Syncing is in progress. Please wait...',
 };
+
+export const PENDING_UPDATES_BANNER_TEXT = 'Data is temporarily out of sync. There are pending updates being applied.';
 
 export const getClearIngestionConfig = (
   viewName: DataViewerViews,
