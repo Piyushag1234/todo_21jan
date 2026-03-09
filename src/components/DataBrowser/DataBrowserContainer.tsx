@@ -239,54 +239,56 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     <If condition={areAllFeaturesPresent(featureFlags, [GL_SALES_NEW_INGESTION_UI])}>
       <If condition={showTabsView}>
         <If condition={isDataViewable}>
-          <If condition={hasPendingUpdates}>
-            <div className={DataBrowserStyles['sync-banner-wrapper']}>
-              <Banner status={BannerStatus.Warning} text={PENDING_UPDATES_BANNER_TEXT} />
-            </div>
-          </If>
-          <Tabs
-            defaultTab={activeIndex ?? 0}
-            variant='boxed'
-            onTabChange={handleTabChange}
-            key={activeIndex}
-            containerClassName={DataBrowserStyles['tabs-full-height']}
-          >
-            {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
-              return (
-                <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
-                  <div style={{ height: '100%' }}>
-                    <React.Suspense fallback={<FullPageLoader />}>
-                      <If condition={!clearIngestionViewEnabled}>
-                        <ClearDataBrowser {...browserProps} />
-                      </If>
-                      <If condition={clearIngestionViewEnabled}>
-                        <InteractiveDataBrowser
-                          {...{
-                            tenantConfigKey: clearIngestionConfigData?.tenant,
-                            workspaceId: getWorkspaceIdFromStorage(),
-                            orgId: getOrgIdFromStorage(),
-                            authMetaData: {
-                              nodeId: storedData?.nodeId,
-                              nodeType: storedData?.nodeType,
-                              tableType: new Set([dataBrowserConfig.dataType]),
-                              tenantName: dataBrowserConfig.tenant,
-                              rlsTokenNodeType: 'GSTIN',
-                              rlsTokenNodeId: gstinNodeIds?.join(','),
-                            },
-                            configOverrides: {
-                              baseFilters: baseFilter,
-                              product: product,
-                              multiIdempotentKeys: multiIdempotentKeys,
-                            },
-                          }}
-                        />
-                      </If>
-                    </React.Suspense>
-                  </div>
-                </TabPane>
-              );
-            })}
-          </Tabs>
+          <div className={DataBrowserStyles['data-viewable-container']}>
+            <If condition={hasPendingUpdates}>
+              <div className={DataBrowserStyles['sync-banner-wrapper']}>
+                <Banner status={BannerStatus.Warning} text={PENDING_UPDATES_BANNER_TEXT} />
+              </div>
+            </If>
+            <Tabs
+              defaultTab={activeIndex ?? 0}
+              variant='boxed'
+              onTabChange={handleTabChange}
+              key={activeIndex}
+              containerClassName={DataBrowserStyles['tabs-full-height']}
+            >
+              {GL_SALES_REGISTER_TABS.map((tab: any, i: number) => {
+                return (
+                  <TabPane tabId={i} tab={<div>{tab.tabName}</div>} key={tab.key}>
+                    <div style={{ height: '100%' }}>
+                      <React.Suspense fallback={<FullPageLoader />}>
+                        <If condition={!clearIngestionViewEnabled}>
+                          <ClearDataBrowser {...browserProps} />
+                        </If>
+                        <If condition={clearIngestionViewEnabled}>
+                          <InteractiveDataBrowser
+                            {...{
+                              tenantConfigKey: clearIngestionConfigData?.tenant,
+                              workspaceId: getWorkspaceIdFromStorage(),
+                              orgId: getOrgIdFromStorage(),
+                              authMetaData: {
+                                nodeId: storedData?.nodeId,
+                                nodeType: storedData?.nodeType,
+                                tableType: new Set([dataBrowserConfig.dataType]),
+                                tenantName: dataBrowserConfig.tenant,
+                                rlsTokenNodeType: 'GSTIN',
+                                rlsTokenNodeId: gstinNodeIds?.join(','),
+                              },
+                              configOverrides: {
+                                baseFilters: baseFilter,
+                                product: product,
+                                multiIdempotentKeys: multiIdempotentKeys,
+                              },
+                            }}
+                          />
+                        </If>
+                      </React.Suspense>
+                    </div>
+                  </TabPane>
+                );
+              })}
+            </Tabs>
+          </div>
         </If>
         <Unless condition={isDataViewable}>
           <SyncLoader downloadStatus={syncStatus} isApiFailed={isSyncFailed} />
