@@ -21,6 +21,10 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
 // @ts-ignore
+import { ChapterDetailsResponse } from '../models';
+// @ts-ignore
+import { HsnCodeDetails } from '../models';
+// @ts-ignore
 import { HsnCodeDetailsBulkRequest } from '../models';
 // @ts-ignore
 import { HsnCodeDetailsV2BulkResponse } from '../models';
@@ -88,6 +92,81 @@ export const HsnCodeDetailsV2ControllerApiAxiosParamCreator = function (configur
             if (rateOfTax !== undefined) {
                 localVarQueryParameter['rateOfTax'] = rateOfTax;
             }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} chapterNumber 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        findByChapterNumber: async (chapterNumber: string, page?: number, size?: number, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'chapterNumber' is not null or undefined
+            assertParamExists('findByChapterNumber', 'chapterNumber', chapterNumber)
+            const localVarPath = `/hsn/v2/searchByChapter`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (chapterNumber !== undefined) {
+                localVarQueryParameter['chapterNumber'] = chapterNumber;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllDistinctChapters: async (options: any = {}): Promise<RequestArgs> => {
+            const localVarPath = `/hsn/v2/chapters`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
 
 
     
@@ -219,6 +298,88 @@ export const HsnCodeDetailsV2ControllerApiAxiosParamCreator = function (configur
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {string} hsnSearchKey 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchHsn: async (hsnSearchKey: string, page?: number, size?: number, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'hsnSearchKey' is not null or undefined
+            assertParamExists('searchHsn', 'hsnSearchKey', hsnSearchKey)
+            const localVarPath = `/hsn/v2/search`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (hsnSearchKey !== undefined) {
+                localVarQueryParameter['hsnSearchKey'] = hsnSearchKey;
+            }
+
+            if (page !== undefined) {
+                localVarQueryParameter['page'] = page;
+            }
+
+            if (size !== undefined) {
+                localVarQueryParameter['size'] = size;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} hsnSearchKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchHsnLegacy: async (hsnSearchKey: string, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'hsnSearchKey' is not null or undefined
+            assertParamExists('searchHsnLegacy', 'hsnSearchKey', hsnSearchKey)
+            const localVarPath = `/hsn/v2/search/legacy`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (hsnSearchKey !== undefined) {
+                localVarQueryParameter['hsnSearchKey'] = hsnSearchKey;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -241,6 +402,27 @@ export const HsnCodeDetailsV2ControllerApiFp = function(configuration?: Configur
          */
         async addHsnCode(hsnCode: string, type: string, description: string, effectiveDate: string, rateOfTax: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.addHsnCode(hsnCode, type, description, effectiveDate, rateOfTax, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {string} chapterNumber 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async findByChapterNumber(chapterNumber: string, page?: number, size?: number, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: object; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.findByChapterNumber(chapterNumber, page, size, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAllDistinctChapters(options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ChapterDetailsResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAllDistinctChapters(options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -275,6 +457,28 @@ export const HsnCodeDetailsV2ControllerApiFp = function(configuration?: Configur
             const localVarAxiosArgs = await localVarAxiosParamCreator.getTaxRateV2(hsnCode, date, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
+        /**
+         * 
+         * @param {string} hsnSearchKey 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchHsn(hsnSearchKey: string, page?: number, size?: number, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: object; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchHsn(hsnSearchKey, page, size, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {string} hsnSearchKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async searchHsnLegacy(hsnSearchKey: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<HsnCodeDetails>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.searchHsnLegacy(hsnSearchKey, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
     }
 };
 
@@ -297,6 +501,25 @@ export const HsnCodeDetailsV2ControllerApiFactory = function (configuration?: Co
          */
         addHsnCode(hsnCode: string, type: string, description: string, effectiveDate: string, rateOfTax: string, options?: any): AxiosPromise<string> {
             return localVarFp.addHsnCode(hsnCode, type, description, effectiveDate, rateOfTax, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} chapterNumber 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        findByChapterNumber(chapterNumber: string, page?: number, size?: number, options?: any): AxiosPromise<{ [key: string]: object; }> {
+            return localVarFp.findByChapterNumber(chapterNumber, page, size, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAllDistinctChapters(options?: any): AxiosPromise<Array<ChapterDetailsResponse>> {
+            return localVarFp.getAllDistinctChapters(options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -327,6 +550,26 @@ export const HsnCodeDetailsV2ControllerApiFactory = function (configuration?: Co
         getTaxRateV2(hsnCode: string, date: string, options?: any): AxiosPromise<ResponseListHsnCodeDetailsV2Response> {
             return localVarFp.getTaxRateV2(hsnCode, date, options).then((request) => request(axios, basePath));
         },
+        /**
+         * 
+         * @param {string} hsnSearchKey 
+         * @param {number} [page] 
+         * @param {number} [size] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchHsn(hsnSearchKey: string, page?: number, size?: number, options?: any): AxiosPromise<{ [key: string]: object; }> {
+            return localVarFp.searchHsn(hsnSearchKey, page, size, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} hsnSearchKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        searchHsnLegacy(hsnSearchKey: string, options?: any): AxiosPromise<Array<HsnCodeDetails>> {
+            return localVarFp.searchHsnLegacy(hsnSearchKey, options).then((request) => request(axios, basePath));
+        },
     };
 };
 
@@ -348,6 +591,25 @@ export interface HsnCodeDetailsV2ControllerApiInterface {
      * @memberof HsnCodeDetailsV2ControllerApiInterface
      */
     addHsnCode(hsnCode: string, type: string, description: string, effectiveDate: string, rateOfTax: string, options?: any): AxiosPromise<string>;
+
+    /**
+     * 
+     * @param {string} chapterNumber 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApiInterface
+     */
+    findByChapterNumber(chapterNumber: string, page?: number, size?: number, options?: any): AxiosPromise<{ [key: string]: object; }>;
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApiInterface
+     */
+    getAllDistinctChapters(options?: any): AxiosPromise<Array<ChapterDetailsResponse>>;
 
     /**
      * 
@@ -378,6 +640,26 @@ export interface HsnCodeDetailsV2ControllerApiInterface {
      */
     getTaxRateV2(hsnCode: string, date: string, options?: any): AxiosPromise<ResponseListHsnCodeDetailsV2Response>;
 
+    /**
+     * 
+     * @param {string} hsnSearchKey 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApiInterface
+     */
+    searchHsn(hsnSearchKey: string, page?: number, size?: number, options?: any): AxiosPromise<{ [key: string]: object; }>;
+
+    /**
+     * 
+     * @param {string} hsnSearchKey 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApiInterface
+     */
+    searchHsnLegacy(hsnSearchKey: string, options?: any): AxiosPromise<Array<HsnCodeDetails>>;
+
 }
 
 /**
@@ -400,6 +682,29 @@ export class HsnCodeDetailsV2ControllerApi extends BaseAPI implements HsnCodeDet
      */
     public addHsnCode(hsnCode: string, type: string, description: string, effectiveDate: string, rateOfTax: string, options?: any) {
         return HsnCodeDetailsV2ControllerApiFp(this.configuration).addHsnCode(hsnCode, type, description, effectiveDate, rateOfTax, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} chapterNumber 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApi
+     */
+    public findByChapterNumber(chapterNumber: string, page?: number, size?: number, options?: any) {
+        return HsnCodeDetailsV2ControllerApiFp(this.configuration).findByChapterNumber(chapterNumber, page, size, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApi
+     */
+    public getAllDistinctChapters(options?: any) {
+        return HsnCodeDetailsV2ControllerApiFp(this.configuration).getAllDistinctChapters(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -435,5 +740,29 @@ export class HsnCodeDetailsV2ControllerApi extends BaseAPI implements HsnCodeDet
      */
     public getTaxRateV2(hsnCode: string, date: string, options?: any) {
         return HsnCodeDetailsV2ControllerApiFp(this.configuration).getTaxRateV2(hsnCode, date, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} hsnSearchKey 
+     * @param {number} [page] 
+     * @param {number} [size] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApi
+     */
+    public searchHsn(hsnSearchKey: string, page?: number, size?: number, options?: any) {
+        return HsnCodeDetailsV2ControllerApiFp(this.configuration).searchHsn(hsnSearchKey, page, size, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} hsnSearchKey 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HsnCodeDetailsV2ControllerApi
+     */
+    public searchHsnLegacy(hsnSearchKey: string, options?: any) {
+        return HsnCodeDetailsV2ControllerApiFp(this.configuration).searchHsnLegacy(hsnSearchKey, options).then((request) => request(this.axios, this.basePath));
     }
 }

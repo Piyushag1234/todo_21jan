@@ -21,8 +21,6 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
 // @ts-ignore
-import { FluxObject } from '../models';
-// @ts-ignore
 import { ResponseListString } from '../models';
 // @ts-ignore
 import { ResponseObject } from '../models';
@@ -147,7 +145,7 @@ export const RedisTestControllerApiFp = function(configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async isRedisUp(options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async isRedisUp(options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<boolean>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.isRedisUp(options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -157,7 +155,7 @@ export const RedisTestControllerApiFp = function(configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async isRedisUp1(prefix: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FluxObject>> {
+        async isRedisUp1(prefix: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<object>>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.isRedisUp1(prefix, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -184,7 +182,7 @@ export const RedisTestControllerApiFactory = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        isRedisUp(options?: any): AxiosPromise<object> {
+        isRedisUp(options?: any): AxiosPromise<boolean> {
             return localVarFp.isRedisUp(options).then((request) => request(axios, basePath));
         },
         /**
@@ -193,7 +191,7 @@ export const RedisTestControllerApiFactory = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        isRedisUp1(prefix: string, options?: any): AxiosPromise<FluxObject> {
+        isRedisUp1(prefix: string, options?: any): AxiosPromise<Array<object>> {
             return localVarFp.isRedisUp1(prefix, options).then((request) => request(axios, basePath));
         },
     };
@@ -219,7 +217,7 @@ export interface RedisTestControllerApiInterface {
      * @throws {RequiredError}
      * @memberof RedisTestControllerApiInterface
      */
-    isRedisUp(options?: any): AxiosPromise<object>;
+    isRedisUp(options?: any): AxiosPromise<boolean>;
 
     /**
      * 
@@ -228,7 +226,7 @@ export interface RedisTestControllerApiInterface {
      * @throws {RequiredError}
      * @memberof RedisTestControllerApiInterface
      */
-    isRedisUp1(prefix: string, options?: any): AxiosPromise<FluxObject>;
+    isRedisUp1(prefix: string, options?: any): AxiosPromise<Array<object>>;
 
 }
 
