@@ -232,9 +232,27 @@ export enum IngestionTenantConfigTenantEnum {
     Apindia = 'APINDIA',
     Generalledger = 'GENERALLEDGER',
     Tdsv2Payable = 'TDSV2PAYABLE',
+    Tdsv2Pr = 'TDSV2PR',
     Mdmitemmaster = 'MDMITEMMASTER',
     Tds26As = 'TDS26AS',
-    Tdstrl = 'TDSTRL'
+    Tdstrl = 'TDSTRL',
+    Salesmy = 'SALESMY',
+    Purchasemy = 'PURCHASEMY',
+    Imsaction = 'IMSACTION',
+    Imsreconaction = 'IMSRECONACTION',
+    Mytransactionalrecon = 'MYTRANSACTIONALRECON',
+    Generalledgerksa = 'GENERALLEDGERKSA',
+    Reconsettings = 'RECONSETTINGS',
+    Einvoicebesales = 'EINVOICEBESALES',
+    Einvoicebepurchase = 'EINVOICEBEPURCHASE',
+    Tdsv2Tanpanmappingv1 = 'TDSV2TANPANMAPPINGV1',
+    Gstinverificationv2 = 'GSTINVERIFICATIONV2',
+    Einvoicefrsales = 'EINVOICEFRSALES',
+    Einvoicefrpurchase = 'EINVOICEFRPURCHASE',
+    Einvoiceaesales = 'EINVOICEAESALES',
+    Einvoiceaepurchase = 'EINVOICEAEPURCHASE',
+    Einvoicedesales = 'EINVOICEDESALES',
+    Einvoicedepurchase = 'EINVOICEDEPURCHASE'
 }
 /**
     * @export
@@ -245,16 +263,23 @@ export enum IngestionTenantConfigIngestionBHNodeTypeEnum {
     Organisation = 'ORGANISATION',
     Pan = 'PAN',
     Tin = 'TIN',
+    VatL1 = 'VAT_L1',
     Gstin = 'GSTIN',
-    Vat = 'VAT',
-    Branch = 'BRANCH',
-    Tan = 'TAN',
-    BranchL2 = 'BRANCH_L2',
     Urp = 'URP',
+    Tan = 'TAN',
+    Vat = 'VAT',
+    BranchL2 = 'BRANCH_L2',
+    Branch = 'BRANCH',
+    L4HierarchyNode = 'L4_HIERARCHY_NODE',
+    L5HierarchyNode = 'L5_HIERARCHY_NODE',
     Party = 'PARTY',
     Contact = 'CONTACT',
     EmailTemplate = 'EMAIL_TEMPLATE',
-    Image = 'IMAGE'
+    Image = 'IMAGE',
+    CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
+    PaymentDetail = 'PAYMENT_DETAIL',
+    Country = 'COUNTRY',
+    Trn = 'TRN'
 }
 
 

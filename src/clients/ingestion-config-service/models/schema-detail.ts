@@ -13,7 +13,6 @@
  */
 
 
-import { ColumnConfig } from './column-config';
 import { CompositeKeyField } from './composite-key-field';
 import { CustomFieldInfo } from './custom-field-info';
 import { MainTableDetails } from './main-table-details';
@@ -103,8 +102,21 @@ export interface SchemaDetail {
      * 
      * @type {string}
      * @memberof SchemaDetail
+     * @deprecated
      */
     customFieldKeyName?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof SchemaDetail
+     */
+    customFieldHandlingStrategy?: SchemaDetailCustomFieldHandlingStrategyEnum;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof SchemaDetail
+     */
+    customFieldSources?: Array<string>;
     /**
      * 
      * @type {string}
@@ -117,12 +129,6 @@ export interface SchemaDetail {
      * @memberof SchemaDetail
      */
     dataBrowserTableId?: string;
-    /**
-     * 
-     * @type {ColumnConfig}
-     * @memberof SchemaDetail
-     */
-    columnConfig?: ColumnConfig;
     /**
      * 
      * @type {S3TableMaintenanceInfo}
@@ -138,6 +144,7 @@ export interface SchemaDetail {
 export enum SchemaDetailTemplateTypeEnum {
     Purchase = 'PURCHASE',
     Sales = 'SALES',
+    SalesG1A = 'SALES_G1A',
     SalesInvoicing = 'SALES_INVOICING',
     Tds = 'TDS',
     Vendor = 'VENDOR',
@@ -205,14 +212,44 @@ export enum SchemaDetailTemplateTypeEnum {
     ApIndiaGlAccount = 'AP_INDIA_GL_ACCOUNT',
     ApIndiaCostCenter = 'AP_INDIA_COST_CENTER',
     ApIndiaProfitCenter = 'AP_INDIA_PROFIT_CENTER',
+    ApIndiaInvoiceAggregation = 'AP_INDIA_INVOICE_AGGREGATION',
     GeneralLedger = 'GENERAL_LEDGER',
     Gstr3BCtV2 = 'GSTR3B_CT_V2',
     Tdsv2Payable = 'TDSV2_PAYABLE',
     EinvoiceMySalesB2C = 'EINVOICE_MY_SALES_B2C',
     EinvoiceMySalesConsolidated = 'EINVOICE_MY_SALES_CONSOLIDATED',
     Tds26As = 'TDS_26AS',
+    ApIndiaTdsExemption = 'AP_INDIA_TDS_EXEMPTION',
     TdsTrl = 'TDS_TRL',
-    EinvoiceMyPurchaseConsolidated = 'EINVOICE_MY_PURCHASE_CONSOLIDATED'
+    EinvoiceMyPurchaseConsolidated = 'EINVOICE_MY_PURCHASE_CONSOLIDATED',
+    SalesMy = 'SALES_MY',
+    PurchaseMy = 'PURCHASE_MY',
+    ImsAction = 'IMS_ACTION',
+    ImsReconAction = 'IMS_RECON_ACTION',
+    Tdsv2Pr = 'TDSV2_PR',
+    SalesS3Table = 'SALES_S3_TABLE',
+    EinvoiceMyTransactionalRecon = 'EINVOICE_MY_TRANSACTIONAL_RECON',
+    ApIndiaPurchaseOrderV2 = 'AP_INDIA_PURCHASE_ORDER_V2',
+    GeneralLedgerKsa = 'GENERAL_LEDGER_KSA',
+    ReconSettings = 'RECON_SETTINGS',
+    EinvoiceBeSales = 'EINVOICE_BE_SALES',
+    EinvoiceBePurchase = 'EINVOICE_BE_PURCHASE',
+    PurchaseS3Table = 'PURCHASE_S3_TABLE',
+    Tdsv2TanPanMappingV1 = 'TDSV2_TAN_PAN_MAPPING_V1',
+    EinvoiceFrSales = 'EINVOICE_FR_SALES',
+    EinvoiceFrPurchase = 'EINVOICE_FR_PURCHASE',
+    EinvoiceAeSales = 'EINVOICE_AE_SALES',
+    EinvoiceAePurchase = 'EINVOICE_AE_PURCHASE',
+    EinvoiceDeSales = 'EINVOICE_DE_SALES',
+    EinvoiceDePurchase = 'EINVOICE_DE_PURCHASE'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum SchemaDetailCustomFieldHandlingStrategyEnum {
+    ColumnPerField = 'COLUMN_PER_FIELD',
+    MapType = 'MAP_TYPE'
 }
 /**
     * @export

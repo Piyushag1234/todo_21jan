@@ -106,7 +106,9 @@ export enum ErrorBankIngestionChannelsForWarningEnum {
     Migrated = 'MIGRATED',
     Edit = 'EDIT',
     Internal = 'INTERNAL',
-    JsonApi = 'JSON_API'
+    JsonApi = 'JSON_API',
+    EinvoiceSalesSync = 'EINVOICE_SALES_SYNC',
+    G1SalesSync = 'G1_SALES_SYNC'
 }
 
 

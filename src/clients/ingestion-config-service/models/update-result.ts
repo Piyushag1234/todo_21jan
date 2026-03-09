@@ -23,12 +23,6 @@ import { BsonValue } from './bson-value';
 export interface UpdateResult {
     /**
      * 
-     * @type {number}
-     * @memberof UpdateResult
-     */
-    modifiedCount?: number;
-    /**
-     * 
      * @type {BsonValue}
      * @memberof UpdateResult
      */
@@ -39,6 +33,12 @@ export interface UpdateResult {
      * @memberof UpdateResult
      */
     matchedCount?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof UpdateResult
+     */
+    modifiedCount?: number;
 }
 
 
