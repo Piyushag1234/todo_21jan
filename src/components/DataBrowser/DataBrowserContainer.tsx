@@ -240,7 +240,9 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
       <If condition={showTabsView}>
         <If condition={isDataViewable}>
           <If condition={hasPendingUpdates}>
-            <Banner status={BannerStatus.Warning} text={PENDING_UPDATES_BANNER_TEXT} />
+            <div className={DataBrowserStyles['sync-banner-wrapper']}>
+              <Banner status={BannerStatus.Warning} text={PENDING_UPDATES_BANNER_TEXT} />
+            </div>
           </If>
           <Tabs
             defaultTab={activeIndex ?? 0}
