@@ -53,6 +53,7 @@ export interface S3TableSyncStatusFilterDto {
 export enum S3TableSyncStatusFilterDtoTemplateTypeEnum {
     Purchase = 'PURCHASE',
     Sales = 'SALES',
+    SalesG1A = 'SALES_G1A',
     SalesInvoicing = 'SALES_INVOICING',
     Tds = 'TDS',
     Vendor = 'VENDOR',
