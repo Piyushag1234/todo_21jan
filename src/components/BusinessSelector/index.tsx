@@ -71,7 +71,7 @@ export const BusinessSelectorV2: React.FC<BusinessSelectorV2Props> = ({
           allowInactiveGstinCheck
           showSelectedBusinessDetail
           placeHolderText={'Select Business / GSTIN'}
-          multiSelect={false}
+          multiSelect={true}
           allowSelectAll={false}
           checkboxOptions={businessDropDownOptions}
           handleChange={handleBusinessChange}
