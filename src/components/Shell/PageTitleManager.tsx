@@ -35,19 +35,23 @@ const PageTitleManager: React.FC = () => {
     let pageTitle = ROUTE_TITLES[pathname];
 
     if (pathname === '/gl-stream/reconciliation' && query.reconType) {
-      pageTitle = RECON_TYPE_TITLES[query.reconType as string] ?? 'Reconciliation';
+      const reconType = Array.isArray(query.reconType) ? query.reconType[0] : query.reconType;
+      pageTitle = RECON_TYPE_TITLES[reconType as string] ?? 'Reconciliation';
     }
 
     if (pathname === '/gl-stream/data-browser' && query.view) {
-      pageTitle = DATA_BROWSER_VIEW_TITLES[query.view as string] ?? 'Data Browser';
+      const view = Array.isArray(query.view) ? query.view[0] : query.view;
+      pageTitle = DATA_BROWSER_VIEW_TITLES[view as string] ?? 'Data Browser';
     }
 
     document.title = pageTitle ? `${APP_TITLE} - ${pageTitle}` : APP_TITLE;
+  }, [pathname, query.reconType, query.view]);
 
+  useEffect(() => {
     return () => {
       document.title = APP_TITLE;
     };
-  }, [pathname, query.reconType, query.view]);
+  }, []);
 
   return null;
 };
