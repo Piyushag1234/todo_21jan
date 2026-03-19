@@ -9,6 +9,32 @@ jest.mock('@cleartax/ui-repo', () => ({
   useLocationQuery: () => ({ query: mockQuery }),
 }));
 
+jest.mock('@/components/Launchpad/Launchpad1Cards/constant', () => ({
+  GL_RECON_TYPES: {
+    IND_GL_VS_PR: 'IND_GL_VS_PR',
+    IND_GL_VS_SR: 'IND_GL_VS_SR',
+    IND_REV_GL_VS_SR: 'IND_REV_GL_VS_SR',
+    IND_EXP_GL_VS_PR: 'IND_EXP_GL_VS_PR',
+    IND_GL_VS_TDP: 'IND_GL_VS_TDP',
+  },
+  GL_RECON_LABEL_MAP: {
+    IND_GL_VS_PR: 'Input Tax GL vs PR',
+    IND_GL_VS_SR: 'Output Tax GL vs SR',
+    IND_REV_GL_VS_SR: 'Revenue GL vs SR',
+    IND_EXP_GL_VS_PR: 'Expense GL vs PR',
+    IND_GL_VS_TDP: 'TDS Payable GL vs TDS Deductions',
+  },
+}));
+
+jest.mock('@/components/DataBrowser/types', () => ({
+  DataViewerViews: {
+    TRIAL_BALANCE: 'trialBalance',
+    GENERAL_LEDGER: 'generalLedger',
+    PURCHASE_REGISTER: 'purchaseRegister',
+    SALES_REGISTER: 'salesRegister',
+  },
+}));
+
 const renderWithRouter = (path: string) => {
   return render(
     <MemoryRouter initialEntries={[path]}>
