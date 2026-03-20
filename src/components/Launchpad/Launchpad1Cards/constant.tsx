@@ -43,7 +43,7 @@ export enum GL_RECON_TYPES {
   'IND_GL_VS_TDP' = 'IND_GL_VS_TDP',
 }
 
-export const GL_RECON_LABEL_MAP = {
+export const GL_RECON_LABEL_MAP: Record<GL_RECON_TYPES, string> = {
   [GL_RECON_TYPES.IND_GL_VS_PR]: 'Input Tax GL vs PR',
   [GL_RECON_TYPES.IND_GL_VS_SR]: 'Output Tax GL vs SR',
   [GL_RECON_TYPES.IND_REV_GL_VS_SR]: 'Revenue GL vs SR',

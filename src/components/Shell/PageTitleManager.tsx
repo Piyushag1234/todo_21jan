@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLocationQuery } from '@cleartax/ui-repo';
+import { ParsedQs } from 'qs';
 import { GL_RECON_TYPES, GL_RECON_LABEL_MAP } from '@/components/Launchpad/Launchpad1Cards/constant';
 import { DataViewerViews } from '@/components/DataBrowser/types';
 
@@ -21,17 +22,17 @@ const DATA_BROWSER_VIEW_TITLES: Record<DataViewerViews, string> = {
   [DataViewerViews.SALES_REGISTER]: 'Sales Register',
 };
 
-const getDocumentTitle = (pathname: string, query: Record<string, string | string[]>): string => {
+const getDocumentTitle = (pathname: string, query: ParsedQs): string => {
   let pageTitle = ROUTE_TITLES[pathname];
 
-  if (pathname === '/gl-stream/reconciliation' && query.reconType) {
-    const reconType = (Array.isArray(query.reconType) ? query.reconType[0] : query.reconType) as GL_RECON_TYPES;
-    pageTitle = GL_RECON_LABEL_MAP[reconType] ?? 'Reconciliation';
+  if (pathname === '/gl-stream/reconciliation' && typeof query.reconType === 'string') {
+    pageTitle = query.reconType in GL_RECON_LABEL_MAP
+      ? GL_RECON_LABEL_MAP[query.reconType as GL_RECON_TYPES]
+      : 'Reconciliation';
   }
 
-  if (pathname === '/gl-stream/data-browser' && query.view) {
-    const view = (Array.isArray(query.view) ? query.view[0] : query.view) as DataViewerViews;
-    pageTitle = DATA_BROWSER_VIEW_TITLES[view] ?? 'Data Browser';
+  if (pathname === '/gl-stream/data-browser' && typeof query.view === 'string') {
+    pageTitle = DATA_BROWSER_VIEW_TITLES[query.view as DataViewerViews] ?? 'Data Browser';
   }
 
   return pageTitle ? `${APP_TITLE} - ${pageTitle}` : APP_TITLE;
@@ -43,11 +44,13 @@ const PageTitleManager: React.FC = () => {
 
   useEffect(() => {
     document.title = getDocumentTitle(pathname, query);
+  }, [pathname, query.reconType, query.view]);
 
+  useEffect(() => {
     return () => {
       document.title = APP_TITLE;
     };
-  }, [pathname, query.reconType, query.view]);
+  }, []);
 
   return null;
 };
