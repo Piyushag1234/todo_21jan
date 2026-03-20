@@ -44,11 +44,13 @@ const PageTitleManager: React.FC = () => {
 
   useEffect(() => {
     document.title = getDocumentTitle(pathname, query);
+  }, [pathname, query.reconType, query.view]);
 
+  useEffect(() => {
     return () => {
       document.title = APP_TITLE;
     };
-  }, [pathname, query.reconType, query.view]);
+  }, []);
 
   return null;
 };
