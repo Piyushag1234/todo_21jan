@@ -81,6 +81,7 @@ import {
   getUIEnv,
 } from './utils';
 import { PRODUCT_NAME } from '../ImportFileDrawer/contants';
+import PageTitleManager from './PageTitleManager';
 
 const GLReconRoutes: React.FC = () => {
   const { query } = useLocationQuery();
@@ -278,6 +279,7 @@ const Shell: React.FC = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <PageTitleManager />
       <React.Suspense fallback={<FullPageLoader />}>
         <Switch>
           <Route path='/gl-stream/data-browser' exact={true}>
