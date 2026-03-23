@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { GL_RECON_TYPES, GL_RECON_LABEL_MAP } from '@/components/Launchpad/Launchpad1Cards/constant';
 import { DataViewerViews } from '@/components/DataBrowser/types';
@@ -43,7 +44,13 @@ const getDocumentTitle = (pathname: string, search: string): string => {
 const PageTitleManager: React.FC = () => {
   const { pathname, search } = useLocation();
 
-  document.title = getDocumentTitle(pathname, search);
+  useEffect(() => {
+    document.title = getDocumentTitle(pathname, search);
+
+    return () => {
+      document.title = APP_TITLE;
+    };
+  }, [pathname, search]);
 
   return null;
 };
