@@ -127,6 +127,7 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
         <Suspense fallback={''}>
           <TriggerReconDrawer
             isOpen={showGLvsSRTriggerReconDrawer}
+            showPreviousReconResult={true}
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
             product={Tenant.GL_STREAM}
