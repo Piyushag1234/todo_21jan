@@ -119,6 +119,7 @@ const RevGLvsSRRecon: React.FC<RevGLvsSRReconProps> = (props) => {
           <TriggerReconDrawer
             isOpen={showRevGlVsSrTriggerReconDrawer}
             reconType={reconType as unknown as any}
+            showPreviousReconResult={true}
             stepsConfig={basicStepsConfig as unknown as any}
             product={Tenant.GL_STREAM}
             header={`Run Revenue GL vs SR Recon`}
