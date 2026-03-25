@@ -190,7 +190,7 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
   const browserProps = useMemo(() => {
     const baseProps = {
       ...dataBrowserConfig,
-      tableConfig: { ...dataBrowserConfig?.tableConfig, enableDragAndDrop: true },
+      tableConfig: { ...dataBrowserConfig?.tableConfig, enableDragAndDrop: true,    columnResizeMode: 'onChange'},
       enableColumnDropdown: true,
       customTimeComponent: (
         <ImportFile
