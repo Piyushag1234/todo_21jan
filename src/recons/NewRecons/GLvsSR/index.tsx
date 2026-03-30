@@ -131,7 +131,7 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
             product={Tenant.GL_STREAM}
-            header={`Run Expense GL vs SR Recon`}
+            header={`Run Output Tax GL vs SR Recon`}
             closeDrawer={() => setShowGLvsSRTriggerReconDrawer(false)}
             reconMode={Tenant.GL_STREAM}
             selectedBusiness={selectedBusiness}
