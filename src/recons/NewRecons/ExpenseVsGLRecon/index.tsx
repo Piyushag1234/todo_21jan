@@ -43,6 +43,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
   const { showExpenseGLVsPRTriggerReconDrawer, setShowExpenseGLVsPRTriggerReconDrawer } = useExpenseGLVsPRReconStore();
 
   const { selectedBusiness, selectedMonthRange } = useReconResultViewStore();
+  const setActiveTab = useReconResultViewStore.use.setActiveTab();
 
   const [openTotalDoc, setOpenTotalDoc] = useState<unknown>();
   const [documentData, setDocumentData] = useState<unknown>();
@@ -58,13 +59,33 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
     isCell?: boolean,
   ) => {
     const matchType = info?.row?.original?.matching_status;
+    const parentKey = info?.row?.original?._parent;
     const isCustomAction = Object.values(CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS).includes(
       actionType as CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS,
     );
     const isDefaultLevelActions = Object.values(ActionProcessPayloadActionTypeEnum).includes(
       actionType as ActionProcessPayloadActionTypeEnum,
     );
-    if (isCustomAction || isDefaultLevelActions) {
+    if (isCustomAction) {
+      const routingNativeFilterData: Record<string, unknown> = {
+        matching_status: {
+          values: parentKey ? [parentKey] : [matchType],
+          filterType: 'checkbox',
+        },
+        ...(parentKey
+          ? {
+              sub_bucket: {
+                values: [matchType],
+                filterType: 'checkbox',
+              },
+            }
+          : {}),
+      };
+      handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
+        routingNativeFilterData,
+      });
+      setActiveTab('document_gl_view');
+    } else if (isDefaultLevelActions) {
       handleRowLevelActionClick(info, actionType as ActionProcessPayloadActionTypeEnum, {
         routingPreFilterData: getViewDetailsNativeFiltes(matchType, ''),
       });
