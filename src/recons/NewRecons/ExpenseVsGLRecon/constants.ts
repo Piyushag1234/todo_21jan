@@ -7,6 +7,10 @@ export const ExpGLvsPRReconViewColumnsMap = {
     'taxable_value_pr',
     'taxable_value_diff',
     'action',
+    'no_of_docs_gl_unique',
+    'group_value_gl',
+    'group_value_pr',
+    'group_value_diff',
   ],
   document: [
     'document_number_GL',

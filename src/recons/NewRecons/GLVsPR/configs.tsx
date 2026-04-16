@@ -61,7 +61,7 @@ export const basicStepsConfig: any[] = [
     title: 'Add recon filters',
     subtitle: 'these configs will be saved for future recons. You can also edit for every new recon',
     type: 'RECON_FILTERS',
-    showPreviousReconResult: false,
+    showPreviousReconResult: true,
     footer: {
       primaryBtn: {
         visible: true,
@@ -138,7 +138,7 @@ export const basicStepsConfig: any[] = [
     title: 'Recon Summary',
     subtitle: '',
     type: 'RECON_FILTERS',
-    showPreviousReconResult: false,
+    showPreviousReconResult: true,
     footer: {
       primaryBtn: {
         visible: true,

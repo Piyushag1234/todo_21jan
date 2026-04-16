@@ -132,10 +132,11 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
         <Suspense fallback={''}>
           <TriggerReconDrawer
             isOpen={showGLVsPRTriggerReconDrawer}
+            showPreviousReconResult={true}
             reconType={reconType as unknown as any}
             stepsConfig={basicStepsConfig as unknown as any}
             product={'GL_STREAM'}
-            header={`Run GL vs PR Recon`}
+            header={`Run Input Tax GL vs PR Recon`}
             closeDrawer={() => setShowGLVsPRTriggerReconDrawer(false)}
             reconMode={'GL_STREAM'}
             selectedBusiness={selectedBusiness}

@@ -60,6 +60,7 @@ export const GLvsSRReconViewsColumns: {
     'gl_code_description',
     'amount_in_doc_currency',
     'included_in_recon',
+    'item_text',
   ],
   summary: [
     'matching_status',
@@ -72,7 +73,7 @@ export const GLvsSRReconViewsColumns: {
   ],
 };
 
-const HIGHLIGHT_COLUMNS = ['gl_code', 'gl_code_description', 'amount_in_doc_currency', 'included_in_recon'];
+const HIGHLIGHT_COLUMNS = ['gl_code', 'gl_code_description', 'amount_in_doc_currency', 'included_in_recon', 'item_text'];
 
 export const GLvsSRCustomRenderer: {
   document: (info: any, cb?: (val: unknown) => void) => React.ReactNode;

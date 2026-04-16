@@ -30,6 +30,7 @@ export const GLvsPRReconViewsColumns: {
     'gl_code_description',
     'amount_in_doc_currency',
     'included_in_recon',
+    'item_text',
   ],
   summary: [
     'matching_status',
