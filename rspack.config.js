@@ -119,7 +119,7 @@ module.exports = merge(
         },
         remotes: {
           ...remotes,
-          'clear-data-viewer-remote': `ClearDataViewer@http://localhost:3012/clear-data-viewer-remote.js`
+          // 'clear-data-viewer-remote': `ClearDataViewer@http://localhost:3012/clear-data-viewer-remote.js`
           // 'enterprise-shell-remote': 'EnterpriseShell@http://localhost:8000/enterprise-shell-remote.js',
           // 'gl-stream-fe-remote': 'GlStreamFe@http://localhost:3016/gl-stream-fe-remote.js',
         },
