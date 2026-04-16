@@ -236,6 +236,7 @@ export const resultViewConfigs = (
       dataBrowserConfig: {
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
+        enableColumnDropdown: true,
         tableConfig: {
           customRenderers: getCustomColumnOrchestrator(
             GLvsPRCustomRenderer.document,
@@ -285,6 +286,7 @@ export const resultViewConfigs = (
         preFilter: [],
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
+        enableColumnDropdown: true,
         tableConfig: {
           showNativeFilters: true,
           showFilters: true,

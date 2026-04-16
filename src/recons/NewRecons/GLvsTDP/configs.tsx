@@ -221,6 +221,7 @@ export const resultViewConfigs = (
       dataBrowserConfig: {
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
+        enableColumnDropdown: true,
         tableConfig: {
           showNativeFilters: true,
           showFilters: true,
