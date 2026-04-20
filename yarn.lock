@@ -1108,7 +1108,7 @@
     "@cleartax/rollup-plugin-postcss" "^3.1.2"
     zustand "4.5.5"
 
-"@cleartax/ct-icons@^1.5.5", "@cleartax/ct-icons@^1.5.7":
+"@cleartax/ct-icons@1.5.7", "@cleartax/ct-icons@^1.5.5", "@cleartax/ct-icons@^1.5.7":
   version "1.5.7"
   resolved "https://npm.pkg.github.com/download/@cleartax/ct-icons/1.5.7/f5475c637d8ebc592f747897ecc2d023cfda3407#f5475c637d8ebc592f747897ecc2d023cfda3407"
   integrity sha512-xQigCJ9iesdXwei7TWpErepU7BIRdexpxdkzzWPpqFvTrWHMAbPoTegtytlOQsDs6u/NilNEMLJggOLmIgyvuw==
@@ -1205,14 +1205,14 @@
     style-inject "^0.3.0"
     tailwindcss "^2.2.7"
 
-"@cleartax/mint@^3.0.3":
-  version "3.0.4"
-  resolved "https://npm.pkg.github.com/download/@cleartax/mint/3.0.4/5e95c8a6be9ffc309aef024c5cf85e418b1d7d0d#5e95c8a6be9ffc309aef024c5cf85e418b1d7d0d"
-  integrity sha512-XZlH1xMttSu1mwo1Io1gpg2iyKzg1fqfPjrs3NFVHU1aBYiReU25BBXAWXrltUy2FoHGTzLeaj7JcCfjjicz3g==
+"@cleartax/mint@^3.3.18":
+  version "3.3.18"
+  resolved "https://npm.pkg.github.com/download/@cleartax/mint/3.3.18/5f358d137ba946c754d2db709bc00b97875d901a#5f358d137ba946c754d2db709bc00b97875d901a"
+  integrity sha512-1GfxMO349pOz70CU9/57vzJKQ0TR/FZrE28wBJ9ZwUBC84YVWJcXLPPBdkzH+lrsazuJC6VLTOLJdMSb21wzwg==
   dependencies:
-    "@cleartax/ct-icons" "^1.5.5"
+    "@cleartax/ct-icons" "1.5.7"
     "@cleartax/icons" "^2.0.0"
-    "@cleartax/in-app-notification-client" "1.1.6"
+    "@cleartax/in-app-notification-client" "1.3.1"
     "@lottiefiles/react-lottie-player" "^3.5.3"
     "@types/lodash" "^4.14.181"
     classnames "^2.3.1"
@@ -1221,10 +1221,10 @@
     i18next-browser-languagedetector "^7.1.0"
     i18next-http-backend "^3.0.1"
     lodash "^4.17.21"
-    moment "2.29.1"
+    moment "^2.29.1"
     pubnub "^4.32.1"
     pubnub-react "^2.1.0"
-    rc-table "^7.17.0"
+    rc-table "^7.36.0"
     react-datetime "^3.0.4"
     react-i18next "^13.3.1"
     react-tooltip "^4.2.21"
