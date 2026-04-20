@@ -17,5 +17,7 @@
     height: 100% !important;
     min-height: 0;
     flex: 1 1 auto;
+    scrollbar-gutter: stable;
+    padding-bottom: 20px;
   }
 }
