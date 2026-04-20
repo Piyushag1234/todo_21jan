@@ -16,7 +16,8 @@ import {
   useItcActionsWithProvider,
   useReconResultViewStore,
 } from 'ct-recon-framework-remote/reconFrameworkServices';
-import { CurrentMatchingInfoMatchTypeEnum, DocumentViewModal } from '@cleartax/clear-recon-ui-core';
+import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { DocumentViewModal } from 'components/DocumentViewModal';
 import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { useFeatureFlagsState } from 'enterprise-shell-remote/FeatureFlagsService';
 import { isFeatureAllowed } from 'enterprise-shell-remote/FeatureFlagUtil';

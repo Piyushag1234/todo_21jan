@@ -3,7 +3,8 @@ import { get } from 'lodash';
 
 // types
 import { DocumentLevelKeys, SectionType } from '@/recons/config/types';
-import { ModalProps, ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { ModalProps } from 'components/DocumentViewModal';
 import {
   DATA_BROWSER_TENANT,
   DATA_BROWSER_PRODUCT,

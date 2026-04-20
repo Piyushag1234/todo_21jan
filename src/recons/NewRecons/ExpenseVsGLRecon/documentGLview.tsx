@@ -23,7 +23,8 @@ import {
   getExpenseGLCompositeKey,
   generateExpGLVoucherFilters,
 } from '@/recons/config/utils/reconFilterUtils';
-import { ReconRequestDtoMatchTypeEnum, ModalProps } from '@cleartax/clear-recon-ui-core';
+import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { ModalProps } from 'components/DocumentViewModal';
 
 import { useGetPublicRlsToken } from '@/queries/publicRlsController';
 import { Tenant } from '@/queries/types';
