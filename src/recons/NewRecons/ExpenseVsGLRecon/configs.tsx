@@ -220,6 +220,7 @@ export const resultViewConfigs = (
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
+          tableHeight: 'calc(100vh - 400px)',
           customRenderers: getCustomColumnOrchestrator(
             ExpGLvsPRReconViewCustomRenderers.document,
             ExpGLvsPRReconViewColumnsMap.document,
@@ -270,6 +271,7 @@ export const resultViewConfigs = (
         downloadConfig: GL_STREAM_DOWNLOAD_CONFIG,
         tableVariant: 'VIRTUALIZED',
         tableConfig: {
+          tableHeight: 'calc(100vh - 400px)',
           showNativeFilters: false,
           showFilters: true,
           enableSavedViews: isSavedViewsEnabled,
