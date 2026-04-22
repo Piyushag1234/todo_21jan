@@ -1108,7 +1108,7 @@
     "@cleartax/rollup-plugin-postcss" "^3.1.2"
     zustand "4.5.5"
 
-"@cleartax/ct-icons@^1.5.5", "@cleartax/ct-icons@^1.5.7":
+"@cleartax/ct-icons@1.5.7", "@cleartax/ct-icons@^1.5.5", "@cleartax/ct-icons@^1.5.7":
   version "1.5.7"
   resolved "https://npm.pkg.github.com/download/@cleartax/ct-icons/1.5.7/f5475c637d8ebc592f747897ecc2d023cfda3407#f5475c637d8ebc592f747897ecc2d023cfda3407"
   integrity sha512-xQigCJ9iesdXwei7TWpErepU7BIRdexpxdkzzWPpqFvTrWHMAbPoTegtytlOQsDs6u/NilNEMLJggOLmIgyvuw==
@@ -1172,6 +1172,11 @@
   resolved "https://npm.pkg.github.com/download/@ClearTax/in-app-notification-client/1.2.1/824d6d15b1b46e387e34b14284ee28ec2c72993e#824d6d15b1b46e387e34b14284ee28ec2c72993e"
   integrity sha512-pqWXJ8Ho37B0DZupwt7/OEK8V41xz9PNh6yiWpIv8KYxGZ6njFiMtCZtUJL3QWShjMaiBrwJPrT3hTZJ1Rd4MQ==
 
+"@cleartax/in-app-notification-client@1.3.1":
+  version "1.3.1"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/in-app-notification-client/1.3.1/71526f7d0bd21fbb29f2b4f70396c5a12d458371#71526f7d0bd21fbb29f2b4f70396c5a12d458371"
+  integrity sha512-cbqtJtr5r8h9g6aUnnfsl4rtyJCYFpTBLxCdBx8zyBs1cln5M5LeUusCaE6BZG5kGLiJcEmqxLVKcoTA7TI0+A==
+
 "@cleartax/mint@^3.0.0":
   version "3.0.0"
   resolved "https://npm.pkg.github.com/download/@cleartax/mint/3.0.0/2537c3354e1bd74905f58206d08f8bf5d47101ee#2537c3354e1bd74905f58206d08f8bf5d47101ee"
@@ -1200,14 +1205,14 @@
     style-inject "^0.3.0"
     tailwindcss "^2.2.7"
 
-"@cleartax/mint@^3.0.3":
-  version "3.0.4"
-  resolved "https://npm.pkg.github.com/download/@cleartax/mint/3.0.4/5e95c8a6be9ffc309aef024c5cf85e418b1d7d0d#5e95c8a6be9ffc309aef024c5cf85e418b1d7d0d"
-  integrity sha512-XZlH1xMttSu1mwo1Io1gpg2iyKzg1fqfPjrs3NFVHU1aBYiReU25BBXAWXrltUy2FoHGTzLeaj7JcCfjjicz3g==
+"@cleartax/mint@^3.3.18":
+  version "3.3.18"
+  resolved "https://npm.pkg.github.com/download/@cleartax/mint/3.3.18/5f358d137ba946c754d2db709bc00b97875d901a#5f358d137ba946c754d2db709bc00b97875d901a"
+  integrity sha512-1GfxMO349pOz70CU9/57vzJKQ0TR/FZrE28wBJ9ZwUBC84YVWJcXLPPBdkzH+lrsazuJC6VLTOLJdMSb21wzwg==
   dependencies:
-    "@cleartax/ct-icons" "^1.5.5"
+    "@cleartax/ct-icons" "1.5.7"
     "@cleartax/icons" "^2.0.0"
-    "@cleartax/in-app-notification-client" "1.1.6"
+    "@cleartax/in-app-notification-client" "1.3.1"
     "@lottiefiles/react-lottie-player" "^3.5.3"
     "@types/lodash" "^4.14.181"
     classnames "^2.3.1"
@@ -1216,10 +1221,10 @@
     i18next-browser-languagedetector "^7.1.0"
     i18next-http-backend "^3.0.1"
     lodash "^4.17.21"
-    moment "2.29.1"
+    moment "^2.29.1"
     pubnub "^4.32.1"
     pubnub-react "^2.1.0"
-    rc-table "^7.17.0"
+    rc-table "^7.36.0"
     react-datetime "^3.0.4"
     react-i18next "^13.3.1"
     react-tooltip "^4.2.21"
@@ -1249,13 +1254,13 @@
     style-inject "^0.3.0"
     tailwindcss "^2.2.7"
 
-"@cleartax/mtsg-ui@^2.0.4":
-  version "2.0.4"
-  resolved "https://npm.pkg.github.com/download/@ClearTax/mtsg-ui/2.0.4/956db877d15ef070e123cf3121ba61c472d09c3c#956db877d15ef070e123cf3121ba61c472d09c3c"
-  integrity sha512-7Ou6oC/vcDqGcSxzkjqe4H00nIEBPjS1BPzKQoCyba1VFUpAs+x2EOv6XfCbuDuV0r7lDD9PRYm/9NhVhoFwIQ==
+"@cleartax/mtsg-ui@^2.4.0":
+  version "2.4.0"
+  resolved "https://npm.pkg.github.com/download/@ClearTax/mtsg-ui/2.4.0/61dd1b9597dc67b4e4972b4a6bf1bec95a0a81eb#61dd1b9597dc67b4e4972b4a6bf1bec95a0a81eb"
+  integrity sha512-aQ23Vc2q68mNUh9VNQxeJKzlsdSqMFxNq9t68V8VV0/5S3YAWe7MCZG0vdF10+s9XhKM2N/JkQLab189MYwxHg==
   dependencies:
     "@cleartax/icons" "^2.0.0"
-    "@cleartax/in-app-notification-client" "1.2.1"
+    "@cleartax/in-app-notification-client" "1.3.1"
     "@cleartax/react-datetime" "^3.3.1"
     "@lottiefiles/react-lottie-player" "^3.3.1"
     classnames "^2.3.1"
@@ -1263,7 +1268,7 @@
     draft-js "^0.11.7"
     draft-js-export-html "^1.4.1"
     lodash "^4.17.21"
-    moment "2.29.1"
+    moment "^2.29.1"
     pubnub "^4.32.1"
     pubnub-react "^2.1.0"
     rc-table "^7.36.0"
