@@ -33,7 +33,7 @@ export const DocumentViewModal: React.FC<ModalProps> = React.memo(
             {tabConfig.map((tab, i: number) => {
               return (
                 <TabPane tabId={i} tab={tab.TabTitle} key={tab.key} disabled={tab.disabled}>
-                  <div className={Styles['tabs-content']}>{tab.component}</div>
+                  <div>{tab.component}</div>
                 </TabPane>
               );
             })}
