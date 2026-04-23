@@ -224,6 +224,7 @@ export const resultViewConfigs = (
         tableVariant: 'VIRTUALIZED',
         enableColumnDropdown: true,
         tableConfig: {
+          tableHeight: 'calc(100vh - 400px)',
           customRenderers: getCustomColumnOrchestrator(
             RevGLvsSRCustomRenderer.document,
             RevGLvsSRReconViewsColumns.document,
@@ -273,6 +274,7 @@ export const resultViewConfigs = (
         tableVariant: 'VIRTUALIZED',
         enableColumnDropdown: true,
         tableConfig: {
+          tableHeight: 'calc(100vh - 400px)',
           showNativeFilters: true,
           showFilters: true,
           showActionDropdown: true,

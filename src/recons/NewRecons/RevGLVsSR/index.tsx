@@ -26,7 +26,8 @@ import { getViewDetailsNativeFiltes, NodeType, rhsBusinessFilterKey } from '../c
 import { Tenant } from '@/queries/types';
 import { CUSTOM_ROW_LEVEL_DATA_BROWSER_ACTIONS } from '../types';
 import { ActionProcessPayloadActionTypeEnum } from '@/clients/recon-ultimatum';
-import { CurrentMatchingInfoMatchTypeEnum, DocumentViewModal } from '@cleartax/clear-recon-ui-core';
+import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { DocumentViewModal } from 'components/DocumentViewModal';
 import { ReconRequestDtoMatchTypeEnum } from '@cleartax/clear-recon-ui-core/dist/clients/recon-ultimatum';
 import { getDocumentViewModalProps } from './documentGlView';
 

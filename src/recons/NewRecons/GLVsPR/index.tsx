@@ -11,7 +11,8 @@ import { useGLVsPRReconStore } from './store';
 // Remote components lazy loaded
 const TriggerReconDrawer = lazy(() => import('ct-recon-framework-remote/TriggerReconDrawer'));
 const ReconResultsView = lazy(() => import('ct-recon-framework-remote/ReconResultsView'));
-import { CurrentMatchingInfoMatchTypeEnum, DocumentViewModal } from '@cleartax/clear-recon-ui-core';
+import { CurrentMatchingInfoMatchTypeEnum } from '@cleartax/clear-recon-ui-core';
+import { DocumentViewModal } from 'components/DocumentViewModal';
 import { ActionProcessPayloadActionTypeEnum, ReconRequestDtoMatchTypeEnum } from '@/clients/recon-ultimatum';
 import { getDocumentViewModalProps } from './documentGlView';
 import { get } from 'lodash';
