@@ -39,6 +39,7 @@ const ActivityLogsTable: React.FC = () => {
   const { remountActivityLogsTable, isCreateActivityModalOpen, ingestionTemplates } = useActivityLogsStore();
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
+  const integrationId = get(query, 'integrationId', '') as string;
   const {
     models: { isFetchingRlsToken, rlsTokenData },
     actions: {
@@ -117,6 +118,7 @@ const ActivityLogsTable: React.FC = () => {
               idempotentKey={'mainRequestView'}
               customHeaders={{
                 'x-erp-instance-id': erpInstanceId,
+                ...(integrationId ? { 'x-integration-id': integrationId } : {}),
               }}
             />
           </div>

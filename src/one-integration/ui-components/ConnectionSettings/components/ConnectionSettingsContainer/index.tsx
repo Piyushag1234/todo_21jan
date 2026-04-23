@@ -26,6 +26,7 @@ import { PagePermissionConfigs } from '@/clients/ct-orchestrator-api/models/page
 import { OneIntegrationService } from '../../OneIntegrationService';
 // types
 import { ConnectionsRowData } from '../../types';
+import { ConnectionWithIntegrationsProps } from '../../OneIntegrationService/types';
 // styles
 import * as Styles from './ConnectionSettingsContainer.module.scss';
 // store
@@ -46,6 +47,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   const { setIntegrationConnectionTableData } = useActivityLogsStore();
 
   const [tableData, setTableData] = useState<ConnectionsRowData[]>([]);
+  const [connectionsWithIntegrations, setConnectionsWithIntegrations] = useState<ConnectionWithIntegrationsProps[]>([]);
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
 
   const workspaceId = getWorkspaceIdFromStorage();
@@ -77,12 +79,11 @@ const ConnectionSettingsContainer: React.FC = () => {
   );
 
   const onSuccessFetchingConnections = useCallback(
-    (response: { data: { result: ConnectionsRowData[] } }) => {
+    (response: { data: { result: ConnectionWithIntegrationsProps[] } }) => {
       const data = get(response, 'data.result', []);
-      setTableData(data);
-      setIntegrationConnectionTableData(data);
+      setConnectionsWithIntegrations(data);
     },
-    [setIntegrationConnectionTableData],
+    [],
   );
   const onFailureFetchingConnections = useCallback(
     (error: any) => {
@@ -93,11 +94,39 @@ const ConnectionSettingsContainer: React.FC = () => {
 
   const { callOpenApi: getAllConnections, loading } = useOpenApiWithAxiosResponse(
     oneIntegrationService,
-    oneIntegrationService.getConnections,
+    oneIntegrationService.getConnectionsWithIntegrations,
     onSuccessFetchingConnections,
     onFailureFetchingConnections,
   );
 
+  useEffect(() => {
+    const rows: ConnectionsRowData[] = [];
+    connectionsWithIntegrations.forEach((connection) => {
+      rows.push({
+        ...connection,
+        isChecked: false,
+        ingestionTemplates: [],
+        isHeaderRow: true,
+        rowKey: `${connection.erpInstanceId}-header`,
+      });
+      (connection.integrations ?? []).forEach((integration) => {
+        rows.push({
+          ...connection,
+          isChecked: false,
+          ingestionTemplates: [],
+          integrationId: integration.id,
+          integrationName: integration.integrationName,
+          active: integration.active,
+          integrationCreatedAt: integration.createdAt,
+          integrationUpdatedAt: integration.updatedAt,
+          isHeaderRow: false,
+          rowKey: `${connection.erpInstanceId}-${integration.id}`,
+        });
+      });
+    });
+    setTableData(rows);
+    setIntegrationConnectionTableData(rows);
+  }, [connectionsWithIntegrations, setIntegrationConnectionTableData]);
   const handleChange = (erpInstanceId: string) => {
     const tempData = [...tableData];
     setTableData(
@@ -144,7 +173,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   }, [hasPermission]);
 
   if (status === 'FETCHING') {
-    return <TableSkeleton rowCount={2} columnCount={5} />;
+    return <TableSkeleton rowCount={2} columnCount={7} />;
   }
 
   if (!hasPermission) {
@@ -167,7 +196,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   return (
     <Stack direction={StackDirection.TopDown} className={Styles['connections-list-container']}>
       <If condition={loading}>
-        <TableSkeleton rowCount={2} columnCount={5} />
+        <TableSkeleton rowCount={2} columnCount={7} />
       </If>
       <Unless condition={loading}>
         <Text className={Styles['text-title']}>{t('Available Connections', 'Available Connections')}</Text>
@@ -212,7 +241,7 @@ const ConnectionSettingsContainer: React.FC = () => {
               scroll: { x: '100%' },
               direction,
               className: Styles['connections-list-table'],
-              rowKey: 'erpInstanceId',
+              rowKey: 'rowKey',
             }}
           />
           <ConnectionsFooterCard

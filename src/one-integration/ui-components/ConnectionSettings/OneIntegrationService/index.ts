@@ -1,5 +1,10 @@
 import axios, { AxiosInstance, AxiosPromise, AxiosRequestConfig } from 'axios';
-import { GetConnectionsResponse, OneIntegrationServiceProps } from './types';
+import {
+  GetConnectionsResponse,
+  GetConnectionsWithIntegrationsResponse,
+  GetIntegrationsResponse,
+  OneIntegrationServiceProps,
+} from './types';
 
 const axiosRequest = axios.create();
 
@@ -27,6 +32,34 @@ export class OneIntegrationService extends BaseService {
       });
     }
     return axiosRequest.get('/api/one-integration/public/erp_connection/list', {
+      ...this.config,
+      baseURL: this.baseUrl,
+    });
+  };
+
+  getIntegrations = (erpInstanceId: string): AxiosPromise<GetIntegrationsResponse> => {
+    const mergedConfig = {
+      ...this.config,
+      headers: {
+        ...(this.config?.headers || {}),
+        'x-erp-instance-id': erpInstanceId,
+      },
+      baseURL: this.baseUrl,
+    };
+    if (this.axiosInstance) {
+      return this.axiosInstance.get('/api/one-integration/public/integrations', mergedConfig);
+    }
+    return axiosRequest.get('/api/one-integration/public/integrations', mergedConfig);
+  };
+
+  getConnectionsWithIntegrations = (): AxiosPromise<GetConnectionsWithIntegrationsResponse> => {
+    if (this.axiosInstance) {
+      return this.axiosInstance.get('/api/one-integration/public/erp_connection/with_integrations/list', {
+        ...this.config,
+        baseURL: this.baseUrl,
+      });
+    }
+    return axiosRequest.get('/api/one-integration/public/erp_connection/with_integrations/list', {
       ...this.config,
       baseURL: this.baseUrl,
     });
