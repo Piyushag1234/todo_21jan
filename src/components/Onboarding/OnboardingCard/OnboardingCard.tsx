@@ -15,7 +15,7 @@ const OnboardingCard = () => {
     <div className={OnboardingCardStyles['onboarding-card-container']}>
       <div>
         <Text size={'xlarge'} colorClass={OnboardingCardStyles['header']}>
-          Set up GL Recon Configurations for accurate reconciliationsssss.
+          Set up GL Recon Configurations for accurate reconciliations.
         </Text>
         <Text size={'medium'} colorClass={OnboardingCardStyles['sub-header']}>
           Without this setup, we can&apos;t run effective recons for you or provide accurate data.
