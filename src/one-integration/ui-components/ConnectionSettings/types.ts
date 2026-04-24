@@ -50,5 +50,7 @@ export interface ConnectionsRowData extends ConnectionConfigProps {
   integrationCreatedAt?: string;
   integrationUpdatedAt?: string;
   isHeaderRow?: boolean;
+  hasIntegrations?: boolean;
+  isLastIntegration?: boolean;
   rowKey?: string;
 }

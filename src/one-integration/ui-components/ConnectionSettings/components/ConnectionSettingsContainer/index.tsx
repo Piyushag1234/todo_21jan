@@ -102,14 +102,16 @@ const ConnectionSettingsContainer: React.FC = () => {
   useEffect(() => {
     const rows: ConnectionsRowData[] = [];
     connectionsWithIntegrations.forEach((connection) => {
+      const integrations = connection.integrations ?? [];
       rows.push({
         ...connection,
         isChecked: false,
         ingestionTemplates: [],
         isHeaderRow: true,
+        hasIntegrations: integrations.length > 0,
         rowKey: `${connection.erpInstanceId}-header`,
       });
-      (connection.integrations ?? []).forEach((integration) => {
+      integrations.forEach((integration, index) => {
         rows.push({
           ...connection,
           isChecked: false,
@@ -120,6 +122,7 @@ const ConnectionSettingsContainer: React.FC = () => {
           integrationCreatedAt: integration.createdAt,
           integrationUpdatedAt: integration.updatedAt,
           isHeaderRow: false,
+          isLastIntegration: index === integrations.length - 1,
           rowKey: `${connection.erpInstanceId}-${integration.id}`,
         });
       });

@@ -26,33 +26,33 @@ export const getConnectionsTableConfig = ({
   // handleSelectAll,
   t,
 }: ConnectionColumnConfigProps): MaxColumnProps<ConnectionConfigProps>[] => {
-  return [
+  const columns: MaxColumnProps<ConnectionConfigProps>[] = [
     {
-      title: t('CONNECTION NAME', 'CONNECTION NAME'),
+      title: t('CONNECTION NAME / INTEGRATION', 'CONNECTION NAME / INTEGRATION'),
       width: 400,
       align: 'left',
       dataIndex: 'erpName',
       render(value, record) {
+        const isHeaderRow = !!get(record, 'isHeaderRow');
+        const integrationName = get(record, 'integrationName');
         return (
-          <If condition={!!get(record, 'isHeaderRow')}>
-            <Stack className={Styles['name-column']}>
-              <ConnectionHeartIcon width='1.25rem' height='1.25rem' />
-              <Text className={Styles['table-text']}>{value}</Text>
-            </Stack>
-          </If>
-        );
-      },
-    },
-    {
-      title: t('INTEGRATION NAME', 'INTEGRATION NAME'),
-      width: 200,
-      align: 'left',
-      dataIndex: 'integrationName',
-      render(value, record) {
-        return (
-          <Unless condition={!!get(record, 'isHeaderRow')}>
-            <Text className={Styles['table-text']}>{value || '-'}</Text>
-          </Unless>
+          <>
+            <If condition={isHeaderRow}>
+              <Stack className={Styles['name-column']}>
+                <ConnectionHeartIcon width='1.25rem' height='1.25rem' />
+                <Text className={Styles['table-text']}>{value}</Text>
+              </Stack>
+            </If>
+            <Unless condition={isHeaderRow}>
+              <div
+                className={`${Styles['integration-name-row']} ${
+                  get(record, 'isLastIntegration') ? Styles['integration-name-row-last'] : ''
+                }`}
+              >
+                <Text className={Styles['table-text']}>{integrationName || '-'}</Text>
+              </div>
+            </Unless>
+          </>
         );
       },
     },
@@ -63,8 +63,12 @@ export const getConnectionsTableConfig = ({
       dataIndex: 'active',
       render(value, record) {
         const isHeaderRow = !!get(record, 'isHeaderRow');
+        const hasIntegrations = !!get(record, 'hasIntegrations');
         return (
           <>
+            <If condition={isHeaderRow && !hasIntegrations}>
+              <Text className={Styles['table-text']}>-</Text>
+            </If>
             <If condition={!isHeaderRow && value}>
               <Tag className='flex justify-center' fullWidth variant='success'>
                 {t('ACTIVE', 'ACTIVE')}
@@ -155,4 +159,11 @@ export const getConnectionsTableConfig = ({
       },
     },
   ];
+
+  return columns.map((column) => ({
+    ...column,
+    onCell: (record: ConnectionConfigProps) => ({
+      className: get(record, 'isHeaderRow') ? Styles['connection-header-row'] : '',
+    }),
+  }));
 };
