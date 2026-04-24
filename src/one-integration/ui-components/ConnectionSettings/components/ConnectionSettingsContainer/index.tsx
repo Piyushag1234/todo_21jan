@@ -47,7 +47,6 @@ const ConnectionSettingsContainer: React.FC = () => {
   const { setIntegrationConnectionTableData } = useActivityLogsStore();
 
   const [tableData, setTableData] = useState<ConnectionsRowData[]>([]);
-  const [connectionsWithIntegrations, setConnectionsWithIntegrations] = useState<ConnectionWithIntegrationsProps[]>([]);
   const [isAllSelected, setIsAllSelected] = useState<boolean>(false);
 
   const workspaceId = getWorkspaceIdFromStorage();
@@ -81,9 +80,37 @@ const ConnectionSettingsContainer: React.FC = () => {
   const onSuccessFetchingConnections = useCallback(
     (response: { data: { result: ConnectionWithIntegrationsProps[] } }) => {
       const data = get(response, 'data.result', []);
-      setConnectionsWithIntegrations(data);
+      const rows: ConnectionsRowData[] = [];
+      data.forEach((connection) => {
+        const integrations = connection.integrations ?? [];
+        rows.push({
+          ...connection,
+          isChecked: false,
+          ingestionTemplates: [],
+          isHeaderRow: true,
+          hasIntegrations: integrations.length > 0,
+          rowKey: `${connection.erpInstanceId}-header`,
+        });
+        integrations.forEach((integration, index) => {
+          rows.push({
+            ...connection,
+            isChecked: false,
+            ingestionTemplates: [],
+            integrationId: integration.id,
+            integrationName: integration.integrationName,
+            active: integration.active,
+            integrationCreatedAt: integration.createdAt,
+            integrationUpdatedAt: integration.updatedAt,
+            isHeaderRow: false,
+            isLastIntegration: index === integrations.length - 1,
+            rowKey: `${connection.erpInstanceId}-${integration.id}`,
+          });
+        });
+      });
+      setTableData(rows);
+      setIntegrationConnectionTableData(rows);
     },
-    [],
+    [setIntegrationConnectionTableData],
   );
   const onFailureFetchingConnections = useCallback(
     (error: any) => {
@@ -99,37 +126,6 @@ const ConnectionSettingsContainer: React.FC = () => {
     onFailureFetchingConnections,
   );
 
-  useEffect(() => {
-    const rows: ConnectionsRowData[] = [];
-    connectionsWithIntegrations.forEach((connection) => {
-      const integrations = connection.integrations ?? [];
-      rows.push({
-        ...connection,
-        isChecked: false,
-        ingestionTemplates: [],
-        isHeaderRow: true,
-        hasIntegrations: integrations.length > 0,
-        rowKey: `${connection.erpInstanceId}-header`,
-      });
-      integrations.forEach((integration, index) => {
-        rows.push({
-          ...connection,
-          isChecked: false,
-          ingestionTemplates: [],
-          integrationId: integration.id,
-          integrationName: integration.integrationName,
-          active: integration.active,
-          integrationCreatedAt: integration.createdAt,
-          integrationUpdatedAt: integration.updatedAt,
-          isHeaderRow: false,
-          isLastIntegration: index === integrations.length - 1,
-          rowKey: `${connection.erpInstanceId}-${integration.id}`,
-        });
-      });
-    });
-    setTableData(rows);
-    setIntegrationConnectionTableData(rows);
-  }, [connectionsWithIntegrations, setIntegrationConnectionTableData]);
   const handleChange = (erpInstanceId: string) => {
     const tempData = [...tableData];
     setTableData(
@@ -176,7 +172,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   }, [hasPermission]);
 
   if (status === 'FETCHING') {
-    return <TableSkeleton rowCount={2} columnCount={7} />;
+    return <TableSkeleton rowCount={2} columnCount={5} />;
   }
 
   if (!hasPermission) {
@@ -199,7 +195,7 @@ const ConnectionSettingsContainer: React.FC = () => {
   return (
     <Stack direction={StackDirection.TopDown} className={Styles['connections-list-container']}>
       <If condition={loading}>
-        <TableSkeleton rowCount={2} columnCount={7} />
+        <TableSkeleton rowCount={2} columnCount={5} />
       </If>
       <Unless condition={loading}>
         <Text className={Styles['text-title']}>{t('Available Connections', 'Available Connections')}</Text>
