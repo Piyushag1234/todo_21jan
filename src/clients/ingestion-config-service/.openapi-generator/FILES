@@ -54,6 +54,7 @@ models/activity.ts
 models/add-partition-request.ts
 models/address.ts
 models/auto-suggestion-response-dto.ts
+models/avro-schema-diff-response.ts
 models/basic-template-response.ts
 models/branch-node.ts
 models/bson-value.ts
@@ -114,6 +115,7 @@ models/error-file-by-sheet.ts
 models/error-types.ts
 models/expression.ts
 models/feature-flags-request.ts
+models/fetch-rls-token-v2-request.ts
 models/field-data-type-info.ts
 models/field.ts
 models/file-meta-data.ts
@@ -212,6 +214,8 @@ models/scheduled-task-dto.ts
 models/schema-check-response.ts
 models/schema-custom-field-info.ts
 models/schema-detail.ts
+models/schema-details-remediation-request.ts
+models/schema-details-remediation-result.ts
 models/schema-diff-response.ts
 models/section.ts
 models/select.ts
@@ -233,7 +237,6 @@ models/synonyms-bank-request.ts
 models/synonyms-bank.ts
 models/system-feedback.ts
 models/table-all-of.ts
-models/table-field.ts
 models/table-function-all-of.ts
 models/table-function.ts
 models/table-onboard-from-template-response.ts
@@ -258,6 +261,7 @@ models/update-result.ts
 models/update-s3-table-sync-status-request.ts
 models/update-table-request.ts
 models/update-table-response.ts
+models/updated-attributes.ts
 models/user-header.ts
 models/view-column-options-v2.ts
 models/view-column-options.ts

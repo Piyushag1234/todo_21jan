@@ -313,6 +313,12 @@ export interface Activity {
     callbackTriggered?: boolean;
     /**
      * 
+     * @type {string}
+     * @memberof Activity
+     */
+    nodeType?: ActivityNodeTypeEnum;
+    /**
+     * 
      * @type {Array<GSTINProcessingStat>}
      * @memberof Activity
      */
@@ -323,12 +329,6 @@ export interface Activity {
      * @memberof Activity
      */
     nodeIds?: Array<string>;
-    /**
-     * 
-     * @type {string}
-     * @memberof Activity
-     */
-    nodeType?: ActivityNodeTypeEnum;
 }
 
 /**
@@ -356,7 +356,11 @@ export enum ActivitySourceBusinessHierarchyNodeTypeEnum {
     CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
     PaymentDetail = 'PAYMENT_DETAIL',
     Country = 'COUNTRY',
-    Trn = 'TRN'
+    Trn = 'TRN',
+    Oib = 'OIB',
+    Siren = 'SIREN',
+    Siret = 'SIRET',
+    RoutingCode = 'ROUTING_CODE'
 }
 /**
     * @export
@@ -454,7 +458,11 @@ export enum ActivityNodeTypeEnum {
     CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
     PaymentDetail = 'PAYMENT_DETAIL',
     Country = 'COUNTRY',
-    Trn = 'TRN'
+    Trn = 'TRN',
+    Oib = 'OIB',
+    Siren = 'SIREN',
+    Siret = 'SIRET',
+    RoutingCode = 'ROUTING_CODE'
 }
 
 
