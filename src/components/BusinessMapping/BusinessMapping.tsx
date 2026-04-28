@@ -3,6 +3,7 @@ import { Table, Input, Button, Space, Drawer, Form, Modal, message, Spin, Empty 
 import { SearchOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { ColumnsType } from 'antd/es/table';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+import RuleBuilder from './RuleBuilder';
 import * as Styles from './styles.module.scss';
 
 interface BusinessNode {
@@ -41,6 +42,7 @@ const BusinessMapping: React.FC = () => {
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [form] = Form.useForm();
   const [submitting, setSubmitting] = useState(false);
+  const [editingMappings, setEditingMappings] = useState<Record<string, any>>({});
 
   useEffect(() => {
     fetchBusinessHierarchy();
@@ -192,21 +194,20 @@ const BusinessMapping: React.FC = () => {
 
   const handleEdit = (record: TableRowData) => {
     setEditingRecord(record);
+    setEditingMappings(record.mappings || {});
     form.setFieldsValue({
       nodeId: record.nodeId,
       nodeType: record.nodeType,
       name: record.name,
-      mappings: JSON.stringify(record.mappings || {}, null, 2),
     });
     setDrawerVisible(true);
   };
 
-  const handleSaveMapping = async (values: any) => {
+  const handleSaveMapping = async () => {
     if (!editingRecord) return;
 
     try {
       setSubmitting(true);
-      const mappingsObj = JSON.parse(values.mappings);
 
       const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
       const orgId = sessionStorage.getItem('orgId') ?? '';
@@ -215,7 +216,7 @@ const BusinessMapping: React.FC = () => {
         nodeId: editingRecord.nodeId,
         nodeType: editingRecord.nodeType,
         dataType: editingRecord.dataType,
-        mappings: mappingsObj,
+        mappings: editingMappings,
       };
 
       await AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {
@@ -233,6 +234,7 @@ const BusinessMapping: React.FC = () => {
       message.success('Business mapping updated successfully');
       setDrawerVisible(false);
       setEditingRecord(null);
+      setEditingMappings({});
       form.resetFields();
       await fetchBusinessHierarchy();
     } catch (err) {
@@ -414,12 +416,14 @@ const BusinessMapping: React.FC = () => {
 
       {/* Edit Drawer */}
       <Drawer
-        title={`Edit Mapping - ${editingRecord?.name}`}
+        title={`Edit mapping rules`}
+        subtitle={`${editingRecord?.name}`}
         placement="right"
-        width={600}
+        width={700}
         onClose={() => {
           setDrawerVisible(false);
           setEditingRecord(null);
+          setEditingMappings({});
           form.resetFields();
         }}
         open={drawerVisible}
@@ -427,58 +431,29 @@ const BusinessMapping: React.FC = () => {
         footer={
           <Space style={{ float: 'right' }}>
             <Button onClick={() => setDrawerVisible(false)}>Cancel</Button>
-            <Button type="primary" loading={submitting} onClick={() => form.submit()}>
-              Save Changes
+            <Button type="primary" loading={submitting} onClick={handleSaveMapping}>
+              Save mappings
             </Button>
           </Space>
         }
       >
-        <Form
-          form={form}
-          layout="vertical"
-          onFinish={handleSaveMapping}
-          autoComplete="off"
-        >
-          <Form.Item label="Node ID" name="nodeId">
-            <Input disabled />
-          </Form.Item>
+        <div className={Styles['drawer-content']}>
+          <Form layout="vertical" autoComplete="off">
+            <Form.Item label="PAN / GSTIN" className={Styles['info-row']}>
+              <div className={Styles['info-text']}>
+                {editingRecord?.pan && <span>PAN: {editingRecord.pan}</span>}
+                {editingRecord?.gstin && <span>GSTIN: {editingRecord.gstin}</span>}
+              </div>
+            </Form.Item>
+          </Form>
 
-          <Form.Item label="Node Type" name="nodeType">
-            <Input disabled />
-          </Form.Item>
-
-          <Form.Item label="Business Name" name="name">
-            <Input disabled />
-          </Form.Item>
-
-          <Form.Item
-            label="Mappings (JSON)"
-            name="mappings"
-            rules={[
-              {
-                required: true,
-                message: 'Please enter mappings',
-              },
-              {
-                validator: (_, value) => {
-                  if (!value) return Promise.resolve();
-                  try {
-                    JSON.parse(value);
-                    return Promise.resolve();
-                  } catch {
-                    return Promise.reject(new Error('Invalid JSON format'));
-                  }
-                },
-              },
-            ]}
-          >
-            <Input.TextArea
-              rows={14}
-              placeholder="Enter mapping configuration as JSON"
-              className={Styles['json-editor']}
+          <div className={Styles['rule-builder-section']}>
+            <RuleBuilder
+              mappings={editingMappings}
+              onChange={(mappings) => setEditingMappings(mappings)}
             />
-          </Form.Item>
-        </Form>
+          </div>
+        </div>
       </Drawer>
     </div>
   );
