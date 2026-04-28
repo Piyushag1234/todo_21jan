@@ -1,11 +1,12 @@
 import { SideBarOption } from '@cleartax/mint';
 import { GearDuotoneIcon, GridFourIcon, EwbSettingsIcon as GlConfigIcon } from '@cleartax/icons';
-import { RefreshCcw05SLabelIcon, Database01SBodytextIcon, ClockFastForwardSLabelIcon } from '@cleartax/ct-icons';
+import { RefreshCcw05SLabelIcon, Database01SBodytextIcon, ClockFastForwardSLabelIcon, Share02SLabelIcon } from '@cleartax/ct-icons';
 export enum SideBarOptionsEnum {
   Home = 'Home',
   DataBrowser = 'DataBrowser',
   Reconciliation = 'Reconciliation',
   ImportHistory = 'ImportHistory',
+  BusinessMapping = 'BusinessMapping',
   GeneralLedgers = 'GeneralLedgers',
   Settings = 'Settings',
   ReconConfig = 'ReconConfig',
@@ -15,6 +16,7 @@ export const SideBarRoutes = {
   [SideBarOptionsEnum.Home]: '/gl-stream',
   [SideBarOptionsEnum.GeneralLedgers]: '/gl-stream/gl',
   [SideBarOptionsEnum.ImportHistory]: '/gl-stream/import-history',
+  [SideBarOptionsEnum.BusinessMapping]: '/gl-stream/business-mapping',
   [SideBarOptionsEnum.Reconciliation]: '/gl-stream/reconciliation',
   [SideBarOptionsEnum.DataBrowser]: '/gl-stream/data-browser',
   [SideBarOptionsEnum.Settings]: '/settings',
@@ -53,6 +55,15 @@ const ImportHistory: SideBarOption = {
   selectedIcon: ClockFastForwardSLabelIcon,
   unselectedIcon: ClockFastForwardSLabelIcon,
 };
+
+const BusinessMapping: SideBarOption = {
+  id: SideBarOptionsEnum.BusinessMapping,
+  label: 'Business Mapping',
+  path: SideBarRoutes[SideBarOptionsEnum.BusinessMapping],
+  selectedIcon: Share02SLabelIcon,
+  unselectedIcon: Share02SLabelIcon,
+};
+
 const DataBrowser: SideBarOption = {
   id: SideBarOptionsEnum.DataBrowser,
   label: 'Data Browser',
@@ -91,6 +102,7 @@ export const SideNavWithReconConfig = {
   // [SideBarOptionsEnum.Reconciliation]: Reconciliation,
   [SideBarOptionsEnum.ReconConfig]: GlReconConfig,
   [SideBarOptionsEnum.ImportHistory]: ImportHistory,
+  [SideBarOptionsEnum.BusinessMapping]: BusinessMapping,
 };
 
 export const SideNavBottom = {
