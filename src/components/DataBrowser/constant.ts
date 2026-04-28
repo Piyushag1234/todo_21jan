@@ -97,6 +97,7 @@ export const ClearDataBrowserConfig: { [value in DataViewerViews]: any } = {
     idempotentKey: UITableConfigDataTypeEnum.SalesLine,
     dataType: UITableConfigDataTypeEnum.SalesLine,
     tenant: Tenant.GL_STREAM,
+    ingestionTenant: 'GSTSALES',
     headerLabel: 'Sales Register View',
     filterConfig: {
       enableSavedFilter: true,

@@ -22,7 +22,7 @@ import {
 import { createMultiIdempotentKeys } from './utils';
 import { DATA_BROWSER_DATA_TYPES, DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
-import { useGetPublicRlsToken, useGetPublicRlsTokenV2 } from '@/queries/publicRlsController';
+import { useRlsToken } from './useRlsToken';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 
 import {
@@ -158,29 +158,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     viewName,
   ]);
 
-  const { data: rlsTokenDataV1, isFetching: isFetchingRlsTokenV1 } = useGetPublicRlsToken(
-    getOrgIdFromStorage(),
-    getWorkspaceIdFromStorage(),
-    dataBrowserConfig.tenant,
-    [dataBrowserConfig.dataType] as any,
-    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType) && !isShowTabViewSalesRegisterDataBrowserEnabled,
-    'GSTIN',
-    gstinNodeIds?.join(','),
-  );
-
-  const { data: rlsTokenDataV2, isFetching: isFetchingRlsTokenV2 } = useGetPublicRlsTokenV2(
-    getOrgIdFromStorage(),
-    getWorkspaceIdFromStorage(),
-    dataBrowserConfig.tenant,
+  const { rlsTokenData, isFetchingRlsToken } = useRlsToken({
+    orgId: getOrgIdFromStorage(),
+    workspaceId: getWorkspaceIdFromStorage(),
+    tenant: dataBrowserConfig.tenant,
+    ingestionTenant: dataBrowserConfig.ingestionTenant,
+    dataType: dataBrowserConfig.dataType,
     product,
-    [dataBrowserConfig.dataType] as any,
-    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType) && isShowTabViewSalesRegisterDataBrowserEnabled,
-    'GSTIN',
-    gstinNodeIds?.join(','),
-  );
-
-  const rlsTokenData = isShowTabViewSalesRegisterDataBrowserEnabled ? rlsTokenDataV2 : rlsTokenDataV1;
-  const isFetchingRlsToken = isShowTabViewSalesRegisterDataBrowserEnabled ? isFetchingRlsTokenV2 : isFetchingRlsTokenV1;
+    gstinNodeIds,
+  });
 
   const { syncStatus, isSyncFailed, hasPendingUpdates, isDataViewable, shouldReloadData, clearReloadFlag } =
     useSyncStatus({ templateType: dataBrowserConfig.templateType, gstinNodeIds });
