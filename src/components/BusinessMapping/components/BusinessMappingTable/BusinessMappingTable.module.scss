@@ -37,7 +37,7 @@
 
 :global {
   .ant-table {
-    font-size: 12px !important;
+    font-size: 11px !important;
     background: var(--mint-ref-color-neutral-0);
   }
 
@@ -47,13 +47,13 @@
     font-weight: 600;
     border-bottom: 1px solid var(--mint-ref-color-neutral-200);
     padding: var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-2) !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
   }
 
   .ant-table-tbody > tr > td {
     border-bottom: 1px solid var(--mint-ref-color-neutral-100);
     padding: var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-2) !important;
-    font-size: 12px !important;
+    font-size: 11px !important;
   }
 
   .ant-table-tbody > tr:hover > td {
@@ -70,11 +70,11 @@
 
   // Reduce typography component text sizes
   .ant-typography-strong {
-    font-size: 12px !important;
+    font-size: 11px !important;
   }
 
   .ant-typography {
-    font-size: 12px !important;
+    font-size: 11px !important;
   }
 
   // Fix indentation for nested rows
