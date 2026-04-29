@@ -45,7 +45,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
             id: `condition-${idx}-${cIdx}`,
             field: cond.lhs?.columnName || '',
             operator: cond.comparisonOp || 'EQ',
-            value: cond.rhs?.value?.toString() || '',
+            value: (cond.rhs?.value !== undefined && cond.rhs?.value !== null && cond.rhs?.value !== '') ? String(cond.rhs.value) : '',
           })) : [],
         combineWith: filter.logicalOp || 'AND',
       }));
@@ -75,7 +75,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
           },
           rhs: {
             type: '$CONSTANT',
-            value: cond.value.includes('.') || isNaN(Number(cond.value)) ? cond.value : Number(cond.value),
+            value: cond.value === '' ? cond.value : (cond.value.includes('.') || isNaN(Number(cond.value)) ? cond.value : Number(cond.value)),
           },
         })),
       })),
