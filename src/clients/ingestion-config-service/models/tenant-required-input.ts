@@ -65,7 +65,8 @@ export enum TenantRequiredInputTypeEnum {
     Ap = 'AP',
     ApIndia = 'AP_INDIA',
     Organisation = 'ORGANISATION',
-    ReturnType = 'RETURN_TYPE'
+    ReturnType = 'RETURN_TYPE',
+    TdsPr = 'TDS_PR'
 }
 
 

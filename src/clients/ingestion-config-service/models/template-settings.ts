@@ -77,7 +77,6 @@ export interface TemplateSettings {
 export enum TemplateSettingsTemplateTypeEnum {
     Purchase = 'PURCHASE',
     Sales = 'SALES',
-    SalesG1A = 'SALES_G1A',
     SalesInvoicing = 'SALES_INVOICING',
     Tds = 'TDS',
     Vendor = 'VENDOR',
@@ -174,7 +173,13 @@ export enum TemplateSettingsTemplateTypeEnum {
     EinvoiceAeSales = 'EINVOICE_AE_SALES',
     EinvoiceAePurchase = 'EINVOICE_AE_PURCHASE',
     EinvoiceDeSales = 'EINVOICE_DE_SALES',
-    EinvoiceDePurchase = 'EINVOICE_DE_PURCHASE'
+    EinvoiceDePurchase = 'EINVOICE_DE_PURCHASE',
+    EinvoicePlSales = 'EINVOICE_PL_SALES',
+    EinvoicePlPurchase = 'EINVOICE_PL_PURCHASE',
+    SalesG1A = 'SALES_G1A',
+    ContactMasterVendorV2 = 'CONTACT_MASTER_VENDOR_V2',
+    EinvoiceHrSales = 'EINVOICE_HR_SALES',
+    EinvoiceHrPurchase = 'EINVOICE_HR_PURCHASE'
 }
 /**
     * @export
@@ -184,6 +189,7 @@ export enum TemplateSettingsTenantsEnum {
     MaxItc = 'MaxItc',
     Tds = 'TDS',
     Mdm = 'MDM',
+    Mdmv2 = 'MDMV2',
     Mdmgcc = 'MDMGCC',
     Gstsales = 'GSTSALES',
     Gstr7Form = 'GSTR7FORM',
@@ -263,7 +269,11 @@ export enum TemplateSettingsTenantsEnum {
     Einvoiceaesales = 'EINVOICEAESALES',
     Einvoiceaepurchase = 'EINVOICEAEPURCHASE',
     Einvoicedesales = 'EINVOICEDESALES',
-    Einvoicedepurchase = 'EINVOICEDEPURCHASE'
+    Einvoicedepurchase = 'EINVOICEDEPURCHASE',
+    Einvoiceplsales = 'EINVOICEPLSALES',
+    Einvoiceplpurchase = 'EINVOICEPLPURCHASE',
+    Einvoicehrsales = 'EINVOICEHRSALES',
+    Einvoicehrpurchase = 'EINVOICEHRPURCHASE'
 }
 
 

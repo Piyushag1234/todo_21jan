@@ -107,6 +107,7 @@ export enum TenantProductResponseTenantTypeEnum {
     MaxItc = 'MaxItc',
     Tds = 'TDS',
     Mdm = 'MDM',
+    Mdmv2 = 'MDMV2',
     Mdmgcc = 'MDMGCC',
     Gstsales = 'GSTSALES',
     Gstr7Form = 'GSTR7FORM',
@@ -186,7 +187,11 @@ export enum TenantProductResponseTenantTypeEnum {
     Einvoiceaesales = 'EINVOICEAESALES',
     Einvoiceaepurchase = 'EINVOICEAEPURCHASE',
     Einvoicedesales = 'EINVOICEDESALES',
-    Einvoicedepurchase = 'EINVOICEDEPURCHASE'
+    Einvoicedepurchase = 'EINVOICEDEPURCHASE',
+    Einvoiceplsales = 'EINVOICEPLSALES',
+    Einvoiceplpurchase = 'EINVOICEPLPURCHASE',
+    Einvoicehrsales = 'EINVOICEHRSALES',
+    Einvoicehrpurchase = 'EINVOICEHRPURCHASE'
 }
 /**
     * @export
@@ -213,7 +218,11 @@ export enum TenantProductResponseIngestionBHNodeTypeEnum {
     CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
     PaymentDetail = 'PAYMENT_DETAIL',
     Country = 'COUNTRY',
-    Trn = 'TRN'
+    Trn = 'TRN',
+    Oib = 'OIB',
+    Siren = 'SIREN',
+    Siret = 'SIRET',
+    RoutingCode = 'ROUTING_CODE'
 }
 
 

@@ -163,7 +163,11 @@ export enum ContactNodeNodeTypeEnum {
     CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
     PaymentDetail = 'PAYMENT_DETAIL',
     Country = 'COUNTRY',
-    Trn = 'TRN'
+    Trn = 'TRN',
+    Oib = 'OIB',
+    Siren = 'SIREN',
+    Siret = 'SIRET',
+    RoutingCode = 'ROUTING_CODE'
 }
 /**
     * @export

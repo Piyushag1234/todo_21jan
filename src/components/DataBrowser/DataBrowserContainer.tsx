@@ -22,7 +22,7 @@ import {
 import { createMultiIdempotentKeys } from './utils';
 import { DATA_BROWSER_DATA_TYPES, DataViewerViews, Product } from './types';
 import { ImportFile } from './ImportFile';
-import { useGetPublicRlsToken } from '@/queries/publicRlsController';
+import { useRlsToken } from './useRlsToken';
 import { useFeatureFlags } from 'enterprise-shell-remote/FeatureFlagsService';
 
 import {
@@ -158,15 +158,15 @@ const DataBrowserContainer: React.FC<DataBrowserContainerProps> = ({
     viewName,
   ]);
 
-  const { data: rlsTokenData, isFetching: isFetchingRlsToken } = useGetPublicRlsToken(
-    getOrgIdFromStorage(),
-    getWorkspaceIdFromStorage(),
-    dataBrowserConfig.tenant,
-    [dataBrowserConfig.dataType] as any,
-    Boolean(dataBrowserConfig.tenant && dataBrowserConfig.dataType),
-    'GSTIN',
-    gstinNodeIds?.join(','),
-  );
+  const { rlsTokenData, isFetchingRlsToken } = useRlsToken({
+    orgId: getOrgIdFromStorage(),
+    workspaceId: getWorkspaceIdFromStorage(),
+    tenant: dataBrowserConfig.tenant,
+    ingestionTenant: dataBrowserConfig.ingestionTenant,
+    dataType: dataBrowserConfig.dataType,
+    product,
+    gstinNodeIds,
+  });
 
   const { syncStatus, isSyncFailed, hasPendingUpdates, isDataViewable, shouldReloadData, clearReloadFlag } =
     useSyncStatus({ templateType: dataBrowserConfig.templateType, gstinNodeIds });

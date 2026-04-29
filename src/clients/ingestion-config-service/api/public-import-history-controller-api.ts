@@ -50,10 +50,11 @@ export const PublicImportHistoryControllerApiAxiosParamCreator = function (confi
          * @param {string} [xClearNodeId] 
          * @param {string} [xCleartaxAuthToken] 
          * @param {string} [tz] 
+         * @param {string} [xClearTimeZone] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActivities: async (xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, options: any = {}): Promise<RequestArgs> => {
+        getActivities: async (xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCleartaxOrgunit' is not null or undefined
             assertParamExists('getActivities', 'xCleartaxOrgunit', xCleartaxOrgunit)
             // verify required parameter 'xCleartaxUser' is not null or undefined
@@ -116,6 +117,10 @@ export const PublicImportHistoryControllerApiAxiosParamCreator = function (confi
 
             if (tz !== undefined && tz !== null) {
                 localVarHeaderParameter['tz'] = String(tz);
+            }
+
+            if (xClearTimeZone !== undefined && xClearTimeZone !== null) {
+                localVarHeaderParameter['x-clear-time-zone'] = String(xClearTimeZone);
             }
 
 
@@ -236,10 +241,12 @@ export const PublicImportHistoryControllerApiAxiosParamCreator = function (confi
          * @param {string} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {string} [xCleartaxAuthToken] 
+         * @param {string} [tz] 
+         * @param {string} [xClearTimeZone] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getProcessingActivities: async (xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options: any = {}): Promise<RequestArgs> => {
+        getProcessingActivities: async (xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xCleartaxOrgunit' is not null or undefined
             assertParamExists('getProcessingActivities', 'xCleartaxOrgunit', xCleartaxOrgunit)
             // verify required parameter 'xCleartaxUser' is not null or undefined
@@ -298,6 +305,14 @@ export const PublicImportHistoryControllerApiAxiosParamCreator = function (confi
                 localVarHeaderParameter['x-cleartax-auth-token'] = String(xCleartaxAuthToken);
             }
 
+            if (tz !== undefined && tz !== null) {
+                localVarHeaderParameter['tz'] = String(tz);
+            }
+
+            if (xClearTimeZone !== undefined && xClearTimeZone !== null) {
+                localVarHeaderParameter['x-clear-time-zone'] = String(xClearTimeZone);
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
@@ -333,11 +348,12 @@ export const PublicImportHistoryControllerApiFp = function(configuration?: Confi
          * @param {string} [xClearNodeId] 
          * @param {string} [xCleartaxAuthToken] 
          * @param {string} [tz] 
+         * @param {string} [xClearTimeZone] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListImportHistoryActivityResponseDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getActivities(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, options);
+        async getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListImportHistoryActivityResponseDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getActivities(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, xClearTimeZone, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -372,11 +388,13 @@ export const PublicImportHistoryControllerApiFp = function(configuration?: Confi
          * @param {string} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {string} [xCleartaxAuthToken] 
+         * @param {string} [tz] 
+         * @param {string} [xClearTimeZone] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListImportHistoryActivityResponseDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getProcessingActivities(xCleartaxOrgunit, xCleartaxUser, tenants, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options);
+        async getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListImportHistoryActivityResponseDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getProcessingActivities(xCleartaxOrgunit, xCleartaxUser, tenants, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, xClearTimeZone, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
     }
@@ -403,11 +421,12 @@ export const PublicImportHistoryControllerApiFactory = function (configuration?:
          * @param {string} [xClearNodeId] 
          * @param {string} [xCleartaxAuthToken] 
          * @param {string} [tz] 
+         * @param {string} [xClearTimeZone] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto> {
-            return localVarFp.getActivities(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, options).then((request) => request(axios, basePath));
+        getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto> {
+            return localVarFp.getActivities(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, xClearTimeZone, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -440,11 +459,13 @@ export const PublicImportHistoryControllerApiFactory = function (configuration?:
          * @param {string} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {string} [xCleartaxAuthToken] 
+         * @param {string} [tz] 
+         * @param {string} [xClearTimeZone] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto> {
-            return localVarFp.getProcessingActivities(xCleartaxOrgunit, xCleartaxUser, tenants, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options).then((request) => request(axios, basePath));
+        getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto> {
+            return localVarFp.getProcessingActivities(xCleartaxOrgunit, xCleartaxUser, tenants, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, xClearTimeZone, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -469,11 +490,12 @@ export interface PublicImportHistoryControllerApiInterface {
      * @param {string} [xClearNodeId] 
      * @param {string} [xCleartaxAuthToken] 
      * @param {string} [tz] 
+     * @param {string} [xClearTimeZone] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicImportHistoryControllerApiInterface
      */
-    getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto>;
+    getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto>;
 
     /**
      * 
@@ -506,11 +528,13 @@ export interface PublicImportHistoryControllerApiInterface {
      * @param {string} [xClearNodeType] 
      * @param {string} [xClearNodeId] 
      * @param {string} [xCleartaxAuthToken] 
+     * @param {string} [tz] 
+     * @param {string} [xClearTimeZone] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicImportHistoryControllerApiInterface
      */
-    getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto>;
+    getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any): AxiosPromise<ResponseListImportHistoryActivityResponseDto>;
 
 }
 
@@ -535,12 +559,13 @@ export class PublicImportHistoryControllerApi extends BaseAPI implements PublicI
      * @param {string} [xClearNodeId] 
      * @param {string} [xCleartaxAuthToken] 
      * @param {string} [tz] 
+     * @param {string} [xClearTimeZone] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicImportHistoryControllerApi
      */
-    public getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, options?: any) {
-        return PublicImportHistoryControllerApiFp(this.configuration).getActivities(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, options).then((request) => request(this.axios, this.basePath));
+    public getActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, importHistoryFilterDto: ImportHistoryFilterDto, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any) {
+        return PublicImportHistoryControllerApiFp(this.configuration).getActivities(xCleartaxOrgunit, xCleartaxUser, tenants, importHistoryFilterDto, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, xClearTimeZone, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -576,11 +601,13 @@ export class PublicImportHistoryControllerApi extends BaseAPI implements PublicI
      * @param {string} [xClearNodeType] 
      * @param {string} [xClearNodeId] 
      * @param {string} [xCleartaxAuthToken] 
+     * @param {string} [tz] 
+     * @param {string} [xClearTimeZone] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicImportHistoryControllerApi
      */
-    public getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, options?: any) {
-        return PublicImportHistoryControllerApiFp(this.configuration).getProcessingActivities(xCleartaxOrgunit, xCleartaxUser, tenants, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, options).then((request) => request(this.axios, this.basePath));
+    public getProcessingActivities(xCleartaxOrgunit: string, xCleartaxUser: string, tenants: Array<string>, cookie?: string, xCleartaxTenant?: string, xWorkspaceId?: string, xCleartaxProduct?: string, xClearNodeType?: string, xClearNodeId?: string, xCleartaxAuthToken?: string, tz?: string, xClearTimeZone?: string, options?: any) {
+        return PublicImportHistoryControllerApiFp(this.configuration).getProcessingActivities(xCleartaxOrgunit, xCleartaxUser, tenants, cookie, xCleartaxTenant, xWorkspaceId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxAuthToken, tz, xClearTimeZone, options).then((request) => request(this.axios, this.basePath));
     }
 }

@@ -56,6 +56,23 @@ export interface StagingTableDetails {
      * @memberof StagingTableDetails
      */
     catalogName?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof StagingTableDetails
+     */
+    tableImplementationType?: StagingTableDetailsTableImplementationTypeEnum;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum StagingTableDetailsTableImplementationTypeEnum {
+    Iceberg = 'ICEBERG',
+    HivePartitioned = 'HIVE_PARTITIONED',
+    UnpartitionedParquet = 'UNPARTITIONED_PARQUET'
+}
+
 
 
