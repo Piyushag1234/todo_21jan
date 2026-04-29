@@ -5,6 +5,7 @@ import { useBusinessMappingContext } from '../../states';
 import BusinessMappingHeader from '../BusinessMappingHeader';
 import BusinessMappingTable from '../BusinessMappingTable';
 import EditMappingDrawer from '../EditMappingDrawer';
+import * as styles from './styles.module.scss';
 
 const BusinessMappingContent: React.FC = () => {
   const { fetchBusinessMapping } = useFetchBusinessMapping();
@@ -28,11 +29,13 @@ const BusinessMappingContent: React.FC = () => {
   }
 
   return (
-    <Space direction="vertical" style={{ width: '100%' }} size="large">
-      <BusinessMappingHeader />
-      <BusinessMappingTable />
-      <EditMappingDrawer />
-    </Space>
+    <div className={styles['business-mapping-container']}>
+      <Space direction="vertical" style={{ width: '100%' }} size="large">
+        <BusinessMappingHeader />
+        <BusinessMappingTable />
+        <EditMappingDrawer />
+      </Space>
+    </div>
   );
 };
 
