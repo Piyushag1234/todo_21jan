@@ -19,7 +19,7 @@ export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
             gstin: undefined,
             branchCode: undefined,
             dataType: pan.type || 'PAN',
-            mappings: pan.mappings,
+            mappings: pan.mapping || pan.mappings,
             children: [],
           };
 
@@ -34,7 +34,7 @@ export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
                 gstin: gstin.gstin || gstin.identifier,
                 branchCode: undefined,
                 dataType: gstin.type || 'GSTIN',
-                mappings: gstin.mappings,
+                mappings: gstin.mapping || gstin.mappings,
                 children: [],
               };
 
@@ -48,7 +48,7 @@ export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
                   gstin: gstin.gstin || gstin.identifier,
                   branchCode: branch.name || branch.identifier,
                   dataType: branch.type || 'BRANCH',
-                  mappings: branch.mappings,
+                  mappings: branch.mapping || branch.mappings,
                   children: undefined,
                 }));
               }
