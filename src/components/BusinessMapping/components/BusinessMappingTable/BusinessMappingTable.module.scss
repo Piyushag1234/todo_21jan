@@ -25,9 +25,19 @@
   background-color: var(--mint-ref-color-neutral-50) !important;
 }
 
+.spin-container {
+  position: relative;
+  min-height: 300px;
+}
+
+.empty-state {
+  padding: var(--mint-sys-spacing-s-6) var(--mint-sys-spacing-s-4);
+  text-align: center;
+}
+
 :global {
   .ant-table {
-    font-size: var(--mint-sys-body-small);
+    font-size: 13px;
     background: var(--mint-ref-color-neutral-0);
   }
 
@@ -37,11 +47,13 @@
     font-weight: 600;
     border-bottom: 1px solid var(--mint-ref-color-neutral-200);
     padding: var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-2) !important;
+    font-size: 13px;
   }
 
   .ant-table-tbody > tr > td {
     border-bottom: 1px solid var(--mint-ref-color-neutral-100);
     padding: var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-2) !important;
+    font-size: 13px;
   }
 
   .ant-table-tbody > tr:hover > td {
@@ -54,6 +66,20 @@
     &:hover {
       color: var(--mint-ref-color-primary-700);
     }
+  }
+
+  // Fix indentation for nested rows
+  .ant-table-wrapper {
+    .ant-table-tbody > tr {
+      > td:first-child {
+        padding-left: var(--mint-sys-spacing-s-3) !important;
+      }
+    }
+  }
+
+  // Better spacing for expanded content
+  .ant-table-expanded-row > td {
+    padding: var(--mint-sys-spacing-s-2) var(--mint-sys-spacing-s-3) !important;
   }
 }
 
