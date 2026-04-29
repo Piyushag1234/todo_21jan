@@ -29,7 +29,7 @@ export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
                 key: gstin.id || gstin.identifier,
                 nodeId: gstin.id || gstin.identifier,
                 nodeType: gstin.nodeType || 'GSTIN',
-                name: `${org.name || org.identifier} — ${gstin.name || gstin.identifier}`,
+                name: `${pan.name || pan.identifier} — ${gstin.name || gstin.identifier}`,
                 pan: pan.pan || pan.identifier,
                 gstin: gstin.gstin || gstin.identifier,
                 branchCode: undefined,
