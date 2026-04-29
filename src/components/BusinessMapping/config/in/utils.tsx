@@ -38,20 +38,7 @@ export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
                 children: [],
               };
 
-              if (gstin.branches && Array.isArray(gstin.branches) && gstin.branches.length > 0) {
-                gstinRow.children = gstin.branches.map((branch: any) => ({
-                  key: branch.id || branch.identifier,
-                  nodeId: branch.id || branch.identifier,
-                  nodeType: branch.nodeType || 'BRANCH',
-                  name: branch.name || branch.identifier,
-                  pan: pan.pan || pan.identifier,
-                  gstin: gstin.gstin || gstin.identifier,
-                  branchCode: branch.name || branch.identifier,
-                  dataType: branch.type || 'BRANCH',
-                  mappings: branch.mapping || branch.mappings,
-                  children: undefined,
-                }));
-              }
+              // Branches are not shown in the hierarchy
 
               return gstinRow;
             });
