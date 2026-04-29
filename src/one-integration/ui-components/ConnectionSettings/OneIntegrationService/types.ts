@@ -18,44 +18,6 @@ export interface ConnectionConfigProps {
   connectionEstablished?: boolean;
 }
 
-export interface IntegrationProps {
-  id?: string;
-  erpInstanceId?: string;
-  workspaceId?: string;
-  integrationName?: string;
-  description?: string;
-  priority?: number;
-  scheduleType?: string;
-  createdAt?: string;
-  updatedAt?: string;
-  createdBy?: string;
-  updatedBy?: string;
-  failureEmailSent?: boolean;
-  active?: boolean;
-}
-
-export interface GetIntegrationsResponse extends ApiResponse {
-  result: Array<IntegrationProps>;
-}
-
-export interface NestedIntegrationProps {
-  id?: string;
-  integrationName?: string;
-  active?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
-export interface ConnectionWithIntegrationsProps extends ConnectionConfigProps {
-  pingConnectionEstablished?: boolean;
-  lastConnectionTimestamp?: string;
-  integrations?: NestedIntegrationProps[];
-}
-
-export interface GetConnectionsWithIntegrationsResponse extends ApiResponse {
-  result: Array<ConnectionWithIntegrationsProps>;
-}
-
 interface ApiResponse {
   status: number;
   success: boolean;

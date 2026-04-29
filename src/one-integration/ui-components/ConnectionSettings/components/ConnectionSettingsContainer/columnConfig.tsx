@@ -26,60 +26,18 @@ export const getConnectionsTableConfig = ({
   // handleSelectAll,
   t,
 }: ConnectionColumnConfigProps): MaxColumnProps<ConnectionConfigProps>[] => {
-  const columns: MaxColumnProps<ConnectionConfigProps>[] = [
+  return [
     {
-      title: t('CONNECTION NAME / INTEGRATION', 'CONNECTION NAME / INTEGRATION'),
+      title: t('CONNECTION NAME', 'CONNECTION NAME'),
       width: 400,
       align: 'left',
       dataIndex: 'erpName',
-      render(value, record) {
-        const isHeaderRow = !!get(record, 'isHeaderRow');
-        const integrationName = get(record, 'integrationName');
+      render(value) {
         return (
-          <>
-            <If condition={isHeaderRow}>
-              <Stack className={Styles['name-column']}>
-                <ConnectionHeartIcon width='1.25rem' height='1.25rem' />
-                <Text className={Styles['table-text']}>{value}</Text>
-              </Stack>
-            </If>
-            <Unless condition={isHeaderRow}>
-              <div
-                className={`${Styles['integration-name-row']} ${
-                  get(record, 'isLastIntegration') ? Styles['integration-name-row-last'] : ''
-                }`}
-              >
-                <Text className={Styles['table-text']}>{integrationName || '-'}</Text>
-              </div>
-            </Unless>
-          </>
-        );
-      },
-    },
-    {
-      title: t('IS ACTIVE', 'IS ACTIVE'),
-      width: 200,
-      align: 'left',
-      dataIndex: 'active',
-      render(value, record) {
-        const isHeaderRow = !!get(record, 'isHeaderRow');
-        const hasIntegrations = !!get(record, 'hasIntegrations');
-        return (
-          <>
-            <If condition={isHeaderRow && !hasIntegrations}>
-              <Text className={Styles['table-text']}>-</Text>
-            </If>
-            <If condition={!isHeaderRow && value}>
-              <Tag className='flex justify-center' fullWidth variant='success'>
-                {t('ACTIVE', 'ACTIVE')}
-              </Tag>
-            </If>
-            <If condition={!isHeaderRow && !value}>
-              <Tag className='flex justify-center' fullWidth variant='critical'>
-                {t('NOT ACTIVE', 'NOT ACTIVE')}
-              </Tag>
-            </If>
-          </>
+          <Stack className={Styles['name-column']}>
+            <ConnectionHeartIcon width='1.25rem' height='1.25rem' />
+            <Text className={Styles['table-text']}>{value}</Text>
+          </Stack>
         );
       },
     },
@@ -88,20 +46,19 @@ export const getConnectionsTableConfig = ({
       width: 200,
       align: 'left',
       dataIndex: 'pingConnectionEstablished',
-      render(value, record) {
-        const isHeaderRow = !!get(record, 'isHeaderRow');
+      render(value) {
         return (
           <>
-            <If condition={isHeaderRow && value}>
+            <If condition={value}>
               <Tag className='flex justify-center' fullWidth variant='success'>
                 {t('LIVE', 'LIVE')}
               </Tag>
             </If>
-            <If condition={isHeaderRow && !value}>
+            <Unless condition={value}>
               <Tag className='flex justify-center' fullWidth variant='critical'>
                 {t('NO CONNECTION', 'NO CONNECTION')}
               </Tag>
-            </If>
+            </Unless>
           </>
         );
       },
@@ -111,16 +68,8 @@ export const getConnectionsTableConfig = ({
       width: 200,
       align: 'left',
       dataIndex: 'connectedOn',
-      render(value, record) {
-        const isHeaderRow = !!get(record, 'isHeaderRow');
-        const displayValue = isHeaderRow ? value : get(record, 'integrationCreatedAt');
-        return (
-          <If condition={!!displayValue}>
-            <Text className={Styles['table-text']}>
-              {moment.utc(displayValue).local().format('DD MMM ‘YY HH:mm:ss')}
-            </Text>
-          </If>
-        );
+      render(value) {
+        return moment.utc(value).local().format('DD MMM ‘YY HH:mm:ss');
       },
     },
     {
@@ -128,16 +77,8 @@ export const getConnectionsTableConfig = ({
       width: 200,
       align: 'left',
       dataIndex: 'lastConnectionTimestamp',
-      render(value, record) {
-        const isHeaderRow = !!get(record, 'isHeaderRow');
-        const displayValue = isHeaderRow ? value : get(record, 'integrationUpdatedAt');
-        return (
-          <If condition={!!displayValue}>
-            <Text className={Styles['table-text']}>
-              {moment.utc(displayValue).local().format('DD MMM ‘YY HH:mm:ss')}
-            </Text>
-          </If>
-        );
+      render(value) {
+        return !!value ? moment.utc(value).local().format('DD MMM ‘YY HH:mm:ss') : '';
       },
     },
     {
@@ -148,22 +89,15 @@ export const getConnectionsTableConfig = ({
       className: 'text-center',
       render(value, record, index) {
         return (
-          <Unless condition={!!get(record, 'isHeaderRow')}>
-            <Stack className={Styles['action-container']}>
-              <Button hierarchy='text-primary' onClick={() => handleViewLogs(value, index, get(record, 'integrationId'))}>
+          <Stack className={Styles['action-container']}>
+            <If condition={get(record, 'pingConnectionEstablished', false)}>
+              <Button hierarchy='text-primary' onClick={() => handleViewLogs(value, index)}>
                 {t('Activity Logs', 'Activity Logs')}
               </Button>
-            </Stack>
-          </Unless>
+            </If>
+          </Stack>
         );
       },
     },
   ];
-
-  return columns.map((column) => ({
-    ...column,
-    onCell: (record: ConnectionConfigProps) => ({
-      className: get(record, 'isHeaderRow') ? Styles['connection-header-row'] : '',
-    }),
-  }));
 };
