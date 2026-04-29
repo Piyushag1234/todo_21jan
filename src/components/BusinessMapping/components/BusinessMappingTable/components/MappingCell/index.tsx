@@ -35,9 +35,9 @@ const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElem
 
   if (filter.exp === '$ENCAPSULATE' && filter.filters) {
     const logicalOp = filter.logicalOp || 'AND';
-    const conditions = filter.filters
+    const conditions: (React.ReactElement | string)[] = filter.filters
       .map((f: any, idx: number) => formatFilterToReadable(f, depth + 1))
-      .filter((s: any) => s.length > 0);
+      .filter((s: any) => s !== '' && s !== null);
 
     if (conditions.length === 0) return '';
 
@@ -50,7 +50,7 @@ const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElem
     return (
       <span key={`encap-${depth}`}>
         {needsBrackets && <span>( </span>}
-        {conditions.map((cond, idx) => (
+        {conditions.map((cond: any, idx: number) => (
           <span key={`cond-${depth}-${idx}`}>
             {cond}
             {idx < conditions.length - 1 && (
