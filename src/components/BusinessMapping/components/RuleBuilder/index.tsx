@@ -238,10 +238,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                         style={{ width: '100%' }}
                       />
                     </Col>
-                    <Col span={1} style={{ textAlign: 'center', color: '#8c8c8c' }}>
-                      =
-                    </Col>
-                    <Col span={10}>
+                    <Col span={11}>
                       <Input
                         value={condition.value}
                         onChange={(e) =>
