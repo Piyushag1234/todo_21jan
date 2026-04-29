@@ -27,7 +27,7 @@ export const getBusinessMappingTableColumnConfig = (): ColumnType<TableRowData>[
       dataIndex: ['dataType'],
       key: 'dataType',
       width: '15%',
-      render: (text: string) => <TypeCell type={text} />,
+      render: (text: string, record) => <TypeCell type={text} record={record} />,
     },
     {
       title: 'MAPPING',
