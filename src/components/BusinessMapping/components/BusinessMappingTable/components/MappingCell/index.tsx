@@ -41,6 +41,31 @@ const formatFilterToReadable = (filter: any): string => {
   return '';
 };
 
+const formatWithStyling = (text: string) => {
+  const parts: (string | React.ReactElement)[] = [];
+  let lastIndex = 0;
+  const valueRegex = /=\s*(\S+)/g;
+  let match;
+
+  while ((match = valueRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.substring(lastIndex, match.index + 1));
+    }
+    parts.push(
+      <span key={match.index} style={{ fontWeight: 600, color: '#000' }}>
+        {match[1]}
+      </span>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.substring(lastIndex));
+  }
+
+  return parts.length > 1 ? parts : text;
+};
+
 const MappingCell: React.FC<MappingCellProps> = ({ mappings }) => {
   if (!mappings || Object.keys(mappings).length === 0) {
     return <Typography.Text type="secondary">-</Typography.Text>;
@@ -51,10 +76,10 @@ const MappingCell: React.FC<MappingCellProps> = ({ mappings }) => {
     if (readable) {
       return (
         <Typography.Text
-          style={{ fontSize: '12px', maxWidth: '300px' }}
+          style={{ fontSize: '12px', maxWidth: '400px', lineHeight: '1.5' }}
           ellipsis={{ tooltip: readable }}
         >
-          {readable}
+          {formatWithStyling(readable)}
         </Typography.Text>
       );
     }

@@ -17,14 +17,8 @@ const AVAILABLE_FIELDS = [
   { label: 'Division', value: 'division' },
 ];
 
-const OPERATORS = [
-  { label: 'Equal (=)', value: 'EQ' },
-  { label: 'Not Equal (!=)', value: 'NEQ' },
-  { label: 'Greater Than (>)', value: 'GT' },
-  { label: 'Less Than (<)', value: 'LT' },
-  { label: 'Greater or Equal (>=)', value: 'GTE' },
-  { label: 'Less or Equal (<=)', value: 'LTE' },
-];
+// Only EQ operator is supported
+const DEFAULT_OPERATOR = 'EQ';
 
 const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
   const [rules, setRules] = useState<Rule[]>([]);
@@ -95,7 +89,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
         {
           id: `condition-${Date.now()}`,
           field: 'company_code',
-          operator: 'EQ',
+          operator: DEFAULT_OPERATOR,
           value: '',
         },
       ],
@@ -116,7 +110,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
             {
               id: `condition-${Date.now()}`,
               field: 'company_code',
-              operator: 'EQ',
+              operator: DEFAULT_OPERATOR,
               value: '',
             },
           ],
@@ -234,7 +228,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
               <div className={Styles['conditions-section']}>
                 {rule.conditions.map((condition, conditionIndex) => (
                   <Row key={condition.id} gutter={8} align="middle" className={Styles['condition-row']}>
-                    <Col span={8}>
+                    <Col span={10}>
                       <Select
                         value={condition.field}
                         onChange={(value) =>
@@ -244,17 +238,10 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                         style={{ width: '100%' }}
                       />
                     </Col>
-                    <Col span={4}>
-                      <Select
-                        value={condition.operator}
-                        onChange={(value) =>
-                          handleConditionChange(rule.id, condition.id, 'operator', value)
-                        }
-                        options={OPERATORS}
-                        style={{ width: '100%' }}
-                      />
+                    <Col span={1} style={{ textAlign: 'center', color: '#8c8c8c' }}>
+                      =
                     </Col>
-                    <Col span={8}>
+                    <Col span={10}>
                       <Input
                         value={condition.value}
                         onChange={(e) =>
@@ -268,7 +255,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                         placeholder="Enter value"
                       />
                     </Col>
-                    <Col span={4}>
+                    <Col span={3}>
                       <Button
                         type="text"
                         danger
