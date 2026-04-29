@@ -34,6 +34,22 @@ const BusinessMappingTable: React.FC = () => {
               bordered={false}
               expandable={{
                 defaultExpandedRowKeys: [],
+                expandedRowClassName: () => styles['expanded-row'],
+                indentSize: 24,
+                expandIcon: ({ expanded, onExpand, record }) => {
+                  const hasChildren = record.children && record.children.length > 0;
+                  return hasChildren ? (
+                    <button
+                      className={styles['expand-button']}
+                      onClick={(e) => onExpand(record, e)}
+                      style={{
+                        transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)',
+                      }}
+                    >
+                      ▶
+                    </button>
+                  ) : null;
+                },
               }}
             />
           </div>
