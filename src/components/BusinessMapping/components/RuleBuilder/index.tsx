@@ -249,7 +249,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                             e.target.value
                           )
                         }
-                        placeholder="Enter value"
+                        placeholder="Enter Value"
                       />
                     </Col>
                     <Col span={3}>
