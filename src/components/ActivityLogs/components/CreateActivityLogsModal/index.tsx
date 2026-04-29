@@ -39,7 +39,6 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
 }) => {
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
-  const integrationId = get(query, 'integrationId', '') as string;
   const {
     activityLogsFormState,
     handleDateChange,
@@ -71,7 +70,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
       preferredExtractionDateType: activityLogsFormState.datePreference,
       extractOnly: !activityLogsFormState.isTransformationSelected,
     };
-    createNewActivity({ xErpInstanceId: erpInstanceId, xIntegrationId: integrationId, backFillDataRequest: params });
+    createNewActivity({ xErpInstanceId: erpInstanceId, backFillDataRequest: params });
     onClose();
   }, [
     activityLogsFormState.assetType2,

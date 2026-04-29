@@ -52,7 +52,6 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
   const { pathname, query } = useQuery();
   const { Toast } = useToast();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
-  const integrationId = get(query, 'integrationId', '') as string;
 
   const hadleFetchRlsTokenSuccess = useCallback(
     (data: GenerateRlsTokenResponse) => {
@@ -165,13 +164,11 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
         if (info?.row?.subRows?.length === 0) {
           getPresignedUrl({
             xErpInstanceId: erpInstanceId,
-            xIntegrationId: integrationId,
             commandId: String(info?.row?.original?.childId),
           });
         } else {
           getRequestLevelDownload({
             xErpInstanceId: erpInstanceId,
-            xIntegrationId: integrationId,
             downloadRequest: {
               dslFilters: [],
               requestIds: [info?.row?.original?.id],
@@ -182,7 +179,6 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
       if (actionType === ActivityLogsTableActionTypes.TRIGGER_MANUAL_RUN) {
         triggerManualCommand({
           xErpInstanceId: erpInstanceId,
-          xIntegrationId: integrationId,
           commandId:
             info?.row?.subRows?.length === 0 ? String(info?.row?.original?.childId) : String(info?.row?.original?.id),
         });
@@ -190,7 +186,6 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
       if (actionType === ActivityLogsTableActionTypes.ABORT_TRIGGER) {
         abortTrigger({
           xErpInstanceId: erpInstanceId,
-          xIntegrationId: integrationId,
           requestId:
             info?.row?.subRows?.length === 0 ? String(info?.row?.original?.childId) : String(info?.row?.original?.id),
         });
@@ -198,13 +193,12 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
       if (actionType === ActivityLogsTableActionTypes.GET_DBT_LOGS_BY_COMMAND) {
         getDbtLogsByCommand({
           xErpInstanceId: erpInstanceId,
-          xIntegrationId: integrationId,
           commandId:
             info?.row?.subRows?.length === 0 ? String(info?.row?.original?.childId) : String(info?.row?.original?.id),
         });
       }
     },
-    [getPresignedUrl, erpInstanceId, integrationId, getRequestLevelDownload, triggerManualCommand, abortTrigger, getDbtLogsByCommand],
+    [getPresignedUrl, erpInstanceId, getRequestLevelDownload, triggerManualCommand, abortTrigger, getDbtLogsByCommand],
   );
 
   const handleCreateActivity = () => {
