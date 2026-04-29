@@ -1,0 +1,39 @@
+import React, { useEffect } from 'react';
+import { Space, Alert } from 'antd';
+import { useFetchBusinessMapping } from '../../hooks/useFetchBusinessMapping';
+import { useBusinessMappingContext } from '../../states';
+import BusinessMappingHeader from '../BusinessMappingHeader';
+import BusinessMappingTable from '../BusinessMappingTable';
+import EditMappingDrawer from '../EditMappingDrawer';
+
+const BusinessMappingContent: React.FC = () => {
+  const { fetchBusinessMapping } = useFetchBusinessMapping();
+  const { businessMappingState } = useBusinessMappingContext();
+  const { error } = businessMappingState;
+
+  useEffect(() => {
+    fetchBusinessMapping();
+  }, [fetchBusinessMapping]);
+
+  if (error) {
+    return (
+      <Alert
+        message="Error Loading Data"
+        description={error}
+        type="error"
+        showIcon
+        style={{ margin: '20px 0' }}
+      />
+    );
+  }
+
+  return (
+    <Space direction="vertical" style={{ width: '100%' }} size="large">
+      <BusinessMappingHeader />
+      <BusinessMappingTable />
+      <EditMappingDrawer />
+    </Space>
+  );
+};
+
+export default BusinessMappingContent;

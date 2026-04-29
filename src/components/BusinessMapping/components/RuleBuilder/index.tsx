@@ -1,20 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Button, Select, Input, Space, Row, Col, Divider, Card, Empty } from 'antd';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
-import * as Styles from './ruleBuilder.module.scss';
-
-interface Condition {
-  id: string;
-  field: string;
-  operator: string;
-  value: string;
-}
-
-interface Rule {
-  id: string;
-  conditions: Condition[];
-  combineWith?: 'AND' | 'OR';
-}
+import * as Styles from './RuleBuilder.module.scss';
+import { Condition, Rule } from './types';
 
 interface RuleBuilderProps {
   mappings?: Record<string, any>;

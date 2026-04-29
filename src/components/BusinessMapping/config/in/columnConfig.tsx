@@ -1,0 +1,46 @@
+import React from 'react';
+import { ColumnType } from 'antd/es/table';
+import { TableRowData } from '../../types';
+import NameCell from '../../components/BusinessMappingTable/components/NameCell';
+import TextCell from '../../components/BusinessMappingTable/components/TextCell';
+import TypeCell from '../../components/BusinessMappingTable/components/TypeCell';
+import MappingCell from '../../components/BusinessMappingTable/components/MappingCell';
+import ActionCell from '../../components/BusinessMappingTable/components/ActionCell';
+
+export const getBusinessMappingTableColumnConfig = (): ColumnType<TableRowData>[] => {
+  return [
+    {
+      title: 'NAME',
+      dataIndex: ['name'],
+      key: 'name',
+      width: '25%',
+      render: (text: string) => <NameCell name={text} />,
+    },
+    {
+      title: 'PAN > GSTIN',
+      key: 'panGstin',
+      width: '25%',
+      render: (_, record) => <TextCell record={record} />,
+    },
+    {
+      title: 'TYPE',
+      dataIndex: ['dataType'],
+      key: 'dataType',
+      width: '15%',
+      render: (text: string) => <TypeCell type={text} />,
+    },
+    {
+      title: 'MAPPING',
+      key: 'mapping',
+      width: '25%',
+      render: (_, record) => <MappingCell mappings={record.mappings} />,
+    },
+    {
+      title: 'ACTION',
+      key: 'action',
+      width: '10%',
+      align: 'center',
+      render: (_, record) => <ActionCell record={record} />,
+    },
+  ];
+};
