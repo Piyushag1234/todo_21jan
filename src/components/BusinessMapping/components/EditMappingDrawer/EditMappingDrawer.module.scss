@@ -1,0 +1,23 @@
+.header-section {
+  margin-bottom: var(--mint-sys-spacing-s-5);
+  padding-bottom: var(--mint-sys-spacing-s-4);
+  border-bottom: 1px solid var(--mint-ref-color-neutral-200);
+}
+
+.header-title {
+  margin: 0 0 var(--mint-sys-spacing-s-2) 0;
+  font-weight: 600;
+  color: var(--mint-ref-color-neutral-900);
+}
+
+.header-details {
+  font-size: var(--mint-sys-body-small);
+  color: var(--mint-ref-color-neutral-600);
+}
+
+.rule-builder-section {
+  background-color: var(--mint-ref-color-neutral-50);
+  padding: var(--mint-sys-spacing-s-4);
+  border-radius: var(--mint-sys-corner-radius-s);
+  border: 1px solid var(--mint-ref-color-neutral-200);
+}

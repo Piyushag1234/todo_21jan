@@ -4,6 +4,7 @@ import { useBusinessMappingContext } from '../../states';
 import { BusinessMappingActionNames } from '../../states/actions';
 import { useSaveBusinessMapping } from '../../hooks/useSaveBusinessMapping';
 import RuleBuilder from '../RuleBuilder';
+import * as styles from './EditMappingDrawer.module.scss';
 
 const EditMappingDrawer: React.FC = () => {
   const { businessMappingState, dispatchBusinessMappingState } = useBusinessMappingContext();
@@ -55,28 +56,28 @@ const EditMappingDrawer: React.FC = () => {
     >
       {editState.record && (
         <div>
-          <div style={{ marginBottom: '20px' }}>
-            <Typography.Title level={5} style={{ margin: 0, marginBottom: '8px' }}>
+          <div className={styles['header-section']}>
+            <Typography.Title level={5} className={styles['header-title']}>
               {editState.record.name}
             </Typography.Title>
-            <div>
+            <div className={styles['header-details']}>
               {editState.record.pan && (
-                <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
+                <span>
                   PAN: {editState.record.pan}
-                </Typography.Text>
+                </span>
               )}
               {editState.record.gstin && (
                 <>
                   {editState.record.pan && ' · '}
-                  <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
+                  <span>
                     GSTIN: {editState.record.gstin}
-                  </Typography.Text>
+                  </span>
                 </>
               )}
             </div>
           </div>
 
-          <div style={{ backgroundColor: '#fafafa', padding: '16px', borderRadius: '4px' }}>
+          <div className={styles['rule-builder-section']}>
             <RuleBuilder
               mappings={editingMappings}
               onChange={(mappings) => setEditingMappings(mappings)}
