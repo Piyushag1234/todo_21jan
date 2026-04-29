@@ -26,8 +26,8 @@ export const useSaveBusinessMapping = () => {
         const payload = {
           nodeId: record.nodeId,
           nodeType: record.nodeType,
-          dataType: record.dataType,
-          mappings,
+          dataType: 'GL',
+          mapping: mappings,
         };
 
         await AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {

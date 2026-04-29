@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Select, Input, Space, Row, Col, Divider, Card, Empty } from 'antd';
+import { Button, Select, Input, Space, Row, Col, Card, Empty } from 'antd';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import * as Styles from './RuleBuilder.module.scss';
 import { Condition, Rule } from './types';
@@ -10,20 +10,20 @@ interface RuleBuilderProps {
 }
 
 const AVAILABLE_FIELDS = [
-  { label: 'Company Code', value: 'Company Code' },
-  { label: 'Business Place', value: 'Business Place' },
-  { label: 'Profit Center', value: 'Profit Center' },
-  { label: 'Cost Center', value: 'Cost Center' },
-  { label: 'Division', value: 'Division' },
+  { label: 'Company Code', value: 'company_code' },
+  { label: 'Business Place', value: 'business_place' },
+  { label: 'Profit Center', value: 'profit_center' },
+  { label: 'Cost Center', value: 'cost_center' },
+  { label: 'Division', value: 'division' },
 ];
 
 const OPERATORS = [
-  { label: '=', value: '=' },
-  { label: '!=', value: '!=' },
-  { label: '>', value: '>' },
-  { label: '<', value: '<' },
-  { label: '>=', value: '>=' },
-  { label: '<=', value: '<=' },
+  { label: 'Equal (=)', value: 'EQ' },
+  { label: 'Not Equal (!=)', value: 'NEQ' },
+  { label: 'Greater Than (>)', value: 'GT' },
+  { label: 'Less Than (<)', value: 'LT' },
+  { label: 'Greater or Equal (>=)', value: 'GTE' },
+  { label: 'Less or Equal (<=)', value: 'LTE' },
 ];
 
 const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
@@ -32,37 +32,58 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
 
   useEffect(() => {
     if (mappings && typeof mappings === 'object') {
-      const parsedRules = parseRulesToState(mappings);
+      const parsedRules = parseApiFormatToState(mappings);
       setRules(parsedRules.rules);
       setCombineRulesUsing(parsedRules.combineRulesUsing);
     }
   }, [mappings]);
 
-  const parseRulesToState = (mappings: Record<string, any>) => {
+  const parseApiFormatToState = (mapping: Record<string, any>) => {
     try {
-      if (mappings.rules && Array.isArray(mappings.rules)) {
-        return {
-          rules: mappings.rules.map((rule: any, idx: number) => ({
-            id: rule.id || `rule-${idx}`,
-            conditions: rule.conditions || [],
-            combineWith: rule.combineWith || 'AND',
-          })),
-          combineRulesUsing: mappings.combineRulesUsing || 'AND',
-        };
+      if (!mapping.filters || mapping.filters.length === 0) {
+        return { rules: [], combineRulesUsing: 'AND' };
       }
-      return { rules: [], combineRulesUsing: 'AND' };
+
+      const rules: Rule[] = mapping.filters.map((filter: any, idx: number) => ({
+        id: `rule-${idx}`,
+        conditions: filter.filters ?
+          filter.filters.map((cond: any, cIdx: number) => ({
+            id: `condition-${idx}-${cIdx}`,
+            field: cond.lhs?.columnName || '',
+            operator: cond.comparisonOp || 'EQ',
+            value: cond.rhs?.value?.toString() || '',
+          })) : [],
+        combineWith: filter.logicalOp || 'AND',
+      }));
+
+      return {
+        rules,
+        combineRulesUsing: mapping.logicalOp || 'AND',
+      };
     } catch {
       return { rules: [], combineRulesUsing: 'AND' };
     }
   };
 
-  const serializeRules = (rulesList: Rule[], combine: 'AND' | 'OR') => {
+  const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'OR') => {
     return {
-      combineRulesUsing: combine,
-      rules: rulesList.map((rule) => ({
-        id: rule.id,
-        conditions: rule.conditions,
-        combineWith: rule.combineWith || 'AND',
+      exp: '$ENCAPSULATE',
+      logicalOp: combine,
+      filters: rulesList.map((rule) => ({
+        exp: '$ENCAPSULATE',
+        logicalOp: rule.combineWith || 'AND',
+        filters: rule.conditions.map((cond) => ({
+          exp: '$FILTER',
+          comparisonOp: cond.operator,
+          lhs: {
+            type: '$COLUMN',
+            columnName: cond.field,
+          },
+          rhs: {
+            type: '$CONSTANT',
+            value: cond.value.includes('.') || isNaN(Number(cond.value)) ? cond.value : Number(cond.value),
+          },
+        })),
       })),
     };
   };
@@ -73,8 +94,8 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       conditions: [
         {
           id: `condition-${Date.now()}`,
-          field: 'Company Code',
-          operator: '=',
+          field: 'company_code',
+          operator: 'EQ',
           value: '',
         },
       ],
@@ -82,7 +103,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
     };
     const newRules = [...rules, newRule];
     setRules(newRules);
-    onChange(serializeRules(newRules, combineRulesUsing));
+    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
   };
 
   const handleAddCondition = (ruleId: string) => {
@@ -94,8 +115,8 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
             ...rule.conditions,
             {
               id: `condition-${Date.now()}`,
-              field: 'Company Code',
-              operator: '=',
+              field: 'company_code',
+              operator: 'EQ',
               value: '',
             },
           ],
@@ -104,13 +125,13 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       return rule;
     });
     setRules(newRules);
-    onChange(serializeRules(newRules, combineRulesUsing));
+    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
   };
 
   const handleDeleteRule = (ruleId: string) => {
     const newRules = rules.filter((rule) => rule.id !== ruleId);
     setRules(newRules);
-    onChange(serializeRules(newRules, combineRulesUsing));
+    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
   };
 
   const handleDeleteCondition = (ruleId: string, conditionId: string) => {
@@ -124,7 +145,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       return rule;
     });
     setRules(newRules);
-    onChange(serializeRules(newRules, combineRulesUsing));
+    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
   };
 
   const handleConditionChange = (
@@ -148,7 +169,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       return rule;
     });
     setRules(newRules);
-    onChange(serializeRules(newRules, combineRulesUsing));
+    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
   };
 
   const handleRuleCombineChange = (ruleId: string, value: 'AND' | 'OR') => {
@@ -159,12 +180,12 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       return rule;
     });
     setRules(newRules);
-    onChange(serializeRules(newRules, combineRulesUsing));
+    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
   };
 
   const handleGlobalCombineChange = (value: 'AND' | 'OR') => {
     setCombineRulesUsing(value);
-    onChange(serializeRules(rules, value));
+    onChange(serializeRulesToApiFormat(rules, value));
   };
 
   if (rules.length === 0) {
