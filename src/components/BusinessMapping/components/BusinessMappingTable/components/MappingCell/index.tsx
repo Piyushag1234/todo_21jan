@@ -5,7 +5,7 @@ interface MappingCellProps {
   mappings?: Record<string, any>;
 }
 
-const formatFilterToReadable = (filter: any): string => {
+const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElement | string => {
   if (!filter) return '';
 
   if (filter.exp === '$FILTER') {
@@ -22,48 +22,50 @@ const formatFilterToReadable = (filter: any): string => {
       'LTE': '<=',
     };
 
-    return `${field} ${operatorMap[operator] || operator} ${value}`;
+    return (
+      <span key={`filter-${depth}`}>
+        <span>{field}</span>
+        <span> {operatorMap[operator] || operator} </span>
+        <span style={{ backgroundColor: '#e6f4ff', color: '#0050b3', fontWeight: 600, padding: '2px 6px', borderRadius: '2px' }}>
+          {value}
+        </span>
+      </span>
+    );
   }
 
   if (filter.exp === '$ENCAPSULATE' && filter.filters) {
     const logicalOp = filter.logicalOp || 'AND';
     const conditions = filter.filters
-      .map((f: any) => formatFilterToReadable(f))
-      .filter((s: string) => s.length > 0);
+      .map((f: any, idx: number) => formatFilterToReadable(f, depth + 1))
+      .filter((s: any) => s.length > 0);
 
-    if (conditions.length === 1) {
+    if (conditions.length === 0) return '';
+
+    if (conditions.length === 1 && depth === 0) {
       return conditions[0];
     }
 
-    return conditions.join(` ${logicalOp} `);
+    const needsBrackets = depth > 0 || (conditions.length > 1);
+
+    return (
+      <span key={`encap-${depth}`}>
+        {needsBrackets && <span>( </span>}
+        {conditions.map((cond, idx) => (
+          <span key={`cond-${depth}-${idx}`}>
+            {cond}
+            {idx < conditions.length - 1 && (
+              <span style={{ marginLeft: '8px', marginRight: '8px', fontWeight: 600 }}>
+                {logicalOp}
+              </span>
+            )}
+          </span>
+        ))}
+        {needsBrackets && <span> )</span>}
+      </span>
+    );
   }
 
   return '';
-};
-
-const formatWithStyling = (text: string) => {
-  const parts: (string | React.ReactElement)[] = [];
-  let lastIndex = 0;
-  const valueRegex = /=\s*(\S+)/g;
-  let match;
-
-  while ((match = valueRegex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.substring(lastIndex, match.index + 1));
-    }
-    parts.push(
-      <span key={match.index} style={{ fontWeight: 600, color: '#000' }}>
-        {match[1]}
-      </span>
-    );
-    lastIndex = match.index + match[0].length;
-  }
-
-  if (lastIndex < text.length) {
-    parts.push(text.substring(lastIndex));
-  }
-
-  return parts.length > 1 ? parts : text;
 };
 
 const MappingCell: React.FC<MappingCellProps> = ({ mappings }) => {
@@ -75,12 +77,9 @@ const MappingCell: React.FC<MappingCellProps> = ({ mappings }) => {
     const readable = formatFilterToReadable(mappings);
     if (readable) {
       return (
-        <Typography.Text
-          style={{ fontSize: '12px', maxWidth: '400px', lineHeight: '1.5' }}
-          ellipsis={{ tooltip: readable }}
-        >
-          {formatWithStyling(readable)}
-        </Typography.Text>
+        <div style={{ fontSize: '10px', lineHeight: '1.6', wordBreak: 'break-word', whiteSpace: 'normal', paddingRight: '8px' }}>
+          {readable}
+        </div>
       );
     }
   }

@@ -54,6 +54,13 @@
     border-bottom: 1px solid var(--mint-ref-color-neutral-100);
     padding: var(--mint-sys-spacing-s-3) var(--mint-sys-spacing-s-2) !important;
     font-size: 10px !important;
+    vertical-align: top;
+  }
+
+  .ant-table-tbody > tr {
+    > td {
+      height: auto !important;
+    }
   }
 
   .ant-table-tbody > tr:hover > td {
