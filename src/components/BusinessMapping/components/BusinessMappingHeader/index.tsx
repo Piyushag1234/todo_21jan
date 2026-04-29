@@ -1,9 +1,11 @@
 import React from 'react';
 import { Input, Space } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
+import { PageLayoutHeaders } from '@cleartax/mint';
 import { useBusinessMappingContext } from '../../states';
 import { BusinessMappingActionNames } from '../../states/actions';
 import { filterHierarchyData } from '../../config/in/utils';
+import * as styles from './BusinessMappingHeader.module.scss';
 
 const BusinessMappingHeader: React.FC = () => {
   const { businessMappingState, dispatchBusinessMappingState } = useBusinessMappingContext();
@@ -24,21 +26,21 @@ const BusinessMappingHeader: React.FC = () => {
 
   return (
     <Space direction="vertical" style={{ width: '100%' }} size="large">
-      <div>
-        <h1 style={{ margin: '0 0 8px 0' }}>Business Mapping</h1>
-        <p style={{ margin: '0 0 16px 0', color: '#666' }}>
-          Map your PAN and GSTIN entities to ERP dimensions like Company Code, Profit Center, and Business Area.
-        </p>
-      </div>
+      <PageLayoutHeaders
+        headerProps={{
+          heading: { text: 'Business Mapping' },
+          subHeading: 'Map your PAN and GSTIN entities to ERP dimensions like Company Code, Profit Center, and Business Area.',
+        }}
+      />
 
-      <div>
+      <div className={styles['search-section']}>
         <Input
           placeholder="Search here"
           prefix={<SearchOutlined />}
           value={searchText}
           onChange={(e) => handleSearch(e.target.value)}
           allowClear
-          style={{ maxWidth: '400px' }}
+          className={styles['search-input']}
         />
       </div>
     </Space>

@@ -1,0 +1,9 @@
+.search-section {
+  display: flex;
+  align-items: center;
+  gap: var(--mint-sys-spacing-s-3);
+}
+
+.search-input {
+  max-width: 400px;
+}

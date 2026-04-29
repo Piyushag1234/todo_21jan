@@ -30,11 +30,13 @@ const BusinessMappingContent: React.FC = () => {
 
   return (
     <div className={styles['business-mapping-container']}>
-      <Space direction="vertical" style={{ width: '100%' }} size="large">
-        <BusinessMappingHeader />
-        <BusinessMappingTable />
-        <EditMappingDrawer />
-      </Space>
+      <div style={{ maxWidth: '1400px', margin: '0 auto', width: '100%' }}>
+        <Space direction="vertical" style={{ width: '100%' }} size={0}>
+          <BusinessMappingHeader />
+          <BusinessMappingTable />
+          <EditMappingDrawer />
+        </Space>
+      </div>
     </div>
   );
 };
