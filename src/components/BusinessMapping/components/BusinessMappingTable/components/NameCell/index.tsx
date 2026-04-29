@@ -11,9 +11,15 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   const gstinCount = record?.children?.length || 0;
   const isPanLevel = record?.nodeType === 'PAN';
 
+  const isGstinLevel = record?.nodeType === 'GSTIN';
+
   return (
     <Space size="small">
-      <Typography.Text strong>{name}</Typography.Text>
+      {isGstinLevel ? (
+        <Typography.Text type="secondary">{name}</Typography.Text>
+      ) : (
+        <Typography.Text strong>{name}</Typography.Text>
+      )}
       {isPanLevel && gstinCount > 0 && (
         <Tag color="blue">
           {gstinCount} GSTIN{gstinCount !== 1 ? 'S' : ''}
