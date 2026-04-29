@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Drawer, Button, Form, Space, Typography } from 'antd';
+import { Drawer, Button, Space, Typography } from 'antd';
 import { useBusinessMappingContext } from '../../states';
 import { BusinessMappingActionNames } from '../../states/actions';
 import { useSaveBusinessMapping } from '../../hooks/useSaveBusinessMapping';
@@ -55,25 +55,26 @@ const EditMappingDrawer: React.FC = () => {
     >
       {editState.record && (
         <div>
-          <Form layout="vertical">
-            <Form.Item label="PAN / GSTIN">
-              <div>
-                {editState.record.pan && (
-                  <Typography.Text code>
-                    PAN: {editState.record.pan}
+          <div style={{ marginBottom: '20px' }}>
+            <Typography.Title level={5} style={{ margin: 0, marginBottom: '8px' }}>
+              {editState.record.name}
+            </Typography.Title>
+            <div>
+              {editState.record.pan && (
+                <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
+                  PAN: {editState.record.pan}
+                </Typography.Text>
+              )}
+              {editState.record.gstin && (
+                <>
+                  {editState.record.pan && ' · '}
+                  <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
+                    GSTIN: {editState.record.gstin}
                   </Typography.Text>
-                )}
-                {editState.record.gstin && (
-                  <>
-                    {editState.record.pan && <br />}
-                    <Typography.Text code>
-                      GSTIN: {editState.record.gstin}
-                    </Typography.Text>
-                  </>
-                )}
-              </div>
-            </Form.Item>
-          </Form>
+                </>
+              )}
+            </div>
+          </div>
 
           <div style={{ backgroundColor: '#fafafa', padding: '16px', borderRadius: '4px' }}>
             <RuleBuilder
