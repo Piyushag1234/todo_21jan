@@ -11,10 +11,10 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   const gstinCount = record?.children?.length || 0;
   const nodeType = record?.nodeType || '';
   const isPanLevel = nodeType.toUpperCase() === 'PAN';
-  const isGstinLevel = nodeType.toUpperCase() === 'GSTIN';
 
   let displayName = name;
-  if (isGstinLevel && name.includes(' — ')) {
+  // For non-PAN rows with company name + location separator, show only location
+  if (!isPanLevel && name.includes(' — ')) {
     const parts = name.split(' — ');
     displayName = parts[parts.length - 1].trim();
   }
