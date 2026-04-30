@@ -9,15 +9,14 @@ interface NameCellProps {
 
 const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   const gstinCount = record?.children?.length || 0;
-  const isPanLevel = record?.nodeType === 'PAN';
-  const isGstinLevel = record?.nodeType === 'GSTIN';
+  const nodeType = record?.nodeType || '';
+  const isPanLevel = nodeType.toUpperCase() === 'PAN';
+  const isGstinLevel = nodeType.toUpperCase() === 'GSTIN';
 
   let displayName = name;
-  if (isGstinLevel) {
+  if (isGstinLevel && name.includes(' — ')) {
     const parts = name.split(' — ');
-    if (parts.length > 1) {
-      displayName = parts[parts.length - 1];
-    }
+    displayName = parts[parts.length - 1].trim();
   }
 
   return (
