@@ -24,8 +24,8 @@ const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElem
 
     return (
       <span key={`filter-${depth}`}>
-        <span>{field}</span>
-        <span> {operatorMap[operator] || operator} </span>
+        <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px' }}>{field}</span>
+        <span style={{ margin: '0 2px' }}> {operatorMap[operator] || operator} </span>
         <span style={{ backgroundColor: '#e6f4ff', color: '#0050b3', fontWeight: 600, padding: '2px 6px', borderRadius: '2px' }}>
           {value}
         </span>
@@ -49,18 +49,18 @@ const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElem
 
     return (
       <span key={`encap-${depth}`}>
-        {needsBrackets && <span>( </span>}
+        {needsBrackets && <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px', marginRight: '2px' }}>( </span>}
         {conditions.map((cond: any, idx: number) => (
           <span key={`cond-${depth}-${idx}`}>
             {cond}
             {idx < conditions.length - 1 && (
-              <span style={{ marginLeft: '8px', marginRight: '8px', fontWeight: 600 }}>
+              <span style={{ marginLeft: '8px', marginRight: '8px', fontWeight: 600, backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px' }}>
                 {logicalOp}
               </span>
             )}
           </span>
         ))}
-        {needsBrackets && <span> )</span>}
+        {needsBrackets && <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px', marginLeft: '2px' }}> )</span>}
       </span>
     );
   }
