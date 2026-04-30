@@ -77,7 +77,7 @@ const MappingCell: React.FC<MappingCellProps> = ({ mappings }) => {
     const readable = formatFilterToReadable(mappings);
     if (readable) {
       return (
-        <div style={{ fontSize: '10px', lineHeight: '1.6', wordBreak: 'break-word', whiteSpace: 'normal', paddingRight: '8px' }}>
+        <div style={{ fontSize: '13px', lineHeight: '1.6', wordBreak: 'break-word', whiteSpace: 'normal', paddingRight: '8px' }}>
           {readable}
         </div>
       );
