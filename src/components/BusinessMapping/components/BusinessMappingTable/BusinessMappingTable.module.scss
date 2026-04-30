@@ -37,24 +37,36 @@
 
 :global {
   .ant-table {
-    font-size: 13px !important;
-    background: var(--mint-ref-color-neutral-0);
+    font-size: 12px !important;
+    font-family: Inter, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
+    background: rgb(255, 255, 255);
   }
 
   .ant-table-thead > tr > th {
-    background-color: var(--mint-ref-color-neutral-100);
-    color: var(--mint-ref-color-neutral-900);
-    font-weight: 600;
-    border-bottom: 1px solid var(--mint-ref-color-neutral-200);
-    padding: var(--mint-sys-spacing-s-4) var(--mint-sys-spacing-s-3) !important;
-    font-size: 13px !important;
+    background-color: rgb(255, 255, 255);
+    color: rgb(102, 112, 133);
+    font-weight: 550 !important;
+    border-bottom: 0.5px solid rgb(234, 236, 240) !important;
+    border-left: 0.5px solid rgb(234, 236, 240) !important;
+    border-right: 0.5px solid rgb(234, 236, 240) !important;
+    padding: 8px !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+    height: 36.5px !important;
+    vertical-align: middle;
   }
 
   .ant-table-tbody > tr > td {
-    border-bottom: 1px solid var(--mint-ref-color-neutral-100);
-    padding: var(--mint-sys-spacing-s-4) var(--mint-sys-spacing-s-3) !important;
-    font-size: 13px !important;
-    vertical-align: top;
+    border-bottom: 0.5px solid rgb(234, 236, 240) !important;
+    border-left: 0.5px solid rgb(234, 236, 240) !important;
+    border-right: 0.5px solid rgb(234, 236, 240) !important;
+    padding: 8px !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+    color: rgb(102, 112, 133);
+    vertical-align: middle;
+    height: 36.5px !important;
+    transition: box-shadow 0.3s ease;
   }
 
   .ant-table-tbody > tr {
@@ -77,11 +89,16 @@
 
   // Typography component text sizes
   .ant-typography-strong {
-    font-size: 13px !important;
+    font-size: 12px !important;
+    font-weight: 550 !important;
+    line-height: 18px !important;
+    color: rgb(102, 112, 133);
   }
 
   .ant-typography {
-    font-size: 13px !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+    color: rgb(102, 112, 133);
   }
 
   // Fix indentation for nested rows
