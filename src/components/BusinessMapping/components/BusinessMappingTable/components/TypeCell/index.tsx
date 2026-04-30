@@ -1,6 +1,5 @@
 import React from 'react';
 import { Tag } from 'antd';
-import { ReloadOutlined } from '@ant-design/icons';
 import { TableRowData } from '../../../../types';
 
 interface TypeCellProps {
@@ -14,7 +13,6 @@ const TypeCell: React.FC<TypeCellProps> = ({ type, record }) => {
 
   return (
     <Tag
-      icon={<ReloadOutlined style={{ fontSize: '10px' }} />}
       style={{
         backgroundColor: 'rgb(236, 253, 243)',
         color: 'rgb(102, 112, 133)',
