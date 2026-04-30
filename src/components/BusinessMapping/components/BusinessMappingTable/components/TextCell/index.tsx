@@ -14,7 +14,7 @@ const TextCell: React.FC<TextCellProps> = ({ record }) => {
           <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
             PAN:
           </Typography.Text>{' '}
-          <Typography.Text code>{record.pan}</Typography.Text>
+          <Typography.Text>{record.pan}</Typography.Text>
         </div>
       )}
       {record.dataType === 'GSTIN' && record.gstin && (
@@ -22,7 +22,7 @@ const TextCell: React.FC<TextCellProps> = ({ record }) => {
           <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
             GSTIN:
           </Typography.Text>{' '}
-          <Typography.Text code>{record.gstin}</Typography.Text>
+          <Typography.Text>{record.gstin}</Typography.Text>
         </div>
       )}
       {record.dataType === 'PAN' && record.gstin && (
@@ -30,7 +30,7 @@ const TextCell: React.FC<TextCellProps> = ({ record }) => {
           <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
             GSTIN:
           </Typography.Text>{' '}
-          <Typography.Text code>{record.gstin}</Typography.Text>
+          <Typography.Text>{record.gstin}</Typography.Text>
         </div>
       )}
       {!record.pan && !record.gstin && <Typography.Text>-</Typography.Text>}
