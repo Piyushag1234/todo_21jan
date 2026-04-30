@@ -20,6 +20,10 @@ import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 // base url
 const BASE_URL = `${process.env.ONE_INTEGRATION_API}`;
 
+// helper: build an axios-options object injecting the x-integration-id header when provided
+const withIntegrationHeader = (xIntegrationId?: string) =>
+  xIntegrationId ? { headers: { 'x-integration-id': xIntegrationId } } : undefined;
+
 // types
 import {
   OneIntegrationAbortTriggerParams,
@@ -75,16 +79,17 @@ export const useGetOneIntegrationCommandPresignedUrl = ({
 }: OneIntegrationCommandPresignedUrlParams): UseMutationResult<
   AxiosResponse<string, any>,
   unknown,
-  { xErpInstanceId: string; commandId: string },
+  { xErpInstanceId: string; xIntegrationId?: string; commandId: string },
   unknown
 > => {
   return useMutation({
-    mutationFn: async ({ xErpInstanceId, commandId }) => {
+    mutationFn: async ({ xErpInstanceId, xIntegrationId, commandId }) => {
       return OneIntegrationPublicCommandControllerApiService.getPresignedUrl(
         cookie,
         xWorkspaceId,
         xErpInstanceId,
         commandId,
+        withIntegrationHeader(xIntegrationId),
       );
     },
     onSuccess: (response) => {
@@ -108,16 +113,17 @@ export const useGetOneIntegrationRequestLevelDownload = ({
 }: OneIntegrationRequestLevelDownloadParams): UseMutationResult<
   AxiosResponse<string, any>,
   unknown,
-  { xErpInstanceId: string; downloadRequest: DownloadRequest },
+  { xErpInstanceId: string; xIntegrationId?: string; downloadRequest: DownloadRequest },
   unknown
 > => {
   return useMutation({
-    mutationFn: async ({ xErpInstanceId, downloadRequest }) => {
+    mutationFn: async ({ xErpInstanceId, xIntegrationId, downloadRequest }) => {
       return OneIntegrationPublicCommandControllerApiService.getZipFiles(
         cookie,
         xWorkspaceId,
         xErpInstanceId,
         downloadRequest,
+        withIntegrationHeader(xIntegrationId),
       );
     },
     onSuccess: (response) => {
@@ -142,17 +148,18 @@ export const useTriggerManualCommand = ({
 }: OneIntegrationTriggerManualCommandParams): UseMutationResult<
   AxiosResponse<ApiResponseObject, any>,
   unknown,
-  { xErpInstanceId: string; commandId: string },
+  { xErpInstanceId: string; xIntegrationId?: string; commandId: string },
   unknown
 > => {
   return useMutation({
-    mutationFn: async ({ xErpInstanceId, commandId }) => {
+    mutationFn: async ({ xErpInstanceId, xIntegrationId, commandId }) => {
       return OneIntegrationPublicOneIntegrationCallerControllerApiService.triggerManualCommand(
         cookie,
         xErpInstanceId,
         xWorkspaceId,
         xUserId,
         commandId,
+        withIntegrationHeader(xIntegrationId),
       );
     },
     onSuccess: (response) => {
@@ -173,17 +180,18 @@ export const useAbortTrigger = ({
 }: OneIntegrationAbortTriggerParams): UseMutationResult<
   AxiosResponse<ApiResponseObject, any>,
   unknown,
-  { xErpInstanceId: string; requestId: string },
+  { xErpInstanceId: string; xIntegrationId?: string; requestId: string },
   unknown
 > => {
   return useMutation({
-    mutationFn: async ({ xErpInstanceId, requestId }) => {
+    mutationFn: async ({ xErpInstanceId, xIntegrationId, requestId }) => {
       return OneIntegrationPublicOneIntegrationCallerControllerApiService.discard(
         xErpInstanceId,
         xWorkspaceId,
         cookie,
         requestId,
         true,
+        withIntegrationHeader(xIntegrationId),
       );
     },
     onSuccess: (response) => {
@@ -204,17 +212,17 @@ export const useCreateNewActivity = ({
 }: OneIntegrationCreateNewActivityParams): UseMutationResult<
   AxiosResponse<ApiResponseObject, any>,
   unknown,
-  { xErpInstanceId: string; backFillDataRequest: BackFillDataRequest },
+  { xErpInstanceId: string; xIntegrationId?: string; backFillDataRequest: BackFillDataRequest },
   unknown
 > => {
   return useMutation({
-    mutationFn: async ({ xErpInstanceId, backFillDataRequest }) => {
+    mutationFn: async ({ xErpInstanceId, xIntegrationId, backFillDataRequest }) => {
       return OneIntegrationPublicOneIntegrationCallerControllerApiService.backfill(
         xErpInstanceId,
         xWorkspaceId,
         cookie,
         backFillDataRequest,
-        true,
+        withIntegrationHeader(xIntegrationId),
       );
     },
     onSuccess: (response) => {
@@ -236,17 +244,18 @@ export const useGetDbtLogsByCommand = ({
 }: OneIntegrationDbtLogsByCommandParams): UseMutationResult<
   AxiosResponse<ApiResponseObject, any>,
   unknown,
-  { xErpInstanceId: string; commandId: string },
+  { xErpInstanceId: string; xIntegrationId?: string; commandId: string },
   unknown
 > => {
   return useMutation({
-    mutationFn: async ({ xErpInstanceId, commandId }) => {
+    mutationFn: async ({ xErpInstanceId, xIntegrationId, commandId }) => {
       return OneIntegrationPublicCommandControllerApiService.getDbtLogsByCommand(
         cookie,
         xErpInstanceId,
         xWorkspaceId,
         xUserId,
         commandId,
+        withIntegrationHeader(xIntegrationId),
       );
     },
     onSuccess: (response) => {

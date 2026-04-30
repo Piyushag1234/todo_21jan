@@ -37,11 +37,11 @@ const ConnectionSettingsComponent: React.FC<ConnectionSettingsProps> = (props) =
   const workSpaceId = getWorkspaceIdFromStorage();
   const { axiosInstance } = useContext(UIContext);
 
-  const handleViewLogs = (erpInstanceId: string, index: number) => {
+  const handleViewLogs = (erpInstanceId: string, index: number, integrationId?: string) => {
     setIngestionTemplates(integrationConnectionTableData[index]?.ingestionTemplates ?? []);
     history.push({
       pathname: pathname,
-      search: newQuery({ ...query, erpInstanceId, actionType: 'VIEW_LOGS' }),
+      search: newQuery({ ...query, erpInstanceId, integrationId: integrationId ?? '', actionType: 'VIEW_LOGS' }),
     });
   };
 

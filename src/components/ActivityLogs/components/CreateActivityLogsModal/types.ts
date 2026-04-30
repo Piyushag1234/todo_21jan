@@ -17,6 +17,7 @@ export interface CreateActivityLogsModalProps {
     unknown,
     {
       xErpInstanceId: string;
+      xIntegrationId?: string;
       backFillDataRequest: BackFillDataRequest;
     },
     unknown
