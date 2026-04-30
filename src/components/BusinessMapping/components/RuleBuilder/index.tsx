@@ -200,15 +200,20 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
     <div className={Styles['rule-builder']}>
       <div className={Styles['combine-section']}>
         <span className={Styles['label']}>Combine rules using:</span>
-        <Select
-          value={combineRulesUsing}
-          onChange={handleGlobalCombineChange}
-          style={{ width: '100px' }}
-          options={[
-            { label: 'AND', value: 'AND' },
-            { label: 'OR', value: 'OR' },
-          ]}
-        />
+        <div className={Styles['toggle-buttons']}>
+          <button
+            className={`${Styles['toggle-btn']} ${combineRulesUsing === 'AND' ? Styles['active'] : ''}`}
+            onClick={() => handleGlobalCombineChange('AND')}
+          >
+            AND
+          </button>
+          <button
+            className={`${Styles['toggle-btn']} ${combineRulesUsing === 'OR' ? Styles['active'] : ''}`}
+            onClick={() => handleGlobalCombineChange('OR')}
+          >
+            OR
+          </button>
+        </div>
       </div>
 
       <div className={Styles['rules-container']}>
@@ -216,7 +221,30 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
           <div key={rule.id}>
             <Card
               className={Styles['rule-card']}
-              title={`RULE ${ruleIndex + 1}`}
+              title={
+                <div className={Styles['rule-header']}>
+                  <span className={Styles['rule-title']}>RULE {ruleIndex + 1}</span>
+                  {rule.conditions.length > 0 && (
+                    <>
+                      <span className={Styles['match-text']}>— match ANY of:</span>
+                      <div className={Styles['toggle-buttons']}>
+                        <button
+                          className={`${Styles['toggle-btn']} ${rule.combineWith === 'AND' ? Styles['active'] : ''}`}
+                          onClick={() => handleRuleCombineChange(rule.id, 'AND')}
+                        >
+                          AND
+                        </button>
+                        <button
+                          className={`${Styles['toggle-btn']} ${rule.combineWith === 'OR' ? Styles['active'] : ''}`}
+                          onClick={() => handleRuleCombineChange(rule.id, 'OR')}
+                        >
+                          OR
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              }
               extra={
                 <DeleteOutlined
                   onClick={() => handleDeleteRule(rule.id)}

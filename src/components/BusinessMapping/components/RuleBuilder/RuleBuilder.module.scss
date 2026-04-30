@@ -7,14 +7,46 @@
     gap: var(--mint-sys-spacing-s-2);
     margin-bottom: var(--mint-sys-spacing-s-5);
     padding: var(--mint-sys-spacing-s-2);
-    background-color: var(--mint-ref-color-neutral-50);
+    background-color: transparent;
     border-radius: var(--mint-sys-corner-radius-s);
-    border: 1px solid var(--mint-ref-color-neutral-200);
+    border: none;
 
     .label {
       font-weight: 500;
-      color: var(--mint-ref-color-neutral-900);
+      color: var(--mint-ref-color-neutral-700);
       white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .toggle-buttons {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      background-color: var(--mint-ref-color-neutral-0);
+      padding: 4px;
+      border-radius: 20px;
+      border: 1px solid var(--mint-ref-color-neutral-200);
+
+      .toggle-btn {
+        padding: 6px 14px;
+        border: none;
+        border-radius: 16px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        background-color: transparent;
+        color: var(--mint-ref-color-neutral-600);
+        transition: all 0.2s ease;
+
+        &:hover {
+          color: var(--mint-ref-color-neutral-900);
+        }
+
+        &.active {
+          background-color: var(--mint-ref-color-primary-600);
+          color: var(--mint-ref-color-neutral-0);
+        }
+      }
     }
   }
 
@@ -26,15 +58,71 @@
 
     .rule-card {
       :global(.ant-card-head) {
-        background-color: var(--mint-ref-color-neutral-100);
+        background-color: var(--mint-ref-color-neutral-50);
         border-bottom: 1px solid var(--mint-ref-color-neutral-200);
         padding: var(--mint-sys-spacing-s-2) var(--mint-sys-spacing-s-3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
 
         :global(.ant-card-head-title) {
           font-size: var(--mint-sys-body-small);
           font-weight: 600;
           color: var(--mint-ref-color-neutral-900);
           letter-spacing: 0.5px;
+          flex: 1;
+        }
+      }
+
+      .rule-header {
+        display: flex;
+        align-items: center;
+        gap: var(--mint-sys-spacing-s-1);
+        width: 100%;
+
+        .rule-title {
+          font-size: 12px;
+          font-weight: 600;
+          color: var(--mint-ref-color-neutral-700);
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .match-text {
+          font-size: 12px;
+          color: var(--mint-ref-color-neutral-600);
+          white-space: nowrap;
+        }
+
+        .toggle-buttons {
+          display: inline-flex;
+          gap: 4px;
+          align-items: center;
+          background-color: var(--mint-ref-color-neutral-0);
+          padding: 4px;
+          border-radius: 20px;
+          border: 1px solid var(--mint-ref-color-neutral-200);
+
+          .toggle-btn {
+            padding: 4px 12px;
+            border: none;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: transparent;
+            color: var(--mint-ref-color-neutral-600);
+            transition: all 0.2s ease;
+
+            &:hover {
+              color: var(--mint-ref-color-neutral-900);
+            }
+
+            &.active {
+              background-color: var(--mint-ref-color-primary-600);
+              color: var(--mint-ref-color-neutral-0);
+            }
+          }
         }
       }
 
