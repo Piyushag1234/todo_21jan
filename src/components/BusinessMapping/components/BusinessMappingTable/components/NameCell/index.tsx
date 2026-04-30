@@ -13,8 +13,11 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   const isGstinLevel = record?.nodeType === 'GSTIN';
 
   let displayName = name;
-  if (isGstinLevel && name.includes(' — ')) {
-    displayName = name.split(' — ')[1];
+  if (isGstinLevel) {
+    const parts = name.split(' — ');
+    if (parts.length > 1) {
+      displayName = parts[parts.length - 1];
+    }
   }
 
   return (
