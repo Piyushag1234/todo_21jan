@@ -4,47 +4,49 @@
   .combine-section {
     display: flex;
     align-items: center;
-    gap: var(--mint-sys-spacing-s-2);
+    column-gap: 12px;
     margin-bottom: var(--mint-sys-spacing-s-5);
-    padding: var(--mint-sys-spacing-s-2);
-    background-color: transparent;
-    border-radius: var(--mint-sys-corner-radius-s);
-    border: none;
+    height: 30px;
+    background-color: white;
+    border-bottom: 0px solid rgb(230, 234, 240);
+    border-left: 0px solid rgb(230, 234, 240);
+    border-right: 0px solid rgb(230, 234, 240);
+    border-top: 0px solid rgb(230, 234, 240);
 
     .label {
-      font-weight: 500;
-      color: var(--mint-ref-color-neutral-700);
+      font-weight: 600;
+      color: rgb(96, 109, 130);
       white-space: nowrap;
       font-size: 14px;
     }
 
     .toggle-buttons {
       display: inline-flex;
-      gap: 4px;
+      gap: 0;
       align-items: center;
-      background-color: var(--mint-ref-color-neutral-0);
+      background-color: white;
       padding: 4px;
       border-radius: 20px;
-      border: 1px solid var(--mint-ref-color-neutral-200);
+      border: 1px solid rgb(209, 213, 219);
 
       .toggle-btn {
-        padding: 6px 14px;
+        padding: 4px 14px;
         border: none;
         border-radius: 16px;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 600;
         cursor: pointer;
         background-color: transparent;
-        color: var(--mint-ref-color-neutral-600);
+        color: rgb(107, 114, 128);
         transition: all 0.2s ease;
 
         &:hover {
-          color: var(--mint-ref-color-neutral-900);
+          color: rgb(55, 65, 81);
         }
 
         &.active {
-          background-color: var(--mint-ref-color-primary-600);
-          color: var(--mint-ref-color-neutral-0);
+          background-color: rgb(59, 130, 246);
+          color: white;
         }
       }
     }
