@@ -254,45 +254,56 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
               size="small"
             >
               <div className={Styles['conditions-section']}>
-                {rule.conditions.map((condition, conditionIndex) => (
-                  <Row key={condition.id} gutter={8} align="middle" className={Styles['condition-row']}>
-                    <Col span={10}>
-                      <Select
-                        value={condition.field}
-                        onChange={(value) =>
-                          handleConditionChange(rule.id, condition.id, 'field', value)
-                        }
-                        options={AVAILABLE_FIELDS}
-                        style={{ width: '100%' }}
-                      />
-                    </Col>
-                    <Col span={11}>
-                      <Input
-                        value={condition.value}
-                        onChange={(e) =>
-                          handleConditionChange(
-                            rule.id,
-                            condition.id,
-                            'value',
-                            e.target.value
-                          )
-                        }
-                        placeholder="Enter Value"
-                      />
-                    </Col>
-                    <Col span={3}>
-                      <Button
-                        type="text"
-                        danger
-                        icon={<DeleteOutlined />}
-                        onClick={() =>
-                          handleDeleteCondition(rule.id, condition.id)
-                        }
-                        block
-                      />
-                    </Col>
-                  </Row>
-                ))}
+                {rule.conditions.map((condition, conditionIndex) => {
+                  const usedFields = rule.conditions
+                    .filter((c) => c.id !== condition.id)
+                    .map((c) => c.field);
+
+                  const availableOptions = AVAILABLE_FIELDS.map((field) => ({
+                    ...field,
+                    disabled: usedFields.includes(field.value),
+                  }));
+
+                  return (
+                    <Row key={condition.id} gutter={8} align="middle" className={Styles['condition-row']}>
+                      <Col span={10}>
+                        <Select
+                          value={condition.field}
+                          onChange={(value) =>
+                            handleConditionChange(rule.id, condition.id, 'field', value)
+                          }
+                          options={availableOptions}
+                          style={{ width: '100%' }}
+                        />
+                      </Col>
+                      <Col span={11}>
+                        <Input
+                          value={condition.value}
+                          onChange={(e) =>
+                            handleConditionChange(
+                              rule.id,
+                              condition.id,
+                              'value',
+                              e.target.value
+                            )
+                          }
+                          placeholder="Enter Value"
+                        />
+                      </Col>
+                      <Col span={3}>
+                        <Button
+                          type="text"
+                          danger
+                          icon={<DeleteOutlined />}
+                          onClick={() =>
+                            handleDeleteCondition(rule.id, condition.id)
+                          }
+                          block
+                        />
+                      </Col>
+                    </Row>
+                  );
+                })}
               </div>
 
               <Button
