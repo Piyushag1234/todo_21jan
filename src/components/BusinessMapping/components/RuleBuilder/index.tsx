@@ -226,7 +226,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                   <span className={Styles['rule-title']}>RULE {ruleIndex + 1}</span>
                   {rule.conditions.length > 0 && (
                     <>
-                      <span className={Styles['match-text']}>— match ANY of:</span>
+                      <span className={Styles['match-text']}>— match ALL of:</span>
                       <div className={Styles['toggle-buttons']}>
                         <button
                           className={`${Styles['toggle-btn']} ${rule.combineWith === 'AND' ? Styles['active'] : ''}`}
