@@ -23,7 +23,7 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
     <Space size="small">
       <Typography.Text
         strong
-        style={isPanLevel ? { fontWeight: 700 } : { fontWeight: 550 }}
+        style={isPanLevel ? { fontWeight: 800 } : { fontWeight: 550 }}
       >
         {displayName}
       </Typography.Text>
