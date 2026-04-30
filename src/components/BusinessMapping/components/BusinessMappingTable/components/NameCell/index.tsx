@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, Tag } from 'antd';
+import { Typography, Space, Tag } from 'antd';
 import { TableRowData } from '../../../../types';
 
 interface NameCellProps {
@@ -12,18 +12,14 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   const isPanLevel = record?.nodeType === 'PAN';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '100%' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap' }}>
-        <Typography.Text strong style={{ flex: '1 1 auto', wordBreak: 'break-word' }}>
-          {name}
-        </Typography.Text>
-        {isPanLevel && gstinCount > 0 && (
-          <Tag color="blue" style={{ flexShrink: 0, marginTop: '2px' }}>
-            {gstinCount} GSTIN{gstinCount !== 1 ? 'S' : ''}
-          </Tag>
-        )}
-      </div>
-    </div>
+    <Space size="small">
+      <Typography.Text strong>{name}</Typography.Text>
+      {isPanLevel && gstinCount > 0 && (
+        <Tag color="blue">
+          {gstinCount} GSTIN{gstinCount !== 1 ? 'S' : ''}
+        </Tag>
+      )}
+    </Space>
   );
 };
 
