@@ -224,7 +224,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
               title={
                 <div className={Styles['rule-header']}>
                   <span className={Styles['rule-title']}>RULE {ruleIndex + 1}</span>
-                  {rule.conditions.length > 0 && (
+                  {rule.conditions.length > 1 && (
                     <>
                       <span className={Styles['match-text']}>— match ALL of:</span>
                       <div className={Styles['toggle-buttons']}>
