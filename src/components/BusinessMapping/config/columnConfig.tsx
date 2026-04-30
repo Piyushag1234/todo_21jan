@@ -19,7 +19,7 @@ export const getBusinessMappingTableColumnConfig = (): ColumnType<TableRowData>[
     {
       title: 'PAN > GSTIN',
       key: 'panGstin',
-      width: '25%',
+      width: '15%',
       render: (_, record) => <TextCell record={record} />,
     },
     {
