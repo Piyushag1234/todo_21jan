@@ -1,12 +1,11 @@
 import React from 'react';
 import { Table, Empty, Spin } from 'antd';
-import { useBusinessMappingContext } from '../../states';
+import useBusinessMappingStore from '../../store';
 import { TableRowData } from '../../types';
 import * as styles from './BusinessMappingTable.module.scss';
 
 const BusinessMappingTable: React.FC = () => {
-  const { businessMappingState, columnConfig } = useBusinessMappingContext();
-  const { filteredData, loading } = businessMappingState;
+  const { filteredData, loading, columnConfig, searchText } = useBusinessMappingStore();
 
   return (
     <Spin spinning={loading} size="large" tip="Loading business hierarchy...">
@@ -14,7 +13,7 @@ const BusinessMappingTable: React.FC = () => {
         {filteredData.length === 0 ? (
           <Empty
             description={
-              businessMappingState.searchText ? 'No matching businesses found' : 'No businesses available'
+              searchText ? 'No matching businesses found' : 'No businesses available'
             }
             className={styles['empty-state']}
           />

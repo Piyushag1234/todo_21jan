@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Space, Alert } from 'antd';
 import { useFetchBusinessMapping } from '../../hooks/useFetchBusinessMapping';
-import { useBusinessMappingContext } from '../../states';
+import useBusinessMappingStore from '../../store';
 import BusinessMappingHeader from '../BusinessMappingHeader';
 import BusinessMappingTable from '../BusinessMappingTable';
 import EditMappingDrawer from '../EditMappingDrawer';
@@ -9,8 +9,7 @@ import * as styles from './styles.module.scss';
 
 const BusinessMappingContent: React.FC = () => {
   const { fetchBusinessMapping } = useFetchBusinessMapping();
-  const { businessMappingState } = useBusinessMappingContext();
-  const { error } = businessMappingState;
+  const { error } = useBusinessMappingStore();
 
   useEffect(() => {
     fetchBusinessMapping();

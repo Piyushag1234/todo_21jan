@@ -1,24 +1,20 @@
 import React, { useState } from 'react';
 import { Drawer, Button, Space, Typography } from 'antd';
-import { useBusinessMappingContext } from '../../states';
-import { BusinessMappingActionNames } from '../../states/actions';
+import useBusinessMappingStore from '../../store';
 import { useSaveBusinessMapping } from '../../hooks/useSaveBusinessMapping';
 import RuleBuilder from '../RuleBuilder';
 import * as styles from './EditMappingDrawer.module.scss';
 
 const EditMappingDrawer: React.FC = () => {
-  const { businessMappingState, dispatchBusinessMappingState } = useBusinessMappingContext();
+  const { editState, submitting } = useBusinessMappingStore();
+  const { setEditState } = useBusinessMappingStore();
   const { saveMapping } = useSaveBusinessMapping();
-  const { editState } = businessMappingState;
   const [editingMappings, setEditingMappings] = useState<Record<string, any>>({});
 
   const handleClose = () => {
-    dispatchBusinessMappingState({
-      type: BusinessMappingActionNames.UPDATE_EDIT_STATE,
-      editState: {
-        isOpen: false,
-        record: null,
-      },
+    setEditState({
+      isOpen: false,
+      record: null,
     });
   };
 
@@ -46,7 +42,7 @@ const EditMappingDrawer: React.FC = () => {
           <Button onClick={handleClose}>Cancel</Button>
           <Button
             type="primary"
-            loading={businessMappingState.submitting}
+            loading={submitting}
             onClick={handleSave}
           >
             Save mappings

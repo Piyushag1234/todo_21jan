@@ -2,26 +2,17 @@ import React from 'react';
 import { Input, Space } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
 import { PageLayoutHeaders } from '@cleartax/mint';
-import { useBusinessMappingContext } from '../../states';
-import { BusinessMappingActionNames } from '../../states/actions';
-import { filterHierarchyData } from '../../config/in/utils';
+import useBusinessMappingStore from '../../store';
+import { filterHierarchyData } from '../../config/utils';
 import * as styles from './BusinessMappingHeader.module.scss';
 
 const BusinessMappingHeader: React.FC = () => {
-  const { businessMappingState, dispatchBusinessMappingState } = useBusinessMappingContext();
-  const { searchText, allData } = businessMappingState;
+  const { searchText, allData, setSearchText, setFilteredData } = useBusinessMappingStore();
 
   const handleSearch = (value: string) => {
-    dispatchBusinessMappingState({
-      type: BusinessMappingActionNames.UPDATE_SEARCH_TEXT,
-      searchText: value,
-    });
-
+    setSearchText(value);
     const filteredData = filterHierarchyData(allData, value);
-    dispatchBusinessMappingState({
-      type: BusinessMappingActionNames.UPDATE_FILTERED_DATA,
-      filteredData,
-    });
+    setFilteredData(filteredData);
   };
 
   return (

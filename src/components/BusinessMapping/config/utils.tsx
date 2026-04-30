@@ -1,4 +1,4 @@
-import { TableRowData } from '../../types';
+import { TableRowData } from '../types';
 
 export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
   const flattenedData: TableRowData[] = [];

@@ -1,23 +1,19 @@
 import { useCallback } from 'react';
 import { message } from 'antd';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { useBusinessMappingContext } from '../states';
-import { BusinessMappingActionNames } from '../states/actions';
+import useBusinessMappingStore from '../store';
 import { TableRowData } from '../types';
-import { API_BASE_URL, COMMON_HEADERS } from '../config/in/constants';
+import { API_BASE_URL, COMMON_HEADERS } from '../config/constants';
 import { useFetchBusinessMapping } from './useFetchBusinessMapping';
 
 export const useSaveBusinessMapping = () => {
-  const { dispatchBusinessMappingState } = useBusinessMappingContext();
+  const { setSubmitting, setEditState } = useBusinessMappingStore();
   const { fetchBusinessMapping } = useFetchBusinessMapping();
 
   const saveMapping = useCallback(
     async (record: TableRowData, mappings: Record<string, any>) => {
       try {
-        dispatchBusinessMappingState({
-          type: BusinessMappingActionNames.UPDATE_SUBMITTING,
-          submitting: true,
-        });
+        setSubmitting(true);
 
         const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
         const orgId = sessionStorage.getItem('orgId') ?? '';
@@ -43,12 +39,9 @@ export const useSaveBusinessMapping = () => {
 
         message.success('Business mapping updated successfully');
 
-        dispatchBusinessMappingState({
-          type: BusinessMappingActionNames.UPDATE_EDIT_STATE,
-          editState: {
-            isOpen: false,
-            record: null,
-          },
+        setEditState({
+          isOpen: false,
+          record: null,
         });
 
         await fetchBusinessMapping();
@@ -57,13 +50,10 @@ export const useSaveBusinessMapping = () => {
         message.error(`Error: ${errorMessage}`);
         console.error('Error saving mapping:', err);
       } finally {
-        dispatchBusinessMappingState({
-          type: BusinessMappingActionNames.UPDATE_SUBMITTING,
-          submitting: false,
-        });
+        setSubmitting(false);
       }
     },
-    [dispatchBusinessMappingState, fetchBusinessMapping]
+    [setSubmitting, setEditState, fetchBusinessMapping]
   );
 
   return { saveMapping };

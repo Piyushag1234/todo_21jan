@@ -1,25 +1,16 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { useBusinessMappingContext } from '../states';
-import { BusinessMappingActionNames } from '../states/actions';
-import { API_BASE_URL, COMMON_HEADERS } from '../config/in/constants';
-import { flattenHierarchyData, filterHierarchyData } from '../config/in/utils';
+import useBusinessMappingStore from '../store';
+import { API_BASE_URL, COMMON_HEADERS } from '../config/constants';
+import { flattenHierarchyData, filterHierarchyData } from '../config/utils';
 
 export const useFetchBusinessMapping = () => {
-  const { dispatchBusinessMappingState } = useBusinessMappingContext();
-  const [loading, setLoading] = useState(false);
+  const { setLoading, setError, setAllData, setFilteredData } = useBusinessMappingStore();
 
   const fetchBusinessMapping = useCallback(async () => {
     try {
       setLoading(true);
-      dispatchBusinessMappingState({
-        type: BusinessMappingActionNames.UPDATE_LOADING,
-        loading: true,
-      });
-      dispatchBusinessMappingState({
-        type: BusinessMappingActionNames.UPDATE_ERROR,
-        error: null,
-      });
+      setError(null);
 
       const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
       const orgId = sessionStorage.getItem('orgId') ?? '';
@@ -37,30 +28,16 @@ export const useFetchBusinessMapping = () => {
       const flattenedData = flattenHierarchyData(response.data);
       const filteredData = filterHierarchyData(flattenedData, '');
 
-      dispatchBusinessMappingState({
-        type: BusinessMappingActionNames.UPDATE_ALL_DATA,
-        allData: flattenedData,
-      });
-
-      dispatchBusinessMappingState({
-        type: BusinessMappingActionNames.UPDATE_FILTERED_DATA,
-        filteredData,
-      });
+      setAllData(flattenedData);
+      setFilteredData(filteredData);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch business hierarchy data';
-      dispatchBusinessMappingState({
-        type: BusinessMappingActionNames.UPDATE_ERROR,
-        error: errorMessage,
-      });
+      setError(errorMessage);
       console.error('Error fetching business hierarchy:', err);
     } finally {
       setLoading(false);
-      dispatchBusinessMappingState({
-        type: BusinessMappingActionNames.UPDATE_LOADING,
-        loading: false,
-      });
     }
-  }, [dispatchBusinessMappingState]);
+  }, [setLoading, setError, setAllData, setFilteredData]);
 
-  return { fetchBusinessMapping, loading };
+  return { fetchBusinessMapping };
 };

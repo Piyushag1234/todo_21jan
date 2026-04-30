@@ -1,8 +1,7 @@
 import React from 'react';
 import { Button } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
-import { useBusinessMappingContext } from '../../../../states';
-import { BusinessMappingActionNames } from '../../../../states/actions';
+import useBusinessMappingStore from '../../../../store';
 import { TableRowData } from '../../../../types';
 
 interface ActionCellProps {
@@ -10,15 +9,12 @@ interface ActionCellProps {
 }
 
 const ActionCell: React.FC<ActionCellProps> = ({ record }) => {
-  const { dispatchBusinessMappingState } = useBusinessMappingContext();
+  const { setEditState } = useBusinessMappingStore();
 
   const handleEdit = () => {
-    dispatchBusinessMappingState({
-      type: BusinessMappingActionNames.UPDATE_EDIT_STATE,
-      editState: {
-        isOpen: true,
-        record,
-      },
+    setEditState({
+      isOpen: true,
+      record,
     });
   };
 
