@@ -54,12 +54,12 @@ export class OneIntegrationService extends BaseService {
 
   getConnectionsWithIntegrations = (): AxiosPromise<GetConnectionsWithIntegrationsResponse> => {
     if (this.axiosInstance) {
-      return this.axiosInstance.get('/api/one-integration/public/erp_connection/with_integrations/list', {
+      return this.axiosInstance.get('/api/one-integration/public/erp_connection/integrations/list', {
         ...this.config,
         baseURL: this.baseUrl,
       });
     }
-    return axiosRequest.get('/api/one-integration/public/erp_connection/with_integrations/list', {
+    return axiosRequest.get('/api/one-integration/public/erp_connection/integrations/list', {
       ...this.config,
       baseURL: this.baseUrl,
     });

@@ -86,7 +86,7 @@ const ConnectionSettingsContainer: React.FC = () => {
         rows.push({
           ...connection,
           isChecked: false,
-          ingestionTemplates: [],
+          ingestionTemplates: connection.ingestionTemplates ?? [],
           isHeaderRow: true,
           hasIntegrations: integrations.length > 0,
           rowKey: `${connection.erpInstanceId}-header`,
@@ -95,15 +95,15 @@ const ConnectionSettingsContainer: React.FC = () => {
           rows.push({
             ...connection,
             isChecked: false,
-            ingestionTemplates: [],
-            integrationId: integration.id,
+            ingestionTemplates: connection.ingestionTemplates ?? [],
+            integrationId: integration.integrationId,
             integrationName: integration.integrationName,
-            active: integration.active,
+            active: integration.isActive,
             integrationCreatedAt: integration.createdAt,
             integrationUpdatedAt: integration.updatedAt,
             isHeaderRow: false,
             isLastIntegration: index === integrations.length - 1,
-            rowKey: `${connection.erpInstanceId}-${integration.id}`,
+            rowKey: `${connection.erpInstanceId}-${integration.integrationId}`,
           });
         });
       });

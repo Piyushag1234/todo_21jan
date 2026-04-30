@@ -39,16 +39,27 @@ export interface GetIntegrationsResponse extends ApiResponse {
 }
 
 export interface NestedIntegrationProps {
-  id?: string;
+  integrationId?: string;
   integrationName?: string;
-  active?: boolean;
+  description?: string;
+  isActive?: boolean;
+  priority?: number;
+  scheduleType?: string;
   createdAt?: string;
   updatedAt?: string;
+  createdBy?: string;
+  updatedBy?: string;
+  failureEmailSent?: boolean;
 }
 
 export interface ConnectionWithIntegrationsProps extends ConnectionConfigProps {
   pingConnectionEstablished?: boolean;
   lastConnectionTimestamp?: string;
+  erpSubType?: string;
+  connectionDetails?: any;
+  parallelJobsSupported?: number;
+  ingestionTemplates?: string[];
+  enabledAlerts?: any;
   integrations?: NestedIntegrationProps[];
 }
 
