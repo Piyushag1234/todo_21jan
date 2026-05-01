@@ -32,53 +32,48 @@ const EditMappingDrawer: React.FC = () => {
 
   return (
     <Drawer
-      title="Edit mapping rules"
+      className={styles['edit-mapping-drawer']}
+      title={
+        editState.record && (
+          <div className={styles['header-section']}>
+            <div className={styles['header-title']}>
+              Edit mapping rules
+            </div>
+            <div className={styles['header-details']}>
+              <span>{editState.record.name}</span>
+              <span>
+                {editState.record.pan && `PAN: ${editState.record.pan}`}
+                {editState.record.pan && editState.record.gstin && ' · '}
+                {editState.record.gstin && `GSTIN: ${editState.record.gstin}`}
+              </span>
+            </div>
+          </div>
+        )
+      }
       placement="right"
       width={700}
       onClose={handleClose}
       open={editState.isOpen}
-      footer={
-        <Space style={{ float: 'right' }}>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button
-            type="primary"
-            loading={submitting}
-            onClick={handleSave}
-          >
-            Save mappings
-          </Button>
-        </Space>
-      }
+      footer={[
+        <Button key="cancel" onClick={handleClose}>
+          Cancel
+        </Button>,
+        <Button
+          key="save"
+          type="primary"
+          loading={submitting}
+          onClick={handleSave}
+        >
+          Save mapping
+        </Button>,
+      ]}
     >
       {editState.record && (
-        <div>
-          <div className={styles['header-section']}>
-            <Typography.Title level={5} className={styles['header-title']}>
-              {editState.record.name}
-            </Typography.Title>
-            <div className={styles['header-details']}>
-              {editState.record.pan && (
-                <span>
-                  PAN: {editState.record.pan}
-                </span>
-              )}
-              {editState.record.gstin && (
-                <>
-                  {editState.record.pan && ' · '}
-                  <span>
-                    GSTIN: {editState.record.gstin}
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className={styles['rule-builder-section']}>
-            <RuleBuilder
-              mappings={editingMappings}
-              onChange={(mappings) => setEditingMappings(mappings)}
-            />
-          </div>
+        <div className={styles['rule-builder-section']}>
+          <RuleBuilder
+            mappings={editingMappings}
+            onChange={(mappings) => setEditingMappings(mappings)}
+          />
         </div>
       )}
     </Drawer>

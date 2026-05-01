@@ -103,13 +103,16 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
   const handleAddCondition = (ruleId: string) => {
     const newRules = rules.map((rule) => {
       if (rule.id === ruleId) {
+        const usedFields = rule.conditions.map((c) => c.field);
+        const availableField = AVAILABLE_FIELDS.find((f) => !usedFields.includes(f.value));
+
         return {
           ...rule,
           conditions: [
             ...rule.conditions,
             {
               id: `condition-${Date.now()}`,
-              field: 'company_code',
+              field: availableField?.value || '',
               operator: DEFAULT_OPERATOR,
               value: '',
             },
