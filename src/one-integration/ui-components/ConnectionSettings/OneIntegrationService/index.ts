@@ -1,8 +1,8 @@
 import axios, { AxiosInstance, AxiosPromise, AxiosRequestConfig } from 'axios';
 import {
   GetConnectionsResponse,
-  GetConnectionsWithIntegrationsResponse,
   GetIntegrationsResponse,
+  GetConnectionsWithIntegrationsResponse,
   OneIntegrationServiceProps,
 } from './types';
 

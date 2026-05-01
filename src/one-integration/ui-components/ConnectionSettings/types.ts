@@ -1,4 +1,5 @@
 import { TFunction } from '@cleartax/mint';
+import { NestedIntegrationProps } from './OneIntegrationService/types';
 
 export interface ConnectionSettingsProps {
   isSuperAdmin: boolean;
@@ -44,13 +45,14 @@ export interface ConnectionsFooterCardProps {
 export interface ConnectionsRowData extends ConnectionConfigProps {
   isChecked: boolean;
   ingestionTemplates: string[];
+  integrations?: NestedIntegrationProps[];
+  isHeaderRow?: boolean;
+  hasIntegrations?: boolean;
+  rowKey?: string;
   integrationId?: string;
   integrationName?: string;
   active?: boolean;
   integrationCreatedAt?: string;
   integrationUpdatedAt?: string;
-  isHeaderRow?: boolean;
-  hasIntegrations?: boolean;
   isLastIntegration?: boolean;
-  rowKey?: string;
 }
