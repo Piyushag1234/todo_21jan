@@ -19,6 +19,11 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
     displayName = parts[parts.length - 1].trim();
   }
 
+  // Capitalize first word for GSTIN level rows
+  if (!isPanLevel && displayName) {
+    displayName = displayName.charAt(0).toUpperCase() + displayName.slice(1);
+  }
+
   return (
     <Space size="small">
       <Typography.Text
