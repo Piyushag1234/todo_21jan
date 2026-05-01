@@ -27,7 +27,7 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
       >
         {displayName}
       </Typography.Text>
-      {isPanLevel && gstinCount > 0 && (
+      {isPanLevel && (
         <Tag color="blue">
           {gstinCount} GSTIN{gstinCount !== 1 ? 'S' : ''}
         </Tag>
