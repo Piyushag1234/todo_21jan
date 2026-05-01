@@ -37,12 +37,17 @@ const BusinessMappingTable: React.FC = () => {
                 indentSize: 24,
                 expandIcon: ({ expanded, onExpand, record }) => {
                   const hasChildren = record.children && record.children.length > 0;
-                  return hasChildren ? (
+                  const nodeType = record.nodeType || '';
+                  const isPanLevel = nodeType.toUpperCase() === 'PAN';
+
+                  return isPanLevel ? (
                     <button
                       className={styles['expand-button']}
-                      onClick={(e) => onExpand(record, e)}
+                      onClick={(e) => hasChildren && onExpand(record, e)}
                       style={{
                         transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)',
+                        opacity: hasChildren ? 1 : 0.5,
+                        cursor: hasChildren ? 'pointer' : 'default',
                       }}
                     >
                       ▶
