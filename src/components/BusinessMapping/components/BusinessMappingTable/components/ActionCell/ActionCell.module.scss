@@ -1,4 +1,9 @@
 .action-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
   :global(.ant-btn) {
     height: 32px;
     padding: 0 12px;
