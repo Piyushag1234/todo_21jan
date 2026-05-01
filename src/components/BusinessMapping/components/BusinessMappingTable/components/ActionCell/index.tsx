@@ -3,6 +3,7 @@ import { Button } from 'antd';
 import { EditOutlined } from '@ant-design/icons';
 import useBusinessMappingStore from '../../../../store';
 import { TableRowData } from '../../../../types';
+import * as styles from './ActionCell.module.scss';
 
 interface ActionCellProps {
   record: TableRowData;
@@ -19,14 +20,14 @@ const ActionCell: React.FC<ActionCellProps> = ({ record }) => {
   };
 
   return (
-    <Button
-      type="link"
-      size="small"
-      icon={<EditOutlined />}
-      onClick={handleEdit}
-    >
-      Edit
-    </Button>
+    <div className={styles['action-cell']}>
+      <Button
+        icon={<EditOutlined />}
+        onClick={handleEdit}
+      >
+        Edit
+      </Button>
+    </div>
   );
 };
 
