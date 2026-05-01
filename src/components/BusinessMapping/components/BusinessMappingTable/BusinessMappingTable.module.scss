@@ -44,11 +44,11 @@
 
   .ant-table-thead > tr > th {
     background-color: rgb(255, 255, 255);
-    color: rgb(102, 112, 133);
+    color: rgb(75, 81, 89);
     font-weight: 550 !important;
-    border-bottom: 0.5px solid rgb(234, 236, 240) !important;
-    border-left: 0.5px solid rgb(234, 236, 240) !important;
-    border-right: 0.5px solid rgb(234, 236, 240) !important;
+    border-bottom: 0px solid rgb(244, 244, 245) !important;
+    border-left: 0px solid rgb(244, 244, 245) !important;
+    border-right: 0px solid rgb(244, 244, 245) !important;
     padding: 8px !important;
     font-size: 12px !important;
     line-height: 18px !important;
@@ -57,13 +57,13 @@
   }
 
   .ant-table-tbody > tr > td {
-    border-bottom: 0.5px solid rgb(234, 236, 240) !important;
-    border-left: 0.5px solid rgb(234, 236, 240) !important;
-    border-right: 0.5px solid rgb(234, 236, 240) !important;
+    border-bottom: 0px solid rgb(244, 244, 245) !important;
+    border-left: 0px solid rgb(244, 244, 245) !important;
+    border-right: 0px solid rgb(244, 244, 245) !important;
     padding: 8px !important;
     font-size: 12px !important;
     line-height: 18px !important;
-    color: rgb(102, 112, 133);
+    color: rgb(75, 81, 89);
     vertical-align: middle;
     height: 36.5px !important;
     transition: box-shadow 0.3s ease;
@@ -92,13 +92,13 @@
     font-size: 12px !important;
     font-weight: 550 !important;
     line-height: 18px !important;
-    color: rgb(102, 112, 133);
+    color: rgb(75, 81, 89);
   }
 
   .ant-typography {
     font-size: 12px !important;
     line-height: 18px !important;
-    color: rgb(102, 112, 133);
+    color: rgb(75, 81, 89);
   }
 
   // Fix indentation for nested rows
