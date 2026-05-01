@@ -16,7 +16,7 @@ const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const isDev = process.env.NODE_ENV === 'development';
 
 const { APP_ENV = 'development', COUNTRY = 'in', PRODUCT_USER = 'enterprise' } = process.env;
-const remotes = getDynamicVersionedRemoteMap('gl-stream-fe', mfVersion, APP_ENV, COUNTRY, PRODUCT_USER);
+const remotes = getDynamicVersionedRemoteMap('gl-stream-fe', mfVersion, 'qa', COUNTRY, PRODUCT_USER);
 
 const base = baseConfig({ isTailwindCssUsed: false });
 const sentryConfigData = sentryConfig[COUNTRY][PRODUCT_USER];
@@ -42,7 +42,7 @@ module.exports = merge(
       proxy: [
         {
           context: ['/api/ingestion/config'],
-          target: 'https://ingestionv2-dev-http.internal.cleartax.co',
+          target: 'https://ingestionv2-qa-http.internal.cleartax.co',
           changeOrigin: true,
           secure: false,
           bypass: function (req, res, proxyOptions) {
@@ -54,7 +54,7 @@ module.exports = merge(
         },
         {
           context: ['/ingestion/latest', '/api'],
-          target: 'https://app-dev-http.clear.in',
+          target: 'https://app-qa-http.clear.in',
           changeOrigin: true,
           secure: false,
           bypass: function (req, res, proxyOptions) {
