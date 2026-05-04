@@ -268,68 +268,62 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                   }));
 
                   return (
-                    <Row key={condition.id} gutter={8} align="middle" className={Styles['condition-row']}>
-                      <Col span={10}>
-                        <Select
-                          value={condition.field}
-                          onChange={(value) =>
-                            handleConditionChange(rule.id, condition.id, 'field', value)
-                          }
-                          options={availableOptions}
-                          style={{ width: '100%' }}
-                        />
-                      </Col>
-                      <Col span={11}>
-                        <Input
-                          value={condition.value}
-                          onChange={(e) =>
-                            handleConditionChange(
-                              rule.id,
-                              condition.id,
-                              'value',
-                              e.target.value
-                            )
-                          }
-                          placeholder="Enter Value"
-                        />
-                      </Col>
-                      <Col span={3}>
-                        <Button
-                          type="text"
-                          danger
-                          icon={<DeleteOutlined />}
-                          onClick={() =>
-                            handleDeleteCondition(rule.id, condition.id)
-                          }
-                          block
-                        />
-                      </Col>
-                    </Row>
+                    <div key={condition.id} className={Styles['condition-wrapper']}>
+                      <Row gutter={8} align="middle" className={Styles['condition-row']}>
+                        <Col span={8}>
+                          <Select
+                            value={condition.field}
+                            onChange={(value) =>
+                              handleConditionChange(rule.id, condition.id, 'field', value)
+                            }
+                            options={availableOptions}
+                            style={{ width: '100%' }}
+                          />
+                        </Col>
+                        <Col span={15}>
+                          <Input
+                            value={condition.value}
+                            onChange={(e) =>
+                              handleConditionChange(
+                                rule.id,
+                                condition.id,
+                                'value',
+                                e.target.value
+                              )
+                            }
+                            placeholder="Enter Value"
+                          />
+                        </Col>
+                        <Col span={1}>
+                          <Button
+                            type="text"
+                            danger
+                            icon={<DeleteOutlined />}
+                            onClick={() =>
+                              handleDeleteCondition(rule.id, condition.id)
+                            }
+                            className={Styles['condition-delete-btn']}
+                          />
+                        </Col>
+                      </Row>
+                    </div>
                   );
                 })}
               </div>
 
               <Button
                 type="dashed"
-                block
                 onClick={() => handleAddCondition(rule.id)}
                 className={Styles['add-condition-btn']}
               >
                 + Add condition to rule
               </Button>
-
-              {ruleIndex < rules.length - 1 && (
-                <div className={Styles['between-rules']}>
-                  <div className={Styles['between-label']}>
-                    {combineRulesUsing} between rules
-                  </div>
-                </div>
-              )}
             </Card>
 
             {ruleIndex < rules.length - 1 && (
               <div className={Styles['rule-separator']}>
-                <span>{combineRulesUsing}</span>
+                <span className={Styles['rule-operator']}>{combineRulesUsing}</span>
+                <span className={Styles['rule-text']}> between rules</span>
               </div>
             )}
           </div>
@@ -340,10 +334,9 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
         type="dashed"
         icon={<PlusOutlined />}
         onClick={handleAddRule}
-        block
         className={Styles['add-rule-btn']}
       >
-        + Add rule
+        Add rule
       </Button>
     </div>
   );

@@ -17,7 +17,7 @@ const TextCell: React.FC<TextCellProps> = ({ record }) => {
           <Typography.Text>{record.pan}</Typography.Text>
         </div>
       )}
-      {record.dataType === 'GSTIN' && record.gstin && (
+      {record.nodeType === 'GSTIN' && record.gstin && (
         <div>
           <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
             GSTIN:

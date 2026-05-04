@@ -15,7 +15,7 @@ const TypeCell: React.FC<TypeCellProps> = ({ type, record }) => {
     <Tag
       style={{
         backgroundColor: 'rgb(236, 253, 243)',
-        color: 'rgb(102, 112, 133)',
+        color: 'rgb(5, 150, 105)',
         borderRadius: '24px',
         fontFamily: 'Inter, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
         fontSize: '12px',

@@ -40,6 +40,7 @@ export const getBusinessMappingTableColumnConfig = (): ColumnType<TableRowData>[
       key: 'action',
       width: '10%',
       align: 'center',
+      fixed: 'right',
       render: (_, record) => <ActionCell record={record} />,
     },
   ];

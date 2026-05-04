@@ -33,23 +33,7 @@ const EditMappingDrawer: React.FC = () => {
   return (
     <Drawer
       className={styles['edit-mapping-drawer']}
-      title={
-        editState.record && (
-          <div className={styles['header-section']}>
-            <div className={styles['header-title']}>
-              Edit mapping rules
-            </div>
-            <div className={styles['header-details']}>
-              <span>{editState.record.name}</span>
-              <span>
-                {editState.record.pan && `PAN: ${editState.record.pan}`}
-                {editState.record.pan && editState.record.gstin && ' · '}
-                {editState.record.gstin && `GSTIN: ${editState.record.gstin}`}
-              </span>
-            </div>
-          </div>
-        )
-      }
+      title="Edit mapping rules"
       placement="right"
       width={700}
       onClose={handleClose}
@@ -69,12 +53,22 @@ const EditMappingDrawer: React.FC = () => {
       ]}
     >
       {editState.record && (
-        <div className={styles['rule-builder-section']}>
-          <RuleBuilder
-            mappings={editingMappings}
-            onChange={(mappings) => setEditingMappings(mappings)}
-          />
-        </div>
+        <>
+          <div className={styles['header-details']}>
+            <div className={styles['business-name']}>{editState.record.name}</div>
+            <div className={styles['pan-gstin']}>
+              {editState.record.pan && `PAN: ${editState.record.pan}`}
+              {editState.record.pan && editState.record.gstin && ' · '}
+              {editState.record.gstin && `GSTIN: ${editState.record.gstin}`}
+            </div>
+          </div>
+          <div className={styles['rule-builder-section']}>
+            <RuleBuilder
+              mappings={editingMappings}
+              onChange={(mappings) => setEditingMappings(mappings)}
+            />
+          </div>
+        </>
       )}
     </Drawer>
   );

@@ -165,6 +165,10 @@
         gap: 12px;
         margin-bottom: 12px;
 
+        .condition-wrapper {
+          width: 100%;
+        }
+
         .condition-row {
           width: 100%;
 
@@ -174,7 +178,7 @@
           }
 
           :global(.ant-col:last-child) {
-            justify-content: center;
+            justify-content: flex-end;
           }
 
           :global(.ant-input),
@@ -222,20 +226,39 @@
             }
           }
         }
+
+        .condition-delete-btn {
+          width: 28px !important;
+          height: 28px !important;
+          padding: 0 !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          border-radius: 8px !important;
+          background-color: transparent !important;
+          color: rgb(101, 117, 139) !important;
+          border: none !important;
+          transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+          &:hover {
+            background-color: rgb(243, 244, 246) !important;
+            color: rgb(220, 38, 38) !important;
+          }
+        }
       }
 
       .add-condition-btn {
         font-size: 13px;
-        color: rgb(59, 130, 246);
+        color: rgb(27, 32, 45);
         margin-top: 8px;
         height: 32px;
-        border: 1px dashed rgb(156, 163, 175);
+        border: 1px solid rgb(209, 213, 219);
         background-color: white;
 
         &:hover {
-          color: rgb(37, 99, 235);
+          color: white;
           border-color: rgb(59, 130, 246);
-          background-color: rgb(243, 244, 246);
+          background-color: rgb(59, 130, 246);
         }
       }
 
@@ -243,10 +266,10 @@
         display: flex;
         justify-content: flex-start;
         align-items: center;
-        margin-top: 12px;
-        margin-bottom: 12px;
-        padding-top: 12px;
-        padding-bottom: 12px;
+        margin-top: 8px;
+        margin-bottom: 0;
+        padding-top: 6px;
+        padding-bottom: 6px;
         padding-left: 8px;
         border-top: 1px solid rgb(229, 231, 235);
         gap: 8px;
@@ -268,46 +291,46 @@
 
   .rule-separator {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    height: 32px;
+    height: auto;
     margin-top: 8px;
     margin-bottom: 8px;
-    position: relative;
+    padding-left: 8px;
+    gap: 4px;
 
-    span {
+    .rule-operator {
       font-size: 11px;
       font-weight: 500;
       color: rgb(107, 114, 128);
-      background-color: white;
-      padding: 0 8px;
-      position: relative;
-      z-index: 1;
+      background-color: rgb(240, 241, 245);
+      padding: 4px 8px;
+      border-radius: 4px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    &::before {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 1px;
-      background-color: rgb(229, 231, 235);
-      z-index: 0;
+    .rule-text {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgb(107, 114, 128);
+      background-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
   }
 
   .add-rule-btn {
-    font-size: 13px;
-    color: rgb(59, 130, 246);
+    font-size: 13px !important;
+    color: rgb(27, 32, 45) !important;
     height: 32px;
-    border: 1px dashed rgb(156, 163, 175);
-    background-color: white;
+    border: 1px solid rgb(209, 213, 219) !important;
+    background-color: white !important;
 
     &:hover {
-      color: rgb(37, 99, 235);
-      border-color: rgb(59, 130, 246);
-      background-color: rgb(243, 244, 246);
+      color: white !important;
+      border-color: rgb(59, 130, 246) !important;
+      background-color: rgb(59, 130, 246) !important;
     }
   }
 }
