@@ -26,6 +26,7 @@ import { PagePermissionConfigs } from '@/clients/ct-orchestrator-api/models/page
 import { OneIntegrationService } from '../../OneIntegrationService';
 // types
 import { ConnectionsRowData } from '../../types';
+import { ConnectionWithIntegrationsProps } from '../../OneIntegrationService/types';
 // styles
 import * as Styles from './ConnectionSettingsContainer.module.scss';
 // store
@@ -77,10 +78,37 @@ const ConnectionSettingsContainer: React.FC = () => {
   );
 
   const onSuccessFetchingConnections = useCallback(
-    (response: { data: { result: ConnectionsRowData[] } }) => {
+    (response: { data: { result: ConnectionWithIntegrationsProps[] } }) => {
       const data = get(response, 'data.result', []);
-      setTableData(data);
-      setIntegrationConnectionTableData(data);
+      const rows: ConnectionsRowData[] = [];
+      data.forEach((connection) => {
+        const integrations = connection.integrations ?? [];
+        rows.push({
+          ...connection,
+          isChecked: false,
+          ingestionTemplates: connection.ingestionTemplates ?? [],
+          isHeaderRow: true,
+          hasIntegrations: integrations.length > 0,
+          rowKey: `${connection.erpInstanceId}-header`,
+        });
+        integrations.forEach((integration, index) => {
+          rows.push({
+            ...connection,
+            isChecked: false,
+            ingestionTemplates: connection.ingestionTemplates ?? [],
+            integrationId: integration.integrationId,
+            integrationName: integration.integrationName,
+            active: integration.isActive,
+            integrationCreatedAt: integration.createdAt,
+            integrationUpdatedAt: integration.updatedAt,
+            isHeaderRow: false,
+            isLastIntegration: index === integrations.length - 1,
+            rowKey: `${connection.erpInstanceId}-${integration.integrationId}`,
+          });
+        });
+      });
+      setTableData(rows);
+      setIntegrationConnectionTableData(rows);
     },
     [setIntegrationConnectionTableData],
   );
@@ -93,7 +121,7 @@ const ConnectionSettingsContainer: React.FC = () => {
 
   const { callOpenApi: getAllConnections, loading } = useOpenApiWithAxiosResponse(
     oneIntegrationService,
-    oneIntegrationService.getConnections,
+    oneIntegrationService.getConnectionsWithIntegrations,
     onSuccessFetchingConnections,
     onFailureFetchingConnections,
   );
@@ -212,7 +240,7 @@ const ConnectionSettingsContainer: React.FC = () => {
               scroll: { x: '100%' },
               direction,
               className: Styles['connections-list-table'],
-              rowKey: 'erpInstanceId',
+              rowKey: 'rowKey',
             }}
           />
           <ConnectionsFooterCard
