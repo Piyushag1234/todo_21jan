@@ -83,6 +83,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
     activityLogsFormState.toDateTime,
     createNewActivity,
     erpInstanceId,
+    integrationId,
     onClose,
   ]);
   return (

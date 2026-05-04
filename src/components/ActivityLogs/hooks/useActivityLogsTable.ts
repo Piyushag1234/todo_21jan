@@ -219,6 +219,7 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
     const params = new URLSearchParams(location.search);
     params.delete('actionType');
     params.delete('erpInstanceId');
+    params.delete('integrationId');
     history.push({
       pathname: pathname,
       search: params.toString(),
