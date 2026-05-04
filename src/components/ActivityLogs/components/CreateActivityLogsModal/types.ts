@@ -22,6 +22,7 @@ export interface CreateActivityLogsModalProps {
     },
     unknown
   >;
+  limitEnabled?: boolean;
 }
 
 export interface ActivityLogsFormState {

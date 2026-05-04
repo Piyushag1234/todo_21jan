@@ -128,15 +128,19 @@ const useActivityLogsTable = (): UseActivityLogsTableResponse => {
     xWorkspaceId: getWorkspaceIdFromStorage(),
     onSuccess: () => {
       setRemountActivityLogsTable();
+      Toast.add(getSuccessToastConfig({ message: 'Activity created successfully', description: 'Your activity has been created.' }));
     },
     onError: ({ response }) => {
-      if (response?.data?.message === 'ERROR' && response?.data?.status === 406) {
+      if (response?.data?.message === 'ERROR' && response?.status === 406) {
+        const errorMessage = response?.data?.error?.message || response?.data?.result || CREATE_NEW_ACTIVITY_ERROR_NOTIFICATION_MESSAGE.description;
         Toast.add(
           getErrorToastConfig({
             ...CREATE_NEW_ACTIVITY_ERROR_NOTIFICATION_MESSAGE,
-            description: response?.data?.result || CREATE_NEW_ACTIVITY_ERROR_NOTIFICATION_MESSAGE.description,
+            description: errorMessage,
           }),
         );
+      } else {
+        Toast.add(getErrorToastConfig(CREATE_NEW_ACTIVITY_ERROR_NOTIFICATION_MESSAGE));
       }
     },
   });

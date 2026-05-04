@@ -36,6 +36,7 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
   ingestionTemplates,
   onClose,
   createNewActivity,
+  limitEnabled = false,
 }) => {
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
@@ -130,20 +131,25 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
           </div>
           <div className={Styles['separator-space']}></div>
           <Text className={Styles['headers']}>Define Offset</Text>
-          <Stack direction={StackDirection.LeftToRight}>
-            <NumberInput value={activityLogsFormState.offsetValue} onChange={handleOffsetValueChange} />
-            <SingleSelectDropdown
-              options={
-                activityLogsFormState.datePreference === BackFillDataRequestPreferredExtractionDateTypeEnum.CreatedAt
-                  ? ['Minutes', 'Hours', 'Days']
-                  : ['Days']
-              }
-              defaultOption={activityLogsFormState.offsetUnit}
-              placeholder='Select Offset'
-              onChange={handleOffsetUnitChange}
-            />
-          </Stack>
-          <Text className={Styles['info-text']}>Note: If offset is high, data extraction can be at risk.</Text>
+          <If condition={!limitEnabled}>
+            <Stack direction={StackDirection.LeftToRight}>
+              <NumberInput value={activityLogsFormState.offsetValue} onChange={handleOffsetValueChange} />
+              <SingleSelectDropdown
+                options={
+                  activityLogsFormState.datePreference === BackFillDataRequestPreferredExtractionDateTypeEnum.CreatedAt
+                    ? ['Minutes', 'Hours', 'Days']
+                    : ['Days']
+                }
+                defaultOption={activityLogsFormState.offsetUnit}
+                placeholder='Select Offset'
+                onChange={handleOffsetUnitChange}
+              />
+            </Stack>
+            <Text className={Styles['info-text']}>Note: If offset is high, data extraction can be at risk.</Text>
+          </If>
+          <If condition={limitEnabled}>
+            <Text className={Styles['table-text']}>1 Day</Text>
+          </If>
           <div className={Styles['separator-space']}></div>
           <Text className={Styles['headers']}>Do you want to transform & ingest artefacts?</Text>
           <RadioGroupVertical

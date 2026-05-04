@@ -101,6 +101,7 @@ const ConnectionSettingsContainer: React.FC = () => {
             active: integration.isActive,
             integrationCreatedAt: integration.createdAt,
             integrationUpdatedAt: integration.updatedAt,
+            limitEnabled: integration.limitEnabled,
             isHeaderRow: false,
             isLastIntegration: index === integrations.length - 1,
             rowKey: `${connection.erpInstanceId}-${integration.integrationId}`,
