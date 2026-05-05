@@ -7,11 +7,15 @@ interface MappingCellProps {
 
 const formatFieldName = (field: string): string => {
   const fieldMap: Record<string, string> = {
+    'companycode': 'Company Code',
+    'businessplace': 'Business Place',
+    'profitcenter': 'Profit Center',
+    'costcenter': 'Cost Center',
+    'division': 'Division',
     'company_code': 'Company Code',
     'business_place': 'Business Place',
     'profit_center': 'Profit Center',
     'cost_center': 'Cost Center',
-    'department': 'Department',
   };
   return fieldMap[field] || field;
 };

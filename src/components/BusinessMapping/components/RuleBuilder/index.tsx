@@ -10,10 +10,10 @@ interface RuleBuilderProps {
 }
 
 const AVAILABLE_FIELDS = [
-  { label: 'Company Code', value: 'company_code' },
-  { label: 'Business Place', value: 'business_place' },
-  { label: 'Profit Center', value: 'profit_center' },
-  { label: 'Cost Center', value: 'cost_center' },
+  { label: 'Company Code', value: 'companycode' },
+  { label: 'Business Place', value: 'businessplace' },
+  { label: 'Profit Center', value: 'profitcenter' },
+  { label: 'Cost Center', value: 'costcenter' },
   { label: 'Division', value: 'division' },
 ];
 
