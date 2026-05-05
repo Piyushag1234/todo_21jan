@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Table, Empty, Spin } from 'antd';
 import useBusinessMappingStore from '../../store';
 import { TableRowData } from '../../types';
@@ -6,7 +6,6 @@ import * as styles from './BusinessMappingTable.module.scss';
 
 const BusinessMappingTable: React.FC = () => {
   const { filteredData, loading, columnConfig, searchText } = useBusinessMappingStore();
-  const [expandingKey, setExpandingKey] = useState<string | null>(null);
 
   return (
     <Spin spinning={loading} size="large" tip="Loading business hierarchy...">
@@ -40,30 +39,18 @@ const BusinessMappingTable: React.FC = () => {
                   const hasChildren = record.children && record.children.length > 0;
                   const nodeType = record.nodeType || '';
                   const isPanLevel = nodeType.toUpperCase() === 'PAN';
-                  const isExpanding = expandingKey === record.key;
-
-                  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-                    if (!hasChildren) return;
-                    setExpandingKey(expanded ? null : record.key);
-                    onExpand(record, e as any);
-                    setTimeout(() => setExpandingKey(null), 1000);
-                  };
 
                   return isPanLevel ? (
                     <button
                       className={styles['expand-button']}
-                      onClick={handleClick}
+                      onClick={(e) => hasChildren && onExpand(record, e as any)}
                       style={{
                         transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)',
                         opacity: hasChildren ? 1 : 0.5,
                         cursor: hasChildren ? 'pointer' : 'default',
                       }}
                     >
-                      {isExpanding ? (
-                        <Spin size="small" style={{ marginRight: '4px' }} />
-                      ) : (
-                        '▶'
-                      )}
+                      ▶
                     </button>
                   ) : null;
                 },
