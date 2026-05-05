@@ -68,7 +68,7 @@ const EditMappingDrawer: React.FC = () => {
               type="error"
               showIcon
               style={{ marginBottom: '16px' }}
-              title="Validation Errors"
+              message="Validation Errors"
               description={
                 <ul style={{ margin: '8px 0 0 20px', paddingLeft: 0 }}>
                   {validationErrors.map((error, idx) => (
