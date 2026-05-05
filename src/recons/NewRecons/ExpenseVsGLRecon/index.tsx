@@ -205,7 +205,7 @@ const ExpGLvsPRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
           showBreadcrumb={showBreadCrumb}
-          showAppHeaderOptions={false}
+          showAppHeaderOptions={true}
         />
       </Suspense>
       <DocumentViewModal

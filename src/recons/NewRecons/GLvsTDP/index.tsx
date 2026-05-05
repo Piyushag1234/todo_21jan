@@ -162,7 +162,7 @@ const GlVsTDPRecon: React.FC<GLVsTDPReconProps> = (props) => {
           isRunReconDrawerOpen={showGLvsTDPTriggerReconDrawer}
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
-          showAppHeaderOptions={false}
+          showAppHeaderOptions={true}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}
