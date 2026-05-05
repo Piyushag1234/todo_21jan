@@ -8,9 +8,10 @@ import * as styles from './BusinessMappingTable.module.scss';
 
 interface BusinessMappingTableProps {
   isLoading: boolean;
+  scrollHeight: number;
 }
 
-const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }) => {
+const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading, scrollHeight }) => {
   const filteredData = useFilteredData();
   const { searchText } = useBusinessMappingStore();
   const [expandedRowKeys, setExpandedRowKeys] = useState<string[]>([]);
@@ -39,7 +40,7 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }
           data={filteredData}
           configuration={{
             rowKey: 'key',
-            scroll: { x: 1400 },
+            scroll: { x: 1400, y: scrollHeight },
             expandable: {
               expandedRowKeys,
               onExpand: handleExpand,
