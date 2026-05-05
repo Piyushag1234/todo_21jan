@@ -27,6 +27,10 @@ const TypeCell: React.FC<TypeCellProps> = ({ type, record }) => {
         alignItems: 'center',
         border: 'none',
         cursor: 'pointer',
+        maxWidth: '100%',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
       }}
     >
       {type}
