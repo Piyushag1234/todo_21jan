@@ -36,12 +36,7 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }
           configuration={{
             rowKey: 'key',
             scroll: { x: 1400 },
-            pagination: {
-              pageSize: 20,
-              showSizeChanger: true,
-              showQuickJumper: true,
-              showTotal: (total: number) => `Total ${total} businesses`,
-            },
+            emptyText: searchText ? 'No matching businesses found' : 'No businesses available',
             expandable: {
               defaultExpandedRowKeys: [],
               expandedRowClassName: () => styles['expanded-row'],
@@ -65,9 +60,6 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }
                   </span>
                 );
               },
-            },
-            locale: {
-              emptyText: searchText ? 'No matching businesses found' : 'No businesses available',
             },
           }}
         />
