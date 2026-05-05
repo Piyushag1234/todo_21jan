@@ -1,5 +1,5 @@
 import React from 'react';
-import { PageLayoutHeaders, Stack, StackDirection, TextField } from '@cleartax/mint';
+import { PageLayoutHeaders, Stack, StackDirection, Text, TextField } from '@cleartax/mint';
 import { SearchSmSLabelIcon } from '@cleartax/ct-icons';
 import useBusinessMappingStore from '../../store';
 import * as styles from './BusinessMappingHeader.module.scss';
@@ -12,9 +12,11 @@ const BusinessMappingHeader: React.FC = () => {
       <PageLayoutHeaders
         headerProps={{
           heading: { text: 'Business Mapping' },
-          subHeading: 'Map your PAN and GSTIN entities to ERP dimensions like Company Code, Profit Center, and Business Area.',
         }}
       />
+      <Text className={styles['sub-heading']}>
+        Map your PAN and GSTIN entities to ERP dimensions like Company Code, Profit Center, and Business Area.
+      </Text>
       <div className={styles['search-section']}>
         <TextField
           outline
