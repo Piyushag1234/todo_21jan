@@ -34,3 +34,6 @@ export const ActivityLogsAssetTypeOptions = [
     label: 'TDS PR',
   },
 ];
+
+export const OFFSET_UNITS_FOR_CREATED_AT = ['Minutes', 'Hours', 'Days'];
+export const OFFSET_UNITS_FOR_POSTING_DATE = ['Days'];

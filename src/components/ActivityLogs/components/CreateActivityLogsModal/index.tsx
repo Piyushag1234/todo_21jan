@@ -17,6 +17,8 @@ import {
   ActivityLogsAssetTypeOptions,
   ReverseDatePreferenceMap,
   ReverseDatePreferenceOptions,
+  OFFSET_UNITS_FOR_CREATED_AT,
+  OFFSET_UNITS_FOR_POSTING_DATE,
 } from '@/components/ActivityLogs/components/CreateActivityLogsModal/constants';
 
 // utils
@@ -137,8 +139,8 @@ const NewActivityModal: React.FC<CreateActivityLogsModalProps> = ({
               <SingleSelectDropdown
                 options={
                   activityLogsFormState.datePreference === BackFillDataRequestPreferredExtractionDateTypeEnum.CreatedAt
-                    ? ['Minutes', 'Hours', 'Days']
-                    : ['Days']
+                    ? OFFSET_UNITS_FOR_CREATED_AT
+                    : OFFSET_UNITS_FOR_POSTING_DATE
                 }
                 defaultOption={activityLogsFormState.offsetUnit}
                 placeholder='Select Offset'

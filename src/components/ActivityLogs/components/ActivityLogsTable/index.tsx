@@ -52,14 +52,12 @@ const ActivityLogsTable: React.FC = () => {
     },
   } = useActivityLogsTable();
 
-  // Find the current integration row to get limitEnabled
-  const currentIntegrationRow = useMemo(() => {
-    return integrationConnectionTableData.find(
+  const limitEnabled = useMemo(() => {
+    const currentIntegrationRow = integrationConnectionTableData.find(
       row => row.integrationId === integrationId && row.erpInstanceId === erpInstanceId
     );
+    return currentIntegrationRow?.limitEnabled ?? false;
   }, [integrationConnectionTableData, integrationId, erpInstanceId]);
-
-  const limitEnabled = currentIntegrationRow?.limitEnabled ?? false;
 
   const handleCustomRowCheckboxClickCallback = (e: React.ChangeEvent<HTMLInputElement>, info: any): void => {
     const toggleHandler = info.getToggleSelectedHandler();
