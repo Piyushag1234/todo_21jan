@@ -2,22 +2,6 @@
   padding: var(--mint-sys-spacing-s-4) var(--mint-sys-spacing-s-4) var(--mint-sys-spacing-s-4) 0;
   background-color: var(--mint-ref-color-neutral-0);
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.header-section {
-  flex-shrink: 0;
-  position: sticky;
-  top: 0;
-  background-color: var(--mint-ref-color-neutral-0);
-  z-index: 10;
-}
-
-.table-section {
-  flex: 1;
-  overflow-y: auto;
-  min-height: 0;
 }
 
 .search-section {
