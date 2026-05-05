@@ -64,29 +64,14 @@
       background-color: white;
       box-shadow: none;
 
-      :global(.ant-card-head) {
-        background-color: white;
-        border-bottom: 1px solid rgb(229, 231, 235);
-        padding: 12px 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        :global(.ant-card-head-title) {
-          font-size: 12px;
-          font-weight: 600;
-          color: rgb(27, 32, 45);
-          letter-spacing: 0.5px;
-          flex: 1;
-        }
-      }
-
       .rule-header {
         display: flex;
         align-items: center;
         column-gap: 8px;
         width: 100%;
         flex-wrap: wrap;
+        padding: 10px 16px;
+        border-bottom: 1px solid rgb(229, 231, 235);
 
         .rule-title {
           font-size: 11px;
@@ -135,8 +120,8 @@
         }
       }
 
-      :global(.ant-card-body) {
-        padding: 16px;
+      .card-body {
+        padding: 12px 16px;
       }
 
       .delete-icon {
@@ -152,6 +137,7 @@
         background-color: transparent;
         font-size: 14px;
         transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-left: auto;
 
         &:hover {
           background-color: rgb(243, 244, 246);
@@ -163,7 +149,7 @@
         display: flex;
         flex-direction: column;
         gap: 12px;
-        margin-bottom: 12px;
+        margin-bottom: 16px;
 
         .condition-wrapper {
           width: 100%;
@@ -171,60 +157,6 @@
 
         .condition-row {
           width: 100%;
-
-          :global(.ant-col) {
-            display: flex;
-            align-items: center;
-          }
-
-          :global(.ant-col:last-child) {
-            justify-content: flex-end;
-          }
-
-          :global(.ant-input),
-          :global(.ant-select) {
-            font-size: 14px;
-            border-radius: 6px;
-            border: 1px solid rgb(229, 231, 235);
-            width: 100%;
-
-            &:hover {
-              border-color: rgb(209, 213, 219);
-            }
-
-            &:focus {
-              border-color: rgb(59, 130, 246);
-              box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-            }
-          }
-
-          :global(.ant-input::placeholder) {
-            color: rgb(156, 163, 175);
-          }
-
-          :global(.ant-select-selector) {
-            border-radius: 6px;
-            border: 1px solid rgb(229, 231, 235);
-          }
-
-          :global(.ant-btn) {
-            width: 28px;
-            height: 28px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            background-color: transparent;
-            color: rgb(101, 117, 139);
-            border: none;
-            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-
-            &:hover {
-              background-color: rgb(243, 244, 246);
-              color: rgb(220, 38, 38);
-            }
-          }
         }
 
         .condition-delete-btn {

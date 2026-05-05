@@ -180,12 +180,12 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                 </button>
               </div>
 
-              <div className={Styles['conditions-section']}>
-                {rule.conditions.map((condition) => {
-                  const usedFields = rule.conditions.filter((c) => c.id !== condition.id).map((c) => c.field);
-                  return (
-                    <div key={condition.id} className={Styles['condition-wrapper']}>
-                      <div className={Styles['condition-row']}>
+              <div className={Styles['card-body']}>
+                <div className={Styles['conditions-section']}>
+                  {rule.conditions.map((condition) => {
+                    const usedFields = rule.conditions.filter((c) => c.id !== condition.id).map((c) => c.field);
+                    return (
+                      <div key={condition.id} className={Styles['condition-row']}>
                         <select
                           className={Styles['field-select']}
                           value={condition.field}
@@ -212,19 +212,19 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                           <DeleteSLabelIcon />
                         </button>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
 
-              <Button
-                hierarchy="outlined-secondary"
-                size="sm"
-                onClick={() => handleAddCondition(rule.id)}
-                className={Styles['add-condition-btn']}
-              >
-                + Add condition to rule
-              </Button>
+                <Button
+                  hierarchy="outlined-secondary"
+                  size="sm"
+                  onClick={() => handleAddCondition(rule.id)}
+                  className={Styles['add-condition-btn']}
+                >
+                  + Add condition to rule
+                </Button>
+              </div>
             </div>
 
             {ruleIndex < rules.length - 1 && (
