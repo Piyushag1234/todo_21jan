@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Button, TextField } from '@cleartax/mint';
 import { DeleteSLabelIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
 import { AVAILABLE_FIELDS } from '../../config/constants';
@@ -31,72 +31,90 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
   const [rules, setRules] = useState<Rule[]>(() => initRules(mappings));
   const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>(() => initCombineRulesUsing(mappings));
 
-  const handleAddRule = () => {
-    const newRules = [
-      ...rules,
-      {
-        id: `rule-${Date.now()}`,
-        conditions: [{ id: `condition-${Date.now()}`, field: AVAILABLE_FIELDS[0].value, operator: DEFAULT_OPERATOR, value: '' }],
-        combineWith: 'AND' as const,
-      },
-    ];
-    setRules(newRules);
-    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
-  };
+  const combineRef = useRef(combineRulesUsing);
+  useEffect(() => { combineRef.current = combineRulesUsing; }, [combineRulesUsing]);
 
-  const handleAddCondition = (ruleId: string) => {
-    const newRules = rules.map((rule) => {
-      if (rule.id !== ruleId) return rule;
-      const usedFields = rule.conditions.map((c) => c.field);
-      const availableField = AVAILABLE_FIELDS.find((f) => !usedFields.includes(f.value));
-      return {
-        ...rule,
-        conditions: [
-          ...rule.conditions,
-          { id: `condition-${Date.now()}`, field: availableField?.value || '', operator: DEFAULT_OPERATOR, value: '' },
-        ],
-      };
+  const handleAddRule = useCallback(() => {
+    setRules((prev) => {
+      const newRules = [
+        ...prev,
+        {
+          id: `rule-${Date.now()}`,
+          conditions: [{ id: `condition-${Date.now()}`, field: AVAILABLE_FIELDS[0].value, operator: DEFAULT_OPERATOR, value: '' }],
+          combineWith: 'AND' as const,
+        },
+      ];
+      onChange(serializeRulesToApiFormat(newRules, combineRef.current));
+      return newRules;
     });
-    setRules(newRules);
-    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
-  };
+  }, [onChange]);
 
-  const handleDeleteRule = (ruleId: string) => {
-    const newRules = rules.filter((rule) => rule.id !== ruleId);
-    setRules(newRules);
-    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
-  };
+  const handleAddCondition = useCallback((ruleId: string) => {
+    setRules((prev) => {
+      const newRules = prev.map((rule) => {
+        if (rule.id !== ruleId) return rule;
+        const usedFields = rule.conditions.map((c) => c.field);
+        const availableField = AVAILABLE_FIELDS.find((f) => !usedFields.includes(f.value));
+        return {
+          ...rule,
+          conditions: [
+            ...rule.conditions,
+            { id: `condition-${Date.now()}`, field: availableField?.value || '', operator: DEFAULT_OPERATOR, value: '' },
+          ],
+        };
+      });
+      onChange(serializeRulesToApiFormat(newRules, combineRef.current));
+      return newRules;
+    });
+  }, [onChange]);
 
-  const handleDeleteCondition = (ruleId: string, conditionId: string) => {
-    const newRules = rules.map((rule) =>
-      rule.id === ruleId
-        ? { ...rule, conditions: rule.conditions.filter((c) => c.id !== conditionId) }
-        : rule
-    );
-    setRules(newRules);
-    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
-  };
+  const handleDeleteRule = useCallback((ruleId: string) => {
+    setRules((prev) => {
+      const newRules = prev.filter((rule) => rule.id !== ruleId);
+      onChange(serializeRulesToApiFormat(newRules, combineRef.current));
+      return newRules;
+    });
+  }, [onChange]);
 
-  const handleConditionChange = (ruleId: string, conditionId: string, field: string, value: any) => {
-    const newRules = rules.map((rule) =>
-      rule.id === ruleId
-        ? { ...rule, conditions: rule.conditions.map((c) => (c.id === conditionId ? { ...c, [field]: value } : c)) }
-        : rule
-    );
-    setRules(newRules);
-    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
-  };
+  const handleDeleteCondition = useCallback((ruleId: string, conditionId: string) => {
+    setRules((prev) => {
+      const newRules = prev.map((rule) =>
+        rule.id === ruleId
+          ? { ...rule, conditions: rule.conditions.filter((c) => c.id !== conditionId) }
+          : rule
+      );
+      onChange(serializeRulesToApiFormat(newRules, combineRef.current));
+      return newRules;
+    });
+  }, [onChange]);
 
-  const handleRuleCombineChange = (ruleId: string, value: 'AND' | 'OR') => {
-    const newRules = rules.map((rule) => (rule.id === ruleId ? { ...rule, combineWith: value } : rule));
-    setRules(newRules);
-    onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
-  };
+  const handleConditionChange = useCallback((ruleId: string, conditionId: string, field: string, value: string) => {
+    setRules((prev) => {
+      const newRules = prev.map((rule) =>
+        rule.id === ruleId
+          ? { ...rule, conditions: rule.conditions.map((c) => (c.id === conditionId ? { ...c, [field]: value } : c)) }
+          : rule
+      );
+      onChange(serializeRulesToApiFormat(newRules, combineRef.current));
+      return newRules;
+    });
+  }, [onChange]);
 
-  const handleGlobalCombineChange = (value: 'AND' | 'OR') => {
+  const handleRuleCombineChange = useCallback((ruleId: string, value: 'AND' | 'OR') => {
+    setRules((prev) => {
+      const newRules = prev.map((rule) => (rule.id === ruleId ? { ...rule, combineWith: value } : rule));
+      onChange(serializeRulesToApiFormat(newRules, combineRef.current));
+      return newRules;
+    });
+  }, [onChange]);
+
+  const handleGlobalCombineChange = useCallback((value: 'AND' | 'OR') => {
     setCombineRulesUsing(value);
-    onChange(serializeRulesToApiFormat(rules, value));
-  };
+    setRules((prev) => {
+      onChange(serializeRulesToApiFormat(prev, value));
+      return prev;
+    });
+  }, [onChange]);
 
   if (rules.length === 0) {
     return (
@@ -232,4 +250,4 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
   );
 };
 
-export default RuleBuilder;
+export default React.memo(RuleBuilder);

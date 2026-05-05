@@ -21,8 +21,17 @@
   }
 }
 
+.expand-button-expanded {
+  transform: rotate(90deg);
+}
+
+.expand-button-disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .expanded-row {
-  background-color: rgb(255, 255, 255) !important;
+  background-color: rgb(255, 255, 255);
 }
 
 .spin-container {
@@ -33,110 +42,4 @@
 .empty-state {
   padding: var(--mint-sys-spacing-s-6) var(--mint-sys-spacing-s-4);
   text-align: center;
-}
-
-:global {
-  .ant-table {
-    font-size: 12px !important;
-    font-family: Inter, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif !important;
-    background: rgb(255, 255, 255);
-  }
-
-  .ant-table-thead > tr > th {
-    background-color: rgb(255, 255, 255);
-    color: rgb(75, 81, 89);
-    font-weight: 550 !important;
-    border-bottom: 0px solid rgb(244, 244, 245) !important;
-    border-left: 0px solid rgb(244, 244, 245) !important;
-    border-right: 0px solid rgb(244, 244, 245) !important;
-    padding: 8px !important;
-    font-size: 12px !important;
-    line-height: 18px !important;
-    height: 22px !important;
-    vertical-align: middle;
-
-    &.ant-table-cell-fix-right {
-      border-left: none !important;
-    }
-  }
-
-  .ant-table-tbody > tr > td {
-    border-bottom: 0px solid rgb(244, 244, 245) !important;
-    border-left: 0px solid rgb(244, 244, 245) !important;
-    border-right: 0px solid rgb(244, 244, 245) !important;
-    padding: 8px !important;
-    font-size: 12px !important;
-    line-height: 18px !important;
-    color: rgb(75, 81, 89);
-    vertical-align: middle;
-    height: 22px !important;
-    transition: box-shadow 0.3s ease;
-
-    &.ant-table-cell-fix-right {
-      border-left: none !important;
-    }
-  }
-
-  .ant-table-tbody > tr {
-    > td {
-      height: auto !important;
-    }
-  }
-
-  .ant-table-tbody > tr:hover > td {
-    background-color: var(--mint-ref-color-neutral-50);
-  }
-
-  .ant-table-row-expand-icon {
-    color: var(--mint-ref-color-primary-600);
-
-    &:hover {
-      color: var(--mint-ref-color-primary-700);
-    }
-  }
-
-  // Typography component text sizes
-  .ant-typography-strong {
-    font-size: 12px !important;
-    font-weight: 550 !important;
-    line-height: 18px !important;
-    color: rgb(75, 81, 89);
-  }
-
-  .ant-typography {
-    font-size: 12px !important;
-    line-height: 18px !important;
-    color: rgb(75, 81, 89);
-  }
-
-  // Fix indentation for nested rows
-  .ant-table-wrapper {
-    .ant-table-tbody > tr {
-      > td:first-child {
-        padding-left: var(--mint-sys-spacing-s-3) !important;
-      }
-    }
-  }
-
-  // Better spacing for expanded content
-  .ant-table-expanded-row > td {
-    padding: var(--mint-sys-spacing-s-2) var(--mint-sys-spacing-s-3) !important;
-  }
-
-  // Remove shadow and border from fixed columns
-  .ant-table-cell-fix-right {
-    box-shadow: none !important;
-    border: none !important;
-    background-color: rgb(255, 255, 255) !important;
-  }
-}
-
-.empty-state {
-  padding: var(--mint-sys-spacing-s-6) var(--mint-sys-spacing-s-4);
-  text-align: center;
-}
-
-.spin-container {
-  position: relative;
-  min-height: 300px;
 }

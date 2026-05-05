@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { create } from 'zustand';
 import { BusinessMappingStore } from './types';
 import { filterHierarchyData } from '../config/utils';
@@ -12,7 +13,9 @@ const useBusinessMappingStore = create<BusinessMappingStore>((set) => ({
   setEditState: (editState) => set({ editState }),
 }));
 
-export const useFilteredData = () =>
-  useBusinessMappingStore((state) => filterHierarchyData(state.allData, state.searchText));
+export const useFilteredData = () => {
+  const { allData, searchText } = useBusinessMappingStore();
+  return useMemo(() => filterHierarchyData(allData, searchText), [allData, searchText]);
+};
 
 export default useBusinessMappingStore;

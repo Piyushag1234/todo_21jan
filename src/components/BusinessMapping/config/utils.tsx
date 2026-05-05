@@ -2,10 +2,17 @@ import React from 'react';
 import { TableRowData } from '../types';
 import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
 
-export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
+interface BusinessHierarchyApiResponse {
+  workspaceNodes?: any[];
+  data?: any[];
+  businesses?: any[];
+  hierarchy?: any[];
+}
+
+export const flattenHierarchyData = (apiResponse: BusinessHierarchyApiResponse): TableRowData[] => {
   const flattenedData: TableRowData[] = [];
 
-  const data = apiResponse?.workspaceNodes || apiResponse?.data || apiResponse?.businesses || apiResponse?.hierarchy || [];
+  const data = apiResponse?.workspaceNodes ?? apiResponse?.data ?? apiResponse?.businesses ?? apiResponse?.hierarchy ?? [];
 
   data.forEach((workspace: any) => {
     if (workspace.organisations && Array.isArray(workspace.organisations)) {
@@ -26,24 +33,18 @@ export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
           };
 
           if (pan.gstins && Array.isArray(pan.gstins)) {
-            panRow.children = pan.gstins.map((gstin: any) => {
-              const gstinRow: TableRowData = {
-                key: gstin.id || gstin.identifier,
-                nodeId: gstin.id || gstin.identifier,
-                nodeType: gstin.nodeType || 'GSTIN',
-                name: `${pan.name || pan.identifier} — ${gstin.name || gstin.identifier}`,
-                pan: pan.pan || pan.identifier,
-                gstin: gstin.gstin || gstin.identifier,
-                branchCode: undefined,
-                dataType: gstin.type || 'GSTIN',
-                mappings: gstin.mapping || gstin.mappings,
-                children: [],
-              };
-
-              // Branches are not shown in the hierarchy
-
-              return gstinRow;
-            });
+            panRow.children = pan.gstins.map((gstin: any) => ({
+              key: gstin.id || gstin.identifier,
+              nodeId: gstin.id || gstin.identifier,
+              nodeType: gstin.nodeType || 'GSTIN',
+              name: `${pan.name || pan.identifier} — ${gstin.name || gstin.identifier}`,
+              pan: pan.pan || pan.identifier,
+              gstin: gstin.gstin || gstin.identifier,
+              branchCode: undefined,
+              dataType: gstin.type || 'GSTIN',
+              mappings: gstin.mapping || gstin.mappings,
+              children: [],
+            }));
           }
 
           flattenedData.push(panRow);
@@ -79,7 +80,7 @@ export const filterHierarchyData = (items: TableRowData[], searchText: string): 
   return filterRecursive(items);
 };
 
-export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth: number = 10): React.ReactElement | string => {
+export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth: number = 10): React.ReactNode => {
   if (!filter) return '';
   if (depth > maxDepth) return <span>[Max nesting depth exceeded]</span>;
 
@@ -97,9 +98,9 @@ export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth:
 
   if (filter.exp === '$ENCAPSULATE' && filter.filters) {
     const logicalOp = filter.logicalOp || 'AND';
-    const conditions = filter.filters
-      .map((f: any) => formatFilterToReadable(f, depth + 1, maxDepth))
-      .filter((s: any) => s !== '' && s !== null);
+    const conditions = (filter.filters as any[])
+      .map((f, i) => formatFilterToReadable(f, depth + 1, maxDepth))
+      .filter((s) => s !== '' && s !== null);
 
     if (conditions.length === 0) return '';
     if (conditions.length === 1 && depth === 0) return conditions[0];
@@ -108,7 +109,7 @@ export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth:
     return (
       <span key={`encap-${depth}`}>
         {needsBrackets && <span>( </span>}
-        {conditions.map((cond: any, idx: number) => (
+        {conditions.map((cond, idx) => (
           <span key={`cond-${depth}-${idx}`}>
             {cond}
             {idx < conditions.length - 1 && <span> {logicalOp} </span>}
