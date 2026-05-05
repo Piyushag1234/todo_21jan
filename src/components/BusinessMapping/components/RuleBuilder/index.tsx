@@ -79,7 +79,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
           },
           rhs: {
             type: '$CONSTANT',
-            value: cond.value === '' ? cond.value : (cond.value.includes('.') || isNaN(Number(cond.value)) ? cond.value : Number(cond.value)),
+            value: cond.value,
           },
         })),
       })),
