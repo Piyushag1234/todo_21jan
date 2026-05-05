@@ -5,6 +5,17 @@ interface MappingCellProps {
   mappings?: Record<string, any>;
 }
 
+const formatFieldName = (field: string): string => {
+  const fieldMap: Record<string, string> = {
+    'company_code': 'Company Code',
+    'business_place': 'Business Place',
+    'profit_center': 'Profit Center',
+    'cost_center': 'Cost Center',
+    'department': 'Department',
+  };
+  return fieldMap[field] || field;
+};
+
 const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElement | string => {
   if (!filter) return '';
 
@@ -24,11 +35,9 @@ const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElem
 
     return (
       <span key={`filter-${depth}`}>
-        <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px' }}>{field}</span>
-        <span style={{ margin: '0 2px' }}> {operatorMap[operator] || operator} </span>
-        <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px' }}>
-          {value}
-        </span>
+        <span style={{ margin: '0 2px' }}>{formatFieldName(field)}</span>
+        <span style={{ margin: '0 2px' }}>{operatorMap[operator] || operator}</span>
+        <span style={{ margin: '0 2px' }}>{value}</span>
       </span>
     );
   }
