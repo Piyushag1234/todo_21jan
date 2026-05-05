@@ -53,8 +53,8 @@ const DrawerContent: React.FC<{
         />
       </div>
       <div className={styles['drawer-footer']}>
-        <Button hierarchy="outlined" size="md" onClick={handleClose}>Cancel</Button>
-        <Button hierarchy="filled-primary" size="md" isLoading={isPending} onClick={handleSave}>
+        <Button hierarchy="outlined-secondary" size="md" onClick={handleClose}>Cancel</Button>
+        <Button hierarchy="filled-primary" size="md" loading={isPending} onClick={handleSave}>
           Save mapping
         </Button>
       </div>
@@ -77,10 +77,12 @@ const EditMappingDrawer: React.FC = () => {
         openSize={DrawerSizes.medium}
         collapsedSize={DrawerSizes.closed}
       >
-        <Drawer.Header hideSupport onClose={handleClose}>
-          <Text size="large">Edit mapping rules</Text>
-        </Drawer.Header>
-        <DrawerContent onClose={handleClose} />
+        <>
+          <Drawer.Header hideSupport onClose={handleClose}>
+            <Text size="large">Edit mapping rules</Text>
+          </Drawer.Header>
+          <DrawerContent onClose={handleClose} />
+        </>
       </Drawer>
     </Overlay>
   );

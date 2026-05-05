@@ -19,7 +19,7 @@ const ActionCell: React.FC<ActionCellProps> = ({ record }) => {
   return (
     <div className={styles['action-cell']}>
       <Button
-        hierarchy="outlined"
+        hierarchy="outlined-secondary"
         size="sm"
         iconLeft={<EditIcon height="14" width="14" />}
         onClick={handleEdit}

@@ -36,7 +36,6 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }
           configuration={{
             rowKey: 'key',
             scroll: { x: 1400 },
-            bordered: false,
             pagination: {
               pageSize: 20,
               showSizeChanger: true,

@@ -17,7 +17,8 @@ const BusinessMappingHeader: React.FC = () => {
   }, [debouncedSetSearchText]);
 
   return (
-    <Stack direction={StackDirection.TopDown} style={{ width: '100%' }}>
+    <div style={{ width: '100%' }}>
+    <Stack direction={StackDirection.TopDown}>
       <PageLayoutHeaders
         headerProps={{
           heading: { text: 'Business Mapping' },
@@ -36,6 +37,7 @@ const BusinessMappingHeader: React.FC = () => {
         />
       </div>
     </Stack>
+    </div>
   );
 };
 

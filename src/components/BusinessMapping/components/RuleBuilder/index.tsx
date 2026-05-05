@@ -218,7 +218,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
               </div>
 
               <Button
-                hierarchy="outlined"
+                hierarchy="outlined-secondary"
                 size="sm"
                 onClick={() => handleAddCondition(rule.id)}
                 className={Styles['add-condition-btn']}
@@ -238,7 +238,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       </div>
 
       <Button
-        hierarchy="outlined"
+        hierarchy="outlined-secondary"
         size="md"
         iconLeft={<PlusSLabelIcon />}
         onClick={handleAddRule}
