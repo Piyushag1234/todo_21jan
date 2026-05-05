@@ -11,8 +11,6 @@ const EditMappingDrawer: React.FC = () => {
   const { saveMapping, validationErrors, setValidationErrors } = useSaveBusinessMapping();
   const [editingMappings, setEditingMappings] = useState<Record<string, any>>({});
 
-  React.useEffect(() => {
-    console.log('Validation errors:', validationErrors);
   }, [validationErrors]);
 
   const handleClose = () => {
