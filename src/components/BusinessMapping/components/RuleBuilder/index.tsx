@@ -54,7 +54,11 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
         rules,
         combineRulesUsing: mapping.logicalOp || 'AND',
       };
-    } catch {
+    } catch (error) {
+      console.error('Failed to parse mapping rules:', error, { mapping });
+      message.warning('Unable to load existing rules. Displaying empty rule builder.');
+      return { rules: [], combineRulesUsing: 'AND' };
+    }
       return { rules: [], combineRulesUsing: 'AND' };
     }
   };
