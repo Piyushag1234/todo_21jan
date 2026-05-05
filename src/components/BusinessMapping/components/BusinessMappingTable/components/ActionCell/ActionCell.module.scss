@@ -4,7 +4,7 @@
   align-items: center;
   width: 100%;
 
-  :global(.ant-btn) {
+  .edit-btn {
     height: 32px;
     padding: 0 12px;
     border: 1px solid rgb(230, 234, 240);
@@ -28,10 +28,6 @@
 
     &:focus {
       box-shadow: none;
-    }
-
-    :global(.ant-icon) {
-      font-size: 14px;
     }
   }
 }

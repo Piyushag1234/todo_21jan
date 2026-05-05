@@ -23,6 +23,7 @@ const ActionCell: React.FC<ActionCellProps> = ({ record }) => {
         size="sm"
         iconLeft={<EditIcon height="14" width="14" />}
         onClick={handleEdit}
+        className={styles['edit-btn']}
       >
         Edit
       </Button>
