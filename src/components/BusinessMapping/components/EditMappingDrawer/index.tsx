@@ -11,6 +11,10 @@ const EditMappingDrawer: React.FC = () => {
   const { saveMapping, validationErrors, setValidationErrors } = useSaveBusinessMapping();
   const [editingMappings, setEditingMappings] = useState<Record<string, any>>({});
 
+  React.useEffect(() => {
+    console.log('Validation errors:', validationErrors);
+  }, [validationErrors]);
+
   const handleClose = () => {
     setValidationErrors([]);
     setEditState({
@@ -63,22 +67,23 @@ const EditMappingDrawer: React.FC = () => {
               {editState.record.gstin && `GSTIN: ${editState.record.gstin}`}
             </div>
           </div>
-          {validationErrors.length > 0 && (
-            <Alert
-              type="error"
-              showIcon
-              style={{ marginBottom: '16px' }}
-              message="Validation Errors"
-              description={
-                <ul style={{ margin: '8px 0 0 20px', paddingLeft: 0 }}>
-                  {validationErrors.map((error, idx) => (
-                    <li key={idx} style={{ marginBottom: '4px' }}>
-                      <strong>{error.code}:</strong> {error.message}
-                    </li>
-                  ))}
-                </ul>
-              }
-            />
+          {validationErrors && validationErrors.length > 0 && (
+            <div style={{ marginBottom: '20px', marginTop: '16px' }}>
+              <Alert
+                type="error"
+                showIcon
+                message={`${validationErrors.length} Validation Error(s)`}
+                description={
+                  <ul style={{ margin: '8px 0 0 20px', paddingLeft: 0 }}>
+                    {validationErrors.map((error, idx) => (
+                      <li key={idx} style={{ marginBottom: '8px' }}>
+                        <strong>{error.code}:</strong> {error.message}
+                      </li>
+                    ))}
+                  </ul>
+                }
+              />
+            </div>
           )}
           <div className={styles['rule-builder-section']}>
             <RuleBuilder
