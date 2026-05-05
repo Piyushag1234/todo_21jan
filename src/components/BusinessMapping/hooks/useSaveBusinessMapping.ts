@@ -55,12 +55,12 @@ export const useSaveBusinessMapping = () => {
 
         await fetchBusinessMapping();
       } catch (err: any) {
-        const errors = err?.response?.data?.errors || [];
+        const errors = err?.response?.data?.payload || [];
 
         if (Array.isArray(errors) && errors.length > 0) {
           setValidationErrors(errors);
         } else {
-          const errorMessage = err instanceof Error ? err.message : 'Failed to save mapping';
+          const errorMessage = err?.response?.data?.error || err instanceof Error ? err.message : 'Failed to save mapping';
           message.error(`Error: ${errorMessage}`);
         }
         console.error('Error saving mapping:', err);
