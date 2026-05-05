@@ -35,9 +35,11 @@ const formatFilterToReadable = (filter: any, depth: number = 0): React.ReactElem
 
     return (
       <span key={`filter-${depth}`}>
-        <span style={{ margin: '0 2px' }}>{formatFieldName(field)}</span>
-        <span style={{ margin: '0 2px' }}>{operatorMap[operator] || operator}</span>
-        <span style={{ margin: '0 2px' }}>{value}</span>
+        <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px' }}>{formatFieldName(field)}</span>
+        <span style={{ margin: '0 2px' }}> {operatorMap[operator] || operator} </span>
+        <span style={{ backgroundColor: '#f5f5f5', padding: '2px 6px', borderRadius: '2px' }}>
+          {value}
+        </span>
       </span>
     );
   }
