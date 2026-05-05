@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, Space, Tag } from 'antd';
+import { Stack, StackDirection, Tag, Text } from '@cleartax/mint';
 import { TableRowData } from '../../../../types';
 
 interface NameCellProps {
@@ -13,31 +13,22 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   const isPanLevel = nodeType.toUpperCase() === 'PAN';
 
   let displayName = name;
-  // For non-PAN rows with company name + location separator, show only location
   if (!isPanLevel && name.includes(' — ')) {
     const parts = name.split(' — ');
     displayName = parts[parts.length - 1].trim();
   }
 
-  // Capitalize first word for GSTIN level rows
   if (!isPanLevel && displayName) {
     displayName = displayName.charAt(0).toUpperCase() + displayName.slice(1);
   }
 
   return (
-    <Space size="small">
-      <Typography.Text
-        strong
-        style={isPanLevel ? { fontWeight: 800 } : { fontWeight: 550 }}
-      >
-        {displayName}
-      </Typography.Text>
+    <Stack direction={StackDirection.LeftToRight} className="gap-2">
+      <Text bold={isPanLevel ? 'bold' : 'semibold'}>{displayName}</Text>
       {isPanLevel && (
-        <Tag color="blue">
-          {gstinCount} GSTIN{gstinCount !== 1 ? 'S' : ''}
-        </Tag>
+        <Tag variant="primary">{`${gstinCount} GSTIN${gstinCount !== 1 ? 'S' : ''}`}</Tag>
       )}
-    </Space>
+    </Stack>
   );
 };
 

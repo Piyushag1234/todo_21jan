@@ -8,8 +8,8 @@ import * as styles from './EditMappingDrawer.module.scss';
 const DrawerContent: React.FC<{
   onClose: () => void;
 }> = ({ onClose }) => {
-  const { editState } = useBusinessMappingStore();
-  const { saveMapping, validationErrors, setValidationErrors, isPending } = useSaveBusinessMapping();
+  const { editState, submitting } = useBusinessMappingStore();
+  const { saveMapping, validationErrors, setValidationErrors } = useSaveBusinessMapping();
   const [editingMappings, setEditingMappings] = useState<Record<string, any>>(
     editState.record?.mappings || {}
   );
@@ -19,9 +19,9 @@ const DrawerContent: React.FC<{
     onClose();
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (editState.record) {
-      saveMapping(editState.record, editingMappings);
+      await saveMapping(editState.record, editingMappings);
     }
   };
 
@@ -54,7 +54,7 @@ const DrawerContent: React.FC<{
       </div>
       <div className={styles['drawer-footer']}>
         <Button hierarchy="outlined-secondary" size="md" onClick={handleClose}>Cancel</Button>
-        <Button hierarchy="filled-primary" size="md" loading={isPending} onClick={handleSave}>
+        <Button hierarchy="filled-primary" size="md" loading={submitting} onClick={handleSave}>
           Save mapping
         </Button>
       </div>
@@ -69,20 +69,22 @@ const EditMappingDrawer: React.FC = () => {
     setEditState({ isOpen: false, record: null });
   };
 
+  if (!editState.isOpen) return null;
+
   return (
     <Overlay>
       <Drawer
         direction={DrawerDirections.rightToLeft}
-        drawerState={editState.isOpen ? DrawerStates.Open : DrawerStates.Closed}
+        drawerState={DrawerStates.Open}
         openSize={DrawerSizes.medium}
         collapsedSize={DrawerSizes.closed}
       >
-        <>
+        <div className={styles['drawer-content-wrapper']}>
           <Drawer.Header hideSupport onClose={handleClose}>
             <Text size="large">Edit mapping rules</Text>
           </Drawer.Header>
           <DrawerContent onClose={handleClose} />
-        </>
+        </div>
       </Drawer>
     </Overlay>
   );
