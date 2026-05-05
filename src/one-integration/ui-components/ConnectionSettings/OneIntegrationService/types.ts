@@ -50,6 +50,7 @@ export interface NestedIntegrationProps {
   createdBy?: string;
   updatedBy?: string;
   failureEmailSent?: boolean;
+  limitEnabled?: boolean;
 }
 
 export interface ConnectionWithIntegrationsProps extends ConnectionConfigProps {

@@ -36,7 +36,7 @@ import {
 import * as Styles from '@/components/ActivityLogs/components/ActivityLogsTable/ActivityLogsTable.module.scss';
 
 const ActivityLogsTable: React.FC = () => {
-  const { remountActivityLogsTable, isCreateActivityModalOpen, ingestionTemplates } = useActivityLogsStore();
+  const { remountActivityLogsTable, isCreateActivityModalOpen, ingestionTemplates, integrationConnectionTableData } = useActivityLogsStore();
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
   const integrationId = get(query, 'integrationId', '') as string;
@@ -51,6 +51,13 @@ const ActivityLogsTable: React.FC = () => {
       handleCellClick,
     },
   } = useActivityLogsTable();
+
+  const limitEnabled = useMemo(() => {
+    const currentIntegrationRow = integrationConnectionTableData.find(
+      row => row.integrationId === integrationId && row.erpInstanceId === erpInstanceId
+    );
+    return currentIntegrationRow?.limitEnabled ?? false;
+  }, [integrationConnectionTableData, integrationId, erpInstanceId]);
 
   const handleCustomRowCheckboxClickCallback = (e: React.ChangeEvent<HTMLInputElement>, info: any): void => {
     const toggleHandler = info.getToggleSelectedHandler();
@@ -127,6 +134,7 @@ const ActivityLogsTable: React.FC = () => {
               ingestionTemplates={ingestionTemplates}
               onClose={handleCloseCreateActivityModal}
               createNewActivity={createNewActivity}
+              limitEnabled={limitEnabled}
             />
           </If>
         </Stack>
