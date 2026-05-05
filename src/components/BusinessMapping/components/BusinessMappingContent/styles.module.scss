@@ -1,14 +1,15 @@
 .business-mapping-container {
   padding: var(--mint-sys-spacing-s-4) var(--mint-sys-spacing-s-4) var(--mint-sys-spacing-s-4) 0;
   background-color: var(--mint-ref-color-neutral-0);
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
 }
 
 .header-section {
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
   background-color: var(--mint-ref-color-neutral-0);
   z-index: 10;
 }
