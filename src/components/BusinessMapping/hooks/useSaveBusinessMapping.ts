@@ -35,7 +35,7 @@ export const useSaveBusinessMapping = () => {
           mapping: mappings,
         };
 
-        await AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {
+        const response = await AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {
           headers: {
             ...COMMON_HEADERS,
             'x-clear-node-id': workspaceId,
@@ -46,21 +46,24 @@ export const useSaveBusinessMapping = () => {
           },
         });
 
-        message.success('Business mapping updated successfully');
+        // Only show success and close drawer if response is successful
+        if (response.status === 200 || response.status === 201) {
+          message.success('Business mapping updated successfully');
 
-        setEditState({
-          isOpen: false,
-          record: null,
-        });
+          setEditState({
+            isOpen: false,
+            record: null,
+          });
 
-        await fetchBusinessMapping();
+          await fetchBusinessMapping();
+        }
       } catch (err: any) {
         const errors = err?.response?.data?.payload || [];
 
         if (Array.isArray(errors) && errors.length > 0) {
           setValidationErrors(errors);
         } else {
-          const errorMessage = err?.response?.data?.error || err instanceof Error ? err.message : 'Failed to save mapping';
+          const errorMessage = err?.response?.data?.error || (err instanceof Error ? err.message : 'Failed to save mapping');
           message.error(`Error: ${errorMessage}`);
         }
         console.error('Error saving mapping:', err);
