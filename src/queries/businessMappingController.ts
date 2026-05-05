@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 
 const API_BASE_URL = '/api/recon/ultimatum/public/business_hierarchy/v2';
@@ -11,7 +12,7 @@ const COMMON_HEADERS = {
   'x-recon-mode': 'GL_STREAM',
 };
 
-export const BUSINESS_MAPPING_QUERY_KEY = 'businessMapping';
+export const BUSINESS_MAPPING_QUERY_KEY = 'BusinessMappingControllerApi';
 
 export interface SaveMappingVariables {
   payload: {
@@ -43,8 +44,8 @@ const buildSaveHeaders = (workspaceId: string, orgId: string, userId: string) =>
 });
 
 export const useGetBusinessMapping = (workspaceId: string, orgId: string) => {
-  return useQuery({
-    queryKey: [BUSINESS_MAPPING_QUERY_KEY, workspaceId, orgId],
+  const query = useQuery({
+    queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId],
     queryFn: () =>
       AxiosInstance.get(API_BASE_URL, {
         headers: buildFetchHeaders(workspaceId, orgId),
@@ -52,17 +53,28 @@ export const useGetBusinessMapping = (workspaceId: string, orgId: string) => {
     enabled: Boolean(workspaceId && orgId),
     refetchOnWindowFocus: false,
   });
+  return {
+    ...query,
+    data: useMemo(() => query.data?.data, [query.data]),
+  };
 };
 
 export const useUpdateBusinessMapping = () => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ payload, workspaceId, orgId, userId }: SaveMappingVariables) =>
-      AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {
+    mutationFn: async ({ payload, workspaceId, orgId, userId }: SaveMappingVariables) => {
+      const response = await AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {
         headers: buildSaveHeaders(workspaceId, orgId, userId),
-      }),
+      });
+      const data = response?.data;
+      if (data?.statusCode >= 400 || (typeof data?.status === 'string' && data.status.includes('ERROR'))) {
+        const message = data?.error || (typeof data?.payload === 'string' ? data.payload : null) || 'Failed to save mapping';
+        throw Object.assign(new Error(message), { response });
+      }
+      return response;
+    },
     onSuccess: (_, { workspaceId, orgId }) => {
-      queryClient.invalidateQueries({ queryKey: [BUSINESS_MAPPING_QUERY_KEY, workspaceId, orgId] });
+      queryClient.invalidateQueries({ queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId] });
     },
   });
 };

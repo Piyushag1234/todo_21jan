@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useToast } from 'enterprise-shell-remote/ToastService';
 import { getSuccessToastConfig, getErrorToastConfig } from '@/config/notificationConfig';
+import { getOrgIdFromStorage, getWorkspaceIdFromStorage, getUserIdFromStorage } from '@/utils/common';
 import { useUpdateBusinessMapping } from '@/queries/businessMappingController';
 import useBusinessMappingStore from '../store';
 import { TableRowData } from '../types';
@@ -18,9 +19,9 @@ export const useSaveBusinessMapping = () => {
   const { mutate, isLoading: isPending } = useUpdateBusinessMapping();
   const { Toast } = useToast();
 
-  const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
-  const orgId = sessionStorage.getItem('orgId') ?? '';
-  const userId = sessionStorage.getItem('userId') ?? '';
+  const workspaceId = getWorkspaceIdFromStorage();
+  const orgId = getOrgIdFromStorage();
+  const userId = getUserIdFromStorage();
 
   const saveMapping = (record: TableRowData, mappings: Record<string, any>) => {
     setValidationErrors([]);
