@@ -203,8 +203,8 @@
           }
 
           :global(.ant-select-selector) {
-            border-radius: 6px !important;
-            border: 1px solid rgb(229, 231, 235) !important;
+            border-radius: 6px;
+            border: 1px solid rgb(229, 231, 235);
           }
 
           :global(.ant-btn) {
@@ -214,35 +214,35 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 8px !important;
-            background-color: transparent !important;
-            color: rgb(101, 117, 139) !important;
-            border: none !important;
+            border-radius: 8px;
+            background-color: transparent;
+            color: rgb(101, 117, 139);
+            border: none;
             transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
             &:hover {
-              background-color: rgb(243, 244, 246) !important;
-              color: rgb(220, 38, 38) !important;
+              background-color: rgb(243, 244, 246);
+              color: rgb(220, 38, 38);
             }
           }
         }
 
         .condition-delete-btn {
-          width: 28px !important;
-          height: 28px !important;
-          padding: 0 !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          border-radius: 8px !important;
-          background-color: transparent !important;
-          color: rgb(101, 117, 139) !important;
-          border: none !important;
+          width: 28px;
+          height: 28px;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 8px;
+          background-color: transparent;
+          color: rgb(101, 117, 139);
+          border: none;
           transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
           &:hover {
-            background-color: rgb(243, 244, 246) !important;
-            color: rgb(220, 38, 38) !important;
+            background-color: rgb(243, 244, 246);
+            color: rgb(220, 38, 38);
           }
         }
       }
@@ -321,16 +321,16 @@
   }
 
   .add-rule-btn {
-    font-size: 13px !important;
-    color: rgb(27, 32, 45) !important;
+    font-size: 13px;
+    color: rgb(27, 32, 45);
     height: 32px;
-    border: 1px solid rgb(209, 213, 219) !important;
-    background-color: white !important;
+    border: 1px solid rgb(209, 213, 219);
+    background-color: white;
 
     &:hover {
-      color: white !important;
-      border-color: rgb(59, 130, 246) !important;
-      background-color: rgb(59, 130, 246) !important;
+      color: white;
+      border-color: rgb(59, 130, 246);
+      background-color: rgb(59, 130, 246);
     }
   }
 }

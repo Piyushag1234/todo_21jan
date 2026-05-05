@@ -76,8 +76,8 @@ const EditMappingDrawer: React.FC = () => {
       <Drawer
         direction={DrawerDirections.rightToLeft}
         drawerState={DrawerStates.Open}
-        openSize={DrawerSizes.medium}
         collapsedSize={DrawerSizes.closed}
+        className={styles['drawer-wide']}
       >
         <div className={styles['drawer-content-wrapper']}>
           <Drawer.Header hideSupport onClose={handleClose}>

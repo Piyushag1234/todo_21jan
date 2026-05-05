@@ -1,5 +1,6 @@
 import React from 'react';
 import { Stack, StackDirection, Tag, Text } from '@cleartax/mint';
+import * as styles from './NameCell.module.scss';
 import { TableRowData } from '../../../../types';
 
 interface NameCellProps {
@@ -23,8 +24,8 @@ const NameCell: React.FC<NameCellProps> = ({ name, record }) => {
   }
 
   return (
-    <Stack direction={StackDirection.LeftToRight} className="gap-2">
-      <Text bold={isPanLevel ? 'bold' : 'semibold'}>{displayName}</Text>
+    <Stack direction={StackDirection.LeftToRight} className={`gap-2 ${styles['name-cell']}`}>
+      <Text size="xsmall" bold={isPanLevel ? 'bold' : 'semibold'} className={styles['name-text']}>{displayName}</Text>
       {isPanLevel && (
         <Tag variant="primary">{`${gstinCount} GSTIN${gstinCount !== 1 ? 'S' : ''}`}</Tag>
       )}
