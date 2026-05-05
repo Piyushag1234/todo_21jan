@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { message } from 'antd';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import useBusinessMappingStore from '../store';
@@ -6,14 +6,23 @@ import { TableRowData } from '../types';
 import { API_BASE_URL, COMMON_HEADERS } from '../config/constants';
 import { useFetchBusinessMapping } from './useFetchBusinessMapping';
 
+export interface ValidationError {
+  code: string;
+  message: string;
+  path: string;
+  context?: Record<string, any>;
+}
+
 export const useSaveBusinessMapping = () => {
   const { setSubmitting, setEditState } = useBusinessMappingStore();
   const { fetchBusinessMapping } = useFetchBusinessMapping();
+  const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
 
   const saveMapping = useCallback(
     async (record: TableRowData, mappings: Record<string, any>) => {
       try {
         setSubmitting(true);
+        setValidationErrors([]);
 
         const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
         const orgId = sessionStorage.getItem('orgId') ?? '';
@@ -45,9 +54,15 @@ export const useSaveBusinessMapping = () => {
         });
 
         await fetchBusinessMapping();
-      } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Failed to save mapping';
-        message.error(`Error: ${errorMessage}`);
+      } catch (err: any) {
+        const errors = err?.response?.data?.errors || [];
+
+        if (Array.isArray(errors) && errors.length > 0) {
+          setValidationErrors(errors);
+        } else {
+          const errorMessage = err instanceof Error ? err.message : 'Failed to save mapping';
+          message.error(`Error: ${errorMessage}`);
+        }
         console.error('Error saving mapping:', err);
       } finally {
         setSubmitting(false);
@@ -56,5 +71,5 @@ export const useSaveBusinessMapping = () => {
     [setSubmitting, setEditState, fetchBusinessMapping]
   );
 
-  return { saveMapping };
+  return { saveMapping, validationErrors, setValidationErrors };
 };

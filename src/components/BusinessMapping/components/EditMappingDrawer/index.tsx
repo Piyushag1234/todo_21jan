@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Drawer, Button, Space, Typography } from 'antd';
+import { Drawer, Button, Space, Typography, Alert } from 'antd';
 import useBusinessMappingStore from '../../store';
 import { useSaveBusinessMapping } from '../../hooks/useSaveBusinessMapping';
 import RuleBuilder from '../RuleBuilder';
@@ -8,10 +8,11 @@ import * as styles from './EditMappingDrawer.module.scss';
 const EditMappingDrawer: React.FC = () => {
   const { editState, submitting } = useBusinessMappingStore();
   const { setEditState } = useBusinessMappingStore();
-  const { saveMapping } = useSaveBusinessMapping();
+  const { saveMapping, validationErrors, setValidationErrors } = useSaveBusinessMapping();
   const [editingMappings, setEditingMappings] = useState<Record<string, any>>({});
 
   const handleClose = () => {
+    setValidationErrors([]);
     setEditState({
       isOpen: false,
       record: null,
@@ -62,6 +63,23 @@ const EditMappingDrawer: React.FC = () => {
               {editState.record.gstin && `GSTIN: ${editState.record.gstin}`}
             </div>
           </div>
+          {validationErrors.length > 0 && (
+            <Alert
+              type="error"
+              showIcon
+              style={{ marginBottom: '16px' }}
+              title="Validation Errors"
+              description={
+                <ul style={{ margin: '8px 0 0 20px', paddingLeft: 0 }}>
+                  {validationErrors.map((error, idx) => (
+                    <li key={idx} style={{ marginBottom: '4px' }}>
+                      <strong>{error.code}:</strong> {error.message}
+                    </li>
+                  ))}
+                </ul>
+              }
+            />
+          )}
           <div className={styles['rule-builder-section']}>
             <RuleBuilder
               mappings={editingMappings}
