@@ -42,10 +42,10 @@ const BusinessMappingTable: React.FC = () => {
                   const isPanLevel = nodeType.toUpperCase() === 'PAN';
                   const isExpanding = expandingKey === record.key;
 
-                  const handleClick = (e: React.MouseEvent) => {
+                  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
                     if (!hasChildren) return;
                     setExpandingKey(expanded ? null : record.key);
-                    onExpand(record, e);
+                    onExpand(record, e as any);
                     setTimeout(() => setExpandingKey(null), 1000);
                   };
 
