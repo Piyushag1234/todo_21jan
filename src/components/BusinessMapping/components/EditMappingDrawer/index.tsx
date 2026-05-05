@@ -32,9 +32,9 @@ const DrawerContent: React.FC<{
       <div className={styles['header-details']}>
         <span className={styles['business-name']}>{editState.record.name}</span>
         <span className={styles['pan-gstin']}>
-          {editState.record.pan && `PAN: ${editState.record.pan}`}
-          {editState.record.pan && editState.record.gstin && ' · '}
-          {editState.record.gstin && `GSTIN: ${editState.record.gstin}`}
+          {editState.record.pan && `PAN:${editState.record.pan}`}
+          {editState.record.pan && editState.record.gstin && '  '}
+          {editState.record.gstin && `GSTIN:${editState.record.gstin}`}
         </span>
       </div>
       {validationErrors.length > 0 && (
