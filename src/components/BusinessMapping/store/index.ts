@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import { BusinessMappingStore } from './types';
-import { getBusinessMappingTableColumnConfig } from '../config/columnConfig';
 
 const useBusinessMappingStore = create<BusinessMappingStore>((set) => ({
   allData: [],
@@ -10,7 +9,6 @@ const useBusinessMappingStore = create<BusinessMappingStore>((set) => ({
   submitting: false,
   error: null,
   editState: { isOpen: false, record: null },
-  columnConfig: getBusinessMappingTableColumnConfig(),
 
   setAllData: (allData) => set({ allData }),
   setFilteredData: (filteredData) => set({ filteredData }),
@@ -19,7 +17,6 @@ const useBusinessMappingStore = create<BusinessMappingStore>((set) => ({
   setSubmitting: (submitting) => set({ submitting }),
   setError: (error) => set({ error }),
   setEditState: (editState) => set({ editState }),
-  setColumnConfig: (columnConfig) => set({ columnConfig }),
 }));
 
 export default useBusinessMappingStore;

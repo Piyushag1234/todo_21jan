@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Space, Alert } from 'antd';
 import { useFetchBusinessMapping } from '../../hooks/useFetchBusinessMapping';
 import useBusinessMappingStore from '../../store';
@@ -8,12 +8,8 @@ import EditMappingDrawer from '../EditMappingDrawer';
 import * as styles from './styles.module.scss';
 
 const BusinessMappingContent: React.FC = () => {
-  const { fetchBusinessMapping } = useFetchBusinessMapping();
+  useFetchBusinessMapping();
   const { error } = useBusinessMappingStore();
-
-  useEffect(() => {
-    fetchBusinessMapping();
-  }, [fetchBusinessMapping]);
 
   if (error) {
     return (

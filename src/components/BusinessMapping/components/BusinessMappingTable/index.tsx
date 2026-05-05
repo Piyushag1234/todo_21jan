@@ -2,10 +2,13 @@ import React from 'react';
 import { Table, Empty, Spin } from 'antd';
 import useBusinessMappingStore from '../../store';
 import { TableRowData } from '../../types';
+import { getBusinessMappingTableColumnConfig } from '../../config/columnConfig';
 import * as styles from './BusinessMappingTable.module.scss';
 
+const COLUMN_CONFIG = getBusinessMappingTableColumnConfig();
+
 const BusinessMappingTable: React.FC = () => {
-  const { filteredData, loading, columnConfig, searchText } = useBusinessMappingStore();
+  const { filteredData, loading, searchText } = useBusinessMappingStore();
 
   return (
     <Spin spinning={loading} size="large" tip="Loading business hierarchy...">
@@ -20,7 +23,7 @@ const BusinessMappingTable: React.FC = () => {
         ) : (
           <div className={styles['table-container']}>
             <Table<TableRowData>
-              columns={columnConfig}
+              columns={COLUMN_CONFIG}
               dataSource={filteredData}
               rowKey="key"
               pagination={{
