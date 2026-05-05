@@ -25,7 +25,7 @@ const DrawerContent: React.FC<{
     }
   };
 
-  if (\!editState.record) return null;
+  if (!editState.record) return null;
 
   return (
     <>
@@ -69,7 +69,7 @@ const EditMappingDrawer: React.FC = () => {
     setEditState({ isOpen: false, record: null });
   };
 
-  if (\!editState.isOpen) return null;
+  if (!editState.isOpen) return null;
 
   return (
     <Overlay>
