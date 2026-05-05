@@ -15,7 +15,7 @@ export interface ValidationError {
 export const useSaveBusinessMapping = () => {
   const { setEditState } = useBusinessMappingStore();
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
-  const { mutate, isPending } = useUpdateBusinessMapping();
+  const { mutate, isLoading: isPending } = useUpdateBusinessMapping();
   const { Toast } = useToast();
 
   const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
