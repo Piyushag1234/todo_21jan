@@ -1,9 +1,10 @@
 .business-mapping-container {
   padding: var(--mint-sys-spacing-s-4);
   background-color: var(--mint-ref-color-neutral-0);
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .header-section {
@@ -13,8 +14,9 @@
 }
 
 .table-section {
+  flex: 1;
   overflow-y: auto;
-  max-height: calc(100vh - 300px);
+  min-height: 0;
 }
 
 .search-section {
