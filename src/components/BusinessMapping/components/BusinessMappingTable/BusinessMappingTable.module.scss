@@ -2,34 +2,6 @@
   padding: var(--mint-sys-spacing-s-4) 0;
 }
 
-.expand-button {
-  background: none;
-  border: none;
-  color: var(--mint-ref-color-primary-600);
-  cursor: pointer;
-  font-size: 12px;
-  padding: 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.2s ease, transform 0.3s ease;
-  width: 24px;
-  height: 24px;
-
-  &:hover {
-    color: var(--mint-ref-color-primary-700);
-  }
-}
-
-.expand-button-expanded {
-  transform: rotate(90deg);
-}
-
-.expand-button-disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
 .expanded-row {
   background-color: var(--mint-ref-color-neutral-50);
 }

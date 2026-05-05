@@ -1,12 +1,10 @@
-import React from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { MaxTable, If, Unless, FullPageLoader } from '@cleartax/mint';
 import { useFilteredData } from '../../store';
 import useBusinessMappingStore from '../../store';
 import { TableRowData } from '../../types';
 import { getBusinessMappingTableColumnConfig } from '../../config/columnConfig';
 import * as styles from './BusinessMappingTable.module.scss';
-
-const COLUMN_CONFIG = getBusinessMappingTableColumnConfig();
 
 interface BusinessMappingTableProps {
   isLoading: boolean;
@@ -15,6 +13,18 @@ interface BusinessMappingTableProps {
 const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }) => {
   const filteredData = useFilteredData();
   const { searchText } = useBusinessMappingStore();
+  const [expandedRowKeys, setExpandedRowKeys] = useState<string[]>([]);
+
+  const handleExpand = useCallback((expanded: boolean, record: TableRowData) => {
+    setExpandedRowKeys((prev) =>
+      expanded ? [...prev, record.key] : prev.filter((k) => k !== record.key)
+    );
+  }, []);
+
+  const columnConfig = useMemo(
+    () => getBusinessMappingTableColumnConfig(expandedRowKeys, handleExpand),
+    [expandedRowKeys, handleExpand]
+  );
 
   return (
     <div className={styles['table-container']}>
@@ -25,32 +35,17 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }
       </If>
       <Unless condition={isLoading}>
         <MaxTable<TableRowData>
-          columns={COLUMN_CONFIG}
+          columns={columnConfig}
           data={filteredData}
           configuration={{
             rowKey: 'key',
             scroll: { x: 1400 },
             expandable: {
-              defaultExpandedRowKeys: [],
+              expandedRowKeys,
+              onExpand: handleExpand,
               expandedRowClassName: () => styles['expanded-row'],
-              indentSize: 24,
-              expandIcon: ({ expanded, onExpand, record }: any) => {
-                const hasChildren = record.children && record.children.length > 0;
-                const isPanLevel = (record.nodeType || '').toUpperCase() === 'PAN';
-                return isPanLevel ? (
-                  <button
-                    className={styles['expand-button']}
-                    onClick={(e) => hasChildren && onExpand(record, e)}
-                    style={{
-                      transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)',
-                      opacity: hasChildren ? 1 : 0.5,
-                      cursor: hasChildren ? 'pointer' : 'default',
-                    }}
-                  >
-                    ▶
-                  </button>
-                ) : null;
-              },
+              indentSize: 0,
+              expandIcon: () => null,
             },
             emptyText: searchText ? 'No matching businesses found' : 'No businesses available',
           }}

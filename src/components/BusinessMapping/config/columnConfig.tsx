@@ -7,14 +7,24 @@ import TypeCell from '../components/BusinessMappingTable/components/TypeCell';
 import MappingCell from '../components/BusinessMappingTable/components/MappingCell';
 import ActionCell from '../components/BusinessMappingTable/components/ActionCell';
 
-export const getBusinessMappingTableColumnConfig = (): MaxColumnProps<TableRowData>[] => {
+export const getBusinessMappingTableColumnConfig = (
+  expandedRowKeys: string[],
+  onExpand: (expanded: boolean, record: TableRowData) => void
+): MaxColumnProps<TableRowData>[] => {
   return [
     {
       title: 'NAME',
       dataIndex: 'name',
       key: 'name',
       width: '25%',
-      render: (text: string, record) => <NameCell name={text} record={record} />,
+      render: (text: string, record) => (
+        <NameCell
+          name={text}
+          record={record}
+          isExpanded={expandedRowKeys.includes(record.key)}
+          onToggleExpand={(expanded) => onExpand(expanded, record)}
+        />
+      ),
     },
     {
       title: 'PAN > GSTIN',
