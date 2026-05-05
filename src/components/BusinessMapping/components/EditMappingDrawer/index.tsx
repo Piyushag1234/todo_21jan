@@ -8,8 +8,8 @@ import * as styles from './EditMappingDrawer.module.scss';
 const DrawerContent: React.FC<{
   onClose: () => void;
 }> = ({ onClose }) => {
-  const { editState, submitting } = useBusinessMappingStore();
-  const { saveMapping, validationErrors, setValidationErrors } = useSaveBusinessMapping();
+  const { editState } = useBusinessMappingStore();
+  const { saveMapping, validationErrors, setValidationErrors, isPending } = useSaveBusinessMapping();
   const [editingMappings, setEditingMappings] = useState<Record<string, any>>(
     editState.record?.mappings || {}
   );
@@ -19,9 +19,9 @@ const DrawerContent: React.FC<{
     onClose();
   };
 
-  const handleSave = async () => {
+  const handleSave = () => {
     if (editState.record) {
-      await saveMapping(editState.record, editingMappings);
+      saveMapping(editState.record, editingMappings);
     }
   };
 
@@ -54,7 +54,7 @@ const DrawerContent: React.FC<{
       </div>
       <div className={styles['drawer-footer']}>
         <Button hierarchy="outlined" size="md" onClick={handleClose}>Cancel</Button>
-        <Button hierarchy="filled-primary" size="md" isLoading={submitting} onClick={handleSave}>
+        <Button hierarchy="filled-primary" size="md" isLoading={isPending} onClick={handleSave}>
           Save mapping
         </Button>
       </div>

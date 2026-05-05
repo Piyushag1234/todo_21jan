@@ -2,16 +2,10 @@ import React from 'react';
 import { PageLayoutHeaders, Stack, StackDirection, TextField } from '@cleartax/mint';
 import { SearchSmSLabelIcon } from '@cleartax/ct-icons';
 import useBusinessMappingStore from '../../store';
-import { filterHierarchyData } from '../../config/utils';
 import * as styles from './BusinessMappingHeader.module.scss';
 
 const BusinessMappingHeader: React.FC = () => {
-  const { searchText, allData, setSearchText, setFilteredData } = useBusinessMappingStore();
-
-  const handleSearch = (value: string) => {
-    setSearchText(value);
-    setFilteredData(filterHierarchyData(allData, value));
-  };
+  const { searchText, setSearchText } = useBusinessMappingStore();
 
   return (
     <Stack direction={StackDirection.TopDown} style={{ width: '100%' }}>
@@ -26,7 +20,7 @@ const BusinessMappingHeader: React.FC = () => {
           outline
           placeholder="Search here"
           value={searchText}
-          onChange={handleSearch}
+          onChange={setSearchText}
           iconLeft={<SearchSmSLabelIcon />}
           size="md"
           className={styles['search-input']}

@@ -4,7 +4,7 @@ import useBusinessMappingStore from '../store';
 import { flattenHierarchyData } from '../config/utils';
 
 export const useFetchBusinessMapping = () => {
-  const { setLoading, setError, setAllData, setFilteredData } = useBusinessMappingStore();
+  const { setAllData } = useBusinessMappingStore();
 
   const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
   const orgId = sessionStorage.getItem('orgId') ?? '';
@@ -12,18 +12,10 @@ export const useFetchBusinessMapping = () => {
   const { data, isLoading, error } = useGetBusinessMapping(workspaceId, orgId);
 
   useEffect(() => {
-    setLoading(isLoading);
-  }, [isLoading, setLoading]);
-
-  useEffect(() => {
     if (data?.data) {
-      const flattenedData = flattenHierarchyData(data.data);
-      setAllData(flattenedData);
-      setFilteredData(flattenedData);
+      setAllData(flattenHierarchyData(data.data));
     }
-  }, [data, setAllData, setFilteredData]);
+  }, [data, setAllData]);
 
-  useEffect(() => {
-    setError(error instanceof Error ? error.message : null);
-  }, [error, setError]);
+  return { isLoading, error };
 };

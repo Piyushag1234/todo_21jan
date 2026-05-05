@@ -1,6 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { API_BASE_URL, COMMON_HEADERS } from '@/components/BusinessMapping/config/constants';
+
+const API_BASE_URL = '/api/recon/ultimatum/public/business_hierarchy/v2';
+
+const COMMON_HEADERS = {
+  'x-clear-node-type': 'WORKSPACE',
+  'x-cleartax-country': 'in',
+  'x-cleartax-product': 'GL_STREAM',
+  'x-cleartax-source': 'APPCLEAR',
+  'x-recon-mode': 'GL_STREAM',
+};
 
 export const BUSINESS_MAPPING_QUERY_KEY = 'businessMapping';
 

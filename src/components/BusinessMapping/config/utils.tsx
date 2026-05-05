@@ -1,4 +1,6 @@
+import React from 'react';
 import { TableRowData } from '../types';
+import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
 
 export const flattenHierarchyData = (apiResponse: any): TableRowData[] => {
   const flattenedData: TableRowData[] = [];
@@ -75,4 +77,47 @@ export const filterHierarchyData = (items: TableRowData[], searchText: string): 
   };
 
   return filterRecursive(items);
+};
+
+export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth: number = 10): React.ReactElement | string => {
+  if (!filter) return '';
+  if (depth > maxDepth) return <span>[Max nesting depth exceeded]</span>;
+
+  if (filter.exp === '$FILTER') {
+    const field = filter.lhs?.columnName || '';
+    const value = filter.rhs?.value;
+    return (
+      <span key={`filter-${depth}`}>
+        <span>{FIELD_LABEL_MAP[field] || field}</span>
+        <span> {OPERATOR_LABEL_MAP[filter.comparisonOp || 'EQ'] || '='} </span>
+        <span>{value}</span>
+      </span>
+    );
+  }
+
+  if (filter.exp === '$ENCAPSULATE' && filter.filters) {
+    const logicalOp = filter.logicalOp || 'AND';
+    const conditions = filter.filters
+      .map((f: any) => formatFilterToReadable(f, depth + 1, maxDepth))
+      .filter((s: any) => s !== '' && s !== null);
+
+    if (conditions.length === 0) return '';
+    if (conditions.length === 1 && depth === 0) return conditions[0];
+
+    const needsBrackets = depth > 0;
+    return (
+      <span key={`encap-${depth}`}>
+        {needsBrackets && <span>( </span>}
+        {conditions.map((cond: any, idx: number) => (
+          <span key={`cond-${depth}-${idx}`}>
+            {cond}
+            {idx < conditions.length - 1 && <span> {logicalOp} </span>}
+          </span>
+        ))}
+        {needsBrackets && <span> )</span>}
+      </span>
+    );
+  }
+
+  return '';
 };

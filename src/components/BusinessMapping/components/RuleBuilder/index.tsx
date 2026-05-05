@@ -1,83 +1,42 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Button, TextField } from '@cleartax/mint';
 import { DeleteSLabelIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
+import { AVAILABLE_FIELDS } from '../../config/constants';
+import { parseApiFormatToState, serializeRulesToApiFormat } from '../../config/dslUtils';
 import * as Styles from './RuleBuilder.module.scss';
-import { Condition, Rule } from './types';
+import { Rule } from './types';
 
 interface RuleBuilderProps {
   mappings?: Record<string, any>;
   onChange: (mappings: Record<string, any>) => void;
 }
 
-const AVAILABLE_FIELDS = [
-  { label: 'Company Code', value: 'companycode' },
-  { label: 'Business Place', value: 'businessplace' },
-  { label: 'Profit Center', value: 'profitcenter' },
-  { label: 'Cost Center', value: 'costcenter' },
-  { label: 'Division', value: 'division' },
-];
-
 const DEFAULT_OPERATOR = 'EQ';
 
+const initRules = (mappings?: Record<string, any>): Rule[] => {
+  if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
+    return parseApiFormatToState(mappings).rules;
+  }
+  return [];
+};
+
+const initCombineRulesUsing = (mappings?: Record<string, any>): 'AND' | 'OR' => {
+  if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
+    return parseApiFormatToState(mappings).combineRulesUsing;
+  }
+  return 'AND';
+};
+
 const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
-  const [rules, setRules] = useState<Rule[]>([]);
-  const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>('AND');
-
-  useEffect(() => {
-    if (mappings && typeof mappings === 'object') {
-      const parsedRules = parseApiFormatToState(mappings);
-      setRules(parsedRules.rules);
-      setCombineRulesUsing(parsedRules.combineRulesUsing);
-    }
-  }, [mappings]);
-
-  const parseApiFormatToState = (mapping: Record<string, any>) => {
-    try {
-      if (!mapping.filters || mapping.filters.length === 0) {
-        return { rules: [], combineRulesUsing: 'AND' as const };
-      }
-      const rules: Rule[] = mapping.filters.map((filter: any, idx: number) => ({
-        id: `rule-${idx}`,
-        conditions: filter.filters
-          ? filter.filters.map((cond: any, cIdx: number) => ({
-              id: `condition-${idx}-${cIdx}`,
-              field: cond.lhs?.columnName || '',
-              operator: cond.comparisonOp || 'EQ',
-              value: (cond.rhs?.value !== undefined && cond.rhs?.value !== null && cond.rhs?.value !== '')
-                ? String(cond.rhs.value)
-                : '',
-            }))
-          : [],
-        combineWith: filter.logicalOp || 'AND',
-      }));
-      return { rules, combineRulesUsing: (mapping.logicalOp || 'AND') as 'AND' | 'OR' };
-    } catch (error) {
-      console.error('Failed to parse mapping rules:', error, { mapping });
-      return { rules: [], combineRulesUsing: 'AND' as const };
-    }
-  };
-
-  const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'OR') => ({
-    exp: '$ENCAPSULATE',
-    logicalOp: combine,
-    filters: rulesList.map((rule) => ({
-      exp: '$ENCAPSULATE',
-      logicalOp: rule.combineWith || 'AND',
-      filters: rule.conditions.map((cond) => ({
-        exp: '$FILTER',
-        comparisonOp: cond.operator,
-        lhs: { type: '$COLUMN', columnName: cond.field },
-        rhs: { type: '$CONSTANT', value: cond.value },
-      })),
-    })),
-  });
+  const [rules, setRules] = useState<Rule[]>(() => initRules(mappings));
+  const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>(() => initCombineRulesUsing(mappings));
 
   const handleAddRule = () => {
     const newRules = [
       ...rules,
       {
         id: `rule-${Date.now()}`,
-        conditions: [{ id: `condition-${Date.now()}`, field: 'company_code', operator: DEFAULT_OPERATOR, value: '' }],
+        conditions: [{ id: `condition-${Date.now()}`, field: AVAILABLE_FIELDS[0].value, operator: DEFAULT_OPERATOR, value: '' }],
         combineWith: 'AND' as const,
       },
     ];

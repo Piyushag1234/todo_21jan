@@ -1,17 +1,15 @@
-export const API_BASE_URL = '/api/recon/ultimatum/public/business_hierarchy/v2';
-
-export const COMMON_HEADERS = {
-  'x-clear-node-type': 'WORKSPACE',
-  'x-cleartax-country': 'in',
-  'x-cleartax-product': 'GL_STREAM',
-  'x-cleartax-source': 'APPCLEAR',
-  'x-recon-mode': 'GL_STREAM',
-};
-
 export const NODE_TYPES = {
   PAN: 'PAN',
   GSTIN: 'GSTIN',
 } as const;
+
+export const AVAILABLE_FIELDS = [
+  { label: 'Company Code', value: 'companycode' },
+  { label: 'Business Place', value: 'businessplace' },
+  { label: 'Profit Center', value: 'profitcenter' },
+  { label: 'Cost Center', value: 'costcenter' },
+  { label: 'Division', value: 'division' },
+];
 
 export const FIELD_LABEL_MAP: Record<string, string> = {
   companycode: 'Company Code',

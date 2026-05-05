@@ -1,23 +1,28 @@
 import React from 'react';
 import { MaxTable, If, Unless, FullPageLoader } from '@cleartax/mint';
-import useBusinessMappingStore from '../../store';
+import useBusinessMappingStore, { useFilteredData } from '../../store';
 import { TableRowData } from '../../types';
 import { getBusinessMappingTableColumnConfig } from '../../config/columnConfig';
 import * as styles from './BusinessMappingTable.module.scss';
 
+interface BusinessMappingTableProps {
+  isLoading: boolean;
+}
+
 const COLUMN_CONFIG = getBusinessMappingTableColumnConfig();
 
-const BusinessMappingTable: React.FC = () => {
-  const { filteredData, loading, searchText } = useBusinessMappingStore();
+const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading }) => {
+  const filteredData = useFilteredData();
+  const { searchText } = useBusinessMappingStore();
 
   return (
     <div className={styles['table-container']}>
-      <If condition={loading}>
+      <If condition={isLoading}>
         <div className={styles['spin-container']}>
           <FullPageLoader />
         </div>
       </If>
-      <Unless condition={loading}>
+      <Unless condition={isLoading}>
         <MaxTable<TableRowData>
           columns={COLUMN_CONFIG}
           data={filteredData}
