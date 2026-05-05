@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button } from 'antd';
-import { EditOutlined } from '@ant-design/icons';
+import { Button } from '@cleartax/mint';
+import { EditIcon } from '@cleartax/icons';
 import useBusinessMappingStore from '../../../../store';
 import { TableRowData } from '../../../../types';
 import * as styles from './ActionCell.module.scss';
@@ -13,16 +13,15 @@ const ActionCell: React.FC<ActionCellProps> = ({ record }) => {
   const { setEditState } = useBusinessMappingStore();
 
   const handleEdit = () => {
-    setEditState({
-      isOpen: true,
-      record,
-    });
+    setEditState({ isOpen: true, record });
   };
 
   return (
     <div className={styles['action-cell']}>
       <Button
-        icon={<EditOutlined />}
+        hierarchy="outlined"
+        size="sm"
+        iconLeft={<EditIcon height="14" width="14" />}
         onClick={handleEdit}
       >
         Edit

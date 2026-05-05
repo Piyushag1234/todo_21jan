@@ -1,6 +1,7 @@
 import React from 'react';
-import { Space, Typography } from 'antd';
+import { Stack, StackDirection, Text } from '@cleartax/mint';
 import { TableRowData } from '../../../../types';
+import { NODE_TYPES } from '../../../../config/constants';
 
 interface TextCellProps {
   record: TableRowData;
@@ -8,33 +9,27 @@ interface TextCellProps {
 
 const TextCell: React.FC<TextCellProps> = ({ record }) => {
   return (
-    <Space direction="vertical" size={0}>
-      {record.dataType === 'PAN' && record.pan && (
+    <Stack direction={StackDirection.TopDown}>
+      {record.dataType === NODE_TYPES.PAN && record.pan && (
         <div>
-          <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
-            PAN:
-          </Typography.Text>{' '}
-          <Typography.Text>{record.pan}</Typography.Text>
+          <Text size="small" colorClass="text-gray-400">PAN: </Text>
+          <Text size="small">{record.pan}</Text>
         </div>
       )}
-      {record.nodeType === 'GSTIN' && record.gstin && (
+      {record.nodeType === NODE_TYPES.GSTIN && record.gstin && (
         <div>
-          <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
-            GSTIN:
-          </Typography.Text>{' '}
-          <Typography.Text>{record.gstin}</Typography.Text>
+          <Text size="small" colorClass="text-gray-400">GSTIN: </Text>
+          <Text size="small">{record.gstin}</Text>
         </div>
       )}
-      {record.dataType === 'PAN' && record.gstin && (
+      {record.dataType === NODE_TYPES.PAN && record.gstin && (
         <div>
-          <Typography.Text type="secondary" style={{ fontSize: '12px' }}>
-            GSTIN:
-          </Typography.Text>{' '}
-          <Typography.Text>{record.gstin}</Typography.Text>
+          <Text size="small" colorClass="text-gray-400">GSTIN: </Text>
+          <Text size="small">{record.gstin}</Text>
         </div>
       )}
-      {!record.pan && !record.gstin && <Typography.Text>-</Typography.Text>}
-    </Space>
+      {!record.pan && !record.gstin && <Text size="small">-</Text>}
+    </Stack>
   );
 };
 

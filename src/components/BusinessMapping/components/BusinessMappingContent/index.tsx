@@ -1,5 +1,5 @@
 import React from 'react';
-import { Space, Alert } from 'antd';
+import { Banner, BannerStatus } from '@cleartax/mint';
 import { useFetchBusinessMapping } from '../../hooks/useFetchBusinessMapping';
 import useBusinessMappingStore from '../../store';
 import BusinessMappingHeader from '../BusinessMappingHeader';
@@ -12,25 +12,15 @@ const BusinessMappingContent: React.FC = () => {
   const { error } = useBusinessMappingStore();
 
   if (error) {
-    return (
-      <Alert
-        message="Error Loading Data"
-        description={error}
-        type="error"
-        showIcon
-        style={{ margin: '20px 0' }}
-      />
-    );
+    return <Banner status={BannerStatus.Failure} text={error} />;
   }
 
   return (
     <div className={styles['business-mapping-container']}>
-      <div style={{ maxWidth: '1400px', margin: '0 auto', width: '100%' }}>
-        <Space direction="vertical" style={{ width: '100%' }} size={0}>
-          <BusinessMappingHeader />
-          <BusinessMappingTable />
-          <EditMappingDrawer />
-        </Space>
+      <div className={styles['content-wrapper']}>
+        <BusinessMappingHeader />
+        <BusinessMappingTable />
+        <EditMappingDrawer />
       </div>
     </div>
   );

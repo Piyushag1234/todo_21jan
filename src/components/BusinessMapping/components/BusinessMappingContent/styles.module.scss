@@ -4,7 +4,8 @@
   min-height: 100vh;
 }
 
-.search-section {
-  padding: var(--mint-sys-spacing-s-3) 0;
-  border-bottom: 1px solid var(--mint-ref-color-neutral-200);
+.content-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
 }

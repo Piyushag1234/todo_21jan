@@ -1,5 +1,5 @@
 import React from 'react';
-import { ColumnType } from 'antd/es/table';
+import { MaxColumnProps } from '@cleartax/mint';
 import { TableRowData } from '../types';
 import NameCell from '../components/BusinessMappingTable/components/NameCell';
 import TextCell from '../components/BusinessMappingTable/components/TextCell';
@@ -7,11 +7,11 @@ import TypeCell from '../components/BusinessMappingTable/components/TypeCell';
 import MappingCell from '../components/BusinessMappingTable/components/MappingCell';
 import ActionCell from '../components/BusinessMappingTable/components/ActionCell';
 
-export const getBusinessMappingTableColumnConfig = (): ColumnType<TableRowData>[] => {
+export const getBusinessMappingTableColumnConfig = (): MaxColumnProps<TableRowData>[] => {
   return [
     {
       title: 'NAME',
-      dataIndex: ['name'],
+      dataIndex: 'name',
       key: 'name',
       width: '25%',
       render: (text: string, record) => <NameCell name={text} record={record} />,
@@ -24,7 +24,7 @@ export const getBusinessMappingTableColumnConfig = (): ColumnType<TableRowData>[
     },
     {
       title: 'TYPE',
-      dataIndex: ['dataType'],
+      dataIndex: 'dataType',
       key: 'dataType',
       width: '15%',
       render: (text: string, record) => <TypeCell type={text} record={record} />,

@@ -334,3 +334,31 @@
     }
   }
 }
+
+.field-select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--mint-ref-color-neutral-200);
+  border-radius: 6px;
+  font-size: 12px;
+  background-color: white;
+  cursor: pointer;
+  flex: 0 0 35%;
+}
+
+.value-input {
+  flex: 1;
+}
+
+.condition-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--mint-ref-color-neutral-400);
+  font-size: 14px;
+}
