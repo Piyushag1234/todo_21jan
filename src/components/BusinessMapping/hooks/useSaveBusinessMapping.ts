@@ -13,46 +13,41 @@ export interface ValidationError {
 }
 
 export const useSaveBusinessMapping = () => {
-  const { setSubmitting, setEditState } = useBusinessMappingStore();
+  const { setEditState } = useBusinessMappingStore();
   const [validationErrors, setValidationErrors] = useState<ValidationError[]>([]);
-  const { mutateAsync } = useUpdateBusinessMapping();
+  const { mutate, isPending } = useUpdateBusinessMapping();
   const { Toast } = useToast();
 
-  const saveMapping = async (record: TableRowData, mappings: Record<string, any>) => {
-    try {
-      setSubmitting(true);
-      setValidationErrors([]);
+  const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
+  const orgId = sessionStorage.getItem('orgId') ?? '';
+  const userId = sessionStorage.getItem('userId') ?? '';
 
-      const workspaceId = sessionStorage.getItem('workspaceId') ?? '';
-      const orgId = sessionStorage.getItem('orgId') ?? '';
-      const userId = sessionStorage.getItem('userId') ?? '';
-
-      await mutateAsync({
-        payload: {
-          nodeId: record.nodeId,
-          nodeType: record.nodeType,
-          dataType: 'GL',
-          mapping: mappings,
-        },
+  const saveMapping = (record: TableRowData, mappings: Record<string, any>) => {
+    setValidationErrors([]);
+    mutate(
+      {
+        payload: { nodeId: record.nodeId, nodeType: record.nodeType, dataType: 'GL', mapping: mappings },
         workspaceId,
         orgId,
         userId,
-      });
-
-      Toast.add(getSuccessToastConfig({ message: 'Business mapping updated successfully' }));
-      setEditState({ isOpen: false, record: null });
-    } catch (err: any) {
-      const errors = err?.response?.data?.payload || [];
-      if (Array.isArray(errors) && errors.length > 0) {
-        setValidationErrors(errors);
-      } else {
-        const errorMessage = err?.response?.data?.error || (err instanceof Error ? err.message : 'Failed to save mapping');
-        Toast.add(getErrorToastConfig({ message: errorMessage }));
+      },
+      {
+        onSuccess: () => {
+          Toast.add(getSuccessToastConfig({ message: 'Business mapping updated successfully' }));
+          setEditState({ isOpen: false, record: null });
+        },
+        onError: (err: any) => {
+          const errors = err?.response?.data?.payload || [];
+          if (Array.isArray(errors) && errors.length > 0) {
+            setValidationErrors(errors);
+          } else {
+            const errorMessage = err?.response?.data?.error || (err instanceof Error ? err.message : 'Failed to save mapping');
+            Toast.add(getErrorToastConfig({ message: errorMessage }));
+          }
+        },
       }
-    } finally {
-      setSubmitting(false);
-    }
+    );
   };
 
-  return { saveMapping, validationErrors, setValidationErrors };
+  return { saveMapping, validationErrors, setValidationErrors, isPending };
 };
