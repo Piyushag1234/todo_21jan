@@ -1,7 +1,7 @@
 import React from 'react';
 import { Input, Space } from 'antd';
 import { SearchOutlined } from '@ant-design/icons';
-import { LayoutHeader } from '@cleartax/mint';
+import { PageLayoutHeaders } from '@cleartax/mint';
 import useBusinessMappingStore from '../../store';
 import { filterHierarchyData } from '../../config/utils';
 import * as styles from './BusinessMappingHeader.module.scss';
@@ -17,9 +17,11 @@ const BusinessMappingHeader: React.FC = () => {
 
   return (
     <Space direction="vertical" style={{ width: '100%' }} size="large">
-      <LayoutHeader
-        mainHeading={{ text: 'Business Mapping' }}
-        subHeading="Map your PAN and GSTIN entities to ERP dimensions like Company Code, Profit Center, and Business Area."
+      <PageLayoutHeaders
+        headerProps={{
+          heading: { text: 'Business Mapping' },
+          subHeading: 'Map your PAN and GSTIN entities to ERP dimensions like Company Code, Profit Center, and Business Area.',
+        }}
       />
 
       <div className={styles['search-section']}>
