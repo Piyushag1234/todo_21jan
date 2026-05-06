@@ -77,6 +77,7 @@ export enum HeaderDataTypeEnum {
     ArrayString = 'ARRAY_STRING',
     ArrayDecimal = 'ARRAY_DECIMAL',
     Array = 'ARRAY',
+    Enum = 'ENUM',
     Unknown = 'UNKNOWN'
 }
 

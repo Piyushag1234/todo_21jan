@@ -78,6 +78,7 @@ export enum MatchingTaskStateMatchingRequestTypeEnum {
     IndRevGlVsSr = 'IND_REV_GL_VS_SR',
     IndExpGlVsPr = 'IND_EXP_GL_VS_PR',
     IndGlVsTdp = 'IND_GL_VS_TDP',
+    IndExpGlVsTdsPr = 'IND_EXP_GL_VS_TDS_PR',
     Tds26AsVsTrl = 'TDS_26AS_VS_TRL',
     MyEinvVsSr = 'MY_EINV_VS_SR',
     MyEinvVsPr = 'MY_EINV_VS_PR',
@@ -85,7 +86,8 @@ export enum MatchingTaskStateMatchingRequestTypeEnum {
     IndImsOr2BVsPr = 'IND_IMS_OR_2B_VS_PR',
     IndEwbVsSr = 'IND_EWB_VS_SR',
     IndEwbVsG1 = 'IND_EWB_VS_G1',
-    IndImsSupplier = 'IND_IMS_SUPPLIER'
+    IndImsSupplier = 'IND_IMS_SUPPLIER',
+    IndEinvVsSr = 'IND_EINV_VS_SR'
 }
 /**
     * @export
@@ -130,7 +132,12 @@ export enum MatchingTaskStateAllowedActionsEnum {
     ReclaimItcReversedRule37Pr = 'RECLAIM_ITC_REVERSED_RULE_37_PR',
     ReclaimItcReversedRule37Govt = 'RECLAIM_ITC_REVERSED_RULE_37_GOVT',
     RemarkV2 = 'REMARK_V2',
-    SkipPrDocFromRecon = 'SKIP_PR_DOC_FROM_RECON'
+    EinvoiceGeneration = 'EINVOICE_GENERATION',
+    EinvoiceCancel = 'EINVOICE_CANCEL',
+    EinvoiceCrn = 'EINVOICE_CRN',
+    EinvoiceReject = 'EINVOICE_REJECT',
+    SkipPrDocFromRecon = 'SKIP_PR_DOC_FROM_RECON',
+    ItcReduction = 'ITC_REDUCTION'
 }
 /**
     * @export

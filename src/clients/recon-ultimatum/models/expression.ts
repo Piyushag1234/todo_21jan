@@ -65,6 +65,7 @@ export enum ExpressionDataTypeEnum {
     ArrayTimestamp = 'ARRAY_TIMESTAMP',
     ArrayBoolean = 'ARRAY_BOOLEAN',
     Array = 'ARRAY',
+    ObjectId = 'OBJECT_ID',
     Unknown = 'UNKNOWN'
 }
 

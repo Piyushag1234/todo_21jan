@@ -21,6 +21,8 @@ import { DUMMY_BASE_URL, assertParamExists, setApiKeyToObject, setBasicAuthToObj
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } from '../base';
 // @ts-ignore
+import { DataBrowserIdempotencyKeyWrapper } from '../models';
+// @ts-ignore
 import { DocumentViewFilter } from '../models';
 // @ts-ignore
 import { ResponseCustomFieldMetadata } from '../models';
@@ -212,6 +214,56 @@ export const PublicWorkBenchControllerApiAxiosParamCreator = function (configura
             // verify required parameter 'xOrganisationId' is not null or undefined
             assertParamExists('getIdempotentKey', 'xOrganisationId', xOrganisationId)
             const localVarPath = `/public/workbench/idempotentKey`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xMatchingTaskId !== undefined && xMatchingTaskId !== null) {
+                localVarHeaderParameter['x-matching-task-id'] = String(xMatchingTaskId);
+            }
+
+            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
+                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
+            }
+
+            if (xOrganisationId !== undefined && xOrganisationId !== null) {
+                localVarHeaderParameter['x-organisation-id'] = String(xOrganisationId);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {string} xMatchingTaskId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xOrganisationId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIdempotentKeyV2: async (xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xMatchingTaskId' is not null or undefined
+            assertParamExists('getIdempotentKeyV2', 'xMatchingTaskId', xMatchingTaskId)
+            // verify required parameter 'xWorkspaceId' is not null or undefined
+            assertParamExists('getIdempotentKeyV2', 'xWorkspaceId', xWorkspaceId)
+            // verify required parameter 'xOrganisationId' is not null or undefined
+            assertParamExists('getIdempotentKeyV2', 'xOrganisationId', xOrganisationId)
+            const localVarPath = `/public/workbench/v2/idempotentKey`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
             let baseOptions;
@@ -615,6 +667,18 @@ export const PublicWorkBenchControllerApiFp = function(configuration?: Configura
          * 
          * @param {string} xMatchingTaskId 
          * @param {string} xWorkspaceId 
+         * @param {string} xOrganisationId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIdempotentKeyV2(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<DataBrowserIdempotencyKeyWrapper>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIdempotentKeyV2(xMatchingTaskId, xWorkspaceId, xOrganisationId, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {string} xMatchingTaskId 
+         * @param {string} xWorkspaceId 
          * @param {'GROUPED_RETURN_PERIOD_DOC_COUNT' | 'ITC_WIZARD' | 'VENDOR_EMAIL_RECON_SUMMARY' | 'VENDOR_EMAIL_PAYMENT_SUMMARY' | 'VENDOR_GSTIN_INFO' | 'VENDOR_GSTIN_SET' | 'PURCHASE_GROUPED_DOCUMENTS_METADATA'} queryType 
          * @param {DocumentViewFilter} documentViewFilter 
          * @param {string} [xOrganisationId] 
@@ -744,6 +808,17 @@ export const PublicWorkBenchControllerApiFactory = function (configuration?: Con
          * 
          * @param {string} xMatchingTaskId 
          * @param {string} xWorkspaceId 
+         * @param {string} xOrganisationId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIdempotentKeyV2(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options?: any): AxiosPromise<Array<DataBrowserIdempotencyKeyWrapper>> {
+            return localVarFp.getIdempotentKeyV2(xMatchingTaskId, xWorkspaceId, xOrganisationId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} xMatchingTaskId 
+         * @param {string} xWorkspaceId 
          * @param {'GROUPED_RETURN_PERIOD_DOC_COUNT' | 'ITC_WIZARD' | 'VENDOR_EMAIL_RECON_SUMMARY' | 'VENDOR_EMAIL_PAYMENT_SUMMARY' | 'VENDOR_GSTIN_INFO' | 'VENDOR_GSTIN_SET' | 'PURCHASE_GROUPED_DOCUMENTS_METADATA'} queryType 
          * @param {DocumentViewFilter} documentViewFilter 
          * @param {string} [xOrganisationId] 
@@ -862,6 +937,17 @@ export interface PublicWorkBenchControllerApiInterface {
      * @memberof PublicWorkBenchControllerApiInterface
      */
     getIdempotentKey(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options?: any): AxiosPromise<ResponseString>;
+
+    /**
+     * 
+     * @param {string} xMatchingTaskId 
+     * @param {string} xWorkspaceId 
+     * @param {string} xOrganisationId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicWorkBenchControllerApiInterface
+     */
+    getIdempotentKeyV2(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options?: any): AxiosPromise<Array<DataBrowserIdempotencyKeyWrapper>>;
 
     /**
      * 
@@ -992,6 +1078,19 @@ export class PublicWorkBenchControllerApi extends BaseAPI implements PublicWorkB
      */
     public getIdempotentKey(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options?: any) {
         return PublicWorkBenchControllerApiFp(this.configuration).getIdempotentKey(xMatchingTaskId, xWorkspaceId, xOrganisationId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} xMatchingTaskId 
+     * @param {string} xWorkspaceId 
+     * @param {string} xOrganisationId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicWorkBenchControllerApi
+     */
+    public getIdempotentKeyV2(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, options?: any) {
+        return PublicWorkBenchControllerApiFp(this.configuration).getIdempotentKeyV2(xMatchingTaskId, xWorkspaceId, xOrganisationId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

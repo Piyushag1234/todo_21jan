@@ -38,6 +38,12 @@ export interface AlgoSettingsUpdateDto {
      * @memberof AlgoSettingsUpdateDto
      */
     overriddenRuleExecutionOrder?: { [key: string]: number; };
+    /**
+     * 
+     * @type {{ [key: string]: number; }}
+     * @memberof AlgoSettingsUpdateDto
+     */
+    ruleTimeoutConfig?: { [key: string]: number; };
 }
 
 /**

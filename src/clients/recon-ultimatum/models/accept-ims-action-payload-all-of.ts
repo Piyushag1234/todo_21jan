@@ -14,6 +14,7 @@
 
 
 import { DocumentViewFilter } from './document-view-filter';
+import { RemarkRequest } from './remark-request';
 import { SubBucketActionRequest } from './sub-bucket-action-request';
 
 /**
@@ -40,6 +41,12 @@ export interface AcceptImsActionPayloadAllOf {
      * @memberof AcceptImsActionPayloadAllOf
      */
     subBucketActionRequest?: SubBucketActionRequest;
+    /**
+     * 
+     * @type {RemarkRequest}
+     * @memberof AcceptImsActionPayloadAllOf
+     */
+    remarkRequest?: RemarkRequest;
 }
 
 

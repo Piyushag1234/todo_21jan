@@ -121,6 +121,12 @@ export interface UIFilterMetadata {
      * @type {string}
      * @memberof UIFilterMetadata
      */
+    commonFilterKey?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UIFilterMetadata
+     */
     tooltip?: string;
     /**
      * 
@@ -150,6 +156,7 @@ export enum UIFilterMetadataOperatorTypeEnum {
     */
 export enum UIFilterMetadataFilterTypeEnum {
     DateRange = 'DATE_RANGE',
+    TimestampRange = 'TIMESTAMP_RANGE',
     ReturnPeriodRange = 'RETURN_PERIOD_RANGE',
     ArrayReturnPeriodRange = 'ARRAY_RETURN_PERIOD_RANGE',
     ExactMatch = 'EXACT_MATCH',
@@ -169,7 +176,8 @@ export enum UIFilterMetadataFilterTypeEnum {
     BhSelector = 'BH_SELECTOR',
     BhEntitySelector = 'BH_ENTITY_SELECTOR',
     MonthYear = 'MONTH_YEAR',
-    IsNull = 'IS_NULL'
+    IsNull = 'IS_NULL',
+    Regex = 'REGEX'
 }
 /**
     * @export
@@ -177,6 +185,7 @@ export enum UIFilterMetadataFilterTypeEnum {
     */
 export enum UIFilterMetadataFilterSubTypeEnum {
     DateRange = 'DATE_RANGE',
+    TimestampRange = 'TIMESTAMP_RANGE',
     ReturnPeriodRange = 'RETURN_PERIOD_RANGE',
     ArrayReturnPeriodRange = 'ARRAY_RETURN_PERIOD_RANGE',
     ExactMatch = 'EXACT_MATCH',
@@ -196,7 +205,8 @@ export enum UIFilterMetadataFilterSubTypeEnum {
     BhSelector = 'BH_SELECTOR',
     BhEntitySelector = 'BH_ENTITY_SELECTOR',
     MonthYear = 'MONTH_YEAR',
-    IsNull = 'IS_NULL'
+    IsNull = 'IS_NULL',
+    Regex = 'REGEX'
 }
 /**
     * @export

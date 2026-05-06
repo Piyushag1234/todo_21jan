@@ -13,16 +13,16 @@
  */
 
 
-import { AcceptImsActionPayloadAllOf } from './accept-ims-action-payload-all-of';
 import { ActionPayload } from './action-payload';
 import { DocumentViewFilter } from './document-view-filter';
+import { NoneActionPayloadAllOf } from './none-action-payload-all-of';
 import { SubBucketActionRequest } from './sub-bucket-action-request';
 
 /**
  * @type RecommendedImsActionPayload
  * @export
  */
-export type RecommendedImsActionPayload = AcceptImsActionPayloadAllOf & ActionPayload;
+export type RecommendedImsActionPayload = ActionPayload & NoneActionPayloadAllOf;
 
 
 

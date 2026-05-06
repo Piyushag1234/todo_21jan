@@ -132,6 +132,7 @@ export interface FilterRendererProps {
     */
 export enum FilterRendererPropsFilterTypeEnum {
     DateRange = 'DATE_RANGE',
+    TimestampRange = 'TIMESTAMP_RANGE',
     ReturnPeriodRange = 'RETURN_PERIOD_RANGE',
     ArrayReturnPeriodRange = 'ARRAY_RETURN_PERIOD_RANGE',
     ExactMatch = 'EXACT_MATCH',
@@ -151,7 +152,8 @@ export enum FilterRendererPropsFilterTypeEnum {
     BhSelector = 'BH_SELECTOR',
     BhEntitySelector = 'BH_ENTITY_SELECTOR',
     MonthYear = 'MONTH_YEAR',
-    IsNull = 'IS_NULL'
+    IsNull = 'IS_NULL',
+    Regex = 'REGEX'
 }
 
 

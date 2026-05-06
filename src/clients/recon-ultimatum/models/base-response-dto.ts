@@ -38,6 +38,12 @@ export interface BaseResponseDto {
      * @memberof BaseResponseDto
      */
     message?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof BaseResponseDto
+     */
+    deletedCount?: number;
 }
 
 

@@ -103,6 +103,7 @@ export enum ReconSubBucketConfigMatchingRequestTypeEnum {
     IndRevGlVsSr = 'IND_REV_GL_VS_SR',
     IndExpGlVsPr = 'IND_EXP_GL_VS_PR',
     IndGlVsTdp = 'IND_GL_VS_TDP',
+    IndExpGlVsTdsPr = 'IND_EXP_GL_VS_TDS_PR',
     Tds26AsVsTrl = 'TDS_26AS_VS_TRL',
     MyEinvVsSr = 'MY_EINV_VS_SR',
     MyEinvVsPr = 'MY_EINV_VS_PR',
@@ -110,7 +111,8 @@ export enum ReconSubBucketConfigMatchingRequestTypeEnum {
     IndImsOr2BVsPr = 'IND_IMS_OR_2B_VS_PR',
     IndEwbVsSr = 'IND_EWB_VS_SR',
     IndEwbVsG1 = 'IND_EWB_VS_G1',
-    IndImsSupplier = 'IND_IMS_SUPPLIER'
+    IndImsSupplier = 'IND_IMS_SUPPLIER',
+    IndEinvVsSr = 'IND_EINV_VS_SR'
 }
 
 

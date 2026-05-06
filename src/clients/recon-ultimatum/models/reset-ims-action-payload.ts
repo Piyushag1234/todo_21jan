@@ -16,6 +16,7 @@
 import { AcceptImsActionPayloadAllOf } from './accept-ims-action-payload-all-of';
 import { ActionPayload } from './action-payload';
 import { DocumentViewFilter } from './document-view-filter';
+import { RemarkRequest } from './remark-request';
 import { SubBucketActionRequest } from './sub-bucket-action-request';
 
 /**

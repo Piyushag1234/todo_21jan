@@ -24,11 +24,16 @@ import { DeleteDocsFromGroupActionPayload } from './delete-docs-from-group-actio
 import { DeleteG1ActionPayload } from './delete-g1-action-payload';
 import { DeleteGroupActionPayload } from './delete-group-action-payload';
 import { DeleteSrActionPayload } from './delete-sr-action-payload';
+import { EinvoiceCancellationPayload } from './einvoice-cancellation-payload';
+import { EinvoiceCreditNoteGenerationPayload } from './einvoice-credit-note-generation-payload';
+import { EinvoiceGenerationPayload } from './einvoice-generation-payload';
+import { EinvoiceRejectionPayload } from './einvoice-rejection-payload';
 import { FileBasedActionPayload } from './file-based-action-payload';
 import { ImsSyncActionPayload } from './ims-sync-action-payload';
 import { ItcActionPayload } from './itc-action-payload';
 import { ItcIneligibleActionPayload } from './itc-ineligible-action-payload';
 import { ItcPendingActionPayload } from './itc-pending-action-payload';
+import { ItcReductionActionPayload } from './itc-reduction-action-payload';
 import { ItcReversedActionPayload } from './itc-reversed-action-payload';
 import { ItcReversedRule37ActionPayload } from './itc-reversed-rule37-action-payload';
 import { LinkActionPayload } from './link-action-payload';
@@ -115,10 +120,10 @@ export interface ActionRequestV2 {
     userId?: string;
     /**
      * 
-     * @type {AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload | SkipPRDocFromRecon}
+     * @type {AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | EinvoiceCancellationPayload | EinvoiceCreditNoteGenerationPayload | EinvoiceGenerationPayload | EinvoiceRejectionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReductionActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload | SkipPRDocFromRecon}
      * @memberof ActionRequestV2
      */
-    actionPayload?: AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload | SkipPRDocFromRecon;
+    actionPayload?: AcceptGovtActionPayload | AcceptImsActionPayload | AcceptPrActionPayload | AddDocsToGroupActionPayload | CreateGroupActionPayload | DeLinkActionPayload | DeleteDocsFromGroupActionPayload | DeleteG1ActionPayload | DeleteGroupActionPayload | DeleteSrActionPayload | EinvoiceCancellationPayload | EinvoiceCreditNoteGenerationPayload | EinvoiceGenerationPayload | EinvoiceRejectionPayload | FileBasedActionPayload | ImsSyncActionPayload | ItcActionPayload | ItcIneligibleActionPayload | ItcPendingActionPayload | ItcReductionActionPayload | ItcReversedActionPayload | ItcReversedRule37ActionPayload | LinkActionPayload | MarkAsUploadedActionPayload | NoActionPayload | NoneActionPayload | PendingImsActionPayload | PermanentItcReversedActionPayload | ReclaimItcReversedRule37GovtActionPayload | ReclaimItcReversedRule37PrActionPayload | RecommendedImsActionPayload | RejectImsActionPayload | RejectedActionPayload | RemarkActionPayload | ResetActionPayload | ResetImsActionPayload | SkipPRDocFromRecon;
     /**
      * 
      * @type {string}
@@ -149,6 +154,12 @@ export interface ActionRequestV2 {
      * @memberof ActionRequestV2
      */
     userIp?: string;
+    /**
+     * 
+     * @type {{ [key: string]: object; }}
+     * @memberof ActionRequestV2
+     */
+    metadata?: { [key: string]: object; };
 }
 
 /**
@@ -176,6 +187,7 @@ export enum ActionRequestV2MatchingRequestTypeEnum {
     IndRevGlVsSr = 'IND_REV_GL_VS_SR',
     IndExpGlVsPr = 'IND_EXP_GL_VS_PR',
     IndGlVsTdp = 'IND_GL_VS_TDP',
+    IndExpGlVsTdsPr = 'IND_EXP_GL_VS_TDS_PR',
     Tds26AsVsTrl = 'TDS_26AS_VS_TRL',
     MyEinvVsSr = 'MY_EINV_VS_SR',
     MyEinvVsPr = 'MY_EINV_VS_PR',
@@ -183,7 +195,8 @@ export enum ActionRequestV2MatchingRequestTypeEnum {
     IndImsOr2BVsPr = 'IND_IMS_OR_2B_VS_PR',
     IndEwbVsSr = 'IND_EWB_VS_SR',
     IndEwbVsG1 = 'IND_EWB_VS_G1',
-    IndImsSupplier = 'IND_IMS_SUPPLIER'
+    IndImsSupplier = 'IND_IMS_SUPPLIER',
+    IndEinvVsSr = 'IND_EINV_VS_SR'
 }
 /**
     * @export
@@ -194,6 +207,8 @@ export enum ActionRequestV2NodeTypeEnum {
     Organisation = 'ORGANISATION',
     Pan = 'PAN',
     Tin = 'TIN',
+    VatL1 = 'VAT_L1',
+    Country = 'COUNTRY',
     Gstin = 'GSTIN',
     Urp = 'URP',
     Tan = 'TAN',
@@ -203,7 +218,13 @@ export enum ActionRequestV2NodeTypeEnum {
     Party = 'PARTY',
     Contact = 'CONTACT',
     CommunicationTemplate = 'COMMUNICATION_TEMPLATE',
-    PaymentDetail = 'PAYMENT_DETAIL'
+    PaymentDetail = 'PAYMENT_DETAIL',
+    Oib = 'OIB',
+    Trn = 'TRN',
+    Siren = 'SIREN',
+    Siret = 'SIRET',
+    TinL2 = 'TIN_L2',
+    IncomeSource = 'INCOME_SOURCE'
 }
 /**
     * @export

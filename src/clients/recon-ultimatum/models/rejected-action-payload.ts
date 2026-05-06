@@ -15,14 +15,14 @@
 
 import { ActionPayload } from './action-payload';
 import { DocumentViewFilter } from './document-view-filter';
-import { ItcPendingActionPayloadAllOf } from './itc-pending-action-payload-all-of';
+import { EinvoiceCreditNoteGenerationPayloadAllOf } from './einvoice-credit-note-generation-payload-all-of';
 import { RemarkRequest } from './remark-request';
 
 /**
  * @type RejectedActionPayload
  * @export
  */
-export type RejectedActionPayload = ActionPayload & ItcPendingActionPayloadAllOf;
+export type RejectedActionPayload = ActionPayload & EinvoiceCreditNoteGenerationPayloadAllOf;
 
 
 

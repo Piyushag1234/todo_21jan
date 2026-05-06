@@ -50,6 +50,12 @@ export interface SubBucket {
      * @type {string}
      * @memberof SubBucket
      */
+    subHeading?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof SubBucket
+     */
     description?: string;
     /**
      * 

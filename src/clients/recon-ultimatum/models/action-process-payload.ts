@@ -16,6 +16,7 @@
 import { DocumentLinkPair } from './document-link-pair';
 import { GroupTaggingRequest } from './group-tagging-request';
 import { ITCActionRequest } from './itcaction-request';
+import { ItcReductionRequest } from './itc-reduction-request';
 import { PairStringLong } from './pair-string-long';
 import { RemarkRequest } from './remark-request';
 import { SubBucketActionRequest } from './sub-bucket-action-request';
@@ -93,6 +94,18 @@ export interface ActionProcessPayload {
      * @memberof ActionProcessPayload
      */
     subBucketActionRequest?: SubBucketActionRequest;
+    /**
+     * 
+     * @type {string}
+     * @memberof ActionProcessPayload
+     */
+    jwt?: string;
+    /**
+     * 
+     * @type {ItcReductionRequest}
+     * @memberof ActionProcessPayload
+     */
+    itcReductionRequest?: ItcReductionRequest;
 }
 
 /**
@@ -138,7 +151,12 @@ export enum ActionProcessPayloadActionTypeEnum {
     ReclaimItcReversedRule37Pr = 'RECLAIM_ITC_REVERSED_RULE_37_PR',
     ReclaimItcReversedRule37Govt = 'RECLAIM_ITC_REVERSED_RULE_37_GOVT',
     RemarkV2 = 'REMARK_V2',
-    SkipPrDocFromRecon = 'SKIP_PR_DOC_FROM_RECON'
+    EinvoiceGeneration = 'EINVOICE_GENERATION',
+    EinvoiceCancel = 'EINVOICE_CANCEL',
+    EinvoiceCrn = 'EINVOICE_CRN',
+    EinvoiceReject = 'EINVOICE_REJECT',
+    SkipPrDocFromRecon = 'SKIP_PR_DOC_FROM_RECON',
+    ItcReduction = 'ITC_REDUCTION'
 }
 /**
     * @export

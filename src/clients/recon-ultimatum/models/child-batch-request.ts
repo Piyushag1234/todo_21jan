@@ -34,6 +34,18 @@ export interface ChildBatchRequest {
     exitStatus?: ChildBatchRequestExitStatusEnum;
     /**
      * 
+     * @type {string}
+     * @memberof ChildBatchRequest
+     */
+    errorCode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ChildBatchRequest
+     */
+    errorMsg?: string;
+    /**
+     * 
      * @type {{ [key: string]: object; }}
      * @memberof ChildBatchRequest
      */

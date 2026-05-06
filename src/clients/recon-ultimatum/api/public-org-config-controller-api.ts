@@ -30,7 +30,7 @@ export const PublicOrgConfigControllerApiAxiosParamCreator = function (configura
     return {
         /**
          * 
-         * @summary Get org configuration
+         * @summary Get org configuration  
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
          * @param {string} [xCleartaxProduct] 
@@ -100,7 +100,7 @@ export const PublicOrgConfigControllerApiFp = function(configuration?: Configura
     return {
         /**
          * 
-         * @summary Get org configuration
+         * @summary Get org configuration  
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
          * @param {string} [xCleartaxProduct] 
@@ -126,7 +126,7 @@ export const PublicOrgConfigControllerApiFactory = function (configuration?: Con
     return {
         /**
          * 
-         * @summary Get org configuration
+         * @summary Get org configuration  
          * @param {string} [xWorkspaceId] 
          * @param {string} [xOrganisationId] 
          * @param {string} [xCleartaxProduct] 
@@ -150,7 +150,7 @@ export const PublicOrgConfigControllerApiFactory = function (configuration?: Con
 export interface PublicOrgConfigControllerApiInterface {
     /**
      * 
-     * @summary Get org configuration
+     * @summary Get org configuration  
      * @param {string} [xWorkspaceId] 
      * @param {string} [xOrganisationId] 
      * @param {string} [xCleartaxProduct] 
@@ -174,7 +174,7 @@ export interface PublicOrgConfigControllerApiInterface {
 export class PublicOrgConfigControllerApi extends BaseAPI implements PublicOrgConfigControllerApiInterface {
     /**
      * 
-     * @summary Get org configuration
+     * @summary Get org configuration  
      * @param {string} [xWorkspaceId] 
      * @param {string} [xOrganisationId] 
      * @param {string} [xCleartaxProduct] 
