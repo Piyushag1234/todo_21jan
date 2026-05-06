@@ -39,7 +39,7 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading, 
           columns={columnConfig}
           data={filteredData}
           configuration={{
-            rowKey: 'key',
+            rowKey: (record: TableRowData) => record.key,
             scroll: { x: 1400, y: scrollHeight },
             expandable: {
               expandedRowKeys,
