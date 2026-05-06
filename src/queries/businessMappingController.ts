@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { BusinessMappingConfigControllerApi, Configuration, EditMappingRequest } from '@/clients/recon-ultimatum';
+import { AccessibleHierarchyWithUserDetailsDTO, BusinessMappingConfigControllerApi, Configuration, EditMappingRequest } from '@/clients/recon-ultimatum';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from '@/utils/common';
 
 const BASE_URL = `${process.env.RECON_ULTIMATUM_API}`;
@@ -43,7 +43,7 @@ export const useGetBusinessMapping = () => {
         orgId,
         workspaceId,
         'WORKSPACE'
-      ).then((res) => res.data),
+      ).then((res) => res.data as unknown as AccessibleHierarchyWithUserDetailsDTO),
     enabled: Boolean(workspaceId && orgId),
     refetchOnWindowFocus: false,
   });

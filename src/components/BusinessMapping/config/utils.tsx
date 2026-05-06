@@ -1,5 +1,5 @@
 import React from 'react';
-import { BusinessMappingHierarchyResponse } from '@/clients/recon-ultimatum';
+import { AccessibleHierarchyWithUserDetailsDTO } from '@/clients/recon-ultimatum';
 import { TableRowData } from '../types';
 import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
 
@@ -7,10 +7,10 @@ import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
  * Flattens the workspace hierarchy API response into a flat list of TableRowData.
  * PAN nodes appear as top-level rows; their GSTINs become children.
  */
-export const flattenHierarchyData = (apiResponse: BusinessMappingHierarchyResponse): TableRowData[] => {
+export const flattenHierarchyData = (apiResponse: AccessibleHierarchyWithUserDetailsDTO): TableRowData[] => {
   const flattenedData: TableRowData[] = [];
 
-  const workspaceNodes = apiResponse?.hierarchy?.workspaceNodes ?? [];
+  const workspaceNodes = apiResponse?.workspaceNodes ?? [];
 
   workspaceNodes.forEach((workspace: any) => {
     if (workspace.organisations && Array.isArray(workspace.organisations)) {
