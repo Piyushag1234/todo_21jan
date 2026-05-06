@@ -1,35 +1,18 @@
 import React from 'react';
+import { BusinessMappingHierarchyResponse } from '@/clients/recon-ultimatum';
 import { TableRowData } from '../types';
 import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
-
-/**
- * Expected shape from /public/business_hierarchy/v2 (current canonical response):
- *   { workspaceNodes: WorkspaceNode[] }
- *
- * Legacy fallbacks kept for backward compatibility with older API versions that
- * returned the same array under different keys:
- *   v1-ish: { data: [...] }  |  older: { businesses: [...] }  |  earliest: { hierarchy: [...] }
- *
- * TODO: confirm with the backend team that all environments have been migrated to v2
- * and remove the fallback keys once verified.
- */
-interface BusinessHierarchyApiResponse {
-  workspaceNodes?: any[]; // v2 (current)
-  data?: any[];           // legacy
-  businesses?: any[];     // legacy
-  hierarchy?: any[];      // legacy
-}
 
 /**
  * Flattens the workspace hierarchy API response into a flat list of TableRowData.
  * PAN nodes appear as top-level rows; their GSTINs become children.
  */
-export const flattenHierarchyData = (apiResponse: BusinessHierarchyApiResponse): TableRowData[] => {
+export const flattenHierarchyData = (apiResponse: BusinessMappingHierarchyResponse): TableRowData[] => {
   const flattenedData: TableRowData[] = [];
 
-  const data = apiResponse?.workspaceNodes ?? apiResponse?.data ?? apiResponse?.businesses ?? apiResponse?.hierarchy ?? [];
+  const workspaceNodes = apiResponse?.hierarchy?.workspaceNodes ?? [];
 
-  data.forEach((workspace: any) => {
+  workspaceNodes.forEach((workspace: any) => {
     if (workspace.organisations && Array.isArray(workspace.organisations)) {
       workspace.organisations.forEach((org: any) => {
         const pans = org.pans || [];
