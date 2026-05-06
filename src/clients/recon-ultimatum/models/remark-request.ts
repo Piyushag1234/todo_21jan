@@ -38,6 +38,12 @@ export interface RemarkRequest {
      * @memberof RemarkRequest
      */
     rhsRemark?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof RemarkRequest
+     */
+    govtRemark?: string;
 }
 
 

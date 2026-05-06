@@ -128,6 +128,12 @@ export interface LinkDocument {
      * @type {string}
      * @memberof LinkDocument
      */
+    govtRemark?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
     myGstin?: string;
     /**
      * 
@@ -375,6 +381,96 @@ export interface LinkDocument {
      * @memberof LinkDocument
      */
     skipFromRecon?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    originalSupplierGstin?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof LinkDocument
+     */
+    taxRate?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    isItcRedReq?: string;
+    /**
+     * 
+     * @type {number}
+     * @memberof LinkDocument
+     */
+    declaredIgstValue?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof LinkDocument
+     */
+    declaredSgstValue?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof LinkDocument
+     */
+    declaredCgstValue?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof LinkDocument
+     */
+    declaredCessValue?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    goodsReceiptNoteNumber?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    goodsReceiptNoteDate?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    erpCompanyCode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    erpPlantCode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    erpBusinessPlace?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    erpSource?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    erpInstanceId?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LinkDocument
+     */
+    erpFiscalYear?: string;
 }
 
 /**

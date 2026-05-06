@@ -269,6 +269,12 @@ export interface MatchingTask {
      * @memberof MatchingTask
      */
     eventPublishStatus?: MatchingTaskEventPublishStatusEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof MatchingTask
+     */
+    remark?: string;
 }
 
 /**
@@ -318,6 +324,7 @@ export enum MatchingTaskMatchingTypeEnum {
     IndRevGlVsSr = 'IND_REV_GL_VS_SR',
     IndExpGlVsPr = 'IND_EXP_GL_VS_PR',
     IndGlVsTdp = 'IND_GL_VS_TDP',
+    IndExpGlVsTdsPr = 'IND_EXP_GL_VS_TDS_PR',
     Tds26AsVsTrl = 'TDS_26AS_VS_TRL',
     MyEinvVsSr = 'MY_EINV_VS_SR',
     MyEinvVsPr = 'MY_EINV_VS_PR',
@@ -325,7 +332,8 @@ export enum MatchingTaskMatchingTypeEnum {
     IndImsOr2BVsPr = 'IND_IMS_OR_2B_VS_PR',
     IndEwbVsSr = 'IND_EWB_VS_SR',
     IndEwbVsG1 = 'IND_EWB_VS_G1',
-    IndImsSupplier = 'IND_IMS_SUPPLIER'
+    IndImsSupplier = 'IND_IMS_SUPPLIER',
+    IndEinvVsSr = 'IND_EINV_VS_SR'
 }
 /**
     * @export
@@ -383,6 +391,8 @@ export enum MatchingTaskActiveFeaturesEnum {
     ReconUltimatumG1VsSr = 'RECON_ULTIMATUM_G1_VS_SR',
     ReconUltimatumPrVs2B = 'RECON_ULTIMATUM_PR_VS_2B',
     ReconUltimatumPrVs2A = 'RECON_ULTIMATUM_PR_VS_2A',
+    ReconUltimatumPrVs6A = 'RECON_ULTIMATUM_PR_VS_6A',
+    ReconUltimatumPrVs8A = 'RECON_ULTIMATUM_PR_VS_8A',
     ReconUltimatumPrVs2BOrIms = 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS',
     ReconUltimatumEwb = 'RECON_ULTIMATUM_EWB',
     VendorRisk = 'VENDOR_RISK',
@@ -395,7 +405,10 @@ export enum MatchingTaskActiveFeaturesEnum {
     PrVs2BReconActionIngestion = 'PR_VS_2B_RECON_ACTION_INGESTION',
     GlStreamLargeRecon = 'GL_STREAM_LARGE_RECON',
     DisableOutOfRangeDataFetch = 'DISABLE_OUT_OF_RANGE_DATA_FETCH',
-    ActionsV2 = 'ACTIONS_V2'
+    ActionsV2 = 'ACTIONS_V2',
+    ImsActionUploadRetryFlow = 'IMS_ACTION_UPLOAD_RETRY_FLOW',
+    ItcPending2BPrSplitFlow = 'ITC_PENDING_2B_PR_SPLIT_FLOW',
+    NearExactUsingRust = 'NEAR_EXACT_USING_RUST'
 }
 /**
     * @export

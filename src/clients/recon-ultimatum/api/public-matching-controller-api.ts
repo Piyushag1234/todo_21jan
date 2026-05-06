@@ -23,6 +23,8 @@ import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } fr
 // @ts-ignore
 import { DocumentSourceCountRequest } from '../models';
 // @ts-ignore
+import { MatchingTaskUpdateRequest } from '../models';
+// @ts-ignore
 import { ReconRequestDto } from '../models';
 // @ts-ignore
 import { ResponseCurrentMatchingInfo } from '../models';
@@ -30,6 +32,8 @@ import { ResponseCurrentMatchingInfo } from '../models';
 import { ResponseDocumentSourceCountResponse } from '../models';
 // @ts-ignore
 import { ResponseListCurrentMatchingInfo } from '../models';
+// @ts-ignore
+import { ResponseMatchingTask } from '../models';
 // @ts-ignore
 import { ResponseMatchingTaskState } from '../models';
 // @ts-ignore
@@ -54,11 +58,11 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
+         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN'} [reconPurpose] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCurrent: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options: any = {}): Promise<RequestArgs> => {
+        getCurrent: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xWorkspaceId' is not null or undefined
             assertParamExists('getCurrent', 'xWorkspaceId', xWorkspaceId)
             // verify required parameter 'xOrganisationId' is not null or undefined
@@ -134,12 +138,12 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {Array<string>} xClearNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCurrentActiveList: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
+        getCurrentActiveList: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xWorkspaceId' is not null or undefined
             assertParamExists('getCurrentActiveList', 'xWorkspaceId', xWorkspaceId)
             // verify required parameter 'xOrganisationId' is not null or undefined
@@ -265,12 +269,12 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getReconFiltersConfig: async (matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
+        getReconFiltersConfig: async (matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'matchingType' is not null or undefined
             assertParamExists('getReconFiltersConfig', 'matchingType', matchingType)
             const localVarPath = `/public/matching/recon-filters`;
@@ -426,12 +430,13 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {Array<string>} xClearNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
+         * @param {boolean} [forceRefreshHarvesterPull] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        reTriggerRecon: async (matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
+        reTriggerRecon: async (matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', forceRefreshHarvesterPull?: boolean, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'matchingTaskId' is not null or undefined
             assertParamExists('reTriggerRecon', 'matchingTaskId', matchingTaskId)
             // verify required parameter 'xWorkspaceId' is not null or undefined
@@ -484,6 +489,10 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
                 localVarHeaderParameter['x-clear-node-id'] = mapped.join(COLLECTION_FORMATS["csv"]);
             }
 
+            if (forceRefreshHarvesterPull !== undefined && forceRefreshHarvesterPull !== null) {
+                localVarHeaderParameter['forceRefreshHarvesterPull'] = String(JSON.stringify(forceRefreshHarvesterPull));
+            }
+
             if (xCleartaxMatchingType !== undefined && xCleartaxMatchingType !== null) {
                 localVarHeaderParameter['x-cleartax-matching-type'] = String(xCleartaxMatchingType);
             }
@@ -506,7 +515,7 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xNodeType 
          * @param {string} xNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {ReconRequestDto} reconRequestDto 
          * @param {string} [xActualClientIp] 
          * @param {string} [cookie] 
@@ -514,7 +523,7 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        triggerMatching: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
+        triggerMatching: async (xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xWorkspaceId' is not null or undefined
             assertParamExists('triggerMatching', 'xWorkspaceId', xWorkspaceId)
             // verify required parameter 'xOrganisationId' is not null or undefined
@@ -591,6 +600,69 @@ export const PublicMatchingControllerApiAxiosParamCreator = function (configurat
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @param {string} xMatchingTaskId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xOrganisationId 
+         * @param {string} xCleartaxProduct 
+         * @param {MatchingTaskUpdateRequest} matchingTaskUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateMatchingTask: async (xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, matchingTaskUpdateRequest: MatchingTaskUpdateRequest, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xMatchingTaskId' is not null or undefined
+            assertParamExists('updateMatchingTask', 'xMatchingTaskId', xMatchingTaskId)
+            // verify required parameter 'xWorkspaceId' is not null or undefined
+            assertParamExists('updateMatchingTask', 'xWorkspaceId', xWorkspaceId)
+            // verify required parameter 'xOrganisationId' is not null or undefined
+            assertParamExists('updateMatchingTask', 'xOrganisationId', xOrganisationId)
+            // verify required parameter 'xCleartaxProduct' is not null or undefined
+            assertParamExists('updateMatchingTask', 'xCleartaxProduct', xCleartaxProduct)
+            // verify required parameter 'matchingTaskUpdateRequest' is not null or undefined
+            assertParamExists('updateMatchingTask', 'matchingTaskUpdateRequest', matchingTaskUpdateRequest)
+            const localVarPath = `/public/matching/update`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xMatchingTaskId !== undefined && xMatchingTaskId !== null) {
+                localVarHeaderParameter['x-matching-task-id'] = String(xMatchingTaskId);
+            }
+
+            if (xWorkspaceId !== undefined && xWorkspaceId !== null) {
+                localVarHeaderParameter['x-workspace-id'] = String(xWorkspaceId);
+            }
+
+            if (xOrganisationId !== undefined && xOrganisationId !== null) {
+                localVarHeaderParameter['x-organisation-id'] = String(xOrganisationId);
+            }
+
+            if (xCleartaxProduct !== undefined && xCleartaxProduct !== null) {
+                localVarHeaderParameter['x-cleartax-product'] = String(xCleartaxProduct);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(matchingTaskUpdateRequest, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -611,11 +683,11 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
+         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN'} [reconPurpose] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseCurrentMatchingInfo>> {
+        async getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseCurrentMatchingInfo>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getCurrent(xWorkspaceId, xOrganisationId, xCleartaxProduct, xCleartaxMatchingType, xReconMode, xClearNodeType, xClearNodeId, xCleartaxMatchingTaskStatus, reconPurpose, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -626,12 +698,12 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {Array<string>} xClearNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListCurrentMatchingInfo>> {
+        async getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListCurrentMatchingInfo>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getCurrentActiveList(xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -651,12 +723,12 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseReconFiltersConfigResponse>> {
+        async getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseReconFiltersConfigResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getReconFiltersConfig(matchingType, xReconMode, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -694,13 +766,14 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {Array<string>} xClearNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
+         * @param {boolean} [forceRefreshHarvesterPull] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseReconTriggerResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.reTriggerRecon(matchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, options);
+        async reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', forceRefreshHarvesterPull?: boolean, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseReconTriggerResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.reTriggerRecon(matchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, forceRefreshHarvesterPull, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -710,7 +783,7 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xNodeType 
          * @param {string} xNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {ReconRequestDto} reconRequestDto 
          * @param {string} [xActualClientIp] 
          * @param {string} [cookie] 
@@ -718,8 +791,22 @@ export const PublicMatchingControllerApiFp = function(configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseReconTriggerResponse>> {
+        async triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseReconTriggerResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.triggerMatching(xWorkspaceId, xOrganisationId, xCleartaxProduct, xNodeType, xNodeId, xCleartaxMatchingType, reconRequestDto, xActualClientIp, cookie, xReconMode, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {string} xMatchingTaskId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xOrganisationId 
+         * @param {string} xCleartaxProduct 
+         * @param {MatchingTaskUpdateRequest} matchingTaskUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async updateMatchingTask(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, matchingTaskUpdateRequest: MatchingTaskUpdateRequest, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseMatchingTask>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.updateMatchingTask(xMatchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, matchingTaskUpdateRequest, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
     }
@@ -742,11 +829,11 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
          * @param {string} [xClearNodeId] 
          * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
+         * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN'} [reconPurpose] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any): AxiosPromise<ResponseCurrentMatchingInfo> {
+        getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN', options?: any): AxiosPromise<ResponseCurrentMatchingInfo> {
             return localVarFp.getCurrent(xWorkspaceId, xOrganisationId, xCleartaxProduct, xCleartaxMatchingType, xReconMode, xClearNodeType, xClearNodeId, xCleartaxMatchingTaskStatus, reconPurpose, options).then((request) => request(axios, basePath));
         },
         /**
@@ -756,12 +843,12 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {Array<string>} xClearNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseListCurrentMatchingInfo> {
+        getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseListCurrentMatchingInfo> {
             return localVarFp.getCurrentActiveList(xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, options).then((request) => request(axios, basePath));
         },
         /**
@@ -779,12 +866,12 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconFiltersConfigResponse> {
+        getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconFiltersConfigResponse> {
             return localVarFp.getReconFiltersConfig(matchingType, xReconMode, options).then((request) => request(axios, basePath));
         },
         /**
@@ -819,13 +906,14 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {Array<string>} xClearNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
+         * @param {boolean} [forceRefreshHarvesterPull] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconTriggerResponse> {
-            return localVarFp.reTriggerRecon(matchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, options).then((request) => request(axios, basePath));
+        reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', forceRefreshHarvesterPull?: boolean, options?: any): AxiosPromise<ResponseReconTriggerResponse> {
+            return localVarFp.reTriggerRecon(matchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, forceRefreshHarvesterPull, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -834,7 +922,7 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
          * @param {string} xCleartaxProduct 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xNodeType 
          * @param {string} xNodeId 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
          * @param {ReconRequestDto} reconRequestDto 
          * @param {string} [xActualClientIp] 
          * @param {string} [cookie] 
@@ -842,8 +930,21 @@ export const PublicMatchingControllerApiFactory = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconTriggerResponse> {
+        triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconTriggerResponse> {
             return localVarFp.triggerMatching(xWorkspaceId, xOrganisationId, xCleartaxProduct, xNodeType, xNodeId, xCleartaxMatchingType, reconRequestDto, xActualClientIp, cookie, xReconMode, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {string} xMatchingTaskId 
+         * @param {string} xWorkspaceId 
+         * @param {string} xOrganisationId 
+         * @param {string} xCleartaxProduct 
+         * @param {MatchingTaskUpdateRequest} matchingTaskUpdateRequest 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        updateMatchingTask(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, matchingTaskUpdateRequest: MatchingTaskUpdateRequest, options?: any): AxiosPromise<ResponseMatchingTask> {
+            return localVarFp.updateMatchingTask(xMatchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, matchingTaskUpdateRequest, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -864,12 +965,12 @@ export interface PublicMatchingControllerApiInterface {
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
      * @param {string} [xClearNodeId] 
      * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
+     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN'} [reconPurpose] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApiInterface
      */
-    getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any): AxiosPromise<ResponseCurrentMatchingInfo>;
+    getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN', options?: any): AxiosPromise<ResponseCurrentMatchingInfo>;
 
     /**
      * 
@@ -878,13 +979,13 @@ export interface PublicMatchingControllerApiInterface {
      * @param {string} xCleartaxProduct 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {Array<string>} xClearNodeId 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApiInterface
      */
-    getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseListCurrentMatchingInfo>;
+    getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseListCurrentMatchingInfo>;
 
     /**
      * 
@@ -901,13 +1002,13 @@ export interface PublicMatchingControllerApiInterface {
 
     /**
      * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingType 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApiInterface
      */
-    getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconFiltersConfigResponse>;
+    getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconFiltersConfigResponse>;
 
     /**
      * 
@@ -941,13 +1042,14 @@ export interface PublicMatchingControllerApiInterface {
      * @param {string} xCleartaxProduct 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {Array<string>} xClearNodeId 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
+     * @param {boolean} [forceRefreshHarvesterPull] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApiInterface
      */
-    reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconTriggerResponse>;
+    reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', forceRefreshHarvesterPull?: boolean, options?: any): AxiosPromise<ResponseReconTriggerResponse>;
 
     /**
      * 
@@ -956,7 +1058,7 @@ export interface PublicMatchingControllerApiInterface {
      * @param {string} xCleartaxProduct 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xNodeType 
      * @param {string} xNodeId 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
      * @param {ReconRequestDto} reconRequestDto 
      * @param {string} [xActualClientIp] 
      * @param {string} [cookie] 
@@ -965,7 +1067,20 @@ export interface PublicMatchingControllerApiInterface {
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApiInterface
      */
-    triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconTriggerResponse>;
+    triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseReconTriggerResponse>;
+
+    /**
+     * 
+     * @param {string} xMatchingTaskId 
+     * @param {string} xWorkspaceId 
+     * @param {string} xOrganisationId 
+     * @param {string} xCleartaxProduct 
+     * @param {MatchingTaskUpdateRequest} matchingTaskUpdateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicMatchingControllerApiInterface
+     */
+    updateMatchingTask(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, matchingTaskUpdateRequest: MatchingTaskUpdateRequest, options?: any): AxiosPromise<ResponseMatchingTask>;
 
 }
 
@@ -986,12 +1101,12 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} [xClearNodeType] 
      * @param {string} [xClearNodeId] 
      * @param {'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED'} [xCleartaxMatchingTaskStatus] 
-     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44'} [reconPurpose] 
+     * @param {'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN'} [reconPurpose] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApi
      */
-    public getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44', options?: any) {
+    public getCurrent(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xCleartaxMatchingType: Array<string>, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', xClearNodeType?: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId?: string, xCleartaxMatchingTaskStatus?: 'REQUEST_RECEIVED' | 'CREATED' | 'DATA_FETCH_INITIATED' | 'QUEUED' | 'MATCHING_INITIATED' | 'MATCHING_RESULT_GENERATED' | 'MATCHING_IN_PROGRESS' | 'DATAVIEW_READY' | 'CANCELLED' | 'UNKNOWN' | 'MATCHING_FAILED', reconPurpose?: 'COMPLIANCE' | 'PAYMENT_BLOCKING' | 'CLAUSE_44' | 'DRY_RUN', options?: any) {
         return PublicMatchingControllerApiFp(this.configuration).getCurrent(xWorkspaceId, xOrganisationId, xCleartaxProduct, xCleartaxMatchingType, xReconMode, xClearNodeType, xClearNodeId, xCleartaxMatchingTaskStatus, reconPurpose, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1002,13 +1117,13 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
      * @param {string} xCleartaxProduct 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {Array<string>} xClearNodeId 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApi
      */
-    public getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
+    public getCurrentActiveList(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
         return PublicMatchingControllerApiFp(this.configuration).getCurrentActiveList(xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1029,13 +1144,13 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
 
     /**
      * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingType 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApi
      */
-    public getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
+    public getReconFiltersConfig(matchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
         return PublicMatchingControllerApiFp(this.configuration).getReconFiltersConfig(matchingType, xReconMode, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -1075,14 +1190,15 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
      * @param {string} xCleartaxProduct 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {Array<string>} xClearNodeId 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
+     * @param {boolean} [forceRefreshHarvesterPull] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApi
      */
-    public reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
-        return PublicMatchingControllerApiFp(this.configuration).reTriggerRecon(matchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, options).then((request) => request(this.axios, this.basePath));
+    public reTriggerRecon(matchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: Array<string>, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', forceRefreshHarvesterPull?: boolean, options?: any) {
+        return PublicMatchingControllerApiFp(this.configuration).reTriggerRecon(matchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, xClearNodeType, xClearNodeId, xCleartaxMatchingType, xReconMode, forceRefreshHarvesterPull, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -1092,7 +1208,7 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
      * @param {string} xCleartaxProduct 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xNodeType 
      * @param {string} xNodeId 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} xCleartaxMatchingType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} xCleartaxMatchingType 
      * @param {ReconRequestDto} reconRequestDto 
      * @param {string} [xActualClientIp] 
      * @param {string} [cookie] 
@@ -1101,7 +1217,22 @@ export class PublicMatchingControllerApi extends BaseAPI implements PublicMatchi
      * @throws {RequiredError}
      * @memberof PublicMatchingControllerApi
      */
-    public triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
+    public triggerMatching(xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, xNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xNodeId: string, xCleartaxMatchingType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', reconRequestDto: ReconRequestDto, xActualClientIp?: string, cookie?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
         return PublicMatchingControllerApiFp(this.configuration).triggerMatching(xWorkspaceId, xOrganisationId, xCleartaxProduct, xNodeType, xNodeId, xCleartaxMatchingType, reconRequestDto, xActualClientIp, cookie, xReconMode, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {string} xMatchingTaskId 
+     * @param {string} xWorkspaceId 
+     * @param {string} xOrganisationId 
+     * @param {string} xCleartaxProduct 
+     * @param {MatchingTaskUpdateRequest} matchingTaskUpdateRequest 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PublicMatchingControllerApi
+     */
+    public updateMatchingTask(xMatchingTaskId: string, xWorkspaceId: string, xOrganisationId: string, xCleartaxProduct: string, matchingTaskUpdateRequest: MatchingTaskUpdateRequest, options?: any) {
+        return PublicMatchingControllerApiFp(this.configuration).updateMatchingTask(xMatchingTaskId, xWorkspaceId, xOrganisationId, xCleartaxProduct, matchingTaskUpdateRequest, options).then((request) => request(this.axios, this.basePath));
     }
 }

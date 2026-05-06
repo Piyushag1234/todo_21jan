@@ -116,6 +116,12 @@ export interface FilterMetaData {
      * @memberof FilterMetaData
      */
     required?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof FilterMetaData
+     */
+    commonFilterKey?: string;
 }
 
 /**
@@ -132,6 +138,7 @@ export enum FilterMetaDataOperatorTypeEnum {
     */
 export enum FilterMetaDataFilterTypeEnum {
     DateRange = 'DATE_RANGE',
+    TimestampRange = 'TIMESTAMP_RANGE',
     ReturnPeriodRange = 'RETURN_PERIOD_RANGE',
     ArrayReturnPeriodRange = 'ARRAY_RETURN_PERIOD_RANGE',
     ExactMatch = 'EXACT_MATCH',
@@ -151,7 +158,8 @@ export enum FilterMetaDataFilterTypeEnum {
     BhSelector = 'BH_SELECTOR',
     BhEntitySelector = 'BH_ENTITY_SELECTOR',
     MonthYear = 'MONTH_YEAR',
-    IsNull = 'IS_NULL'
+    IsNull = 'IS_NULL',
+    Regex = 'REGEX'
 }
 /**
     * @export
@@ -159,6 +167,7 @@ export enum FilterMetaDataFilterTypeEnum {
     */
 export enum FilterMetaDataFilterSubTypeEnum {
     DateRange = 'DATE_RANGE',
+    TimestampRange = 'TIMESTAMP_RANGE',
     ReturnPeriodRange = 'RETURN_PERIOD_RANGE',
     ArrayReturnPeriodRange = 'ARRAY_RETURN_PERIOD_RANGE',
     ExactMatch = 'EXACT_MATCH',
@@ -178,7 +187,8 @@ export enum FilterMetaDataFilterSubTypeEnum {
     BhSelector = 'BH_SELECTOR',
     BhEntitySelector = 'BH_ENTITY_SELECTOR',
     MonthYear = 'MONTH_YEAR',
-    IsNull = 'IS_NULL'
+    IsNull = 'IS_NULL',
+    Regex = 'REGEX'
 }
 /**
     * @export

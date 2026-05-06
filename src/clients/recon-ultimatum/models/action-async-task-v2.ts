@@ -91,6 +91,7 @@ export interface ActionAsyncTaskV2 {
     */
 export enum ActionAsyncTaskV2StatusEnum {
     Success = 'SUCCESS',
+    PartialSuccess = 'PARTIAL_SUCCESS',
     Processing = 'PROCESSING',
     Failed = 'FAILED',
     Created = 'CREATED',

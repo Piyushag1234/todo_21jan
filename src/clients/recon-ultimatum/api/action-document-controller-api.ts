@@ -31,6 +31,10 @@ import { DeleteManualGroupActionRequestDto } from '../models';
 // @ts-ignore
 import { DocumentViewFilter } from '../models';
 // @ts-ignore
+import { InsertDocumentLevelActionRequestDto } from '../models';
+// @ts-ignore
+import { ResponseListDocumentLevelAction } from '../models';
+// @ts-ignore
 import { ResponseListDocumentSummaryDto } from '../models';
 // @ts-ignore
 import { ResponseListFrozenLinkLevelAction } from '../models';
@@ -138,7 +142,7 @@ export const ActionDocumentControllerApiAxiosParamCreator = function (configurat
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
          * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
          * @param {string} itcClaimMonth 
          * @param {string} xClearNodeId 
@@ -146,7 +150,7 @@ export const ActionDocumentControllerApiAxiosParamCreator = function (configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActionDocuments: async (matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options: any = {}): Promise<RequestArgs> => {
+        getActionDocuments: async (matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'matchingRequestType' is not null or undefined
             assertParamExists('getActionDocuments', 'matchingRequestType', matchingRequestType)
             // verify required parameter 'itcActions' is not null or undefined
@@ -199,7 +203,7 @@ export const ActionDocumentControllerApiAxiosParamCreator = function (configurat
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
          * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
          * @param {string} itcClaimMonth 
          * @param {string} xClearNodeId 
@@ -207,7 +211,7 @@ export const ActionDocumentControllerApiAxiosParamCreator = function (configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActionSummary: async (matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options: any = {}): Promise<RequestArgs> => {
+        getActionSummary: async (matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'matchingRequestType' is not null or undefined
             assertParamExists('getActionSummary', 'matchingRequestType', matchingRequestType)
             // verify required parameter 'itcActions' is not null or undefined
@@ -252,6 +256,41 @@ export const ActionDocumentControllerApiAxiosParamCreator = function (configurat
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(documentViewFilter, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {InsertDocumentLevelActionRequestDto} insertDocumentLevelActionRequestDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        insertDocumentLevelActions: async (insertDocumentLevelActionRequestDto: InsertDocumentLevelActionRequestDto, options: any = {}): Promise<RequestArgs> => {
+            // verify required parameter 'insertDocumentLevelActionRequestDto' is not null or undefined
+            assertParamExists('insertDocumentLevelActions', 'insertDocumentLevelActionRequestDto', insertDocumentLevelActionRequestDto)
+            const localVarPath = `/internal/actions/document/insert`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter, options.query);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(insertDocumentLevelActionRequestDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -405,7 +444,7 @@ export const ActionDocumentControllerApiFp = function(configuration?: Configurat
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
          * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
          * @param {string} itcClaimMonth 
          * @param {string} xClearNodeId 
@@ -413,13 +452,13 @@ export const ActionDocumentControllerApiFp = function(configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListFrozenLinkLevelAction>> {
+        async getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListFrozenLinkLevelAction>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getActionDocuments(matchingRequestType, itcActions, itcClaimMonth, xClearNodeId, documentViewFilter, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
          * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
          * @param {string} itcClaimMonth 
          * @param {string} xClearNodeId 
@@ -427,8 +466,18 @@ export const ActionDocumentControllerApiFp = function(configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListDocumentSummaryDto>> {
+        async getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListDocumentSummaryDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getActionSummary(matchingRequestType, itcActions, itcClaimMonth, xClearNodeId, documentViewFilter, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {InsertDocumentLevelActionRequestDto} insertDocumentLevelActionRequestDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async insertDocumentLevelActions(insertDocumentLevelActionRequestDto: InsertDocumentLevelActionRequestDto, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseListDocumentLevelAction>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.insertDocumentLevelActions(insertDocumentLevelActionRequestDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -495,7 +544,7 @@ export const ActionDocumentControllerApiFactory = function (configuration?: Conf
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
          * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
          * @param {string} itcClaimMonth 
          * @param {string} xClearNodeId 
@@ -503,12 +552,12 @@ export const ActionDocumentControllerApiFactory = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListFrozenLinkLevelAction> {
+        getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListFrozenLinkLevelAction> {
             return localVarFp.getActionDocuments(matchingRequestType, itcActions, itcClaimMonth, xClearNodeId, documentViewFilter, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+         * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
          * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
          * @param {string} itcClaimMonth 
          * @param {string} xClearNodeId 
@@ -516,8 +565,17 @@ export const ActionDocumentControllerApiFactory = function (configuration?: Conf
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListDocumentSummaryDto> {
+        getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListDocumentSummaryDto> {
             return localVarFp.getActionSummary(matchingRequestType, itcActions, itcClaimMonth, xClearNodeId, documentViewFilter, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {InsertDocumentLevelActionRequestDto} insertDocumentLevelActionRequestDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        insertDocumentLevelActions(insertDocumentLevelActionRequestDto: InsertDocumentLevelActionRequestDto, options?: any): AxiosPromise<ResponseListDocumentLevelAction> {
+            return localVarFp.insertDocumentLevelActions(insertDocumentLevelActionRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -579,7 +637,7 @@ export interface ActionDocumentControllerApiInterface {
 
     /**
      * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
      * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
      * @param {string} itcClaimMonth 
      * @param {string} xClearNodeId 
@@ -588,11 +646,11 @@ export interface ActionDocumentControllerApiInterface {
      * @throws {RequiredError}
      * @memberof ActionDocumentControllerApiInterface
      */
-    getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListFrozenLinkLevelAction>;
+    getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListFrozenLinkLevelAction>;
 
     /**
      * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
      * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
      * @param {string} itcClaimMonth 
      * @param {string} xClearNodeId 
@@ -601,7 +659,16 @@ export interface ActionDocumentControllerApiInterface {
      * @throws {RequiredError}
      * @memberof ActionDocumentControllerApiInterface
      */
-    getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListDocumentSummaryDto>;
+    getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any): AxiosPromise<ResponseListDocumentSummaryDto>;
+
+    /**
+     * 
+     * @param {InsertDocumentLevelActionRequestDto} insertDocumentLevelActionRequestDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ActionDocumentControllerApiInterface
+     */
+    insertDocumentLevelActions(insertDocumentLevelActionRequestDto: InsertDocumentLevelActionRequestDto, options?: any): AxiosPromise<ResponseListDocumentLevelAction>;
 
     /**
      * 
@@ -667,7 +734,7 @@ export class ActionDocumentControllerApi extends BaseAPI implements ActionDocume
 
     /**
      * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
      * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
      * @param {string} itcClaimMonth 
      * @param {string} xClearNodeId 
@@ -676,13 +743,13 @@ export class ActionDocumentControllerApi extends BaseAPI implements ActionDocume
      * @throws {RequiredError}
      * @memberof ActionDocumentControllerApi
      */
-    public getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any) {
+    public getActionDocuments(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any) {
         return ActionDocumentControllerApiFp(this.configuration).getActionDocuments(matchingRequestType, itcActions, itcClaimMonth, xClearNodeId, documentViewFilter, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER'} matchingRequestType 
+     * @param {'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR'} matchingRequestType 
      * @param {Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>} itcActions 
      * @param {string} itcClaimMonth 
      * @param {string} xClearNodeId 
@@ -691,8 +758,19 @@ export class ActionDocumentControllerApi extends BaseAPI implements ActionDocume
      * @throws {RequiredError}
      * @memberof ActionDocumentControllerApi
      */
-    public getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any) {
+    public getActionSummary(matchingRequestType: 'PAN_2A_PR_MAX_ITC' | 'PAN_2B_PR_MAX_ITC' | 'MAX_ITC_2A_PR' | 'MAX_ITC_2B_PR' | 'MAX_ITC_8A_PR' | 'MAX_ITC_6A_PR' | 'MAX_ITC_G1EInv_SR' | 'PAN_G1EInv_SR_MAX_ITC' | 'MAX_ITC_CUSTOM_PR' | 'TAX_VS_SALES' | 'REVENUE_VS_SALES' | 'GL_RECON' | 'EWB' | 'KSA_EINV_VS_SR' | 'TDS_RECON' | 'IND_GL_VS_SR' | 'IND_GL_VS_PR' | 'IND_REV_GL_VS_SR' | 'IND_EXP_GL_VS_PR' | 'IND_GL_VS_TDP' | 'IND_EXP_GL_VS_TDS_PR' | 'TDS_26AS_VS_TRL' | 'MY_EINV_VS_SR' | 'MY_EINV_VS_PR' | 'IND_IMS_ONLY' | 'IND_IMS_OR_2B_VS_PR' | 'IND_EWB_VS_SR' | 'IND_EWB_VS_G1' | 'IND_IMS_SUPPLIER' | 'IND_EINV_VS_SR', itcActions: Array<'NO_ACTION' | 'ACCEPT_GOVT' | 'ACCEPT_PR' | 'ITC_PENDING' | 'ITC_INELIGIBLE' | 'ITC_REVERSED' | 'PERMANENT_ITC_REVERSED' | 'REJECTED' | 'ITC_REVERSED_RULE_37' | 'RECLAIM_ITC_REVERSED_RULE_37_PR' | 'RECLAIM_ITC_REVERSED_RULE_37_GOVT'>, itcClaimMonth: string, xClearNodeId: string, documentViewFilter?: DocumentViewFilter, options?: any) {
         return ActionDocumentControllerApiFp(this.configuration).getActionSummary(matchingRequestType, itcActions, itcClaimMonth, xClearNodeId, documentViewFilter, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {InsertDocumentLevelActionRequestDto} insertDocumentLevelActionRequestDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ActionDocumentControllerApi
+     */
+    public insertDocumentLevelActions(insertDocumentLevelActionRequestDto: InsertDocumentLevelActionRequestDto, options?: any) {
+        return ActionDocumentControllerApiFp(this.configuration).insertDocumentLevelActions(insertDocumentLevelActionRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

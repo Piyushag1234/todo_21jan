@@ -15,6 +15,7 @@
 
 import { Expression } from './expression';
 import { FieldProjection } from './field-projection';
+import { FilterGroup } from './filter-group';
 import { FilterMetaData } from './filter-meta-data';
 
 /**
@@ -29,6 +30,12 @@ export interface DocumentViewFilter {
      * @memberof DocumentViewFilter
      */
     filters?: Array<FilterMetaData>;
+    /**
+     * 
+     * @type {FilterGroup}
+     * @memberof DocumentViewFilter
+     */
+    filterGroup?: FilterGroup;
     /**
      * 
      * @type {Array<Expression>}

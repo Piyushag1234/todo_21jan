@@ -26,6 +26,12 @@ export interface BaseAdminActionRequestDto {
      * @memberof BaseAdminActionRequestDto
      */
     documentId?: string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof BaseAdminActionRequestDto
+     */
+    documentIds?: Array<string>;
 }
 
 

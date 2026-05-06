@@ -26,6 +26,54 @@ export interface OrgLevelConfigUpsertPayload {
      * @memberof OrgLevelConfigUpsertPayload
      */
     configsToBeAddedMap?: { [key: string]: { [key: string]: object; }; };
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    blackListedVendorGstinsForRecon?: Array<string>;
+    /**
+     * 
+     * @type {number}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    reportMaxRowsPerFile?: number;
+    /**
+     * 
+     * @type {number}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    erpReportMaxRowsPerFile?: number;
+    /**
+     * 
+     * @type {{ [key: string]: boolean; }}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    featureInfo?: { [key: string]: boolean; };
+    /**
+     * 
+     * @type {{ [key: string]: number; }}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    maxReconTriggerPerDay?: { [key: string]: number; };
+    /**
+     * 
+     * @type {{ [key: string]: string; }}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    siloQueueConfigMap?: { [key: string]: string; };
+    /**
+     * 
+     * @type {number}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    maxActionsAllowedFromUIInOneGo?: number;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof OrgLevelConfigUpsertPayload
+     */
+    gstinLevelBatchingEnabled?: boolean;
 }
 
 

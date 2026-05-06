@@ -89,6 +89,12 @@ export interface ColumnRendererProps {
     tooltip?: string;
     /**
      * 
+     * @type {string}
+     * @memberof ColumnRendererProps
+     */
+    subHeading?: string;
+    /**
+     * 
      * @type {Array<ColumnOptions>}
      * @memberof ColumnRendererProps
      */

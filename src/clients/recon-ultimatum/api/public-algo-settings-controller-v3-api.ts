@@ -41,12 +41,12 @@ export const PublicAlgoSettingsControllerV3ApiAxiosParamCreator = function (conf
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAlgoSettingsTypeV3: async (xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options: any = {}): Promise<RequestArgs> => {
+        getAlgoSettingsTypeV3: async (xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xClearNodeType' is not null or undefined
             assertParamExists('getAlgoSettingsTypeV3', 'xClearNodeType', xClearNodeType)
             // verify required parameter 'xOrganisationId' is not null or undefined
@@ -101,12 +101,12 @@ export const PublicAlgoSettingsControllerV3ApiAxiosParamCreator = function (conf
          * @param {string} xClearNodeId 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAlgoSettingsV3: async (xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options: any = {}): Promise<RequestArgs> => {
+        getAlgoSettingsV3: async (xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xClearNodeType' is not null or undefined
             assertParamExists('getAlgoSettingsV3', 'xClearNodeType', xClearNodeType)
             // verify required parameter 'xClearNodeId' is not null or undefined
@@ -167,13 +167,13 @@ export const PublicAlgoSettingsControllerV3ApiAxiosParamCreator = function (conf
          * @param {string} xClearNodeId 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAlgoSubBucketSettingsV3: async (xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
+        getAlgoSubBucketSettingsV3: async (xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xClearNodeType' is not null or undefined
             assertParamExists('getAlgoSubBucketSettingsV3', 'xClearNodeType', xClearNodeType)
             // verify required parameter 'xClearNodeId' is not null or undefined
@@ -238,13 +238,13 @@ export const PublicAlgoSettingsControllerV3ApiAxiosParamCreator = function (conf
          * @param {string} xClearNodeId 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {AlgoSettingsUpdateDto} algoSettingsUpdateDto 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateAlgoSettingsV3: async (xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options: any = {}): Promise<RequestArgs> => {
+        updateAlgoSettingsV3: async (xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options: any = {}): Promise<RequestArgs> => {
             // verify required parameter 'xOrganisationId' is not null or undefined
             assertParamExists('updateAlgoSettingsV3', 'xOrganisationId', xOrganisationId)
             // verify required parameter 'xClearNodeId' is not null or undefined
@@ -319,12 +319,12 @@ export const PublicAlgoSettingsControllerV3ApiFp = function(configuration?: Conf
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSettingsInfoDto>> {
+        async getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSettingsInfoDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAlgoSettingsTypeV3(xClearNodeType, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -334,12 +334,12 @@ export const PublicAlgoSettingsControllerV3ApiFp = function(configuration?: Conf
          * @param {string} xClearNodeId 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSettingsTableDto>> {
+        async getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSettingsTableDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAlgoSettingsV3(xClearNodeType, xClearNodeId, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -349,13 +349,13 @@ export const PublicAlgoSettingsControllerV3ApiFp = function(configuration?: Conf
          * @param {string} xClearNodeId 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSubBucketSettingsDto>> {
+        async getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSubBucketSettingsDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAlgoSubBucketSettingsV3(xClearNodeType, xClearNodeId, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, xReconMode, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -365,13 +365,13 @@ export const PublicAlgoSettingsControllerV3ApiFp = function(configuration?: Conf
          * @param {string} xClearNodeId 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {AlgoSettingsUpdateDto} algoSettingsUpdateDto 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSettingsUpdateDto>> {
+        async updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ResponseAlgoSettingsUpdateDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.updateAlgoSettingsV3(xOrganisationId, xClearNodeId, xClearNodeType, xCleartaxProduct, reconGroup, algoSettingsUpdateDto, xWorkspaceId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -390,12 +390,12 @@ export const PublicAlgoSettingsControllerV3ApiFactory = function (configuration?
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsInfoDto> {
+        getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsInfoDto> {
             return localVarFp.getAlgoSettingsTypeV3(xClearNodeType, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -404,12 +404,12 @@ export const PublicAlgoSettingsControllerV3ApiFactory = function (configuration?
          * @param {string} xClearNodeId 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsTableDto> {
+        getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsTableDto> {
             return localVarFp.getAlgoSettingsV3(xClearNodeType, xClearNodeId, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, options).then((request) => request(axios, basePath));
         },
         /**
@@ -418,13 +418,13 @@ export const PublicAlgoSettingsControllerV3ApiFactory = function (configuration?
          * @param {string} xClearNodeId 
          * @param {string} xOrganisationId 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {string} [xWorkspaceId] 
          * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseAlgoSubBucketSettingsDto> {
+        getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseAlgoSubBucketSettingsDto> {
             return localVarFp.getAlgoSubBucketSettingsV3(xClearNodeType, xClearNodeId, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, xReconMode, options).then((request) => request(axios, basePath));
         },
         /**
@@ -433,13 +433,13 @@ export const PublicAlgoSettingsControllerV3ApiFactory = function (configuration?
          * @param {string} xClearNodeId 
          * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
          * @param {string} xCleartaxProduct 
-         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+         * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
          * @param {AlgoSettingsUpdateDto} algoSettingsUpdateDto 
          * @param {string} [xWorkspaceId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsUpdateDto> {
+        updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsUpdateDto> {
             return localVarFp.updateAlgoSettingsV3(xOrganisationId, xClearNodeId, xClearNodeType, xCleartaxProduct, reconGroup, algoSettingsUpdateDto, xWorkspaceId, options).then((request) => request(axios, basePath));
         },
     };
@@ -456,13 +456,13 @@ export interface PublicAlgoSettingsControllerV3ApiInterface {
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {string} xOrganisationId 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {string} [xWorkspaceId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3ApiInterface
      */
-    getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsInfoDto>;
+    getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsInfoDto>;
 
     /**
      * 
@@ -470,13 +470,13 @@ export interface PublicAlgoSettingsControllerV3ApiInterface {
      * @param {string} xClearNodeId 
      * @param {string} xOrganisationId 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {string} [xWorkspaceId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3ApiInterface
      */
-    getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsTableDto>;
+    getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsTableDto>;
 
     /**
      * 
@@ -484,14 +484,14 @@ export interface PublicAlgoSettingsControllerV3ApiInterface {
      * @param {string} xClearNodeId 
      * @param {string} xOrganisationId 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {string} [xWorkspaceId] 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3ApiInterface
      */
-    getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseAlgoSubBucketSettingsDto>;
+    getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any): AxiosPromise<ResponseAlgoSubBucketSettingsDto>;
 
     /**
      * 
@@ -499,14 +499,14 @@ export interface PublicAlgoSettingsControllerV3ApiInterface {
      * @param {string} xClearNodeId 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {AlgoSettingsUpdateDto} algoSettingsUpdateDto 
      * @param {string} [xWorkspaceId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3ApiInterface
      */
-    updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsUpdateDto>;
+    updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any): AxiosPromise<ResponseAlgoSettingsUpdateDto>;
 
 }
 
@@ -522,13 +522,13 @@ export class PublicAlgoSettingsControllerV3Api extends BaseAPI implements Public
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {string} xOrganisationId 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {string} [xWorkspaceId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3Api
      */
-    public getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any) {
+    public getAlgoSettingsTypeV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any) {
         return PublicAlgoSettingsControllerV3ApiFp(this.configuration).getAlgoSettingsTypeV3(xClearNodeType, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -538,13 +538,13 @@ export class PublicAlgoSettingsControllerV3Api extends BaseAPI implements Public
      * @param {string} xClearNodeId 
      * @param {string} xOrganisationId 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {string} [xWorkspaceId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3Api
      */
-    public getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, options?: any) {
+    public getAlgoSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, options?: any) {
         return PublicAlgoSettingsControllerV3ApiFp(this.configuration).getAlgoSettingsV3(xClearNodeType, xClearNodeId, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -554,14 +554,14 @@ export class PublicAlgoSettingsControllerV3Api extends BaseAPI implements Public
      * @param {string} xClearNodeId 
      * @param {string} xOrganisationId 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {string} [xWorkspaceId] 
      * @param {'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA'} [xReconMode] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3Api
      */
-    public getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
+    public getAlgoSubBucketSettingsV3(xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xClearNodeId: string, xOrganisationId: string, xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', xWorkspaceId?: string, xReconMode?: 'IDT' | 'DT' | 'GL_STREAM' | 'EINVOICE_MY' | 'EINVOICE_KSA', options?: any) {
         return PublicAlgoSettingsControllerV3ApiFp(this.configuration).getAlgoSubBucketSettingsV3(xClearNodeType, xClearNodeId, xOrganisationId, xCleartaxProduct, reconGroup, xWorkspaceId, xReconMode, options).then((request) => request(this.axios, this.basePath));
     }
 
@@ -571,14 +571,14 @@ export class PublicAlgoSettingsControllerV3Api extends BaseAPI implements Public
      * @param {string} xClearNodeId 
      * @param {'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2'} xClearNodeType 
      * @param {string} xCleartaxProduct 
-     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY'} reconGroup 
+     * @param {'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL'} reconGroup 
      * @param {AlgoSettingsUpdateDto} algoSettingsUpdateDto 
      * @param {string} [xWorkspaceId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof PublicAlgoSettingsControllerV3Api
      */
-    public updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any) {
+    public updateAlgoSettingsV3(xOrganisationId: string, xClearNodeId: string, xClearNodeType: 'WORKSPACE' | 'ORGANISATION' | 'PAN' | 'TIN' | 'GSTIN' | 'URP' | 'TAN' | 'VAT' | 'BRANCH' | 'L4_HIERARCHY_NODE' | 'L5_HIERARCHY_NODE' | 'PARTY' | 'CONTACT' | 'COMMUNICATION_TEMPLATE' | 'PAYMENT_DETAIL' | 'BRANCH_L2', xCleartaxProduct: string, reconGroup: 'PURCHASE' | 'SALES' | 'IMS' | 'IMS_ONLY' | 'GL', algoSettingsUpdateDto: AlgoSettingsUpdateDto, xWorkspaceId?: string, options?: any) {
         return PublicAlgoSettingsControllerV3ApiFp(this.configuration).updateAlgoSettingsV3(xOrganisationId, xClearNodeId, xClearNodeType, xCleartaxProduct, reconGroup, algoSettingsUpdateDto, xWorkspaceId, options).then((request) => request(this.axios, this.basePath));
     }
 }

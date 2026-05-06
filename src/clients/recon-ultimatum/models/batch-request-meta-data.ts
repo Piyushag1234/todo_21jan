@@ -120,6 +120,12 @@ export interface BatchRequestMetaData {
     active_features?: Array<BatchRequestMetaDataActiveFeaturesEnum>;
     /**
      * 
+     * @type {string}
+     * @memberof BatchRequestMetaData
+     */
+    silo_queue_identifier?: string;
+    /**
+     * 
      * @type {boolean}
      * @memberof BatchRequestMetaData
      */
@@ -229,6 +235,8 @@ export enum BatchRequestMetaDataActiveFeaturesEnum {
     ReconUltimatumG1VsSr = 'RECON_ULTIMATUM_G1_VS_SR',
     ReconUltimatumPrVs2B = 'RECON_ULTIMATUM_PR_VS_2B',
     ReconUltimatumPrVs2A = 'RECON_ULTIMATUM_PR_VS_2A',
+    ReconUltimatumPrVs6A = 'RECON_ULTIMATUM_PR_VS_6A',
+    ReconUltimatumPrVs8A = 'RECON_ULTIMATUM_PR_VS_8A',
     ReconUltimatumPrVs2BOrIms = 'RECON_ULTIMATUM_PR_VS_2B_OR_IMS',
     ReconUltimatumEwb = 'RECON_ULTIMATUM_EWB',
     VendorRisk = 'VENDOR_RISK',
@@ -241,7 +249,10 @@ export enum BatchRequestMetaDataActiveFeaturesEnum {
     PrVs2BReconActionIngestion = 'PR_VS_2B_RECON_ACTION_INGESTION',
     GlStreamLargeRecon = 'GL_STREAM_LARGE_RECON',
     DisableOutOfRangeDataFetch = 'DISABLE_OUT_OF_RANGE_DATA_FETCH',
-    ActionsV2 = 'ACTIONS_V2'
+    ActionsV2 = 'ACTIONS_V2',
+    ImsActionUploadRetryFlow = 'IMS_ACTION_UPLOAD_RETRY_FLOW',
+    ItcPending2BPrSplitFlow = 'ITC_PENDING_2B_PR_SPLIT_FLOW',
+    NearExactUsingRust = 'NEAR_EXACT_USING_RUST'
 }
 
 

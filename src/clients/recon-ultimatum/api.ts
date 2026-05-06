@@ -16,6 +16,7 @@
 
 export * from './api/action-document-controller-api';
 export * from './api/batch-management-controller-api';
+export * from './api/business-mapping-config-controller-api';
 export * from './api/email-templates-controller-api';
 export * from './api/file-based-recon-controller-api';
 export * from './api/internal-action-controller-api';
@@ -24,12 +25,16 @@ export * from './api/internal-actions-controller-api';
 export * from './api/internal-algo-settings-controller-api';
 export * from './api/internal-async-task-controller-api';
 export * from './api/internal-feature-info-controller-api';
+export * from './api/internal-gl-autocompute-controller-api';
 export * from './api/internal-matching-controller-api';
 export * from './api/internal-org-config-controller-api';
+export * from './api/internal-rls-controller-api';
 export * from './api/internal-sub-bucket-workbench-controller-api';
 export * from './api/internal-work-bench-controller-api';
 export * from './api/internal-workbench-report-controller-api';
+export * from './api/mcp-controller-api';
 export * from './api/migration-controller-api';
+export * from './api/notification-subscription-controller-api';
 export * from './api/public-algo-settings-controller-api';
 export * from './api/public-algo-settings-controller-v3-api';
 export * from './api/public-feature-info-controller-api';
