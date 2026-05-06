@@ -2,6 +2,7 @@ import React from 'react';
 import { AccessibleHierarchyWithUserDetailsDTO } from '@/clients/recon-ultimatum';
 import { TableRowData } from '../types';
 import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
+import * as mappingCellStyles from '../components/BusinessMappingTable/components/MappingCell/MappingCell.module.scss';
 
 /**
  * Flattens the workspace hierarchy API response into a flat list of TableRowData.
@@ -89,9 +90,9 @@ export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth:
     const value = filter.rhs?.value;
     return (
       <span key={`filter-${depth}`}>
-        <span>{FIELD_LABEL_MAP[field] || field}</span>
-        <span> {OPERATOR_LABEL_MAP[filter.comparisonOp || 'EQ'] || '='} </span>
-        <span>{value}</span>
+        <span className={mappingCellStyles['filter-token']}>{FIELD_LABEL_MAP[field] || field}</span>
+        <span className={mappingCellStyles['operator-gap']}>{OPERATOR_LABEL_MAP[filter.comparisonOp || 'EQ'] || '='}</span>
+        <span className={`${mappingCellStyles['filter-token']} ${mappingCellStyles['value-token']}`}>{value}</span>
       </span>
     );
   }
@@ -108,14 +109,16 @@ export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth:
     const needsBrackets = depth > 0;
     return (
       <span key={`encap-${depth}`}>
-        {needsBrackets && <span>( </span>}
+        {needsBrackets && <span className={mappingCellStyles['bracket']}>(</span>}
         {conditions.map((cond, idx) => (
           <span key={`cond-${depth}-${idx}`}>
             {cond}
-            {idx < conditions.length - 1 && <span> {logicalOp} </span>}
+            {idx < conditions.length - 1 && (
+              <span className={mappingCellStyles['logical-op-token']}>{logicalOp}</span>
+            )}
           </span>
         ))}
-        {needsBrackets && <span> )</span>}
+        {needsBrackets && <span className={mappingCellStyles['bracket']}>)</span>}
       </span>
     );
   }
