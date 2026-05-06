@@ -1,17 +1,19 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { Button, TextField } from '@cleartax/mint';
 import { DeleteSLabelIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
-import { AVAILABLE_FIELDS } from '../../config/constants';
+import { AVAILABLE_FIELDS, NODE_TYPES } from '../../config/constants';
 import { parseApiFormatToState, serializeRulesToApiFormat } from '../../config/dslUtils';
 import * as Styles from './RuleBuilder.module.scss';
 import { Rule } from './types';
 
 interface RuleBuilderProps {
+  nodeType?: string;
   mappings?: Record<string, any>;
   onChange: (mappings: Record<string, any>) => void;
 }
 
 const DEFAULT_OPERATOR = 'EQ';
+const PAN_ALLOWED_FIELD = 'companycode';
 
 const initRules = (mappings?: Record<string, any>): Rule[] => {
   if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
@@ -27,9 +29,16 @@ const initCombineRulesUsing = (mappings?: Record<string, any>): 'AND' | 'OR' => 
   return 'AND';
 };
 
-const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
+const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange }) => {
   const [rules, setRules] = useState<Rule[]>(() => initRules(mappings));
   const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>(() => initCombineRulesUsing(mappings));
+
+  const availableFields = useMemo(
+    () => (nodeType === NODE_TYPES.PAN
+      ? AVAILABLE_FIELDS.filter((f) => f.value === PAN_ALLOWED_FIELD)
+      : AVAILABLE_FIELDS),
+    [nodeType]
+  );
 
   const updateRules = useCallback(
     (updater: (prev: Rule[]) => Rule[]) => {
@@ -47,26 +56,27 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
       ...prev,
       {
         id: `rule-${Date.now()}`,
-        conditions: [{ id: `condition-${Date.now()}`, field: AVAILABLE_FIELDS[0].value, operator: DEFAULT_OPERATOR, value: '' }],
+        conditions: [{ id: `condition-${Date.now()}`, field: availableFields[0].value, operator: DEFAULT_OPERATOR, value: '' }],
         combineWith: 'AND' as const,
       },
     ]);
-  }, [updateRules]);
+  }, [updateRules, availableFields]);
 
   const handleAddCondition = useCallback((ruleId: string) => {
     updateRules((prev) => prev.map((rule) => {
       if (rule.id !== ruleId) return rule;
       const usedFields = rule.conditions.map((c) => c.field);
-      const availableField = AVAILABLE_FIELDS.find((f) => !usedFields.includes(f.value));
+      const availableField = availableFields.find((f) => !usedFields.includes(f.value));
+      if (!availableField) return rule;
       return {
         ...rule,
         conditions: [
           ...rule.conditions,
-          { id: `condition-${Date.now()}`, field: availableField?.value || '', operator: DEFAULT_OPERATOR, value: '' },
+          { id: `condition-${Date.now()}`, field: availableField.value, operator: DEFAULT_OPERATOR, value: '' },
         ],
       };
     }));
-  }, [updateRules]);
+  }, [updateRules, availableFields]);
 
   const handleDeleteRule = useCallback((ruleId: string) => {
     updateRules((prev) => prev.filter((rule) => rule.id !== ruleId));
@@ -100,6 +110,8 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
     });
   }, [onChange]);
 
+  const isPanLevel = nodeType === NODE_TYPES.PAN;
+
   if (rules.length === 0) {
     return (
       <div className={Styles['rule-builder']}>
@@ -113,23 +125,25 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
 
   return (
     <div className={Styles['rule-builder']}>
-      <div className={Styles['combine-section']}>
-        <span className={Styles['label']}>Combine rules using:</span>
-        <div className={Styles['toggle-buttons']}>
-          <button
-            className={`${Styles['toggle-btn']} ${combineRulesUsing === 'AND' ? Styles['active'] : ''}`}
-            onClick={() => handleGlobalCombineChange('AND')}
-          >
-            AND
-          </button>
-          <button
-            className={`${Styles['toggle-btn']} ${combineRulesUsing === 'OR' ? Styles['active'] : ''}`}
-            onClick={() => handleGlobalCombineChange('OR')}
-          >
-            OR
-          </button>
+      {!isPanLevel && (
+        <div className={Styles['combine-section']}>
+          <span className={Styles['label']}>Combine rules using:</span>
+          <div className={Styles['toggle-buttons']}>
+            <button
+              className={`${Styles['toggle-btn']} ${combineRulesUsing === 'AND' ? Styles['active'] : ''}`}
+              onClick={() => handleGlobalCombineChange('AND')}
+            >
+              AND
+            </button>
+            <button
+              className={`${Styles['toggle-btn']} ${combineRulesUsing === 'OR' ? Styles['active'] : ''}`}
+              onClick={() => handleGlobalCombineChange('OR')}
+            >
+              OR
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className={Styles['rules-container']}>
         {rules.map((rule, ruleIndex) => (
@@ -175,7 +189,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                           value={condition.field}
                           onChange={(e) => handleConditionChange(rule.id, condition.id, 'field', e.target.value)}
                         >
-                          {AVAILABLE_FIELDS.map((f) => (
+                          {availableFields.map((f) => (
                             <option key={f.value} value={f.value} disabled={usedFields.includes(f.value)}>
                               {f.label}
                             </option>
@@ -200,14 +214,16 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
                   })}
                 </div>
 
-                <Button
-                  hierarchy="outlined-secondary"
-                  size="sm"
-                  onClick={() => handleAddCondition(rule.id)}
-                  className={Styles['add-condition-btn']}
-                >
-                  + Add condition to rule
-                </Button>
+                {rule.conditions.length < availableFields.length && (
+                  <Button
+                    hierarchy="outlined-secondary"
+                    size="sm"
+                    onClick={() => handleAddCondition(rule.id)}
+                    className={Styles['add-condition-btn']}
+                  >
+                    + Add condition to rule
+                  </Button>
+                )}
               </div>
             </div>
 
@@ -221,15 +237,17 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ mappings, onChange }) => {
         ))}
       </div>
 
-      <Button
-        hierarchy="outlined-secondary"
-        size="md"
-        iconLeft={<PlusSLabelIcon />}
-        onClick={handleAddRule}
-        className={Styles['add-rule-btn']}
-      >
-        Add rule
-      </Button>
+      {!isPanLevel && (
+        <Button
+          hierarchy="outlined-secondary"
+          size="md"
+          iconLeft={<PlusSLabelIcon />}
+          onClick={handleAddRule}
+          className={Styles['add-rule-btn']}
+        >
+          Add rule
+        </Button>
+      )}
     </div>
   );
 };

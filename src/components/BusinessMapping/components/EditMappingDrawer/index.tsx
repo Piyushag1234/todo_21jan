@@ -52,6 +52,7 @@ const DrawerContent: React.FC<{
       <div className={styles['rule-builder-section']}>
         <RuleBuilder
           key={editState.record.nodeId}
+          nodeType={editState.record.nodeType}
           mappings={editingMappings}
           onChange={setEditingMappings}
         />
