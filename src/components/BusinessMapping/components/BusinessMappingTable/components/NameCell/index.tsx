@@ -1,6 +1,7 @@
 import React from 'react';
 import cn from 'classnames';
-import { Stack, StackDirection, Tag, Text } from '@cleartax/mint';
+import { Button, Stack, StackDirection, Tag, Text } from '@cleartax/mint';
+import { ChevronRightLLabelIcon } from '@cleartax/ct-icons';
 import * as styles from './NameCell.module.scss';
 import { TableRowData } from '../../../../types';
 
@@ -35,13 +36,14 @@ const NameCell: React.FC<NameCellProps> = ({ name, record, isExpanded, onToggleE
   return (
     <div className={cn(styles['name-wrapper'], { [styles['name-wrapper-gstin']]: !isPanLevel })}>
       {isPanLevel && (
-        <button
-          className={cn(styles['expand-btn'], { [styles['expanded']]: isExpanded })}
+        <Button
+          hierarchy="text-tertiary"
+          size="sm"
+          iconLeft={<ChevronRightLLabelIcon />}
           onClick={() => hasChildren && onToggleExpand?.(!isExpanded)}
           disabled={!hasChildren}
-        >
-          ▶
-        </button>
+          className={cn(styles['expand-btn'], { [styles['expanded']]: isExpanded })}
+        />
       )}
       <Stack direction={StackDirection.LeftToRight} className={`gap-2 ${styles['name-cell']}`}>
         <Text size="xsmall" bold={isPanLevel ? 'bold' : 'semibold'} className={styles['name-text']}>
