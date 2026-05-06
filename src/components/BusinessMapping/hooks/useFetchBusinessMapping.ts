@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from '@/utils/common';
 import { useGetBusinessMapping } from '@/queries/businessMappingController';
 import useBusinessMappingStore from '../store';
@@ -10,13 +9,9 @@ export const useFetchBusinessMapping = () => {
   const workspaceId = getWorkspaceIdFromStorage();
   const orgId = getOrgIdFromStorage();
 
-  const { data, isLoading, error } = useGetBusinessMapping(workspaceId, orgId);
-
-  useEffect(() => {
-    if (data) {
-      setAllData(flattenHierarchyData(data));
-    }
-  }, [data, setAllData]);
+  const { isLoading, error } = useGetBusinessMapping(workspaceId, orgId, {
+    onSuccess: (data) => setAllData(flattenHierarchyData(data)),
+  });
 
   return { isLoading, error };
 };

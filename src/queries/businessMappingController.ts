@@ -1,5 +1,4 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useMemo } from 'react';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 
 const API_BASE_URL = '/api/recon/ultimatum/public/business_hierarchy/v2';
@@ -43,20 +42,23 @@ const buildSaveHeaders = (workspaceId: string, orgId: string, userId: string) =>
   'x-workspace-id': workspaceId,
 });
 
-export const useGetBusinessMapping = (workspaceId: string, orgId: string) => {
-  const query = useQuery({
+export const useGetBusinessMapping = (
+  workspaceId: string,
+  orgId: string,
+  options?: { onSuccess?: (data: any) => void }
+) => {
+  return useQuery({
     queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId],
-    queryFn: () =>
-      AxiosInstance.get(API_BASE_URL, {
+    queryFn: async () => {
+      const response = await AxiosInstance.get(API_BASE_URL, {
         headers: buildFetchHeaders(workspaceId, orgId),
-      }),
+      });
+      return response.data;
+    },
     enabled: Boolean(workspaceId && orgId),
     refetchOnWindowFocus: false,
+    onSuccess: options?.onSuccess,
   });
-  return {
-    ...query,
-    data: useMemo(() => query.data?.data, [query.data]),
-  };
 };
 
 export const useUpdateBusinessMapping = () => {

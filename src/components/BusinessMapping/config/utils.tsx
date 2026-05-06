@@ -9,9 +9,14 @@ interface BusinessHierarchyApiResponse {
   hierarchy?: any[];
 }
 
+/**
+ * Flattens the workspace hierarchy API response into a flat list of TableRowData.
+ * PAN nodes appear as top-level rows; their GSTINs become children.
+ */
 export const flattenHierarchyData = (apiResponse: BusinessHierarchyApiResponse): TableRowData[] => {
   const flattenedData: TableRowData[] = [];
 
+  // API may return the node array under different keys across versions; try each in order
   const data = apiResponse?.workspaceNodes ?? apiResponse?.data ?? apiResponse?.businesses ?? apiResponse?.hierarchy ?? [];
 
   data.forEach((workspace: any) => {
@@ -56,6 +61,7 @@ export const flattenHierarchyData = (apiResponse: BusinessHierarchyApiResponse):
   return flattenedData;
 };
 
+/** Recursively filters hierarchy rows by name, PAN, GSTIN, branchCode, or dataType. */
 export const filterHierarchyData = (items: TableRowData[], searchText: string): TableRowData[] => {
   if (!searchText) return items;
 
@@ -80,6 +86,7 @@ export const filterHierarchyData = (items: TableRowData[], searchText: string): 
   return filterRecursive(items);
 };
 
+/** Converts a DSL filter object (exp: $FILTER / $ENCAPSULATE) into a human-readable React element. */
 export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth: number = 10): React.ReactNode => {
   if (!filter) return '';
   if (depth > maxDepth) return <span>[Max nesting depth exceeded]</span>;

@@ -1,4 +1,5 @@
 import React from 'react';
+import cn from 'classnames';
 import { Stack, StackDirection, Tag, Text } from '@cleartax/mint';
 import * as styles from './NameCell.module.scss';
 import { TableRowData } from '../../../../types';
@@ -10,27 +11,32 @@ interface NameCellProps {
   onToggleExpand?: (expanded: boolean) => void;
 }
 
-const NameCell: React.FC<NameCellProps> = ({ name, record, isExpanded, onToggleExpand }) => {
+// Derives display info for a node, handling PAN vs GSTIN level differences
+const deriveNodeInfo = (record: TableRowData | undefined, name: string) => {
   const gstinCount = record?.children?.length || 0;
   const nodeType = record?.nodeType || '';
   const isPanLevel = nodeType.toUpperCase() === 'PAN';
   const hasChildren = gstinCount > 0;
 
   let displayName = name;
-  if (!isPanLevel && name.includes(' — ')) {
-    const parts = name.split(' — ');
-    displayName = parts[parts.length - 1].trim();
+  if (!isPanLevel && name?.includes(' — ')) {
+    displayName = name.split(' — ').at(-1)?.trim() || '';
+  }
+  if (!isPanLevel && displayName) {
+    displayName = displayName[0].toUpperCase() + displayName.slice(1);
   }
 
-  if (!isPanLevel && displayName) {
-    displayName = displayName.charAt(0).toUpperCase() + displayName.slice(1);
-  }
+  return { gstinCount, isPanLevel, hasChildren, displayName };
+};
+
+const NameCell: React.FC<NameCellProps> = ({ name, record, isExpanded, onToggleExpand }) => {
+  const { gstinCount, isPanLevel, hasChildren, displayName } = deriveNodeInfo(record, name);
 
   return (
-    <div className={`${styles['name-wrapper']} ${!isPanLevel ? styles['name-wrapper-gstin'] : ''}`}>
+    <div className={cn(styles['name-wrapper'], { [styles['name-wrapper-gstin']]: !isPanLevel })}>
       {isPanLevel && (
         <button
-          className={`${styles['expand-btn']} ${isExpanded ? styles['expanded'] : ''}`}
+          className={cn(styles['expand-btn'], { [styles['expanded']]: isExpanded })}
           onClick={() => hasChildren && onToggleExpand?.(!isExpanded)}
           disabled={!hasChildren}
         >

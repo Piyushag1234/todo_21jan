@@ -17,13 +17,7 @@ const TextCell: React.FC<TextCellProps> = ({ record }) => {
           <span className={styles['value']}>{record.pan}</span>
         </div>
       )}
-      {record.nodeType === NODE_TYPES.GSTIN && record.gstin && (
-        <div>
-          <span className={styles['label']}>GSTIN: </span>
-          <span className={styles['value']}>{record.gstin}</span>
-        </div>
-      )}
-      {record.dataType === NODE_TYPES.PAN && record.gstin && (
+      {(record.nodeType === NODE_TYPES.GSTIN || record.dataType === NODE_TYPES.PAN) && record.gstin && (
         <div>
           <span className={styles['label']}>GSTIN: </span>
           <span className={styles['value']}>{record.gstin}</span>

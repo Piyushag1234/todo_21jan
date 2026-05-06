@@ -4,11 +4,8 @@ import { useFetchBusinessMapping } from '../../hooks/useFetchBusinessMapping';
 import BusinessMappingHeader from '../BusinessMappingHeader';
 import BusinessMappingTable from '../BusinessMappingTable';
 import EditMappingDrawer from '../EditMappingDrawer';
+import { TABLE_HEADER_ROW_HEIGHT, TABLE_TOP_PADDING, BOTTOM_PADDING } from '../../config/constants';
 import * as styles from './styles.module.scss';
-
-const TABLE_HEADER_ROW_HEIGHT = 44;
-const TABLE_TOP_PADDING = 16;
-const BOTTOM_PADDING = 16;
 
 const BusinessMappingContent: React.FC = () => {
   const { isLoading, error } = useFetchBusinessMapping();

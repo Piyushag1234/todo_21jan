@@ -2,8 +2,16 @@ import React, { useState } from 'react';
 import { Drawer, DrawerDirections, DrawerSizes, DrawerStates, Overlay, Button, Text, Banner, BannerStatus } from '@cleartax/mint';
 import useBusinessMappingStore from '../../store';
 import { useSaveBusinessMapping } from '../../hooks/useSaveBusinessMapping';
+import { TableRowData } from '../../types';
 import RuleBuilder from '../RuleBuilder';
 import * as styles from './EditMappingDrawer.module.scss';
+
+const formatPanGstin = (record: TableRowData): string => {
+  const parts: string[] = [];
+  if (record.pan) parts.push(`PAN:${record.pan}`);
+  if (record.gstin) parts.push(`GSTIN:${record.gstin}`);
+  return parts.join('  ');
+};
 
 const DrawerContent: React.FC<{
   onClose: () => void;
@@ -31,11 +39,7 @@ const DrawerContent: React.FC<{
     <>
       <div className={styles['header-details']}>
         <span className={styles['business-name']}>{editState.record.name}</span>
-        <span className={styles['pan-gstin']}>
-          {editState.record.pan && `PAN:${editState.record.pan}`}
-          {editState.record.pan && editState.record.gstin && '  '}
-          {editState.record.gstin && `GSTIN:${editState.record.gstin}`}
-        </span>
+        <span className={styles['pan-gstin']}>{formatPanGstin(editState.record)}</span>
       </div>
       {validationErrors.length > 0 && (
         <div className={styles['validation-errors']}>
