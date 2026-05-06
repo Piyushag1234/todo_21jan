@@ -1,8 +1,9 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import { Button, TextField } from '@cleartax/mint';
 import { DeleteSLabelIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
-import { AVAILABLE_FIELDS, NODE_TYPES } from '../../config/constants';
+import { NODE_TYPES } from '../../config/constants';
 import { parseApiFormatToState, serializeRulesToApiFormat } from '../../config/dslUtils';
+import { useFieldOptions } from '../../hooks/useFieldOptions';
 import * as Styles from './RuleBuilder.module.scss';
 import { Rule } from './types';
 
@@ -33,11 +34,13 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
   const [rules, setRules] = useState<Rule[]>(() => initRules(mappings));
   const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>(() => initCombineRulesUsing(mappings));
 
+  const { fields: allFields } = useFieldOptions();
+
   const availableFields = useMemo(
     () => (nodeType === NODE_TYPES.PAN
-      ? AVAILABLE_FIELDS.filter((f) => f.value === PAN_ALLOWED_FIELD)
-      : AVAILABLE_FIELDS),
-    [nodeType]
+      ? allFields.filter((f) => f.value === PAN_ALLOWED_FIELD)
+      : allFields),
+    [nodeType, allFields]
   );
 
   const updateRules = useCallback(
@@ -52,6 +55,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
   );
 
   const handleAddRule = useCallback(() => {
+    if (availableFields.length === 0) return;
     updateRules((prev) => [
       ...prev,
       {

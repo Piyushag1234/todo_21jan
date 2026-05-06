@@ -1,7 +1,7 @@
 import React from 'react';
 import { AccessibleHierarchyWithUserDetailsDTO } from '@/clients/recon-ultimatum';
 import { TableRowData } from '../types';
-import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
+import { OPERATOR_LABEL_MAP } from './constants';
 import * as mappingCellStyles from '../components/BusinessMappingTable/components/MappingCell/MappingCell.module.scss';
 
 /**
@@ -81,7 +81,12 @@ export const filterHierarchyData = (items: TableRowData[], searchText: string): 
 };
 
 /** Converts a DSL filter object (exp: $FILTER / $ENCAPSULATE) into a human-readable React element. */
-export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth: number = 10): React.ReactNode => {
+export const formatFilterToReadable = (
+  filter: any,
+  fieldLabelMap: Record<string, string> = {},
+  depth: number = 0,
+  maxDepth: number = 10
+): React.ReactNode => {
   if (!filter) return '';
   if (depth > maxDepth) return <span>[Max nesting depth exceeded]</span>;
 
@@ -90,7 +95,7 @@ export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth:
     const value = filter.rhs?.value;
     return (
       <span key={`filter-${depth}`}>
-        <span className={mappingCellStyles['filter-token']}>{FIELD_LABEL_MAP[field] || field}</span>
+        <span className={mappingCellStyles['filter-token']}>{fieldLabelMap[field] || field}</span>
         <span className={mappingCellStyles['operator-gap']}>{OPERATOR_LABEL_MAP[filter.comparisonOp || 'EQ'] || '='}</span>
         <span className={`${mappingCellStyles['filter-token']} ${mappingCellStyles['value-token']}`}>{value}</span>
       </span>
@@ -100,7 +105,7 @@ export const formatFilterToReadable = (filter: any, depth: number = 0, maxDepth:
   if (filter.exp === '$ENCAPSULATE' && filter.filters) {
     const logicalOp = filter.logicalOp || 'AND';
     const conditions = (filter.filters as any[])
-      .map((f, i) => formatFilterToReadable(f, depth + 1, maxDepth))
+      .map((f) => formatFilterToReadable(f, fieldLabelMap, depth + 1, maxDepth))
       .filter((s) => s !== '' && s !== null);
 
     if (conditions.length === 0) return '';
