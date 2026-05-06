@@ -5,6 +5,7 @@ import DataBrowser from 'components/DataBrowser';
 import GLReconConfig from '@/components/GLReconConfig';
 import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar/constant';
 import ImportHistoryTable from 'components/ImportHistoryTable';
+import BusinessMapping from 'components/BusinessMapping';
 import Launchpad from 'components/Launchpad';
 import React, { useEffect, useMemo } from 'react';
 import { Route, Switch } from 'react-router-dom';
@@ -295,6 +296,9 @@ const Shell: React.FC = () => {
       </Route> */}
           <Route path={SideBarRoutes[SideBarOptionsEnum.ImportHistory]} exact={true}>
             <ImportHistoryTable />
+          </Route>
+          <Route path={SideBarRoutes[SideBarOptionsEnum.BusinessMapping]} exact={true}>
+            <BusinessMapping />
           </Route>
           <ClearDataBrowserProviderWrapper product={Product.GL_STREAM}>
             <Route path={SideBarRoutes[SideBarOptionsEnum.Home]} exact={true}>

@@ -1,0 +1,79 @@
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+import { AccessibleHierarchyWithUserDetailsDTO, BusinessMappingConfigControllerApi, Configuration, EditMappingRequest } from '@/clients/recon-ultimatum';
+import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from '@/utils/common';
+
+const BASE_URL = `${process.env.RECON_ULTIMATUM_API}`;
+
+const configuration = new Configuration({
+  baseOptions: {
+    headers: { 'x-recon-mode': 'GL_STREAM' },
+  },
+});
+
+export const BusinessMappingConfigControllerApiService = new BusinessMappingConfigControllerApi(
+  configuration,
+  BASE_URL,
+  AxiosInstance
+);
+
+export const BUSINESS_MAPPING_QUERY_KEY = 'BusinessMappingControllerApi';
+
+export interface SaveMappingVariables {
+  payload: {
+    nodeId: string;
+    nodeType: string;
+    dataType: string;
+    mapping: Record<string, any>;
+  };
+  workspaceId: string;
+  orgId: string;
+  userId: string;
+}
+
+export const useGetBusinessMapping = () => {
+  const workspaceId = getWorkspaceIdFromStorage();
+  const orgId = getOrgIdFromStorage();
+
+  return useQuery({
+    queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId],
+    queryFn: () =>
+      BusinessMappingConfigControllerApiService.getBusinessHierarchy(
+        workspaceId,
+        orgId,
+        workspaceId,
+        'WORKSPACE'
+      ).then((res) => res.data as unknown as AccessibleHierarchyWithUserDetailsDTO),
+    enabled: Boolean(workspaceId && orgId),
+    refetchOnWindowFocus: false,
+  });
+};
+
+export const useUpdateBusinessMapping = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ payload, workspaceId, orgId, userId }: SaveMappingVariables) => {
+      const editMappingRequest: EditMappingRequest = {
+        nodeId: payload.nodeId,
+        nodeType: payload.nodeType as EditMappingRequest['nodeType'],
+        dataType: payload.dataType as EditMappingRequest['dataType'],
+        mapping: payload.mapping as EditMappingRequest['mapping'],
+      };
+      const response = await BusinessMappingConfigControllerApiService.saveBusinessMapping(
+        workspaceId,
+        orgId,
+        userId,
+        editMappingRequest
+      );
+      const data = response?.data as any;
+      if (data?.statusCode >= 400 || (typeof data?.status === 'string' && data.status.includes('ERROR'))) {
+        const message = data?.error || (typeof data?.payload === 'string' ? data.payload : null) || 'Failed to save mapping';
+        throw Object.assign(new Error(message), { response });
+      }
+      return response;
+    },
+    onSuccess: (_, { workspaceId, orgId }) => {
+      queryClient.invalidateQueries({ queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId] });
+    },
+  });
+};

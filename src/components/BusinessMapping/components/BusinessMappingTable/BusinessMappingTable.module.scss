@@ -1,0 +1,17 @@
+.table-container {
+  padding-top: var(--mint-sys-spacing-s-4);
+}
+
+.expanded-row {
+  background-color: var(--mint-ref-color-neutral-50);
+}
+
+.spin-container {
+  position: relative;
+  min-height: 300px;
+}
+
+.empty-state {
+  padding: var(--mint-sys-spacing-s-6) var(--mint-sys-spacing-s-4);
+  text-align: center;
+}

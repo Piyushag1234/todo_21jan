@@ -1,0 +1,64 @@
+.drawer-wide {
+  width: 650px;
+}
+
+.drawer-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--mint-sys-spacing-s-4);
+}
+
+.header-details {
+  font-size: 12px;
+  color: rgb(107, 114, 128);
+  line-height: 18px;
+  margin-bottom: 12px;
+  padding: 0;
+
+  .business-name {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: rgb(27, 32, 45);
+  }
+
+  .pan-gstin {
+    display: block;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.02em;
+    color: rgb(0, 0, 0);
+    font-weight: 400;
+  }
+}
+
+.rule-builder-section {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+}
+
+.drawer-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--mint-ref-color-neutral-200);
+  padding: 16px 0;
+  margin-top: 24px;
+}
+
+.validation-errors {
+  margin-bottom: 20px;
+  margin-top: 16px;
+}
+
+.validation-list {
+  margin: 8px 0 0 20px;
+  padding-left: 0;
+
+  li {
+    margin-bottom: 8px;
+  }
+}
