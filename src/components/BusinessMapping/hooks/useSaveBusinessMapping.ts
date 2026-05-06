@@ -41,6 +41,8 @@ export const useSaveBusinessMapping = () => {
           const errors = err?.response?.data?.payload || [];
           if (Array.isArray(errors) && errors.length > 0) {
             setValidationErrors(errors);
+            const message = errors.map((e: ValidationError) => e.message).filter(Boolean).join('; ') || 'Failed to save mapping';
+            Toast.add(getErrorToastConfig({ message }));
           } else {
             const errorMessage = err?.response?.data?.error || (err instanceof Error ? err.message : 'Failed to save mapping');
             Toast.add(getErrorToastConfig({ message: errorMessage }));

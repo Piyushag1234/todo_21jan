@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
-import { AccessibleHierarchyWithUserDetailsDTO, BusinessMappingConfigControllerApi, Configuration, EditMappingRequest } from '@/clients/recon-ultimatum';
+import { AccessibleHierarchyWithUserDetailsDTO, BusinessMappingConfigControllerApi, Configuration, EditMappingRequest, EditMappingResponse } from '@/clients/recon-ultimatum';
 import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from '@/utils/common';
 
 const BASE_URL = `${process.env.RECON_ULTIMATUM_API}`;
@@ -65,10 +65,12 @@ export const useUpdateBusinessMapping = () => {
         userId,
         editMappingRequest
       );
-      const data = response?.data as any;
-      if (data?.statusCode >= 400 || (typeof data?.status === 'string' && data.status.includes('ERROR'))) {
-        const message = data?.error || (typeof data?.payload === 'string' ? data.payload : null) || 'Failed to save mapping';
-        throw Object.assign(new Error(message), { response });
+      const data = response?.data as EditMappingResponse;
+      if (Array.isArray(data?.errors) && data.errors.length > 0) {
+        const message = data.errors[0]?.message || 'Failed to save mapping';
+        throw Object.assign(new Error(message), {
+          response: { data: { payload: data.errors } },
+        });
       }
       return response;
     },
