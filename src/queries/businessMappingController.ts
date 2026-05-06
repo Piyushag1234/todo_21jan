@@ -42,11 +42,7 @@ const buildSaveHeaders = (workspaceId: string, orgId: string, userId: string) =>
   'x-workspace-id': workspaceId,
 });
 
-export const useGetBusinessMapping = (
-  workspaceId: string,
-  orgId: string,
-  options?: { onSuccess?: (data: any) => void }
-) => {
+export const useGetBusinessMapping = (workspaceId: string, orgId: string) => {
   return useQuery({
     queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId],
     queryFn: async () => {
@@ -57,7 +53,6 @@ export const useGetBusinessMapping = (
     },
     enabled: Boolean(workspaceId && orgId),
     refetchOnWindowFocus: false,
-    onSuccess: options?.onSuccess,
   });
 };
 
