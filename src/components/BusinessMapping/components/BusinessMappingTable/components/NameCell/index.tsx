@@ -12,23 +12,26 @@ interface NameCellProps {
   onToggleExpand?: (expanded: boolean) => void;
 }
 
-// Derives display info for a node, handling PAN vs GSTIN level differences
+// GSTIN rows arrive with names like "PAN Name — gstin label". Drop the PAN prefix
+// and capitalise so only the GSTIN-level label renders in the cell.
+const formatGstinDisplayName = (name: string): string => {
+  const label = name?.includes(' — ') ? name.split(' — ').at(-1)?.trim() : name;
+  if (!label) return '';
+  return label[0].toUpperCase() + label.slice(1);
+};
+
+// Resolves render-time flags for a row: PAN vs GSTIN level, child count, and the
+// label to display. PAN rows render the name as-is; GSTIN rows get the prefix stripped.
 const deriveNodeInfo = (record: TableRowData | undefined, name: string) => {
-  const gstinCount = record?.children?.length || 0;
-  const nodeType = record?.nodeType || '';
-  const isPanLevel = nodeType.toUpperCase() === 'PAN';
-  const hasChildren = gstinCount > 0;
+  const gstinCount = record?.children?.length ?? 0;
+  const isPanLevel = (record?.nodeType ?? '').toUpperCase() === 'PAN';
 
-  // GSTIN names arrive as "PAN Name — gstin label"; strip the PAN prefix and capitalise.
-  let displayName = name;
-  if (!isPanLevel && name?.includes(' — ')) {
-    displayName = name.split(' — ').at(-1)?.trim() || '';
-  }
-  if (!isPanLevel && displayName) {
-    displayName = displayName[0].toUpperCase() + displayName.slice(1);
-  }
-
-  return { gstinCount, isPanLevel, hasChildren, displayName };
+  return {
+    gstinCount,
+    isPanLevel,
+    hasChildren: gstinCount > 0,
+    displayName: isPanLevel ? name : formatGstinDisplayName(name),
+  };
 };
 
 const NameCell: React.FC<NameCellProps> = ({ name, record, isExpanded, onToggleExpand }) => {
