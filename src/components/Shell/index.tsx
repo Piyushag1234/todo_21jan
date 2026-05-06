@@ -7,7 +7,7 @@ import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar
 import ImportHistoryTable from 'components/ImportHistoryTable';
 import BusinessMapping from 'components/BusinessMapping';
 import Launchpad from 'components/Launchpad';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Route, Switch } from 'react-router-dom';
 import { Actions as HeaderActions, useHeaderContext } from 'enterprise-shell-remote/HeaderContext';
 import Header from 'components/Header/Header';
@@ -212,7 +212,7 @@ const GLReconLaunchpad: React.FC = () => {
 };
 
 const Shell: React.FC = () => {
-  const queryClient = new QueryClient();
+  const [queryClient] = useState(() => new QueryClient());
   const { dispatch } = useHeaderContext();
   useEffect(() => {
     dispatch({
