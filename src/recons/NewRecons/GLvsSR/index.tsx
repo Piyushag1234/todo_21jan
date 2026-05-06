@@ -167,7 +167,7 @@ const GLVsSRRecon: React.FC<ExpGLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showGLvsSRTriggerReconDrawer}
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
-          showAppHeaderOptions={false}
+          showAppHeaderOptions={true}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}

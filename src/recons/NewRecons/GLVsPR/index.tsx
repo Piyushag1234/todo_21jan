@@ -173,7 +173,7 @@ const GLvsPRRecon: React.FC<GLvsPRReconProps> = (props) => {
           isRunReconDrawerOpen={showGLVsPRTriggerReconDrawer}
           businessHierarchy={['PAN', 'GSTIN']}
           businessFilterKey='rhsDocumentFilter-gstinNodeId'
-          showAppHeaderOptions={false}
+          showAppHeaderOptions={true}
           showBreadCrumb={!hideBreadCrumb}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],

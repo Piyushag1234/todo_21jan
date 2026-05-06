@@ -158,7 +158,7 @@ const RevGLvsSRRecon: React.FC<RevGLvsSRReconProps> = (props) => {
           isRunReconDrawerOpen={showRevGlVsSrTriggerReconDrawer}
           businessHierarchy={[NodeType.PAN, NodeType.GSTIN]}
           businessFilterKey={rhsBusinessFilterKey}
-          showAppHeaderOptions={false}
+          showAppHeaderOptions={true}
           // uamConfig={{
           //   nodeIdsAcessLicenseResource: [],
           // }}
