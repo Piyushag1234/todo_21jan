@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
 import { BusinessMappingConfigControllerApi, Configuration, EditMappingRequest } from '@/clients/recon-ultimatum';
+import { getOrgIdFromStorage, getWorkspaceIdFromStorage } from '@/utils/common';
 
 const BASE_URL = `${process.env.RECON_ULTIMATUM_API}`;
 
@@ -30,7 +31,10 @@ export interface SaveMappingVariables {
   userId: string;
 }
 
-export const useGetBusinessMapping = (workspaceId: string, orgId: string) => {
+export const useGetBusinessMapping = () => {
+  const workspaceId = getWorkspaceIdFromStorage();
+  const orgId = getOrgIdFromStorage();
+
   return useQuery({
     queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId],
     queryFn: () =>
