@@ -83,7 +83,7 @@ export interface EditMappingResponse {
      */
     createdAt?: string;
     /**
-     * 
+     *
      * @type {Array<BusinessMappingValidationError>}
      * @memberof EditMappingResponse
      */

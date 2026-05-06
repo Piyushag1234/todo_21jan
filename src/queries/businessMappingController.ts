@@ -1,15 +1,20 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import AxiosInstance from 'enterprise-shell-remote/AxiosInstance';
+import { BusinessMappingConfigControllerApi, Configuration, EditMappingRequest } from '@/clients/recon-ultimatum';
 
-const API_BASE_URL = '/api/recon/ultimatum/public/business_hierarchy/v2';
+const BASE_URL = `${process.env.RECON_ULTIMATUM_API}`;
 
-const COMMON_HEADERS = {
-  'x-clear-node-type': 'WORKSPACE',
-  'x-cleartax-country': 'in',
-  'x-cleartax-product': 'GL_STREAM',
-  'x-cleartax-source': 'APPCLEAR',
-  'x-recon-mode': 'GL_STREAM',
-};
+const configuration = new Configuration({
+  baseOptions: {
+    headers: { 'x-recon-mode': 'GL_STREAM' },
+  },
+});
+
+export const BusinessMappingConfigControllerApiService = new BusinessMappingConfigControllerApi(
+  configuration,
+  BASE_URL,
+  AxiosInstance
+);
 
 export const BUSINESS_MAPPING_QUERY_KEY = 'BusinessMappingControllerApi';
 
@@ -25,32 +30,16 @@ export interface SaveMappingVariables {
   userId: string;
 }
 
-const buildFetchHeaders = (workspaceId: string, orgId: string) => ({
-  ...COMMON_HEADERS,
-  'x-clear-node-id': workspaceId,
-  'x-cleartax-orgunit': orgId,
-  'x-organisation-id': orgId,
-  'x-workspace-id': workspaceId,
-});
-
-const buildSaveHeaders = (workspaceId: string, orgId: string, userId: string) => ({
-  ...COMMON_HEADERS,
-  'x-clear-node-id': workspaceId,
-  'x-cleartax-user': userId,
-  'x-cleartax-orgunit': orgId,
-  'x-organisation-id': orgId,
-  'x-workspace-id': workspaceId,
-});
-
 export const useGetBusinessMapping = (workspaceId: string, orgId: string) => {
   return useQuery({
     queryKey: [BUSINESS_MAPPING_QUERY_KEY, 'getBusinessMapping', workspaceId, orgId],
-    queryFn: async () => {
-      const response = await AxiosInstance.get(API_BASE_URL, {
-        headers: buildFetchHeaders(workspaceId, orgId),
-      });
-      return response.data;
-    },
+    queryFn: () =>
+      BusinessMappingConfigControllerApiService.getBusinessHierarchy(
+        workspaceId,
+        orgId,
+        workspaceId,
+        'WORKSPACE'
+      ).then((res) => res.data),
     enabled: Boolean(workspaceId && orgId),
     refetchOnWindowFocus: false,
   });
@@ -60,10 +49,19 @@ export const useUpdateBusinessMapping = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({ payload, workspaceId, orgId, userId }: SaveMappingVariables) => {
-      const response = await AxiosInstance.put(`${API_BASE_URL}/mapping`, payload, {
-        headers: buildSaveHeaders(workspaceId, orgId, userId),
-      });
-      const data = response?.data;
+      const editMappingRequest: EditMappingRequest = {
+        nodeId: payload.nodeId,
+        nodeType: payload.nodeType as EditMappingRequest['nodeType'],
+        dataType: payload.dataType as EditMappingRequest['dataType'],
+        mapping: payload.mapping as EditMappingRequest['mapping'],
+      };
+      const response = await BusinessMappingConfigControllerApiService.saveBusinessMapping(
+        workspaceId,
+        orgId,
+        userId,
+        editMappingRequest
+      );
+      const data = response?.data as any;
       if (data?.statusCode >= 400 || (typeof data?.status === 'string' && data.status.includes('ERROR'))) {
         const message = data?.error || (typeof data?.payload === 'string' ? data.payload : null) || 'Failed to save mapping';
         throw Object.assign(new Error(message), { response });

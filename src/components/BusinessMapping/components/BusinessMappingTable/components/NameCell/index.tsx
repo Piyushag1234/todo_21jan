@@ -40,6 +40,7 @@ const NameCell: React.FC<NameCellProps> = ({ name, record, isExpanded, onToggleE
           hierarchy="text-tertiary"
           size="sm"
           iconLeft={<ChevronRightLLabelIcon />}
+          text=""
           onClick={() => hasChildren && onToggleExpand?.(!isExpanded)}
           disabled={!hasChildren}
           className={cn(styles['expand-btn'], { [styles['expanded']]: isExpanded })}
