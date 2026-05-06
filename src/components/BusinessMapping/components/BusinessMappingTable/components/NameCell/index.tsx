@@ -19,6 +19,7 @@ const deriveNodeInfo = (record: TableRowData | undefined, name: string) => {
   const isPanLevel = nodeType.toUpperCase() === 'PAN';
   const hasChildren = gstinCount > 0;
 
+  // GSTIN names arrive as "PAN Name — gstin label"; strip the PAN prefix and capitalise.
   let displayName = name;
   if (!isPanLevel && name?.includes(' — ')) {
     displayName = name.split(' — ').at(-1)?.trim() || '';

@@ -2,11 +2,22 @@ import React from 'react';
 import { TableRowData } from '../types';
 import { FIELD_LABEL_MAP, OPERATOR_LABEL_MAP } from './constants';
 
+/**
+ * Expected shape from /public/business_hierarchy/v2 (current canonical response):
+ *   { workspaceNodes: WorkspaceNode[] }
+ *
+ * Legacy fallbacks kept for backward compatibility with older API versions that
+ * returned the same array under different keys:
+ *   v1-ish: { data: [...] }  |  older: { businesses: [...] }  |  earliest: { hierarchy: [...] }
+ *
+ * TODO: confirm with the backend team that all environments have been migrated to v2
+ * and remove the fallback keys once verified.
+ */
 interface BusinessHierarchyApiResponse {
-  workspaceNodes?: any[];
-  data?: any[];
-  businesses?: any[];
-  hierarchy?: any[];
+  workspaceNodes?: any[]; // v2 (current)
+  data?: any[];           // legacy
+  businesses?: any[];     // legacy
+  hierarchy?: any[];      // legacy
 }
 
 /**
@@ -16,7 +27,6 @@ interface BusinessHierarchyApiResponse {
 export const flattenHierarchyData = (apiResponse: BusinessHierarchyApiResponse): TableRowData[] => {
   const flattenedData: TableRowData[] = [];
 
-  // API may return the node array under different keys across versions; try each in order
   const data = apiResponse?.workspaceNodes ?? apiResponse?.data ?? apiResponse?.businesses ?? apiResponse?.hierarchy ?? [];
 
   data.forEach((workspace: any) => {
