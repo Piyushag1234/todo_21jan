@@ -280,7 +280,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                           value={condition.field}
                           onChange={(e) => handleConditionChange(rule.id, condition.id, 'field', e.target.value)}
                         >
-                          {availableFields.map((f) => (
+                          {availableFields?.map((f) => (
                             <option key={f.value} value={f.value} disabled={usedFields.includes(f.value)}>
                               {f.label}
                             </option>
@@ -306,7 +306,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                   })}
                 </div>
 
-                {rule.conditions.length < availableFields.length && (
+                {rule.conditions.length < (availableFields?.length ?? 0) && (
                   <Button
                     hierarchy='outlined-secondary'
                     size='sm'
