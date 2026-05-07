@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { Button, TextField, Banner, BannerStatus, Spinner } from '@cleartax/mint';
 import { Trash01SBodytextIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
 import { NODE_TYPES } from '../../config/constants';
@@ -49,6 +49,11 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
   const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>(() => initCombineRulesUsing(mappings));
   const [parseError, setParseError] = useState<string | null>(null);
 
+  const combineRulesUsingRef = useRef(combineRulesUsing);
+  useEffect(() => {
+    combineRulesUsingRef.current = combineRulesUsing;
+  }, [combineRulesUsing]);
+
   const { fields: allFields, isLoading: fieldsLoading, error: fieldsError } = useFieldOptions();
 
   useEffect(() => {
@@ -82,11 +87,11 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
     (updater: (prev: Rule[]) => Rule[]) => {
       setRules((prev) => {
         const newRules = updater(prev);
-        onChange(serializeRulesToApiFormat(newRules, combineRulesUsing));
+        onChange(serializeRulesToApiFormat(newRules, combineRulesUsingRef.current));
         return newRules;
       });
     },
-    [onChange, combineRulesUsing],
+    [onChange],
   );
 
   const handleAddRule = useCallback(() => {
