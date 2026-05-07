@@ -260,9 +260,13 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                     </div>
                   </>
                 )}
-                <button className={Styles['delete-icon']} onClick={() => handleDeleteRule(rule.id)}>
-                  <DeleteSLabelIcon />
-                </button>
+                <Button
+                  hierarchy='text-only'
+                  size='sm'
+                  iconCenter={<DeleteSLabelIcon />}
+                  className={Styles['delete-icon']}
+                  onClick={() => handleDeleteRule(rule.id)}
+                />
               </div>
 
               <div className={Styles['card-body']}>
@@ -290,12 +294,13 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                           placeholder='Enter Value'
                           className={Styles['value-input']}
                         />
-                        <button
+                        <Button
+                          hierarchy='text-only'
+                          size='sm'
+                          iconCenter={<DeleteSLabelIcon />}
                           className={Styles['condition-delete-btn']}
                           onClick={() => handleDeleteCondition(rule.id, condition.id)}
-                        >
-                          <DeleteSLabelIcon />
-                        </button>
+                        />
                       </div>
                     );
                   })}
