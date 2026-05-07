@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { Button, TextField, Banner, BannerStatus, Spinner } from '@cleartax/mint';
-import { DeleteSLabelIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
+import { Trash01SBodytextIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
 import { NODE_TYPES } from '../../config/constants';
 import { parseApiFormatToState, serializeRulesToApiFormat } from '../../config/dslUtils';
 import { useFieldOptions } from '../../hooks/useFieldOptions';
@@ -260,13 +260,13 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                     </div>
                   </>
                 )}
-                <Button
-                  hierarchy='text-only'
-                  size='sm'
-                  iconCenter={<DeleteSLabelIcon />}
+                <button
                   className={Styles['delete-icon']}
                   onClick={() => handleDeleteRule(rule.id)}
-                />
+                  aria-label={`Delete rule ${ruleIndex + 1}`}
+                >
+                  <Trash01SBodytextIcon />
+                </button>
               </div>
 
               <div className={Styles['card-body']}>
@@ -294,13 +294,13 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                           placeholder='Enter Value'
                           className={Styles['value-input']}
                         />
-                        <Button
-                          hierarchy='text-only'
-                          size='sm'
-                          iconCenter={<DeleteSLabelIcon />}
+                        <button
                           className={Styles['condition-delete-btn']}
                           onClick={() => handleDeleteCondition(rule.id, condition.id)}
-                        />
+                          aria-label={`Delete condition for ${condition.field}`}
+                        >
+                          <Trash01SBodytextIcon />
+                        </button>
                       </div>
                     );
                   })}
