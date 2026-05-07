@@ -1,7 +1,7 @@
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 import { Rule } from '../components/RuleBuilder/types';
 
-const { createFilterConfig, getEncapsulatedFilters, expressionToFilterInterface } = ClearDataBrowserUtils;
+const { encapsulateFilters, expressionToFilterInterface } = ClearDataBrowserUtils;
 
 export const parseApiFormatToState = (
   mapping: Record<string, any>,
@@ -33,17 +33,17 @@ export const parseApiFormatToState = (
 };
 
 export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'OR') => {
-  // Build a nested FilterInterface[] — each rule is an $ENCAPSULATE node containing its conditions.
-  // getEncapsulatedFilters (= encapsulateFilters(getFiltersQuery(…))) handles nested $ENCAPSULATE
-  // FilterInterfaces recursively, so one call produces the full two-level DSL.
-  const ruleInterfaces = rulesList.map((rule) => ({
-    exp: '$ENCAPSULATE',
-    logicalOp: rule.combineWith,
-    filters: rule.conditions.map((cond) =>
-      createFilterConfig(cond.field, 'String' as any, cond.operator as any, cond.value, rule.combineWith as any, {
-        isMatchingCase: true,
-      }),
-    ),
-  }));
-  return getEncapsulatedFilters(ruleInterfaces as any, combine as any)[0];
+  // encapsulateFilters is purely structural — no field transformation, no dataType injection.
+  // getFiltersQuery (data-browser pipeline) adds rhs.dataType using FieldDataTypeEnum ('String'),
+  // but the recon-ultimatum API validates against ExpressionDataTypeEnum ('STRING') and rejects it.
+  const ruleFilters = rulesList.map((rule) => {
+    const conditionFilters = rule.conditions.map((cond) => ({
+      exp: '$FILTER',
+      comparisonOp: cond.operator,
+      lhs: { type: '$COLUMN', columnName: cond.field },
+      rhs: { type: '$CONSTANT', value: cond.value },
+    }));
+    return encapsulateFilters(conditionFilters as any, rule.combineWith as any)[0];
+  });
+  return encapsulateFilters(ruleFilters as any, combine as any)[0];
 };
