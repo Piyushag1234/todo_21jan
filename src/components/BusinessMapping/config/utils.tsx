@@ -105,22 +105,28 @@ export const formatFilterToReadable = (
   }
 
   if (filter.exp === '$ENCAPSULATE' && filter.filters) {
-    const logicalOp = filter.logicalOp || 'AND';
-    const conditions = (filter.filters as any[])
-      .map((f) => formatFilterToReadable(f, fieldLabelMap, depth + 1, maxDepth))
-      .filter((s) => s !== '' && s !== null);
+    // DSL uses prefix-connector logicalOp: each child's logicalOp is the operator connecting
+    // it to its preceding sibling. The first child's logicalOp is ignored by the engine.
+    const childFilters = filter.filters as any[];
+    const rendered: { node: React.ReactNode; connector: string }[] = [];
+    childFilters.forEach((child, idx) => {
+      const node = formatFilterToReadable(child, fieldLabelMap, depth + 1, maxDepth);
+      if (node !== '' && node !== null) {
+        rendered.push({ node, connector: idx === 0 ? 'AND' : (child.logicalOp || 'AND') });
+      }
+    });
 
-    if (conditions.length === 0) return '';
-    if (conditions.length === 1 && depth === 0) return conditions[0];
+    if (rendered.length === 0) return '';
+    if (rendered.length === 1 && depth === 0) return rendered[0].node;
 
     const needsBrackets = depth > 0;
     return (
       <span key={`encap-${depth}`}>
         {needsBrackets && <span className={mappingCellStyles['bracket']}>(</span>}
-        {conditions.map((cond, idx) => (
+        {rendered.map((item, idx) => (
           <span key={`cond-${depth}-${idx}`}>
-            {cond}
-            {idx < conditions.length - 1 && <span className={mappingCellStyles['logical-op-token']}>{logicalOp}</span>}
+            {idx > 0 && <span className={mappingCellStyles['logical-op-token']}>{item.connector}</span>}
+            {item.node}
           </span>
         ))}
         {needsBrackets && <span className={mappingCellStyles['bracket']}>)</span>}
