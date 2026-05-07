@@ -7,7 +7,7 @@ import { SideBarOptionsEnum, SideBarRoutes } from 'components/DataBrowserSidebar
 import ImportHistoryTable from 'components/ImportHistoryTable';
 import BusinessMapping from 'components/BusinessMapping';
 import Launchpad from 'components/Launchpad';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Route, Switch } from 'react-router-dom';
 import { Actions as HeaderActions, useHeaderContext } from 'enterprise-shell-remote/HeaderContext';
 import Header from 'components/Header/Header';
@@ -212,7 +212,9 @@ const GLReconLaunchpad: React.FC = () => {
 };
 
 const Shell: React.FC = () => {
-  const queryClient = new QueryClient();
+  // QueryClient must be stable across re-renders to preserve cache. useState ensures a single instance per mount.
+  // Using new QueryClient() directly or useMemo would create new instances on re-renders, wiping the cache.
+  const [queryClient] = useState(() => new QueryClient());
   const { dispatch } = useHeaderContext();
   useEffect(() => {
     dispatch({

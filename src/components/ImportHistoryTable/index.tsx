@@ -27,7 +27,7 @@ const ImportHistoryTable = () => {
         </div>
       </div>
       <div className={ImportHistoryTableStyles['import-history-content']}>
-        <Suspense fallback={<Loader/>}>
+        <Suspense fallback={<Loader />}>
           <>
             <IngestionUIImportHistory
               orgId={orgId}

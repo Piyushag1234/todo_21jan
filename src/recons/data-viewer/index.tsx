@@ -45,7 +45,7 @@ export const DataViewerTable: React.FC<DataViewerProps> = React.memo(
     });
 
     return (
-      <React.Suspense fallback ={<Loader/>}>
+      <React.Suspense fallback={<Loader />}>
         <If condition={isIngestionErrorReportBannerVisible}>
           <IngestionErrorReportBanner onDownload={onDownload} />
         </If>

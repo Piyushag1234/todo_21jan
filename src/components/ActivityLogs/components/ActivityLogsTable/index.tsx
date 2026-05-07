@@ -36,7 +36,8 @@ import {
 import * as Styles from '@/components/ActivityLogs/components/ActivityLogsTable/ActivityLogsTable.module.scss';
 
 const ActivityLogsTable: React.FC = () => {
-  const { remountActivityLogsTable, isCreateActivityModalOpen, ingestionTemplates, integrationConnectionTableData } = useActivityLogsStore();
+  const { remountActivityLogsTable, isCreateActivityModalOpen, ingestionTemplates, integrationConnectionTableData } =
+    useActivityLogsStore();
   const { query } = useQuery();
   const erpInstanceId = get(query, 'erpInstanceId', '') as string;
   const integrationId = get(query, 'integrationId', '') as string;
@@ -54,7 +55,7 @@ const ActivityLogsTable: React.FC = () => {
 
   const limitEnabled = useMemo(() => {
     const currentIntegrationRow = integrationConnectionTableData.find(
-      row => row.integrationId === integrationId && row.erpInstanceId === erpInstanceId
+      (row) => row.integrationId === integrationId && row.erpInstanceId === erpInstanceId,
     );
     return currentIntegrationRow?.limitEnabled ?? false;
   }, [integrationConnectionTableData, integrationId, erpInstanceId]);

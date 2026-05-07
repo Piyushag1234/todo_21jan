@@ -13,10 +13,7 @@ export interface VoucherDateSelectorProps {
   onContinue: (postingDate: [string, string]) => void;
 }
 
-export const VoucherDateSelector: React.FC<VoucherDateSelectorProps> = ({
-  defaultPostingDate,
-  onContinue,
-}) => {
+export const VoucherDateSelector: React.FC<VoucherDateSelectorProps> = ({ defaultPostingDate, onContinue }) => {
   const { selectedPostingDate, handlePostingDateChange, isActionDisabled } = useVoucherDateSelection({
     defaultPostingDate,
   });

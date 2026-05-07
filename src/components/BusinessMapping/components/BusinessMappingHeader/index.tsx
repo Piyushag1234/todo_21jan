@@ -9,10 +9,7 @@ const BusinessMappingHeader: React.FC = () => {
   const { searchText, setSearchText } = useBusinessMappingStore();
   const [inputValue, setInputValue] = useState(searchText);
 
-  const debouncedSetSearchText = useMemo(
-    () => debounce(setSearchText, 300),
-    [setSearchText]
-  );
+  const debouncedSetSearchText = useMemo(() => debounce(setSearchText, 300), [setSearchText]);
 
   const handleChange = (value: string) => {
     setInputValue(value);
@@ -28,11 +25,11 @@ const BusinessMappingHeader: React.FC = () => {
       <div className={styles['search-section']}>
         <TextField
           outline
-          placeholder="Search here"
+          placeholder='Search here'
           value={inputValue}
           onChange={handleChange}
           iconLeft={<SearchSmSLabelIcon />}
-          size="md"
+          size='md'
           className={styles['search-input']}
         />
       </div>

@@ -9,7 +9,7 @@ import ActionCell from '../components/BusinessMappingTable/components/ActionCell
 
 export const getBusinessMappingTableColumnConfig = (
   expandedRowKeys: string[],
-  onExpand: (expanded: boolean, record: TableRowData) => void
+  onExpand: (expanded: boolean, record: TableRowData) => void,
 ): MaxColumnProps<TableRowData>[] => {
   return [
     {

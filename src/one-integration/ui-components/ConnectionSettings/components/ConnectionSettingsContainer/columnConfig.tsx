@@ -151,7 +151,10 @@ export const getConnectionsTableConfig = ({
           <Unless condition={!!get(record, 'isHeaderRow')}>
             <If condition={get(record, 'pingConnectionEstablished', false)}>
               <Stack className={Styles['action-container']}>
-                <Button hierarchy='text-primary' onClick={() => handleViewLogs(value, index, get(record, 'integrationId'))}>
+                <Button
+                  hierarchy='text-primary'
+                  onClick={() => handleViewLogs(value, index, get(record, 'integrationId'))}
+                >
                   {t('Activity Logs', 'Activity Logs')}
                 </Button>
               </Stack>

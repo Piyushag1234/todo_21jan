@@ -27,10 +27,7 @@ export const VoucherDateDrawer: React.FC<VoucherDateDrawerProps> = ({
       <div className={styles['drawer-content-wrapper']}>
         <DrawerHeader onClose={onClose} />
         <div className={styles['drawer-content']}>
-          <VoucherDateSelector
-            defaultPostingDate={defaultPostingDate}
-            onContinue={onContinue}
-          />
+          <VoucherDateSelector defaultPostingDate={defaultPostingDate} onContinue={onContinue} />
         </div>
       </div>
     </Drawer>

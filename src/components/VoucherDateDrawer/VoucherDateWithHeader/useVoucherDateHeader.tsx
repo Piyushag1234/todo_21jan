@@ -26,11 +26,7 @@ export const useVoucherDateHeader = (toggleDrawer: () => void) => {
         type: HeaderActions.UPDATE_HEADER,
         configuredHeader: true,
         headerComponents: (
-          <BusinessSelectionHeader
-            panOrGstin={[]}
-            openBusinessDrawer={toggleDrawer}
-            monthRange={postingDate}
-          />
+          <BusinessSelectionHeader panOrGstin={[]} openBusinessDrawer={toggleDrawer} monthRange={postingDate} />
         ),
       });
     }

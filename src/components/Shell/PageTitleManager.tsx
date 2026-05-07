@@ -26,9 +26,8 @@ const getDocumentTitle = (pathname: string, query: ParsedQs): string => {
   let pageTitle = ROUTE_TITLES[pathname];
 
   if (pathname === '/gl-stream/reconciliation' && typeof query.reconType === 'string') {
-    pageTitle = query.reconType in GL_RECON_LABEL_MAP
-      ? GL_RECON_LABEL_MAP[query.reconType as GL_RECON_TYPES]
-      : 'Reconciliation';
+    pageTitle =
+      query.reconType in GL_RECON_LABEL_MAP ? GL_RECON_LABEL_MAP[query.reconType as GL_RECON_TYPES] : 'Reconciliation';
   }
 
   if (pathname === '/gl-stream/data-browser' && typeof query.view === 'string') {
