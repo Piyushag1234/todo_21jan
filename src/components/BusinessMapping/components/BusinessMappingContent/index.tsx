@@ -35,9 +35,7 @@ const BusinessMappingContent: React.FC = () => {
         <div className={styles['page-header']} ref={pageHeaderRef}>
           <BusinessMappingHeader />
         </div>
-        {tableScrollHeight !== null && (
-          <BusinessMappingTable isLoading={isLoading} scrollHeight={tableScrollHeight} />
-        )}
+        {tableScrollHeight !== null && <BusinessMappingTable isLoading={isLoading} scrollHeight={tableScrollHeight} />}
         <EditMappingDrawer />
       </div>
     </div>

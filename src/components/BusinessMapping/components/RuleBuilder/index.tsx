@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useMemo } from 'react';
-import { Button, TextField } from '@cleartax/mint';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import { Button, TextField, Banner, BannerStatus, Spinner } from '@cleartax/mint';
 import { DeleteSLabelIcon, PlusSLabelIcon } from '@cleartax/ct-icons';
 import { NODE_TYPES } from '../../config/constants';
 import { parseApiFormatToState, serializeRulesToApiFormat } from '../../config/dslUtils';
@@ -16,31 +16,58 @@ interface RuleBuilderProps {
 const DEFAULT_OPERATOR = 'EQ';
 const PAN_ALLOWED_FIELD = 'companycode';
 
-const initRules = (mappings?: Record<string, any>): Rule[] => {
+const initRules = (mappings?: Record<string, any>, nodeType?: string): Rule[] => {
   if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
-    return parseApiFormatToState(mappings).rules;
+    try {
+      const parsed = parseApiFormatToState(mappings).rules;
+      if (nodeType === NODE_TYPES.PAN && parsed.length > 1) {
+        return parsed.slice(0, 1);
+      }
+      return parsed;
+    } catch (error) {
+      console.error('Failed to parse existing rules:', error);
+      return [];
+    }
   }
   return [];
 };
 
 const initCombineRulesUsing = (mappings?: Record<string, any>): 'AND' | 'OR' => {
   if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
-    return parseApiFormatToState(mappings).combineRulesUsing;
+    try {
+      return parseApiFormatToState(mappings).combineRulesUsing;
+    } catch (error) {
+      console.error('Failed to parse combine rule:', error);
+      return 'AND';
+    }
   }
   return 'AND';
 };
 
 const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange }) => {
-  const [rules, setRules] = useState<Rule[]>(() => initRules(mappings));
+  const [rules, setRules] = useState<Rule[]>(() => initRules(mappings, nodeType));
   const [combineRulesUsing, setCombineRulesUsing] = useState<'AND' | 'OR'>(() => initCombineRulesUsing(mappings));
+  const [parseError, setParseError] = useState<string | null>(null);
 
-  const { fields: allFields } = useFieldOptions();
+  const { fields: allFields, isLoading: fieldsLoading, error: fieldsError } = useFieldOptions();
+
+  useEffect(() => {
+    if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
+      try {
+        parseApiFormatToState(mappings);
+        setParseError(null);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Failed to parse mapping rules';
+        setParseError(message);
+      }
+    } else {
+      setParseError(null);
+    }
+  }, [mappings]);
 
   const availableFields = useMemo(
-    () => (nodeType === NODE_TYPES.PAN
-      ? allFields.filter((f) => f.value === PAN_ALLOWED_FIELD)
-      : allFields),
-    [nodeType, allFields]
+    () => (nodeType === NODE_TYPES.PAN ? allFields.filter((f) => f.value === PAN_ALLOWED_FIELD) : allFields),
+    [nodeType, allFields],
   );
 
   const updateRules = useCallback(
@@ -51,7 +78,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
         return newRules;
       });
     },
-    [onChange, combineRulesUsing]
+    [onChange, combineRulesUsing],
   );
 
   const handleAddRule = useCallback(() => {
@@ -60,67 +87,118 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
       ...prev,
       {
         id: `rule-${Date.now()}`,
-        conditions: [{ id: `condition-${Date.now()}`, field: availableFields[0].value, operator: DEFAULT_OPERATOR, value: '' }],
+        conditions: [
+          { id: `condition-${Date.now()}`, field: availableFields[0].value, operator: DEFAULT_OPERATOR, value: '' },
+        ],
         combineWith: 'AND' as const,
       },
     ]);
   }, [updateRules, availableFields]);
 
-  const handleAddCondition = useCallback((ruleId: string) => {
-    updateRules((prev) => prev.map((rule) => {
-      if (rule.id !== ruleId) return rule;
-      const usedFields = rule.conditions.map((c) => c.field);
-      const availableField = availableFields.find((f) => !usedFields.includes(f.value));
-      if (!availableField) return rule;
-      return {
-        ...rule,
-        conditions: [
-          ...rule.conditions,
-          { id: `condition-${Date.now()}`, field: availableField.value, operator: DEFAULT_OPERATOR, value: '' },
-        ],
-      };
-    }));
-  }, [updateRules, availableFields]);
+  const handleAddCondition = useCallback(
+    (ruleId: string) => {
+      updateRules((prev) =>
+        prev.map((rule) => {
+          if (rule.id !== ruleId) return rule;
+          const usedFields = rule.conditions.map((c) => c.field);
+          const availableField = availableFields.find((f) => !usedFields.includes(f.value));
+          if (!availableField) return rule;
+          return {
+            ...rule,
+            conditions: [
+              ...rule.conditions,
+              { id: `condition-${Date.now()}`, field: availableField.value, operator: DEFAULT_OPERATOR, value: '' },
+            ],
+          };
+        }),
+      );
+    },
+    [updateRules, availableFields],
+  );
 
-  const handleDeleteRule = useCallback((ruleId: string) => {
-    updateRules((prev) => prev.filter((rule) => rule.id !== ruleId));
-  }, [updateRules]);
+  const handleDeleteRule = useCallback(
+    (ruleId: string) => {
+      updateRules((prev) => prev.filter((rule) => rule.id !== ruleId));
+    },
+    [updateRules],
+  );
 
-  const handleDeleteCondition = useCallback((ruleId: string, conditionId: string) => {
-    updateRules((prev) => prev.map((rule) =>
-      rule.id === ruleId
-        ? { ...rule, conditions: rule.conditions.filter((c) => c.id !== conditionId) }
-        : rule
-    ));
-  }, [updateRules]);
+  const handleDeleteCondition = useCallback(
+    (ruleId: string, conditionId: string) => {
+      updateRules((prev) =>
+        prev.map((rule) =>
+          rule.id === ruleId ? { ...rule, conditions: rule.conditions.filter((c) => c.id !== conditionId) } : rule,
+        ),
+      );
+    },
+    [updateRules],
+  );
 
-  const handleConditionChange = useCallback((ruleId: string, conditionId: string, field: string, value: string) => {
-    updateRules((prev) => prev.map((rule) =>
-      rule.id === ruleId
-        ? { ...rule, conditions: rule.conditions.map((c) => (c.id === conditionId ? { ...c, [field]: value } : c)) }
-        : rule
-    ));
-  }, [updateRules]);
+  const handleConditionChange = useCallback(
+    (ruleId: string, conditionId: string, field: string, value: string) => {
+      updateRules((prev) =>
+        prev.map((rule) =>
+          rule.id === ruleId
+            ? { ...rule, conditions: rule.conditions.map((c) => (c.id === conditionId ? { ...c, [field]: value } : c)) }
+            : rule,
+        ),
+      );
+    },
+    [updateRules],
+  );
 
-  const handleRuleCombineChange = useCallback((ruleId: string, value: 'AND' | 'OR') => {
-    updateRules((prev) => prev.map((rule) => (rule.id === ruleId ? { ...rule, combineWith: value } : rule)));
-  }, [updateRules]);
+  const handleRuleCombineChange = useCallback(
+    (ruleId: string, value: 'AND' | 'OR') => {
+      updateRules((prev) => prev.map((rule) => (rule.id === ruleId ? { ...rule, combineWith: value } : rule)));
+    },
+    [updateRules],
+  );
 
-  const handleGlobalCombineChange = useCallback((value: 'AND' | 'OR') => {
-    setCombineRulesUsing(value);
-    setRules((prev) => {
-      onChange(serializeRulesToApiFormat(prev, value));
-      return prev;
-    });
-  }, [onChange]);
+  const handleGlobalCombineChange = useCallback(
+    (value: 'AND' | 'OR') => {
+      setCombineRulesUsing(value);
+      setRules((prev) => {
+        onChange(serializeRulesToApiFormat(prev, value));
+        return prev;
+      });
+    },
+    [onChange],
+  );
 
   const isPanLevel = nodeType === NODE_TYPES.PAN;
+
+  if (parseError) {
+    return (
+      <div className={Styles['rule-builder']}>
+        <Banner status={BannerStatus.Failure} text={parseError} />
+      </div>
+    );
+  }
+
+  if (fieldsError) {
+    return (
+      <div className={Styles['rule-builder']}>
+        <Banner status={BannerStatus.Failure} text='Failed to load available fields. Please try again.' />
+      </div>
+    );
+  }
+
+  if (fieldsLoading) {
+    return (
+      <div className={Styles['rule-builder']}>
+        <div className={Styles['loading-state']}>
+          <Spinner />
+          <span>Loading available fields...</span>
+        </div>
+      </div>
+    );
+  }
 
   if (rules.length === 0) {
     return (
       <div className={Styles['rule-builder']}>
         <div className={Styles['empty-state']}>No rules defined</div>
-        <Button hierarchy="filled-primary" size="md" iconLeft={<PlusSLabelIcon />} onClick={handleAddRule}>
+        <Button hierarchy='filled-primary' size='md' iconLeft={<PlusSLabelIcon />} onClick={handleAddRule}>
           Add First Rule
         </Button>
       </div>
@@ -174,10 +252,7 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                     </div>
                   </>
                 )}
-                <button
-                  className={Styles['delete-icon']}
-                  onClick={() => handleDeleteRule(rule.id)}
-                >
+                <button className={Styles['delete-icon']} onClick={() => handleDeleteRule(rule.id)}>
                   <DeleteSLabelIcon />
                 </button>
               </div>
@@ -201,10 +276,10 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
                         </select>
                         <TextField
                           outline
-                          size="sm"
+                          size='sm'
                           value={condition.value}
                           onChange={(val) => handleConditionChange(rule.id, condition.id, 'value', val)}
-                          placeholder="Enter Value"
+                          placeholder='Enter Value'
                           className={Styles['value-input']}
                         />
                         <button
@@ -220,8 +295,8 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
 
                 {rule.conditions.length < availableFields.length && (
                   <Button
-                    hierarchy="outlined-secondary"
-                    size="sm"
+                    hierarchy='outlined-secondary'
+                    size='sm'
                     onClick={() => handleAddCondition(rule.id)}
                     className={Styles['add-condition-btn']}
                   >
@@ -243,8 +318,8 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
 
       {!isPanLevel && (
         <Button
-          hierarchy="outlined-secondary"
-          size="md"
+          hierarchy='outlined-secondary'
+          size='md'
           iconLeft={<PlusSLabelIcon />}
           onClick={handleAddRule}
           className={Styles['add-rule-btn']}

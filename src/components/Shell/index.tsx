@@ -212,6 +212,8 @@ const GLReconLaunchpad: React.FC = () => {
 };
 
 const Shell: React.FC = () => {
+  // QueryClient must be stable across re-renders to preserve cache. useState ensures a single instance per mount.
+  // Using new QueryClient() directly or useMemo would create new instances on re-renders, wiping the cache.
   const [queryClient] = useState(() => new QueryClient());
   const { dispatch } = useHeaderContext();
   useEffect(() => {

@@ -1,7 +1,18 @@
-import React, { useState } from 'react';
-import { Drawer, DrawerDirections, DrawerSizes, DrawerStates, Overlay, Button, Text, Banner, BannerStatus } from '@cleartax/mint';
+import React, { useState, useEffect } from 'react';
+import {
+  Drawer,
+  DrawerDirections,
+  DrawerSizes,
+  DrawerStates,
+  Overlay,
+  Button,
+  Text,
+  Banner,
+  BannerStatus,
+} from '@cleartax/mint';
 import useBusinessMappingStore from '../../store';
 import { useSaveBusinessMapping } from '../../hooks/useSaveBusinessMapping';
+import { useFieldOptions } from '../../hooks/useFieldOptions';
 import { TableRowData } from '../../types';
 import RuleBuilder from '../RuleBuilder';
 import * as styles from './EditMappingDrawer.module.scss';
@@ -18,9 +29,12 @@ const DrawerContent: React.FC<{
 }> = ({ onClose }) => {
   const { editState } = useBusinessMappingStore();
   const { saveMapping, validationErrors, setValidationErrors, isPending } = useSaveBusinessMapping();
-  const [editingMappings, setEditingMappings] = useState<Record<string, any>>(
-    editState.record?.mappings || {}
-  );
+  const { isLoading: fieldsLoading, error: fieldsError } = useFieldOptions();
+  const [editingMappings, setEditingMappings] = useState<Record<string, any>>(editState.record?.mappings || {});
+
+  useEffect(() => {
+    setValidationErrors([]);
+  }, [editState.record?.nodeId, setValidationErrors]);
 
   const handleClose = () => {
     setValidationErrors([]);
@@ -41,11 +55,18 @@ const DrawerContent: React.FC<{
         <span className={styles['business-name']}>{editState.record.name}</span>
         <span className={styles['pan-gstin']}>{formatPanGstin(editState.record)}</span>
       </div>
+      {fieldsError && (
+        <div className={styles['validation-errors']}>
+          <Banner status={BannerStatus.Failure} text='Failed to load available fields. Please close and try again.' />
+        </div>
+      )}
       {validationErrors.length > 0 && (
         <div className={styles['validation-errors']}>
           <Banner
             status={BannerStatus.Failure}
-            text={`${validationErrors.length} validation error(s): ${validationErrors.map(e => e.message).join(', ')}`}
+            text={`${validationErrors.length} validation error(s): ${validationErrors
+              .map((e) => e.message)
+              .join(', ')}`}
           />
         </div>
       )}
@@ -58,8 +79,16 @@ const DrawerContent: React.FC<{
         />
       </div>
       <div className={styles['drawer-footer']}>
-        <Button hierarchy="outlined-secondary" size="md" onClick={handleClose}>Cancel</Button>
-        <Button hierarchy="filled-primary" size="md" loading={isPending} onClick={handleSave}>
+        <Button hierarchy='outlined-secondary' size='md' onClick={handleClose}>
+          Cancel
+        </Button>
+        <Button
+          hierarchy='filled-primary'
+          size='md'
+          loading={isPending || fieldsLoading}
+          disabled={fieldsLoading || !!fieldsError}
+          onClick={handleSave}
+        >
           Save mapping
         </Button>
       </div>
@@ -86,7 +115,7 @@ const EditMappingDrawer: React.FC = () => {
       >
         <div className={styles['drawer-content-wrapper']}>
           <Drawer.Header hideSupport onClose={handleClose}>
-            <Text size="large">Edit mapping rules</Text>
+            <Text size='large'>Edit mapping rules</Text>
           </Drawer.Header>
           <DrawerContent onClose={handleClose} />
         </div>

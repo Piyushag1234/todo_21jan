@@ -41,22 +41,20 @@ const NameCell: React.FC<NameCellProps> = ({ name, record, isExpanded, onToggleE
     <div className={cn(styles['name-wrapper'], { [styles['name-wrapper-gstin']]: !isPanLevel })}>
       {isPanLevel && (
         <Button
-          hierarchy="text-tertiary"
-          size="sm"
+          hierarchy='text-tertiary'
+          size='sm'
           iconLeft={<ChevronRightLLabelIcon />}
-          text=""
+          text=''
           onClick={() => hasChildren && onToggleExpand?.(!isExpanded)}
           disabled={!hasChildren}
           className={cn(styles['expand-btn'], { [styles['expanded']]: isExpanded })}
         />
       )}
       <Stack direction={StackDirection.LeftToRight} className={`gap-2 ${styles['name-cell']}`}>
-        <Text size="xsmall" bold={isPanLevel ? 'bold' : 'semibold'} className={styles['name-text']}>
+        <Text size='xsmall' bold={isPanLevel ? 'bold' : 'semibold'} className={styles['name-text']}>
           {displayName}
         </Text>
-        {isPanLevel && (
-          <Tag variant="primary">{`${gstinCount} GSTIN${gstinCount !== 1 ? 'S' : ''}`}</Tag>
-        )}
+        {isPanLevel && <Tag variant='primary'>{`${gstinCount} GSTIN${gstinCount !== 1 ? 'S' : ''}`}</Tag>}
       </Stack>
     </div>
   );

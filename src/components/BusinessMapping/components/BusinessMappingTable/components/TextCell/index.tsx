@@ -27,7 +27,7 @@ const TextCell: React.FC<TextCellProps> = ({ record }) => {
         </div>
       </If>
       <If condition={!record.pan && !record.gstin}>
-        <Text size="xsmall">-</Text>
+        <Text size='xsmall'>-</Text>
       </If>
     </Stack>
   );

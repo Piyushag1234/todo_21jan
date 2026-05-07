@@ -19,11 +19,7 @@ export const DocumentViewModal: React.FC<ModalProps> = React.memo(
         header={<Header title={title} subTitle={subTitle} />}
         left={fullScreen ? 0 : 64}
       >
-        <Stack
-          direction={StackDirection.TopDown}
-          className={Styles['modal-content']}
-          data-popup-root='doc-view-modal'
-        >
+        <Stack direction={StackDirection.TopDown} className={Styles['modal-content']} data-popup-root='doc-view-modal'>
           <Tabs
             variant='boxed'
             defaultTab={tabIndex}

@@ -17,14 +17,12 @@ const BusinessMappingTable: React.FC<BusinessMappingTableProps> = ({ isLoading, 
   const [expandedRowKeys, setExpandedRowKeys] = useState<string[]>([]);
 
   const handleExpand = useCallback((expanded: boolean, record: TableRowData) => {
-    setExpandedRowKeys((prev) =>
-      expanded ? [...prev, record.key] : prev.filter((k) => k !== record.key)
-    );
+    setExpandedRowKeys((prev) => (expanded ? [...prev, record.key] : prev.filter((k) => k !== record.key)));
   }, []);
 
   const columnConfig = useMemo(
     () => getBusinessMappingTableColumnConfig(expandedRowKeys, handleExpand),
-    [expandedRowKeys, handleExpand]
+    [expandedRowKeys, handleExpand],
   );
 
   return (

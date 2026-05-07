@@ -69,7 +69,7 @@ export const filterHierarchyData = (items: TableRowData[], searchText: string): 
           item.pan?.toLowerCase().includes(lowerSearch) ||
           item.gstin?.toLowerCase().includes(lowerSearch) ||
           item.branchCode?.toLowerCase().includes(lowerSearch) ||
-          item.dataType?.toLowerCase().includes(lowerSearch)
+          item.dataType?.toLowerCase().includes(lowerSearch),
       )
       .map((item) => ({
         ...item,
@@ -84,8 +84,8 @@ export const filterHierarchyData = (items: TableRowData[], searchText: string): 
 export const formatFilterToReadable = (
   filter: any,
   fieldLabelMap: Record<string, string> = {},
-  depth: number = 0,
-  maxDepth: number = 10
+  depth = 0,
+  maxDepth = 10,
 ): React.ReactNode => {
   if (!filter) return '';
   if (depth > maxDepth) return <span>[Max nesting depth exceeded]</span>;
@@ -96,7 +96,9 @@ export const formatFilterToReadable = (
     return (
       <span key={`filter-${depth}`}>
         <span className={mappingCellStyles['filter-token']}>{fieldLabelMap[field] || field}</span>
-        <span className={mappingCellStyles['operator-gap']}>{OPERATOR_LABEL_MAP[filter.comparisonOp || 'EQ'] || '='}</span>
+        <span className={mappingCellStyles['operator-gap']}>
+          {OPERATOR_LABEL_MAP[filter.comparisonOp || 'EQ'] || '='}
+        </span>
         <span className={`${mappingCellStyles['filter-token']} ${mappingCellStyles['value-token']}`}>{value}</span>
       </span>
     );
@@ -118,9 +120,7 @@ export const formatFilterToReadable = (
         {conditions.map((cond, idx) => (
           <span key={`cond-${depth}-${idx}`}>
             {cond}
-            {idx < conditions.length - 1 && (
-              <span className={mappingCellStyles['logical-op-token']}>{logicalOp}</span>
-            )}
+            {idx < conditions.length - 1 && <span className={mappingCellStyles['logical-op-token']}>{logicalOp}</span>}
           </span>
         ))}
         {needsBrackets && <span className={mappingCellStyles['bracket']}>)</span>}

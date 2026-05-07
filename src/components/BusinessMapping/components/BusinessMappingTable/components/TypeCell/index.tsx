@@ -10,7 +10,7 @@ interface TypeCellProps {
 
 const TypeCell: React.FC<TypeCellProps> = ({ type, record }) => {
   if (!type || record?.nodeType === NODE_TYPES.PAN) return <span>-</span>;
-  return <Tag variant="primary">{type}</Tag>;
+  return <Tag variant='primary'>{type}</Tag>;
 };
 
 export default React.memo(TypeCell);

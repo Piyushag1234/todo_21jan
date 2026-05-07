@@ -27,7 +27,13 @@ const isDateColumn = (columnId: string) => {
   return ['document_date_PR', 'document_date_GL', 'document_date_SR', 'document_date_TDP'].includes(columnId);
 };
 
-const HIGHLIGHT_COLUMNS = ['gl_code', 'gl_code_description', 'amount_in_doc_currency', 'included_in_recon', 'item_text'];
+const HIGHLIGHT_COLUMNS = [
+  'gl_code',
+  'gl_code_description',
+  'amount_in_doc_currency',
+  'included_in_recon',
+  'item_text',
+];
 
 export const GLvsPRCustomRenderer: {
   summary: (

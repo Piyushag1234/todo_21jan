@@ -14,7 +14,11 @@ const MappingCell: React.FC<MappingCellProps> = ({ mappings }) => {
   if (readable) {
     return <div className={styles['mapping-text']}>{readable}</div>;
   }
-  return <Text size="small" colorClass="text-gray-400">-</Text>;
+  return (
+    <Text size='small' colorClass='text-gray-400'>
+      -
+    </Text>
+  );
 };
 
 export default React.memo(MappingCell);
