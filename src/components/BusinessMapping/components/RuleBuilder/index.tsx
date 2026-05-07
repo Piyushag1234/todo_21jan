@@ -54,16 +54,24 @@ const RuleBuilder: React.FC<RuleBuilderProps> = ({ nodeType, mappings, onChange 
   useEffect(() => {
     if (mappings && typeof mappings === 'object' && Object.keys(mappings).length > 0) {
       try {
-        parseApiFormatToState(mappings);
+        const parsed = parseApiFormatToState(mappings);
+        let parsedRules = parsed.rules;
+        if (nodeType === NODE_TYPES.PAN && parsedRules.length > 1) {
+          parsedRules = parsedRules.slice(0, 1);
+        }
+        setRules(parsedRules);
+        setCombineRulesUsing(parsed.combineRulesUsing);
         setParseError(null);
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Failed to parse mapping rules';
         setParseError(message);
       }
     } else {
+      setRules([]);
+      setCombineRulesUsing('AND');
       setParseError(null);
     }
-  }, [mappings]);
+  }, [mappings, nodeType]);
 
   const availableFields = useMemo(
     () => (nodeType === NODE_TYPES.PAN ? allFields.filter((f) => f.value === PAN_ALLOWED_FIELD) : allFields),
