@@ -8,4 +8,3 @@ API_METRICS_TABLE_ID = 3a3d470e-5446-4508-91fa-338dda691138
 API_METRICS_URL = /api/analytics/events
 INGESTION_GL_ICEBERG_API = /api/ingestion
 ONE_INTEGRATION_API = /api/one-integration
-RECON_ULTIMATUM_API = /api/recon/ultimatum

@@ -9,4 +9,3 @@ API_METRICS_URL = /api/analytics/events
 INGESTION_GL_ICEBERG_API = /api/ingestion
 ONE_INTEGRATION_API = /api/one-integration
 INGESTION_API= /api/ingestion/config
-RECON_ULTIMATUM_API = /api/recon/ultimatum
