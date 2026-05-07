@@ -56,7 +56,6 @@ export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'O
   filters: rulesList.map((rule) => ({
     exp: Expression.ENCAPSULATE,
     logicalOp: rule.combineWith || 'AND',
-<<<<<<< HEAD
     filters: rule.conditions.map((cond) => ({
       exp: Expression.FILTER,
       logicalOp: LogicalOp.AND,
@@ -71,21 +70,5 @@ export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'O
         value: cond.value,
       },
     })),
-=======
-    filters: rule.conditions.map((cond) => ({
-      exp: Expression.FILTER,
-      logicalOp: LogicalOp.AND,
-      comparisonOp: cond.operator,
-      lhs: {
-        type: Field.COLUMN,
-        columnName: cond.field,
-      },
-      rhs: {
-        dataType: FieldDataTypeEnum.String,
-        type: Field.CONSTANT,
-        value: cond.value,
-      },
-    })),
->>>>>>> 66b3cfd (fix(BusinessMapping): use clear-data-viewer DSL enums for filter serialization)
   })),
 });
