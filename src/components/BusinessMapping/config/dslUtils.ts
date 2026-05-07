@@ -1,3 +1,4 @@
+import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 import { Rule } from '../components/RuleBuilder/types';
 
 export const parseApiFormatToState = (mapping: Record<string, any>): { rules: Rule[]; combineRulesUsing: 'AND' | 'OR' } => {
@@ -49,11 +50,14 @@ export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'O
   filters: rulesList.map((rule) => ({
     exp: '$ENCAPSULATE',
     logicalOp: rule.combineWith || 'AND',
-    filters: rule.conditions.map((cond) => ({
-      exp: '$FILTER',
-      comparisonOp: cond.operator,
-      lhs: { type: '$COLUMN', columnName: cond.field },
-      rhs: { type: '$CONSTANT', value: cond.value },
-    })),
+    filters: rule.conditions.map((cond) =>
+      ClearDataBrowserUtils?.createFilterConfig?.(
+        cond.field,
+        'STRING',
+        cond.operator,
+        cond.value,
+        'AND'
+      )
+    ),
   })),
 });
