@@ -2,7 +2,6 @@ import { Expression } from 'clear-data-viewer-remote/types/Expression';
 import { Field } from 'clear-data-viewer-remote/types/Field';
 import { LogicalOp } from 'clear-data-viewer-remote/types/LogicalOp';
 import { FieldDataTypeEnum } from 'clients/data-browser-api';
-import { expressionToFilterInterface } from 'clear-data-viewer-remote/utils/expressionUtils';
 import { Rule } from '../components/RuleBuilder/types';
 
 export const parseApiFormatToState = (mapping: Record<string, any>): { rules: Rule[]; combineRulesUsing: 'AND' | 'OR' } => {
@@ -17,8 +16,7 @@ export const parseApiFormatToState = (mapping: Record<string, any>): { rules: Ru
       throw new Error('Invalid mapping format: filters must be an array');
     }
 
-    const filterInterface = expressionToFilterInterface(mapping);
-    const rules: Rule[] = filterInterface.filters?.map((filter: any, idx: number) => {
+    const rules: Rule[] = mapping.filters.map((filter: any, idx: number) => {
       if (!filter || typeof filter !== 'object') {
         throw new Error(`Invalid filter at index ${idx}`);
       }
@@ -42,7 +40,7 @@ export const parseApiFormatToState = (mapping: Record<string, any>): { rules: Ru
         combineWith: filter.logicalOp || 'AND',
       };
     }) ?? [];
-    return { rules, combineRulesUsing: (filterInterface.logicalOp || 'AND') as 'AND' | 'OR' };
+    return { rules, combineRulesUsing: (mapping.logicalOp || 'AND') as 'AND' | 'OR' };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to parse mapping rules';
     console.error('Mapping parse error:', message, { mapping });
