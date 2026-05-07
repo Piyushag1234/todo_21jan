@@ -92,7 +92,7 @@ export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'O
     return {
       exp: '$ENCAPSULATE',
       logicalOp: combine,
-      filters: rule.conditions.map((cond, i) => buildFilter(cond, i, rule.combineWith)),
+      filters: rule.conditions.map((cond, i) => buildFilter(cond, i, rule.combineWith ?? 'AND')),
     };
   }
 
@@ -102,7 +102,7 @@ export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'O
     // First rule: logicalOp ignored — set to 'AND'.
     // Subsequent: prefix connector = outer combine (AND/OR between rules).
     logicalOp: ruleIndex === 0 ? 'AND' : combine,
-    filters: rule.conditions.map((cond, i) => buildFilter(cond, i, rule.combineWith)),
+    filters: rule.conditions.map((cond, i) => buildFilter(cond, i, rule.combineWith ?? 'AND')),
   }));
 
   return {
