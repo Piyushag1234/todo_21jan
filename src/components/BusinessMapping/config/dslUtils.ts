@@ -1,7 +1,7 @@
 import ClearDataBrowserUtils from 'clear-data-viewer-remote/ClearDataBrowserUtils';
 import { Rule } from '../components/RuleBuilder/types';
 
-const { expressionToFilterInterface } = ClearDataBrowserUtils;
+const { createFilterConfig, getEncapsulatedFilters, expressionToFilterInterface } = ClearDataBrowserUtils;
 
 // DSL engine (DSLEngine / JooqCommonQueryBuilder.concatConditions) uses prefix-connector logicalOp:
 //   result = filters[0]
@@ -76,38 +76,32 @@ export const parseApiFormatToState = (
 };
 
 export const serializeRulesToApiFormat = (rulesList: Rule[], combine: 'AND' | 'OR') => {
-  const buildFilter = (cond: Rule['conditions'][number], condIndex: number, combineWith: 'AND' | 'OR') => ({
-    exp: '$FILTER',
-    comparisonOp: cond.operator,
-    // First condition: logicalOp ignored by engine — set to 'AND' by convention.
-    // Subsequent: prefix connector = inner combine (AND/OR between conditions within this rule).
-    logicalOp: condIndex === 0 ? 'AND' : combineWith,
-    lhs: { type: '$COLUMN', columnName: cond.field },
-    rhs: { type: '$CONSTANT', value: cond.value },
-  });
-
-  if (rulesList.length === 1) {
-    // Single rule → flat structure: no per-rule $ENCAPSULATE wrapper
-    const rule = rulesList[0];
-    return {
-      exp: '$ENCAPSULATE',
-      logicalOp: combine,
-      filters: rule.conditions.map((cond, i) => buildFilter(cond, i, rule.combineWith ?? 'AND')),
-    };
-  }
-
-  // Multiple rules → nested: each rule gets its own $ENCAPSULATE
-  const ruleFilters = rulesList.map((rule, ruleIndex) => ({
+  const ruleInterfaces = rulesList.map((rule) => ({
     exp: '$ENCAPSULATE',
-    // First rule: logicalOp ignored — set to 'AND'.
-    // Subsequent: prefix connector = outer combine (AND/OR between rules).
-    logicalOp: ruleIndex === 0 ? 'AND' : combine,
-    filters: rule.conditions.map((cond, i) => buildFilter(cond, i, rule.combineWith ?? 'AND')),
+    logicalOp: rule.combineWith,
+    filters: rule.conditions.map((cond) =>
+      createFilterConfig(cond.field, 'STRING' as any, cond.operator as any, cond.value, rule.combineWith as any, {
+        isMatchingCase: true,
+      }),
+    ),
   }));
 
-  return {
-    exp: '$ENCAPSULATE',
-    logicalOp: combine,
-    filters: ruleFilters,
+  const generated = getEncapsulatedFilters(ruleInterfaces as any, combine as any)[0];
+
+  // The backend API enforces strictly uppercase 'STRING' for expressionDataType,
+  // but clear-data-viewer might inject 'String'. This safely normalizes it.
+  const uppercaseDataType = (node: any) => {
+    if (!node) return;
+    if (node.rhs && typeof node.rhs.dataType === 'string') {
+      node.rhs.dataType = node.rhs.dataType.toUpperCase();
+    }
+    if (node.filters && Array.isArray(node.filters)) {
+      node.filters.forEach(uppercaseDataType);
+    }
   };
+  
+  uppercaseDataType(generated);
+
+  return generated;
 };
+
